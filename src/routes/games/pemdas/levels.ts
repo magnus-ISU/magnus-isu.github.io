@@ -727,3 +727,40 @@ export const LEVELS: LevelDef[] = [
 		{ depth: 7, palette: ['frac'], boss: s('toybox', A.lineIntegral(true)) },
 	),
 ];
+
+/**
+ * Boss rematches for levels whose boss has no ".5" level of its own: the boss alone, once a
+ * wave, twice (like 9.5). Each sits next to its level on the map and uses its district.
+ */
+const BOSS_REMATCHES: [string, [number, number]][] = [
+	['j2', [-4.5, -3.8]],
+	['j5', [-1.5, -3.8]],
+	['j8', [1.5, -3.8]],
+	['n4', [0.6, 6.2]],
+	['p2', [3.9, 3.4]],
+	['a2', [5.75, 2.7]],
+	['l2', [7.4, 3.4]],
+	['l3', [7.4, 4.8]],
+	['c5', [5.5, 8.6]],
+	['d3', [5.6, 12.1]],
+	['v3', [9.1, 12.1]],
+];
+const isBossSpawn = (sp: Spawn) => ROBOTS[sp.type].boss || !!sp.boss;
+for (const [parentId, node] of BOSS_REMATCHES) {
+	const at = LEVELS.findIndex((l) => l.id === parentId);
+	const parent = LEVELS[at];
+	const boss = parent.waves.flat().find(isBossSpawn);
+	if (!boss) throw new Error(`level ${parentId} has no boss`);
+	const one: Spawn = { ...boss, count: 1 };
+	LEVELS.splice(at + 1, 0, {
+		...parent,
+		id: `${parentId}.5`,
+		name: `${parent.name} Rematch`,
+		desc: `${parent.name}'s boss, twice. Use the Infrared Scope to see its sub-problems.`,
+		badge: `${parent.badge ?? parentId}.5`,
+		requires: [parentId],
+		node,
+		theme: themeOf(parent),
+		waves: [[one], [one]],
+	});
+}

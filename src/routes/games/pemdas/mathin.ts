@@ -264,10 +264,46 @@ class Parser {
 	}
 }
 
+/**
+ * A \sqrt{ left open closes itself where its contents must end: at a comma, & or row break,
+ * at the bracket that closes around it, or at the end of the answer. `\sqrt{2` is `\sqrt{2}`,
+ * `(\sqrt{3, 1)` is `(\sqrt{3}, 1)`. Other braces still have to be closed.
+ */
+export function closeSqrt(src: string): string {
+	let out = '';
+	// open brackets; 's' marks a \sqrt's brace
+	const stack: string[] = [];
+	const closeRoots = () => {
+		while (stack.at(-1) === 's') {
+			stack.pop();
+			out += '}';
+		}
+	};
+	for (let k = 0; k < src.length; k++) {
+		const ch = src[k];
+		if (ch === '\\' && src[k + 1] === '\\') {
+			closeRoots();
+			out += '\\\\';
+			k++;
+			continue;
+		}
+		if (ch === '{') stack.push(/(sqrt|√)\s*$/.test(out) ? 's' : '{');
+		else if (ch === '(' || ch === '[') stack.push(ch);
+		else if (ch === '}') stack.pop();
+		else if (ch === ')' || ch === ']' || ch === ',' || ch === '&') {
+			closeRoots();
+			if (ch === ')' || ch === ']') stack.pop();
+		}
+		out += ch;
+	}
+	closeRoots();
+	return out;
+}
+
 /** parse typed input; null when it can't be read (unbalanced, unknown commands, empty boxes) */
 export function parse(src: string): Node | null {
 	if (src.includes('□')) return null;
-	const toks = tokenize(src);
+	const toks = tokenize(closeSqrt(src));
 	if (!toks?.length) return null;
 	// ASCII brackets used as a matrix row separator: "[1,2],[3,4]" is read as given
 	try {
@@ -727,6 +763,8 @@ export function inputTex(raw: string, cursor: number): string {
 		if (ch === '□') out += k === cursor ? '{\\color{#ffd84a}\\blacksquare}' : '\\square ';
 		else out += ch;
 	}
+	// a square root left open closes itself the way the answer will be read
+	out = closeSqrt(out);
 	// close braces still open mid-typing so the rest shows instead of an error
 	const depth = [...out].reduce((d, ch) => d + (ch === '{' ? 1 : ch === '}' ? -1 : 0), 0);
 	if (depth > 0) out += '}'.repeat(depth);
