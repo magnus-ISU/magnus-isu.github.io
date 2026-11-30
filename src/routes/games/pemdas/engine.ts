@@ -174,6 +174,8 @@ export class Game {
 	fire: { targets: Target[]; t: number; dur: number } | null = null;
 	/** backspace locked the volley in: the guns take no answers until it lands */
 	locked = false;
+	/** you just took damage: clearing what you'd typed costs nothing (until you type anew) */
+	freeClear = false;
 	time = 0;
 	waveIdx = -1;
 	waveStart = 0;
@@ -661,7 +663,8 @@ export class Game {
 			this.effects.push({ x: pos.x, y: pos.y - 50, t: 0, dur: 1.2, kind: 'text', text, color });
 		const reward = c.reward;
 		if (reward === 'hp') {
-			this.hp = Math.min(this.maxHp, this.hp + 1);
+			// always one more heart, even past your usual maximum
+			this.hp += 1;
 			text('+1 ♥', '#ff6b81');
 		} else if (reward === 'dynamite') {
 			// always lands on a robot: centered on the one nearest the crate
@@ -719,8 +722,9 @@ export class Game {
 				continue;
 			}
 			if (rb.attack) {
-				// a robot you start shooting during its wind-up never gets to attack
-				if (!(rb.targeted && rb.attack.t < 0)) rb.attack.t += dt;
+				// a robot you start shooting before its blow lands never lands it: the attack
+				// holds where it is while the volley is on the way (and goes on if it escapes)
+				if (!(rb.targeted && !rb.attack.hit)) rb.attack.t += dt;
 				const dur = ATTACK_TIME[rb.type];
 				if (!rb.attack.hit && rb.attack.t >= dur * IMPACT) this.impact(rb);
 				const lingering = this.ending && !this.ending.won && rb.attack.t < dur + LOSE_DELAY;
@@ -826,6 +830,7 @@ export class Game {
 
 	impact(rb: Robot) {
 		rb.attack!.hit = true;
+		this.freeClear = true;
 		this.shake = ROBOTS[rb.type].boss ? 0.9 : 0.5;
 		this.hurtT = 0.5;
 		this.hp = Math.max(0, this.hp - ROBOTS[rb.type].damage);
@@ -1655,9 +1660,16 @@ function drawEffects(ctx: C2D, g: Game) {
 	}
 }
 
+const MAX_HEART_ICONS = 8;
+/** width of the hearts row (a heart and a count once there are too many to draw) */
+const heartsW = (g: Game) => {
+	const slots = Math.max(g.maxHp, g.hp);
+	return slots <= MAX_HEART_ICONS ? slots * 34 : 34 + 12 * String(g.hp).length + 14;
+};
+
 function hudRects(g: Game, lk: number): Rect[] {
 	return [
-		[0, 0, (44 + g.maxHp * 34 + 70) * lk, 46 * lk],
+		[0, 0, (44 + heartsW(g) + 70) * lk, 46 * lk],
 		[g.W - 170 * lk, 0, g.W, 84 * lk],
 	];
 }
@@ -1667,13 +1679,24 @@ function drawHud(ctx: C2D, g: Game, lk: number) {
 	ctx.save();
 	ctx.scale(lk, lk);
 	const w = W / lk;
-	for (let i = 0; i < g.maxHp; i++) drawHeart(ctx, 24 + i * 34, 26, i < g.hp);
+	const slots = Math.max(g.maxHp, g.hp);
+	if (slots <= MAX_HEART_ICONS)
+		for (let i = 0; i < slots; i++) drawHeart(ctx, 24 + i * 34, 26, i < g.hp);
+	else {
+		// too many to draw one by one
+		drawHeart(ctx, 24, 26, g.hp > 0);
+		ctx.fillStyle = '#ff4d6d';
+		ctx.font = 'bold 18px sans-serif';
+		ctx.textAlign = 'left';
+		ctx.textBaseline = 'middle';
+		ctx.fillText(`×${g.hp}`, 42, 27);
+	}
 	ctx.textBaseline = 'alphabetic';
 	if (g.shield > 0) {
 		ctx.fillStyle = '#74b9ff';
 		ctx.font = 'bold 18px sans-serif';
 		ctx.textAlign = 'left';
-		ctx.fillText(`🛡×${g.shield}`, 24 + g.maxHp * 34, 32);
+		ctx.fillText(`🛡×${g.shield}`, 24 + heartsW(g), 32);
 	}
 	ctx.textAlign = 'right';
 	ctx.font = 'bold 18px sans-serif';

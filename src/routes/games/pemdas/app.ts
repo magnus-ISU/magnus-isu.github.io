@@ -376,6 +376,8 @@ export class App {
 	type(ch: string) {
 		const g = this.game;
 		if (!g) return;
+		// starting a new answer after taking damage: the free clear was for the old one
+		if (this.input === '') g.freeClear = false;
 		if (g.blocked) {
 			this.feedback = { kind: 'blocked', t: 0.3 };
 			return;
@@ -410,13 +412,22 @@ export class App {
 			return;
 		}
 		this.feedback = { kind: res, t: 0.35 };
+		g.freeClear = false;
 		this.input = '';
 		this.cursor = 0;
 	}
 	/** Backspace / X: does nothing with nothing typed; otherwise clears it (and may waste a volley) */
 	backspace() {
 		const g = this.game;
-		if (!g || g.blocked || this.input === '') return;
+		if (!g || this.input === '') return;
+		// just took a hit: drop what you'd typed without wasting a volley
+		if (g.freeClear) {
+			g.freeClear = false;
+			this.input = '';
+			this.cursor = 0;
+			return;
+		}
+		if (g.blocked) return;
 		g.backspace();
 		this.input = '';
 		this.cursor = 0;
