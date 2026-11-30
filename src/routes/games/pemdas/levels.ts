@@ -269,7 +269,7 @@ export const LEVELS: LevelDef[] = [
 			[s('janitor', P.mul(2, 1), 4), s('spider', P.mulDiv(9), 2)],
 			[s('trooper', P.mul(2, 1), 4), s('spider', P.mulDiv(9), 3)],
 			[
-				s('juggernaut', P.mulParts(2, 2, true)),
+				s('juggernaut', P.mulParts(2, 2, true, 20)),
 				s('trooper', P.mul(2, 1), 2),
 				s('spider', P.mulDiv(9), 3),
 			],
@@ -285,9 +285,9 @@ export const LEVELS: LevelDef[] = [
 		waveTime: 70,
 		crate: P.mul(2, 1),
 		waves: [
-			[s('juggernaut', P.mulParts(2, 2, true))],
-			[s('juggernaut', P.mulParts(2, 2, true))],
-			[s('juggernaut', P.mulParts(2, 2, true), 2)],
+			[s('juggernaut', P.mulParts(2, 2, true, 20))],
+			[s('juggernaut', P.mulParts(2, 2, true, 20))],
+			[s('juggernaut', P.mulParts(2, 2, true, 20), 2)],
 		],
 	},
 	{

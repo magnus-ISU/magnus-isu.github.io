@@ -150,13 +150,13 @@ export const mul =
 
 /** Multiplication with subproblem parts (for bosses). */
 export const mulParts =
-	(da: number, db: number, showParts: boolean): Gen =>
+	(da: number, db: number, showParts: boolean, over = 0): Gen =>
 	() => {
 		let a = digits(da),
 			b = digits(db);
-		// Avoid trivial round numbers
-		while (a % 10 === 0) a = digits(da);
-		while (b % 10 === 0) b = digits(db);
+		// Avoid trivial round numbers (and factors at or below `over`)
+		while (a % 10 === 0 || a <= over) a = digits(da);
+		while (b % 10 === 0 || b <= over) b = digits(db);
 		const p: Problem = { text: `${a} × ${b}`, answer: a * b };
 		if (showParts) {
 			p.parts = [];
