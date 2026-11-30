@@ -1063,7 +1063,7 @@ export class App {
 			if (!open) drawIcon(ctx, 'lock', p.x + r * 0.75, p.y - r * 0.75, r * 0.9, this.time);
 			const st = this.save.stars[lv.id] ?? 0;
 			const ny = p.y + r + (st ? 20 : 9);
-			const name = rem ? 'Rematch' : lv.name;
+			const name = lv.name;
 			const fs = fitSize(ctx, name, U * 0.98, Math.min(13, U * 0.14), 8);
 			text(ctx, name, p.x, ny, fs, open ? '#f2e8c8' : '#7a7484', 'center');
 			if (visible(p))

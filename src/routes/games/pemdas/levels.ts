@@ -278,7 +278,7 @@ export const LEVELS: LevelDef[] = [
 	{
 		id: '5.5',
 		node: [4, -1.2],
-		name: 'Juggernaut Rematch',
+		name: 'Juggernaut',
 		desc: '2-digit × 2-digit bosses. Use the Infrared Scope to see their sub-problems.',
 		requires: ['5'],
 		walkTime: WALK,
@@ -333,7 +333,7 @@ export const LEVELS: LevelDef[] = [
 	{
 		id: '7.5',
 		node: [6, -1.2],
-		name: 'Titan Rematch',
+		name: 'Titan',
 		desc: '3-digit × 2-digit bosses. Use the Infrared Scope to see their sub-problems.',
 		requires: ['7'],
 		walkTime: WALK,
@@ -388,7 +388,7 @@ export const LEVELS: LevelDef[] = [
 	{
 		id: '9.5',
 		node: [8, -1.2],
-		name: 'Overlord Rematch',
+		name: 'Overlord',
 		desc: '3-digit × 3-digit. Use the Infrared Scope to see their sub-problems.',
 		requires: ['9'],
 		walkTime: WALK,
@@ -732,21 +732,21 @@ export const LEVELS: LevelDef[] = [
  * Boss rematches for levels whose boss has no ".5" level of its own: the boss alone, once a
  * wave, twice (like 9.5). Each sits next to its level on the map and uses its district.
  */
-const BOSS_REMATCHES: [string, [number, number]][] = [
-	['j2', [-4.5, -3.8]],
-	['j5', [-1.5, -3.8]],
-	['j8', [1.5, -3.8]],
-	['n4', [0.6, 6.2]],
-	['p2', [3.9, 3.4]],
-	['a2', [5.75, 2.7]],
-	['l2', [7.4, 3.4]],
-	['l3', [7.4, 4.8]],
-	['c5', [5.5, 8.6]],
-	['d3', [5.6, 12.1]],
-	['v3', [9.1, 12.1]],
+const BOSS_REMATCHES: [string, [number, number], string][] = [
+	['j2', [-4.5, -3.8], 'Brute'],
+	['j5', [-1.5, -3.8], 'Toybox'],
+	['j8', [1.5, -3.8], 'Teen Times'],
+	['n4', [0.6, 6.2], 'Chinese Congruence'],
+	['p2', [3.9, 3.4], 'Big Binomial'],
+	['a2', [5.75, 2.7], 'Third Power'],
+	['l2', [7.4, 3.4], 'Triple Matrix'],
+	['l3', [7.4, 4.8], 'Determination'],
+	['c5', [5.5, 8.6], 'Definite Integral'],
+	['d3', [5.6, 12.1], 'Order Up'],
+	['v3', [9.1, 12.1], 'Line Integral'],
 ];
 const isBossSpawn = (sp: Spawn) => ROBOTS[sp.type].boss || !!sp.boss;
-for (const [parentId, node] of BOSS_REMATCHES) {
+for (const [parentId, node, name] of BOSS_REMATCHES) {
 	const at = LEVELS.findIndex((l) => l.id === parentId);
 	const parent = LEVELS[at];
 	const boss = parent.waves.flat().find(isBossSpawn);
@@ -755,7 +755,7 @@ for (const [parentId, node] of BOSS_REMATCHES) {
 	LEVELS.splice(at + 1, 0, {
 		...parent,
 		id: `${parentId}.5`,
-		name: `${parent.name} Rematch`,
+		name,
 		desc: `${parent.name}'s boss, twice. Use the Infrared Scope to see its sub-problems.`,
 		badge: `${parent.badge ?? parentId}.5`,
 		requires: [parentId],
