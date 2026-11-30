@@ -695,6 +695,11 @@ export class Game {
 		this.messageT = Math.max(0, this.messageT - dt);
 
 		if (!this.ending) {
+			// nothing on the road: the next robot drops in now (the rest keep their spacing)
+			if (!this.robots.length && this.queue.length) {
+				const first = Math.min(...this.queue.map((q) => q.at));
+				if (first > this.time) for (const q of this.queue) q.at -= first - this.time;
+			}
 			for (let i = this.queue.length - 1; i >= 0; i--)
 				if (this.queue[i].at <= this.time) {
 					this.spawnRobot(this.queue[i].spawn);
@@ -1130,8 +1135,9 @@ function drawRobotAt(ctx: C2D, g: Game, rb: Robot) {
 		ctx.filter = `brightness(${1 - 0.5 * k}) sepia(${0.6 * k})`;
 	}
 	if (rb.targeted) {
-		ctx.translate((Math.random() - 0.5) * 4, 0);
-		ctx.globalAlpha = 0.6 + 0.4 * Math.sin(g.time * 40);
+		// being shot: it shakes in place (no flicker)
+		ctx.translate((Math.random() - 0.5) * 6 * s, (Math.random() - 0.5) * 3 * s);
+		ctx.rotate((Math.random() - 0.5) * 0.06);
 	}
 	ctx.scale(s, s);
 	DRAW[rb.type](ctx, t);
