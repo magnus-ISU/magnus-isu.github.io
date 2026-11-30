@@ -438,8 +438,10 @@ export class App {
 				else if (code === 'Backspace' || code === 'Delete') this.backspace();
 				else if (key.length === 1) this.type(key);
 				else return false;
-			} else if (/^(Digit|Numpad)\d$/.test(code)) this.type(code.slice(-1));
-			else if (code === 'Minus' || code === 'NumpadSubtract') this.type('-');
+				// the character the layout typed (Dvorak, AZERTY...), not where the key sits
+			} else if (/^\d$/.test(key) || key === '-') this.type(key);
+			else if (/^Numpad\d$/.test(code)) this.type(code.slice(-1));
+			else if (code === 'NumpadSubtract') this.type('-');
 			else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') this.submit();
 			else if (code === 'Backspace' || code === 'Delete') this.backspace();
 			else return false;

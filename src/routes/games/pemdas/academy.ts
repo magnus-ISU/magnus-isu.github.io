@@ -214,21 +214,38 @@ export const divisors: Gen = () => {
 		} while (a === b || gcd(a, b) !== 1 || g * Math.max(a, b) > 999 || g * Math.min(a, b) < 100);
 		return int(`\\gcd(${g * a}, ${g * b})`, `gcd(${g * a}, ${g * b})`, g);
 	}
+	// mostly products of 2, 3 and 5; sometimes with 7, 11 or 13, sometimes times one
+	// bigger prime (17 to 97); kept small enough to factor in your head
+	const roll = Math.random();
+	const mode = roll < 0.6 ? 'basic' : roll < 0.8 ? 'mid' : 'big';
+	const PRIMES: [number, number][] = [
+		[2, 5],
+		[3, 3],
+		[5, 2],
+		[7, mode === 'basic' ? 0 : 2],
+		[11, mode === 'basic' ? 0 : 1],
+		[13, mode === 'basic' ? 0 : 1],
+	];
+	const BIG = [17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
+	const big = mode === 'big' ? BIG[r(0, BIG.length - 1)] : 1;
 	let n = 0;
-	let i = 0;
-	let j = 0;
-	let k = 0;
+	let count = 1;
 	do {
-		i = r(0, 5);
-		j = r(0, 3);
-		k = r(0, 2);
-		n = 2 ** i * 3 ** j * 5 ** k;
-	} while (n < 12 || n > 400);
-	return int(
-		`\\text{number of divisors of } ${n}`,
-		`number of divisors of ${n}`,
-		(i + 1) * (j + 1) * (k + 1),
+		n = big;
+		count = big > 1 ? 2 : 1;
+		for (const [p, max] of PRIMES) {
+			const e = r(0, max);
+			n *= p ** e;
+			count *= e + 1;
+		}
+		// a lone big prime is too easy: it needs at least one small factor with it
+	} while (
+		n < 12 ||
+		n > 400 ||
+		n === big ||
+		(mode === 'mid' && n % 7 !== 0 && n % 11 !== 0 && n % 13 !== 0)
 	);
+	return int(`\\text{number of divisors of } ${n}`, `number of divisors of ${n}`, count);
 };
 const modpow = (a: number, k: number, m: number) => {
 	let out = 1;
