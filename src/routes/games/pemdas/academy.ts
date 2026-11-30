@@ -606,6 +606,8 @@ export const quadRoots: Gen = () => {
 };
 const factorTerm = (p: number) => `(x${p < 0 ? `+${-p}` : `-${p}`})`;
 export const factorMonic: Gen = () => {
+	// now and then the leading coefficient isn't 1
+	if (Math.random() < 0.15) return factorLeading();
 	if (Math.random() < 0.3) {
 		const k = r(2, 12);
 		return special(
@@ -624,32 +626,12 @@ export const factorMonic: Gen = () => {
 		`${factorTerm(p)}${factorTerm(q)}`,
 	);
 };
-export const factorHard: Gen = () => {
-	if (Math.random() < 0.35) {
-		// Vieta: sum or product of the roots of ax² + bx + c
-		const a = r(2, 5);
-		const b = nz(-12, 12);
-		const c = nz(-12, 12);
-		const coefs = [a, b, c];
-		return Math.random() < 0.5
-			? fracAns(
-					`\\text{sum of the roots of } ${polyTex(coefs)}`,
-					`sum of roots of ${texToText(polyTex(coefs))}`,
-					-b,
-					a,
-				)
-			: fracAns(
-					`\\text{product of the roots of } ${polyTex(coefs)}`,
-					`product of roots of ${texToText(polyTex(coefs))}`,
-					c,
-					a,
-				);
-	}
-	// (ax + b)(x + c)
+/** factor (ax + b)(x + c) with a = 2 or 3 */
+const factorLeading = (): Problem => {
 	const a = r(2, 3);
 	const b = nz(-7, 7);
 	const c = nz(-7, 7);
-	if (gcd(a, b) !== 1) return factorHard();
+	if (gcd(a, b) !== 1) return factorLeading();
 	const coefs = polyMul([a, b], [1, c]);
 	return special(
 		`\\text{factor } ${polyTex(coefs)}`,
@@ -658,24 +640,100 @@ export const factorHard: Gen = () => {
 		`(${polyTex([a, b])})(${polyTex([1, c])})`,
 	);
 };
-/** solve ax² + bx + c = 0 (rational roots); the boss shows the discriminant and its root first */
-export const quadBoss: Gen = () => {
-	const a1 = r(2, 3);
-	const b1 = nz(-7, 7);
-	const b2 = nz(-7, 7);
-	if (gcd(a1, b1) !== 1 || a1 * b2 === b1) return quadBoss();
-	const coefs = polyMul([a1, b1], [1, b2]);
-	const [a, b, c] = coefs;
-	const disc = b * b - 4 * a * c;
-	const r1 = Q(-b1, a1);
+/** |n| = s² · m with m square-free */
+function squarePart(n: number): [number, number] {
+	let s0 = 1;
+	let m = Math.abs(n);
+	for (let k = 2; k * k <= m; k++)
+		while (m % (k * k) === 0) {
+			m /= k * k;
+			s0 *= k;
+		}
+	return [s0, m];
+}
+/**
+ * The two roots of ax² + bx + c (discriminant not a perfect square, so irrational or
+ * complex), fully simplified: (−b ± s√m)/2a with the common factor divided out.
+ */
+function quadFormulaRoots(a: number, b: number, c: number): { vs: C[]; sol: string } {
+	const D = b * b - 4 * a * c;
+	const [s0, m] = squarePart(D);
+	const g = gcd(gcd(2 * a, b), s0);
+	const [A, B, S] = [(2 * a) / g, -b / g, s0 / g];
+	const rad = D < 0 ? (m === 1 ? 'i' : `\\sqrt{${m}}i`) : `\\sqrt{${m}}`;
+	const SR = S === 1 ? rad : `${S}${rad}`;
+	const tops = B === 0 ? [SR, `-${SR}`] : [`${B}+${SR}`, `${B}-${SR}`];
+	const roots =
+		A === 1
+			? tops
+			: B === 0
+				? [`\\frac{${SR}}{${A}}`, `-\\frac{${SR}}{${A}}`]
+				: tops.map((t) => `\\frac{${t}}{${A}}`);
+	const mid = -b / (2 * a);
+	const off = Math.sqrt(Math.abs(D)) / (2 * a);
+	const vs =
+		D < 0
+			? [
+					{ re: mid, im: off },
+					{ re: mid, im: -off },
+				]
+			: [re(mid + off), re(mid - off)];
+	return { vs, sol: roots.join(', ') };
+}
+const isSquare = (n: number) => n >= 0 && Number.isInteger(Math.sqrt(n));
+/** solve ax² + bx + c = 0 by the quadratic formula: irrational or complex roots, simplified */
+export const quadFormula: Gen = () => {
+	const a = Math.random() < 0.75 ? 1 : r(2, 3);
+	const b = r(-8, 8);
+	const c = nz(-12, 12);
+	const D = b * b - 4 * a * c;
+	if (isSquare(D) || Math.abs(D) > 150 || gcd(gcd(a, b), c) !== 1) return quadFormula();
+	const coefs = [a, b, c];
+	const { vs, sol } = quadFormulaRoots(a, b, c);
 	return special(
 		`\\text{solve } ${polyTex(coefs)} = 0`,
 		`solve ${texToText(polyTex(coefs))} = 0`,
-		setAns([re(r1.v), re(-b2)]),
-		`${r1.sol}, ${-b2}`,
+		setAns(vs),
+		sol,
+	);
+};
+/**
+ * Boss: all three roots of a cubic with one whole-number root. By the rational root theorem a
+ * whole-number root divides the constant term, so you try the small divisors (it's always
+ * ±1 or ±2), divide that factor out, and use the quadratic formula on what's left.
+ * The scope's breakdown: p(1), p(−1), p(2), p(−2) (one of them is 0), then the leftover
+ * quadratic's coefficients, then its discriminant.
+ */
+export const cubicBoss: Gen = () => {
+	const root = pick([1, -1, 2, -2]);
+	const b = r(-6, 6);
+	const c = nz(-9, 9);
+	const D = b * b - 4 * c;
+	if (isSquare(D) || Math.abs(D) > 120) return cubicBoss();
+	const coefs = polyMul([1, -root], [1, b, c]);
+	const { vs, sol } = quadFormulaRoots(1, b, c);
+	const factor = `x ${root > 0 ? '-' : '+'} ${Math.abs(root)}`;
+	const factorText = `x ${root > 0 ? '−' : '+'} ${Math.abs(root)}`;
+	return special(
+		`\\text{all roots of } p(x) = ${polyTex(coefs)}`,
+		`all roots of p(x) = ${texToText(polyTex(coefs))}`,
+		setAns([re(root), ...vs]),
+		`${root}, ${sol}`,
 		[
-			part(`b^{2} - 4ac`, 'b² − 4ac', disc, 0),
-			part(`\\sqrt{${disc}}`, `√${disc}`, Math.round(Math.sqrt(disc)), 1),
+			...[1, -1, 2, -2].map((k) => part(`p(${k})`, `p(${k})`, polyAt(coefs, k), 0)),
+			part(
+				`\\frac{p(x)}{${factor}} = x^{2} + \\boxed{?}\\,x + \\cdots`,
+				`p(x) ÷ (${factorText}) = x² + ?x + …`,
+				b,
+				1,
+			),
+			part(
+				`\\frac{p(x)}{${factor}} = x^{2} + \\cdots + \\boxed{?}`,
+				`p(x) ÷ (${factorText}) = x² + … + ?`,
+				c,
+				1,
+			),
+			part(`b^{2} - 4ac`, 'b² − 4ac', D, 2),
 		],
 	);
 };

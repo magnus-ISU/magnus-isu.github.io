@@ -9,7 +9,7 @@
 export type Node =
 	| { t: 'num'; v: number; dec: boolean }
 	| { t: 'sym'; name: 'x' | 'i' | 'pi' | 'e' }
-	| { t: 'add'; terms: { neg: boolean; n: Node }[] }
+	| { t: 'add'; terms: { neg: boolean; pm?: boolean; n: Node }[] }
 	| { t: 'mul'; fs: Node[] }
 	| { t: 'div'; a: Node; b: Node; frac: boolean }
 	| { t: 'pow'; a: Node; b: Node }
@@ -32,6 +32,7 @@ const CMD_OPS: Record<string, string> = {
 	';': '',
 	'!': '',
 	quad: '',
+	pm: '±',
 	dfrac: 'frac',
 	tfrac: 'frac',
 	frac: 'frac',
@@ -84,7 +85,7 @@ function tokenize(src: string): Tok[] | null {
 				continue;
 			}
 			if (op === 'pi') out.push({ k: 'id', v: 'pi' });
-			else if (op === '*' || op === '/') out.push({ k: 'op', v: op });
+			else if (op === '*' || op === '/' || op === '±') out.push({ k: 'op', v: op });
 			else out.push({ k: 'id', v: op });
 		} else if (/[a-zA-Z]/.test(c)) {
 			let j = i;
@@ -104,7 +105,7 @@ function tokenize(src: string): Tok[] | null {
 					k++;
 				} else return null;
 			}
-		} else if ('+-*/^(){}[],&'.includes(c)) {
+		} else if ('+-±*/^(){}[],&'.includes(c)) {
 			out.push({ k: 'op', v: c });
 			i++;
 		} else return null;
@@ -137,20 +138,17 @@ class Parser {
 		return items.length === 1 ? items[0] : { t: 'list', items };
 	}
 	expr(): Node {
-		const terms: { neg: boolean; n: Node }[] = [];
-		let neg = false;
-		if (this.isOp('+')) this.i++;
-		else if (this.isOp('-')) {
-			this.i++;
-			neg = true;
-		}
-		terms.push({ neg, n: this.term() });
-		while (this.isOp('+') || this.isOp('-')) {
-			const n = this.isOp('-');
-			this.i++;
-			terms.push({ neg: n, n: this.term() });
-		}
-		return terms.length === 1 && !terms[0].neg ? terms[0].n : { t: 'add', terms };
+		const terms: { neg: boolean; pm?: boolean; n: Node }[] = [];
+		const sign = () => {
+			const pm = this.isOp('±');
+			const neg = this.isOp('-');
+			if (pm || neg || this.isOp('+')) this.i++;
+			return pm ? { neg: false, pm } : { neg };
+		};
+		terms.push({ ...sign(), n: this.term() });
+		while (this.isOp('+') || this.isOp('-') || this.isOp('±'))
+			terms.push({ ...sign(), n: this.term() });
+		return terms.length === 1 && !terms[0].neg && !terms[0].pm ? terms[0].n : { t: 'add', terms };
 	}
 	startsFactor() {
 		const t = this.peek();
@@ -385,6 +383,24 @@ function notSquareFree(n: number) {
 	return n > 1 && Number.isInteger(Math.sqrt(n));
 }
 
+const isSquareNum = (n: number) => Number.isInteger(Math.sqrt(n));
+/** the whole number under a √ (negative allowed), or null if it isn't one */
+function radicand(f: Node & { t: 'sqrt' }): number | null {
+	let a = f.a;
+	let neg = false;
+	// −4 inside braces parses as a one-term sum with a minus sign
+	if (a.t === 'add' && a.terms.length === 1 && !a.terms[0].pm) {
+		neg = a.terms[0].neg;
+		a = a.terms[0].n;
+	}
+	if (a.t === 'neg') {
+		neg = !neg;
+		a = a.a;
+	}
+	if (a.t !== 'num' || a.dec) return null;
+	return neg ? -a.v : a.v;
+}
+
 /**
  * A "monomial" of a plain number: an optional rational coefficient times at most one each of
  * √n, π and i. Returns its signature (which irrational parts it has), its integer coefficient
@@ -411,11 +427,15 @@ function mono(n: Node, allowX = false): Mono | null {
 				parts[f.name]++;
 				return parts[f.name] <= 1;
 			case 'sqrt': {
-				if (f.a.t !== 'num' || f.a.dec || f.a.v <= 0) return false;
-				if (notSquareFree(f.a.v)) form = 'loose';
-				parts.sqrt++;
-				parts.coef *= 1;
-				return parts.sqrt <= 1;
+				// √n with n a whole number; √(−n) is i√n written the long way (right, not simplified)
+				const r = radicand(f);
+				if (r === null || r === 0) return false;
+				if (r < 0 || notSquareFree(Math.abs(r))) form = 'loose';
+				if (r < 0) parts.i++;
+				// √4 is just 2: a number, not a root, as far as like terms go
+				if (!isSquareNum(Math.abs(r))) parts.sqrt++;
+				else parts.ints++;
+				return parts.sqrt <= 1 && parts.i <= 1 && parts.ints <= 1;
 			}
 			case 'mul':
 				return f.fs.every(walk);
@@ -458,7 +478,8 @@ function mono(n: Node, allowX = false): Mono | null {
 	// the sqrt's radicand is part of its signature so √2 + √3 is fine but √2 + 3√2 isn't
 	const rad: number[] = [];
 	const findRad = (f: Node) => {
-		if (f.t === 'sqrt' && f.a.t === 'num') rad.push(f.a.v);
+		const r = f.t === 'sqrt' ? radicand(f) : null;
+		if (r !== null && !isSquareNum(Math.abs(r))) rad.push(Math.abs(r));
 		if (f.t === 'mul') f.fs.forEach(findRad);
 	};
 	findRad(n);
@@ -504,6 +525,9 @@ function sum(
 		const m = t.t === 'div' ? fraction(t, allowX) : mono(t, allowX);
 		if (!m || (m.sig === '+' && terms.length > 1)) return null;
 		if (sigs.has(m.sig)) return null;
+		// a term that's zero (5 + 0i) should have been dropped: right, but not simplified
+		// (like terms are the miss, checked above, zero or not)
+		if (terms.length > 1 && m.coef === 0) form = worst(form, 'loose');
 		sigs.add(m.sig);
 		coefs.push(m.coef);
 		form = worst(form, m.form);
@@ -577,8 +601,62 @@ function grid(n: Node): Node[][] | null {
 	return null;
 }
 
+/** how many ± signs an answer uses */
+function pmCount(n: Node): number {
+	switch (n.t) {
+		case 'add':
+			return n.terms.reduce((k, t) => k + (t.pm ? 1 : 0) + pmCount(t.n), 0);
+		case 'mul':
+			return n.fs.reduce((k, f) => k + pmCount(f), 0);
+		case 'div':
+		case 'pow':
+			return pmCount(n.a) + pmCount(n.b);
+		case 'neg':
+		case 'sqrt':
+			return pmCount(n.a);
+		case 'mat':
+			return n.rows.flat().reduce((k, e) => k + pmCount(e), 0);
+		case 'tuple':
+		case 'list':
+			return n.items.reduce((k, e) => k + pmCount(e), 0);
+		default:
+			return 0;
+	}
+}
+/** the answer with its ± read as + (or as −) */
+function choosePm(n: Node, minus: boolean): Node {
+	const go = (m: Node) => choosePm(m, minus);
+	switch (n.t) {
+		case 'add':
+			return {
+				t: 'add',
+				terms: n.terms.map((t) => ({ neg: t.pm ? minus : t.neg, n: go(t.n) })),
+			};
+		case 'mul':
+			return { t: 'mul', fs: n.fs.map(go) };
+		case 'div':
+			return { ...n, a: go(n.a), b: go(n.b) };
+		case 'pow':
+			return { t: 'pow', a: go(n.a), b: go(n.b) };
+		case 'neg':
+		case 'sqrt':
+			return { t: n.t, a: go(n.a) };
+		default:
+			return n;
+	}
+}
+/** a ± b stands for the two answers a + b and a − b (only one ± per answer) */
+function expandPm(n: Node): Node[] | null {
+	const k = pmCount(n);
+	if (k === 0) return [n];
+	if (k > 1) return null;
+	return [choosePm(n, false), choosePm(n, true)];
+}
+
 export function judge(ans: Ans, n: Node | null): Verdict {
 	if (!n) return false;
+	// ± only makes sense in a list of answers
+	if (ans.kind !== 'set' && pmCount(n) > 0) return false;
 	const verdict = (form: Form, ok: boolean): Verdict =>
 		!ok || !form ? false : form === 'ok' ? 'exact' : 'loose';
 	try {
@@ -610,7 +688,9 @@ export function judge(ans: Ans, n: Node | null): Verdict {
 				return verdict(form, true);
 			}
 			case 'set': {
-				const items = n.t === 'list' ? n.items : [n];
+				const expanded = (n.t === 'list' ? n.items : [n]).map(expandPm);
+				if (expanded.some((e) => !e)) return false;
+				const items = expanded.flat() as Node[];
 				if (items.length !== ans.vs.length) return false;
 				const left = [...ans.vs];
 				let form: Form = 'ok';

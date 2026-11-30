@@ -147,6 +147,7 @@ const PALETTE: Record<PaletteKey, { label: string; ins: string }> = {
 	pow: { label: 'xⁿ', ins: '^{□}' },
 	paren: { label: '( )', ins: '(□)' },
 	plus: { label: '+', ins: '+' },
+	pm: { label: '±', ins: '\\pm ' },
 	comma: { label: ',', ins: ', ' },
 	vec2: { label: '(a,b)', ins: '(□, □)' },
 	vec3: { label: '(a,b,c)', ins: '(□, □, □)' },

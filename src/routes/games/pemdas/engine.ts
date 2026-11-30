@@ -1483,7 +1483,6 @@ function robotBlock(ctx: C2D, g: Game, rb: Robot): LabelBlock {
 	const parts = shownParts(rb.problem);
 	if (parts.length && rb.drop >= 1 && g.up.scope) {
 		const pfs = Math.round((11 + (4 * s) / g.k) * lk);
-		const cols = parts.length > 4 ? 3 : 2;
 		const sub = parts.map((part) =>
 			item(
 				ctx,
@@ -1497,6 +1496,8 @@ function robotBlock(ctx: C2D, g: Game, rb: Robot): LabelBlock {
 			),
 		);
 		const colW = Math.max(...sub.map((i) => i.w)) + 6;
+		// four short parts fit in one row under a wide label; otherwise 2 or 3 to a row
+		const cols = parts.length > 4 ? 3 : parts.length === 4 && colW * 4 <= lw + 20 ? 4 : 2;
 		sub.forEach((it, i) => {
 			it.dx = ((i % cols) - (cols - 1) / 2) * colW;
 			it.dy = -mainH - 6 - Math.floor(i / cols) * (it.h + 4);

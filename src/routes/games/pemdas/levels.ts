@@ -40,6 +40,7 @@ export const ROBOTS: Record<
 export type Spawn = { type: RobotType; gen: Gen; count: number; boss?: boolean };
 export type PaletteKey =
 	| 'frac'
+	| 'pm'
 	| 'sqrt'
 	| 'pi'
 	| 'i'
@@ -544,14 +545,14 @@ export const LEVELS: LevelDef[] = [
 	academy(
 		'a2',
 		'Polynomials',
-		'Roots (as a list like 2, −3), factoring, sums and products of roots. Boss: the quadratic formula.',
+		'Roots (as a list like 2, −3), factoring, then the quadratic formula: irrational and complex roots, simplified (± works). Boss: a cubic; a whole-number root divides the constant term.',
 		['a1'],
 		[5, 3.4],
-		[A.quadRoots, A.factorMonic, A.factorHard],
+		[A.quadRoots, A.factorMonic, A.quadFormula],
 		{
 			depth: 2,
-			palette: ['x', 'pow', 'paren', 'plus', 'comma', 'frac'],
-			boss: s('titan', A.quadBoss),
+			palette: ['x', 'pow', 'paren', 'plus', 'pm', 'comma', 'frac', 'sqrt', 'i'],
+			boss: s('titan', A.cubicBoss),
 		},
 	),
 	academy(
