@@ -248,7 +248,8 @@ export class Game {
 		// bosses are always the last to drop in a wave
 		const isBoss = (sp: Spawn) => ROBOTS[sp.type].boss || !!sp.boss;
 		spawns.sort((a, b) => Number(isBoss(a)) - Number(isBoss(b)));
-		let t = this.time + 0.5;
+		// the first robot drops the moment the wave starts; the rest follow at intervals
+		let t = this.time;
 		for (const spawn of spawns) {
 			this.queue.push({ at: t, spawn });
 			t += 1 + Math.random() * 1.8;
@@ -720,7 +721,7 @@ export class Game {
 		// everyone else holds still while a robot is hitting you
 		const attacking = this.robots.some((r) => r.attack && r.attack.t < ATTACK_TIME[r.type]);
 		for (const rb of [...this.robots]) {
-			rb.drop = Math.min(1, rb.drop + dt / 0.9);
+			rb.drop = Math.min(1, rb.drop + dt / 0.55);
 			if (rb.blownT !== null) {
 				// falling apart; a robot being shot waits for the bullets (and its bounty)
 				if (!rb.targeted && (rb.blownT -= dt) <= 0) this.kill(rb, 0);
