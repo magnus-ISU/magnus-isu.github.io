@@ -6,6 +6,8 @@ export type Part = {
 	answer: number;
 	revealed: boolean;
 	stage?: number;
+	/** laid out in rows joined by "+" (the overlord's partial products, like the titan's sum) */
+	row?: number;
 	tex?: string;
 	ans?: Ans;
 };
@@ -160,9 +162,17 @@ export const mulParts =
 		const p: Problem = { text: `${a} × ${b}`, answer: a * b };
 		if (showParts) {
 			p.parts = [];
-			for (const x of places(a))
+			// 3-digit × 3-digit: one row per place of a, read as a sum like the citadel titan's
+			const rowed = da === 3 && db === 3;
+			places(a).forEach((x, row) => {
 				for (const y of places(b))
-					p.parts.push({ text: `${x} × ${y}`, answer: x * y, revealed: false });
+					p.parts!.push({
+						text: `${x} × ${y}`,
+						answer: x * y,
+						revealed: false,
+						...(rowed ? { row } : {}),
+					});
+			});
 		}
 		return p;
 	};

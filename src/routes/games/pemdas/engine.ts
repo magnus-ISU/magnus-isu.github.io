@@ -1,5 +1,13 @@
 import { type C2D, DARK, DRAW, eye, GREY, HEAD, plate, rr } from './art';
-import { block, clamp, drawLabels, item, type LabelBlock, type Rect } from './labels';
+import {
+	block,
+	clamp,
+	drawLabels,
+	item,
+	type LabelBlock,
+	type LabelItem,
+	type Rect,
+} from './labels';
 import { type LevelDef, ROBOTS, type RobotType, type Spawn, themeOf } from './levels';
 import { judge, judgeInt, type Node, parse, type Verdict } from './mathin';
 import { type Part, type Problem, pick } from './problems';
@@ -1507,16 +1515,48 @@ function robotBlock(ctx: C2D, g: Game, rb: Robot): LabelBlock {
 				part.revealed ? undefined : part.tex,
 			),
 		);
-		const colW = Math.max(...sub.map((i) => i.w)) + 6;
-		// four short parts fit in one row under a wide label; otherwise 2 or 3 to a row
-		const cols = parts.length > 4 ? 3 : parts.length === 4 && colW * 4 <= lw + 20 ? 4 : 2;
-		sub.forEach((it, i) => {
-			it.dx = ((i % cols) - (cols - 1) / 2) * colW;
-			it.dy = -mainH - 6 - Math.floor(i / cols) * (it.h + 4);
-		});
-		items.push(...sub);
+		items.push(...layoutParts(ctx, parts, sub, pfs, -mainH - 6));
 	}
 	return block(rb, pos.x, ay, items, 1, rb.p);
+}
+
+/**
+ * Sub-problem boxes as a centered grid, top row first, 3 to a row (4 make a 2×2); a short
+ * last row is centered too. Parts that carry a `row` (the overlord's nine partial products)
+ * are laid out like the citadel titan's sum instead: one row per digit of the first factor,
+ * joined by "+" signs, every row after the first starting with "+".
+ */
+function layoutParts(
+	ctx: C2D,
+	parts: Part[],
+	sub: LabelItem[],
+	fs: number,
+	bottom: number,
+): LabelItem[] {
+	const summed = parts.every((p) => p.row !== undefined);
+	const rows: number[][] = [];
+	if (summed) {
+		const keys = [...new Set(parts.map((p) => p.row!))];
+		for (const k of keys) rows.push(parts.flatMap((p, i) => (p.row === k ? [i] : [])));
+	} else {
+		const per = parts.length === 4 ? 2 : 3;
+		for (let i = 0; i < parts.length; i += per)
+			rows.push(parts.slice(i, i + per).map((_, j) => i + j));
+	}
+	const plus = summed ? item(ctx, '+', fs, 'rgba(0,0,0,0)', '#ffd2d2', 0, 0) : null;
+	const gap = plus ? plus.w : 6;
+	const colW = Math.max(...sub.map((i) => i.w)) + gap;
+	const h = Math.max(...sub.map((i) => i.h));
+	const out: LabelItem[] = [];
+	rows.forEach((row, r) => {
+		const dy = bottom - (rows.length - 1 - r) * (h + 4);
+		row.forEach((idx, j) => {
+			const dx = (j - (row.length - 1) / 2) * colW;
+			out.push({ ...sub[idx], dx, dy });
+			if (plus && (j > 0 || r > 0)) out.push({ ...plus, dx: dx - colW / 2, dy });
+		});
+	});
+	return out;
 }
 
 function crateBlock(ctx: C2D, g: Game, c: Crate): LabelBlock {

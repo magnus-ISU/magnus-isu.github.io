@@ -279,7 +279,7 @@ export const LEVELS: LevelDef[] = [
 		id: '5.5',
 		node: [4, -1.2],
 		name: 'Juggernaut',
-		desc: '2-digit × 2-digit bosses. Use the Infrared Scope to see their sub-problems.',
+		desc: 'The 2-digit × 2-digit boss, twice. Use the Infrared Scope to see their sub-problems.',
 		requires: ['5'],
 		walkTime: WALK,
 		waveTime: 70,
@@ -287,7 +287,6 @@ export const LEVELS: LevelDef[] = [
 		waves: [
 			[s('juggernaut', P.mulParts(2, 2, true, 20))],
 			[s('juggernaut', P.mulParts(2, 2, true, 20))],
-			[s('juggernaut', P.mulParts(2, 2, true, 20), 2)],
 		],
 	},
 	{
@@ -334,16 +333,12 @@ export const LEVELS: LevelDef[] = [
 		id: '7.5',
 		node: [6, -1.2],
 		name: 'Titan',
-		desc: '3-digit × 2-digit bosses. Use the Infrared Scope to see their sub-problems.',
+		desc: 'The 3-digit × 2-digit boss, twice. Use the Infrared Scope to see their sub-problems.',
 		requires: ['7'],
 		walkTime: WALK,
 		waveTime: 90,
 		crate: P.mul(3, 1),
-		waves: [
-			[s('titan', P.mulParts(3, 2, true))],
-			[s('titan', P.mulParts(3, 2, true))],
-			[s('titan', P.mulParts(3, 2, true), 2)],
-		],
+		waves: [[s('titan', P.mulParts(3, 2, true))], [s('titan', P.mulParts(3, 2, true))]],
 	},
 	{
 		id: '8',
@@ -384,6 +379,17 @@ export const LEVELS: LevelDef[] = [
 			// the overlord comes alone, once the road is clear
 			[s('overlord', P.mulParts(3, 3, true))],
 		],
+	},
+	{
+		id: '9.1',
+		node: [8, 1.2],
+		name: 'Partial Sums',
+		desc: 'Two citadel titans in a row: add up nine partial products. Use the Infrared Scope to see their sub-problems.',
+		requires: ['9'],
+		walkTime: WALK,
+		waveTime: 120,
+		crate: P.mul(3, 1),
+		waves: [[s('titan', P.partialSum)], [s('titan', P.partialSum)]],
 	},
 	{
 		id: '9.5',
