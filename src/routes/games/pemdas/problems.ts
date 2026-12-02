@@ -156,9 +156,12 @@ export const mulParts =
 	() => {
 		let a = digits(da),
 			b = digits(db);
-		// Avoid trivial round numbers (and factors at or below `over`)
-		while (a % 10 === 0 || a <= over) a = digits(da);
-		while (b % 10 === 0 || b <= over) b = digits(db);
+		// Avoid trivial round numbers (and factors at or below `over`); 3-digit × 3-digit (the
+		// overlord) never has a 0 digit, so all nine partial products are there
+		const bad = (n: number) =>
+			n % 10 === 0 || n <= over || (da === 3 && db === 3 && String(n).includes('0'));
+		while (bad(a)) a = digits(da);
+		while (bad(b)) b = digits(db);
 		const p: Problem = { text: `${a} × ${b}`, answer: a * b };
 		if (showParts) {
 			p.parts = [];
