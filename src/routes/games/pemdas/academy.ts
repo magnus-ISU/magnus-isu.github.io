@@ -314,6 +314,8 @@ const crt =
 			[r(0, m1 - 1), m1],
 			[r(0, m2 - 1), m2],
 		];
+		// an answer of 0 or 1 is too easy to guess
+		if (crtSolve(cs) <= 1) return crt(pairs)();
 		return int(
 			`${casesTex(cs)}\\ \\text{smallest } x \\ge 0`,
 			`${casesText(cs)}; smallest x ≥ 0`,
@@ -345,6 +347,8 @@ export const crt3 =
 		]);
 		const cs = ms.map((m) => [r(0, m - 1), m] as [number, number]);
 		const answer = crtSolve(cs);
+		// neither the answer nor the first-two step is ever 0 or 1
+		if (answer <= 1 || crtSolve(cs.slice(0, 2)) <= 1) return crt3(withParts)();
 		const p = int(
 			`${casesTex(cs)}\\ \\text{smallest } x \\ge 0`,
 			`${casesText(cs)}; smallest x ≥ 0`,

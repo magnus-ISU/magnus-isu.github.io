@@ -575,6 +575,12 @@ export class Game {
 			r.emped = true;
 			r.freezeT = EMP_TIME + (this.up.pulse ? PULSE_BONUS : 0);
 		}
+		// a robot mid-attack (that hasn't landed its blow yet) starts its wind-up over
+		for (const r of this.robots)
+			if (r.attack && !r.attack.hit && r.blownT === null && !hit.includes(r)) {
+				r.attack.t = -WINDUP;
+				hit.push(r);
+			}
 		if (hit.length)
 			this.effects.push({ x: this.W / 2, y: this.FH / 2, t: 0, dur: 0.8, kind: 'emp' });
 		return hit.length > 0;
