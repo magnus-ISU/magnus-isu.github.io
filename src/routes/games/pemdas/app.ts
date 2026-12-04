@@ -20,6 +20,7 @@ import {
 	type Upgrade,
 } from './save';
 import { drawDistrict, drawIcon, hash, type IconKey, THEMES } from './scenery';
+import { DAYS } from './secrets';
 import { type DriveStatus, pemdasSync } from './sync';
 import { loadTex, texHost } from './tex';
 
@@ -400,6 +401,18 @@ export class App {
 			return;
 		}
 		if (g.level.latex) return this.insert(ch);
+		if (g.level.weekdays) {
+			// a day key replaces whatever was there; typed letters spell one out
+			if (ch.length > 1) {
+				this.input = '';
+				this.typed = [];
+			}
+			if (this.input.length + ch.length > 9) return;
+			this.input += ch;
+			const id = ++this.typeId;
+			this.typed.push(...Array.from(ch, () => ({ t: this.time, id })));
+			return;
+		}
 		if (ch === '-' && this.input !== '') return;
 		if (this.input.length < 8) {
 			this.input += ch;
@@ -431,6 +444,8 @@ export class App {
 		if (!last || this.time - last.t > (g.up.eraser ? 2 : 1)) return false;
 		let lo = at - 1;
 		let hi = at;
+		// a day key goes as a whole
+		if (g.level.weekdays) lo = this.typed.findIndex((x) => x.id === last.id);
 		if (g.level.latex) {
 			// the whole insertion this character came from, and anything typed inside it
 			const idx = this.typed.flatMap((x, i) => (x.id === last.id ? [i] : []));
@@ -508,6 +523,12 @@ export class App {
 				else if (key.length === 1) this.type(key);
 				else return false;
 				// the character the layout typed (Dvorak, AZERTY...), not where the key sits
+			} else if (this.game?.level.weekdays) {
+				// days only: letters spell one out, digits don't count
+				if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') this.submit();
+				else if (code === 'Backspace' || code === 'Delete') this.bsHeld = true;
+				else if (/^[a-z]$/i.test(key)) this.type(key);
+				else return false;
 			} else if (/^\d$/.test(key) || key === '-') this.type(key);
 			else if (/^Numpad\d$/.test(code)) this.type(code.slice(-1));
 			else if (code === 'NumpadSubtract') this.type('-');
@@ -840,6 +861,23 @@ export class App {
 					...extra,
 				},
 			);
+		if (g.level.weekdays) {
+			// day keys as tall as the numpad's, 4 rows of 2 across its width (the last cell is X),
+			// FIRE on the right
+			const dw = (3 * kw + 6) / 2;
+			[...DAYS, ''].forEach((d, i) => {
+				const r = {
+					x: keysR.x + (i % 2) * (dw + 6),
+					y: keysR.y + Math.floor(i / 2) * (kh + 6),
+					w: dw,
+					h: kh,
+				};
+				if (d) this.button(ctx, r, d, { down: () => this.type(d), size: Math.min(28, kh * 0.5) });
+				else this.button(ctx, r, '', { color: '#8a2a2a', icon: 'quit', hold: true });
+			});
+			key(3, 0, 'FIRE', () => this.fireOrNext(), '#2d7d46', 4);
+			return;
+		}
 		for (let d = 1; d <= 9; d++) {
 			const row = Math.floor((d - 1) / 3);
 			key((d - 1) % 3, this.numpad ? 2 - row : row, `${d}`, () => this.type(`${d}`));

@@ -86,6 +86,8 @@ export type LevelDef = {
 	bounty?: Partial<Record<RobotType, number>>;
 	/** a crib sheet the Infrared Scope pins to the corner of the field (the weekday codes) */
 	sheet?: string[];
+	/** answers are days of the week, typed or picked from day keys that replace the keypad */
+	weekdays?: boolean;
 };
 
 /**
@@ -236,7 +238,7 @@ function secret(
 		theme: 'secret',
 		bounty: opts.bounty,
 		waves: opts.waves,
-		...(opts.sheet ? { sheet: opts.sheet } : {}),
+		...(opts.sheet ? { sheet: opts.sheet, weekdays: true } : {}),
 	};
 }
 /** the round numbers for 2-digit close-together products */
@@ -486,7 +488,7 @@ export const LEVELS: LevelDef[] = [
 	secret(
 		2,
 		'Overshooting',
-		'Go past, then come back: 643 − 98 = 643 − 100 + 2, and 59 × 7 = 60 × 7 − 7. Boss: 69 × 47 = 70 × 47 − 47.',
+		'Go past, then come back: 643 − 98 = 643 − 100 + 2, and 59 × 7 = 60 × 7 − 7. Boss: 398 × 47 = 400 × 47 − 2 × 47.',
 		{
 			node: [3.6, -3.6],
 			crate: S.overMul(0),
@@ -541,7 +543,7 @@ export const LEVELS: LevelDef[] = [
 	secret(
 		5,
 		'Fives & Tens',
-		'A spider swarm. 65²: 6 × 7 = 42, then 25, so 4225. 43 × 47 (same front, backs adding to 10): 4 × 5 = 20, then 3 × 7 = 21, so 2021. Brutes: 3 digits, like 115² and 123 × 127.',
+		'A spider swarm. 65²: 6 × 7 = 42, then 25, so 4225. 43 × 47 (same front, backs adding to 10): 4 × 5 = 20, then 3 × 7 = 21, so 2021. Brutes: 3 digits, like 385² and 383 × 387 (38 × 39 first).',
 		{
 			node: [5, -3.9],
 			spawn: [0, 0.25],
@@ -551,7 +553,7 @@ export const LEVELS: LevelDef[] = [
 			waves: [
 				[s('spider', S.square5(1, 9), 4), s('spider', S.tenPair(1, 9), 3)],
 				[s('spider', S.fiveTen(1, 9), 9)],
-				[s('spider', S.fiveTen(1, 9), 7), s('brute', S.fiveTen(10, 19), 3)],
+				[s('spider', S.fiveTen(1, 9), 7), s('brute', S.fiveTen(10, 99), 3)],
 			],
 		},
 	),
@@ -629,7 +631,7 @@ export const LEVELS: LevelDef[] = [
 	secret(
 		10,
 		'Day of the Week',
-		'Answer 0 (Sunday) to 6 (Saturday): month code + date + year code, mod 7. The Infrared Scope pins the codes to the corner.',
+		'Answer with the day itself (tap it, or type it). Month code + date + year code, mod 7: 0 is Sunday, 6 is Saturday. The Infrared Scope pins the codes to the corner.',
 		{
 			node: [2.4, -4.9],
 			spawn: [0, 0.3],

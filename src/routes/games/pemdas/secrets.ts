@@ -58,13 +58,13 @@ export const overSub =
 /**
  * (R − e) × m: multiply by the round number, then take off the overshoot.
  * `kind`: 0 is 2-digit × 1-digit (59 × 7), 1 is 3-digit × 1-digit (398 × 6),
- * 2 is 2-digit × 2-digit (69 × 47, the boss).
+ * 2 is 3-digit × 2-digit (398 × 47 = 400 × 47 − 2 × 47, the boss).
  */
 export const overMul =
 	(kind: 0 | 1 | 2): Gen =>
 	() => {
-		const R = kind === 1 ? r(2, 9) * 100 : r(2, 10) * 10;
-		const e = kind === 1 ? r(1, 3) : r(1, 2);
+		const R = kind === 0 ? r(2, 10) * 10 : r(2, 9) * 100;
+		const e = kind === 0 ? r(1, 2) : r(1, 3);
 		const m = kind === 2 ? pick([r(12, 19), r(21, 99)]) : r(3, 9);
 		if (m % 10 === 0) return overMul(kind)();
 		const a = R - e;
@@ -283,6 +283,19 @@ export const weekday =
 		const d = r(1, days);
 		return { text: `${MONTHS[m]} ${d}, ${y}`, answer: new Date(Date.UTC(y, m, d)).getUTCDay() };
 	};
+/** the answer keys on the day-of-the-week level, Sunday first (the answer is the index) */
+export const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const DAY_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+/**
+ * A typed day of the week: any start of its name that only one day has ("mon", "th", "f",
+ * "saturday"), in any case. Numbers aren't days. Null if it isn't exactly one day.
+ */
+export const parseWeekday = (raw: string): number | null => {
+	const s = raw.trim().toLowerCase();
+	if (!s) return null;
+	const hits = DAY_NAMES.flatMap((d, i) => (d.startsWith(s) ? [i] : []));
+	return hits.length === 1 ? hits[0] : null;
+};
 /** month codes (non-leap years; in a leap year January and February are one less) */
 export const MONTH_CODE = [6, 2, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];
 /** century codes for 1800s, 1900s, 2000s, 2100s */

@@ -13,6 +13,7 @@ import { judge, judgeInt, type Node, parse, type Verdict } from './mathin';
 import { type Part, type Problem, pick } from './problems';
 import type { ItemKey, UpgradeKey } from './save';
 import { drawDistrict, drawIcon, drawSkyline, hash, THEMES } from './scenery';
+import { parseWeekday } from './secrets';
 
 // ---------- Tuning ----------
 const FIRE_TIME = 2.5;
@@ -337,6 +338,14 @@ export class Game {
 				return 'unreadable';
 			}
 			check = (p) => (p.ans ? judge(p.ans, node) : judgeInt(p.answer, node));
+		} else if (this.level.weekdays) {
+			if (raw.trim() === '') return 'busy';
+			const day = parseWeekday(raw);
+			if (day === null) {
+				this.flash('Type a day of the week');
+				return 'unreadable';
+			}
+			check = (p) => (p.answer === day ? 'exact' : false);
 		} else {
 			const n = Number(raw.trim());
 			if (raw.trim() === '' || raw.trim() === '-' || Number.isNaN(n)) return 'busy';
