@@ -1743,10 +1743,39 @@ const heartsW = (g: Game) => {
 };
 
 function hudRects(g: Game, lk: number): Rect[] {
-	return [
+	const rects: Rect[] = [
 		[0, 0, (44 + heartsW(g) + 70) * lk, 46 * lk],
 		[g.W - 170 * lk, 0, g.W, 84 * lk],
 	];
+	const sh = sheetRect(g);
+	if (sh) rects.push([sh[0] * lk, sh[1] * lk, (sh[0] + sh[2]) * lk, (sh[1] + sh[3]) * lk]);
+	return rects;
+}
+
+const SHEET_FONT = 13;
+const SHEET_LINE = 16;
+/** the scope's crib sheet, in HUD units (x, y, w, h), or null when there isn't one */
+function sheetRect(g: Game): [number, number, number, number] | null {
+	const lines = g.level.sheet;
+	if (!lines || !g.up.scope) return null;
+	return [8, 80, 236, lines.length * SHEET_LINE + 12];
+}
+function drawSheet(ctx: C2D, g: Game) {
+	const r = sheetRect(g);
+	if (!r) return;
+	const [x, y, w, h] = r;
+	ctx.fillStyle = 'rgba(40,6,6,0.78)';
+	ctx.beginPath();
+	ctx.roundRect(x, y, w, h, 6);
+	ctx.fill();
+	ctx.font = `${SHEET_FONT}px sans-serif`;
+	ctx.textAlign = 'left';
+	ctx.textBaseline = 'middle';
+	g.level.sheet!.forEach((line, i) => {
+		ctx.fillStyle = i === 0 ? '#fff' : '#ff9a9a';
+		ctx.fillText(line, x + 8, y + 6 + SHEET_LINE * (i + 0.5));
+	});
+	ctx.textBaseline = 'alphabetic';
 }
 
 function drawHud(ctx: C2D, g: Game, lk: number) {
@@ -1789,6 +1818,7 @@ function drawHud(ctx: C2D, g: Game, lk: number) {
 		ctx.font = '14px sans-serif';
 		ctx.fillText(g.nextAlone ? 'next wave when clear' : `next wave in ${left}s`, w - 16, 74);
 	}
+	drawSheet(ctx, g);
 	ctx.textAlign = 'left';
 	ctx.font = 'bold 16px sans-serif';
 	if (g.barrierT > 0) {

@@ -57,6 +57,7 @@ const REGIONS: { name: string; at: [number, number] }[] = [
 	{ name: 'THE CITY', at: [3, -0.95] },
 	{ name: 'TOY TOWN', at: [-3, -3.3] },
 	{ name: 'THE ACADEMY', at: [-0.4, 4.1] },
+	{ name: "SECRETS' CITADEL", at: [4.5, -6.1] },
 ];
 
 const inRect = (r: Rect, x: number, y: number) =>

@@ -302,6 +302,19 @@ export function drawDistrict(ctx: C2D, id: string, t: number) {
 			for (let k = -2; k <= 2; k++) dot(ctx, k * 6 + Math.sin(t + k) * 1.5, 0, 3, '#4a90c0');
 			break;
 		}
+		case 'secret': {
+			// secrets' citadel: a dark keep with a glowing keyhole and a question mark over it
+			box(ctx, -14, -14, 28, 14, '#2a2440');
+			for (const cx of [-14, -9, -4, 1, 6, 11]) box(ctx, cx, -16, 3, 2, '#2a2440');
+			box(ctx, -5, -26, 10, 26, '#3a3258');
+			path(ctx, 'M-6 -26 L0 -33 L6 -26Z', '#1a1630');
+			ctx.globalAlpha = 0.7 + 0.3 * Math.sin(t * 2);
+			dot(ctx, 0, -12, 2, '#7affd8');
+			path(ctx, 'M-1.2 -11 L1.2 -11 L2 -6 L-2 -6Z', '#7affd8');
+			ctx.globalAlpha = 1;
+			txt(ctx, '?', 11, -26 + Math.sin(t * 1.5), 8, Y);
+			break;
+		}
 		case 'wind': {
 			// wind farm: two turning turbines
 			for (const [x, h, sp] of [
@@ -488,6 +501,15 @@ export const THEMES: Record<string, Theme> = {
 		edge: '#f4f4f4',
 		skyline: 'hills',
 		silhouette: '#4a7a4a',
+	},
+	secret: {
+		sky: ['#0a0a20', '#2a5a6a'],
+		ground: ['#2a2a3a', '#3a3a4e'],
+		patch: '#3a5a5a',
+		road: '#24242e',
+		edge: '#7affd8',
+		skyline: 'spires',
+		silhouette: '#12121e',
 	},
 	toy: {
 		sky: ['#4a7ad0', '#ffd0e8'],

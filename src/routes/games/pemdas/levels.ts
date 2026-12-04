@@ -1,6 +1,7 @@
 import * as A from './academy';
 import type { Gen } from './problems';
 import * as P from './problems';
+import * as S from './secrets';
 
 export type RobotType =
 	| 'spider'
@@ -83,6 +84,8 @@ export type LevelDef = {
 	latex?: { palette: PaletteKey[] };
 	/** per-level bounty overrides; anything missing uses ROBOTS[type].bounty */
 	bounty?: Partial<Record<RobotType, number>>;
+	/** a crib sheet the Infrared Scope pins to the corner of the field (the weekday codes) */
+	sheet?: string[];
 };
 
 /**
@@ -198,6 +201,47 @@ function junior(
 		waves,
 	};
 }
+
+/**
+ * Secrets' Citadel: Arthur Benjamin's mental-math shortcuts, off level 3. Complements unlock
+ * Overshooting, which unlocks the rest. The Infrared Scope shows each shortcut's steps.
+ * Full clears pay about what levels 3 to 5 do ($190 to $300).
+ */
+function secret(
+	n: number,
+	name: string,
+	desc: string,
+	opts: {
+		node: [number, number];
+		waves: Wave[];
+		bounty: Partial<Record<RobotType, number>>;
+		crate: Gen;
+		spawn?: [number, number];
+		waveTime?: number;
+		sheet?: string[];
+	},
+): LevelDef {
+	return {
+		id: `s${n}`,
+		name,
+		desc,
+		badge: `S${n}`,
+		requires: [n === 1 ? '3' : n === 2 ? 's1' : [4, 6, 8].includes(n) ? `s${n - 1}` : 's2'],
+		walkTime: WALK,
+		spawn: opts.spawn ?? [0, 0.42],
+		waveTime: opts.waveTime ?? 55,
+		crate: opts.crate,
+		node: opts.node,
+		district: "Secrets' Citadel",
+		theme: 'secret',
+		bounty: opts.bounty,
+		waves: opts.waves,
+		...(opts.sheet ? { sheet: opts.sheet } : {}),
+	};
+}
+/** the round numbers for 2-digit close-together products */
+const TENS = [20, 30, 40, 50, 60, 70, 80, 90];
+const HUNDREDS = [200, 300, 400, 500, 600, 700, 800, 900];
 
 export const LEVELS: LevelDef[] = [
 	{
@@ -420,6 +464,186 @@ export const LEVELS: LevelDef[] = [
 		crate: P.mul(3, 1),
 		waves: [[s('overlord', P.mulParts(3, 3, true))], [s('overlord', P.mulParts(3, 3, true))]],
 	},
+
+	// ---------- Secrets' Citadel: mental-math shortcuts, off level 3 ----------
+	secret(
+		1,
+		'Complements',
+		'A spider swarm of 100 − n and 1000 − n: every digit goes to 9, the last one to 10 (1000 − 487 = 513). Brutes: 10000 − n.',
+		{
+			node: [2.6, -2.4],
+			spawn: [0, 0.25],
+			waveTime: 45,
+			crate: S.complement(3),
+			bounty: { spider: 6, brute: 20 },
+			waves: [
+				[s('spider', S.complement(2), 6), s('spider', S.complement(3), 2)],
+				[s('spider', S.complement(3), 8)],
+				[s('spider', S.complement(3), 6), s('brute', S.complement(4, true), 3)],
+			],
+		},
+	),
+	secret(
+		2,
+		'Overshooting',
+		'Go past, then come back: 643 − 98 = 643 − 100 + 2, and 59 × 7 = 60 × 7 − 7. Boss: 69 × 47 = 70 × 47 − 47.',
+		{
+			node: [3.6, -3.6],
+			crate: S.overMul(0),
+			bounty: { janitor: 6, trooper: 14, brute: 25, juggernaut: 60 },
+			waves: [
+				[s('janitor', S.overSub(false), 4), s('janitor', S.overMul(0), 2)],
+				[
+					s('janitor', S.overSub(false), 2),
+					s('trooper', S.overMul(0), 3),
+					s('trooper', S.overSub(true), 2),
+				],
+				[s('juggernaut', S.overMul(2)), s('trooper', S.overMul(1), 2), s('brute', S.overMul(1), 2)],
+			],
+		},
+	),
+	secret(
+		3,
+		'Squares',
+		'Squares below 100: go to the nearest ten and the same distance the other way, then add the distance squared. 47² = 50 × 44 + 3².',
+		{
+			node: [5, -2.6],
+			crate: S.square2(11, 40),
+			bounty: { janitor: 6, trooper: 14, brute: 25 },
+			waves: [
+				[s('janitor', S.square2(11, 40), 5)],
+				[s('janitor', S.square2(11, 60), 2), s('trooper', S.square2(41, 99), 4)],
+				[s('trooper', S.square2(41, 99), 3), s('brute', S.square3(1, 9), 3)],
+			],
+		},
+	),
+	secret(
+		4,
+		'Three-Digit Squares',
+		'The same trick with hundreds: 532² = 500 × 564 + 32². Boss: a titan whose d² needs the trick too.',
+		{
+			node: [6.4, -2.6],
+			spawn: [0, 0.3],
+			waveTime: 70,
+			crate: S.square3(1, 9),
+			bounty: { janitor: 8, trooper: 20, brute: 30, titan: 80 },
+			waves: [
+				[s('janitor', S.square3(1, 9), 4)],
+				[s('janitor', S.square3(1, 9), 2), s('trooper', S.square3(11, 30), 3)],
+				[
+					s('titan', S.square3(11, 49, true)),
+					s('trooper', S.square3(11, 49), 2),
+					s('brute', S.square3(31, 49), 2),
+				],
+			],
+		},
+	),
+	secret(
+		5,
+		'Fives & Tens',
+		'A spider swarm. 65²: 6 × 7 = 42, then 25, so 4225. 43 × 47 (same front, backs adding to 10): 4 × 5 = 20, then 3 × 7 = 21, so 2021. Brutes: 3 digits, like 115² and 123 × 127.',
+		{
+			node: [5, -3.9],
+			spawn: [0, 0.25],
+			waveTime: 45,
+			crate: S.fiveTen(1, 9),
+			bounty: { spider: 6, brute: 20 },
+			waves: [
+				[s('spider', S.square5(1, 9), 4), s('spider', S.tenPair(1, 9), 3)],
+				[s('spider', S.fiveTen(1, 9), 9)],
+				[s('spider', S.fiveTen(1, 9), 7), s('brute', S.fiveTen(10, 19), 3)],
+			],
+		},
+	),
+	secret(
+		6,
+		'Close Together',
+		'(z + a)(z + b) = z(z + a + b) + ab: 107 × 111 = 100 × 118 + 7 × 11, and 96 × 97 = 100 × 93 + 4 × 3. Boss: near 1000.',
+		{
+			node: [6.4, -3.9],
+			crate: S.closeTogether(TENS, 6),
+			bounty: { janitor: 6, trooper: 14, brute: 25, juggernaut: 60 },
+			waves: [
+				[s('janitor', S.closeTogether(TENS, 6), 5)],
+				[s('janitor', S.closeTogether(TENS, 6), 2), s('trooper', S.closeTogether([100], 15, 9), 4)],
+				[
+					s('juggernaut', S.closeTogether([1000], 30, 0)),
+					s('trooper', S.closeTogether([100], 15, 9), 2),
+					s('brute', S.closeTogether(HUNDREDS, 9), 2),
+				],
+			],
+		},
+	),
+	secret(
+		7,
+		'Mental Division',
+		'Divide left to right, a digit of the answer at a time: 1372 ÷ 4 = 1200 ÷ 4 + 160 ÷ 4 + 12 ÷ 4 = 343.',
+		{
+			node: [5, -5.2],
+			crate: S.divide(2, 3, 9),
+			bounty: { janitor: 6, trooper: 14, brute: 25 },
+			waves: [
+				[s('janitor', S.divide(2, 2, 9), 5)],
+				[s('janitor', S.divide(2, 3, 9), 2), s('trooper', S.divide(3, 3, 9), 4)],
+				[s('trooper', S.divide(3, 3, 9), 3), s('brute', S.divide(4, 6, 9), 3)],
+			],
+		},
+	),
+	secret(
+		8,
+		'Two-Digit Divisors',
+		'The same, dividing by 11 to 99: 1768 ÷ 34 = 1700 ÷ 34 + 68 ÷ 34 = 52. Boss: a 3-digit answer.',
+		{
+			node: [6.4, -5.2],
+			spawn: [0, 0.35],
+			waveTime: 60,
+			crate: S.divide(2, 11, 19),
+			bounty: { janitor: 8, trooper: 18, brute: 30, juggernaut: 70 },
+			waves: [
+				[s('janitor', S.divide(2, 11, 19), 4)],
+				[s('janitor', S.divide(2, 11, 19), 2), s('trooper', S.divide(2, 21, 99), 3)],
+				[
+					s('juggernaut', S.divide(3, 21, 99)),
+					s('trooper', S.divide(2, 21, 99), 2),
+					s('brute', S.divide(3, 11, 19), 2),
+				],
+			],
+		},
+	),
+	secret(
+		9,
+		'Roots',
+		'Crowds of juggernauts (square roots) and titans (cube roots). Front digit: the biggest square or cube that fits. A cube root ends in the digit whose cube ends the same way (…432 → 8). A square ending in 9 has a root ending in 3 or 7: compare with 75² to choose.',
+		{
+			node: [3.6, -5],
+			waveTime: 60,
+			crate: S.sqrtRoot(11, 31),
+			bounty: { juggernaut: 15, titan: 30 },
+			waves: [
+				[s('juggernaut', S.sqrtRoot(11, 31), 3), s('juggernaut', S.sqrtRoot(32, 99))],
+				[s('juggernaut', S.sqrtRoot(32, 99), 3), s('titan', S.cbrtRoot(11, 49), 2)],
+				[s('juggernaut', S.sqrtRoot(32, 99), 3), s('titan', S.cbrtRoot(11, 99), 3)],
+			],
+		},
+	),
+	secret(
+		10,
+		'Day of the Week',
+		'Answer 0 (Sunday) to 6 (Saturday): month code + date + year code, mod 7. The Infrared Scope pins the codes to the corner.',
+		{
+			node: [2.4, -4.9],
+			spawn: [0, 0.3],
+			waveTime: 60,
+			crate: S.weekday(2026, 2026),
+			bounty: { janitor: 8, trooper: 20, brute: 30 },
+			sheet: S.WEEKDAY_SHEET,
+			waves: [
+				[s('janitor', S.weekday(2026, 2026), 4)],
+				[s('janitor', S.weekday(2000, 2099), 2), s('trooper', S.weekday(1900, 2099), 3)],
+				[s('trooper', S.weekday(1900, 2099), 3), s('brute', S.weekday(1800, 2199), 2)],
+			],
+		},
+	),
 
 	// ---------- Junior track: slow, gentle, no spiders; leads into level 2 ----------
 	junior('j1', 'Tiny Sums', 'Adding numbers up to 5.', 1, [
