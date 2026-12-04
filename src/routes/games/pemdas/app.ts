@@ -29,9 +29,12 @@ type Screen = 'title' | 'shop' | 'game';
 
 /** the logical canvas's shorter side; everything is laid out in these units */
 export const LOGICAL_MIN = 680;
-const QUIT_HOLD = 3;
-/** holding backspace this long turns it into a quit (overlay appears) */
-const QUIT_SHOW = 1;
+/** holding Backspace / X (or Escape) this long quits the level */
+const QUIT_HOLD = 0.5;
+/** ...and after this long the quit spinner shows (a release before it is just a backspace) */
+const QUIT_SHOW = 0.25;
+/** after a level ends, Enter can't start the next one for this long unless you click a level */
+const ENTER_LOCK = 0.3;
 const byId = (id: string) => LEVELS.find((l) => l.id === id);
 /** shown on the map badge and in the info panel */
 const badgeOf = (lv: LevelDef) => lv.badge ?? lv.id;
@@ -179,6 +182,10 @@ export class App {
 	gains: { amount: number; t: number }[] = [];
 	quitT = 0;
 	escHeld = false;
+	/** Backspace/Delete is down: a tap backspaces on release, a hold quits */
+	bsHeld = false;
+	/** Enter on the map does nothing until then (just after a level ends) */
+	enterLockUntil = 0;
 	quitPointer: number | null = null;
 	pressed: { r: Rect; t: number } | null = null;
 	confirmReset = 0;
@@ -273,6 +280,8 @@ export class App {
 	pick(lv: LevelDef) {
 		if (this.unlocked(lv) || (this.lastTap?.lv === lv && this.time - this.lastTap.t < 0.45))
 			this.select(lv);
+		// a click is a deliberate choice: Enter works again straight away
+		this.enterLockUntil = 0;
 		this.lastTap = { lv, t: this.time };
 	}
 	select(lv: LevelDef) {
@@ -302,6 +311,7 @@ export class App {
 		// typeset problems: LaTeX levels, and Academy levels with whole-number answers
 		if (lv.latex || lv.crate().tex) void loadTex();
 		this.quitT = 0;
+		this.bsHeld = false;
 		this.newBest = false;
 		this.screen = 'game';
 	}
@@ -368,6 +378,8 @@ export class App {
 		persist(this.save);
 		this.game = null;
 		this.screen = 'title';
+		// an Enter meant for the last answer mustn't launch the next level
+		this.enterLockUntil = this.time + ENTER_LOCK;
 	}
 
 	quit() {
@@ -491,7 +503,7 @@ export class App {
 				// LaTeX levels take any typed character; Enter fills the next box or fires, Tab jumps
 				if (code === 'Enter' || code === 'NumpadEnter') this.fireOrNext();
 				else if (code === 'Tab') this.nextSlot();
-				else if (code === 'Backspace' || code === 'Delete') this.backspace();
+				else if (code === 'Backspace' || code === 'Delete') this.bsHeld = true;
 				else if (key.length === 1) this.type(key);
 				else return false;
 				// the character the layout typed (Dvorak, AZERTY...), not where the key sits
@@ -499,12 +511,12 @@ export class App {
 			else if (/^Numpad\d$/.test(code)) this.type(code.slice(-1));
 			else if (code === 'NumpadSubtract') this.type('-');
 			else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') this.submit();
-			else if (code === 'Backspace' || code === 'Delete') this.backspace();
+			else if (code === 'Backspace' || code === 'Delete') this.bsHeld = true;
 			else return false;
 			return true;
 		}
 		if (this.screen === 'title' && (code === 'Enter' || code === 'NumpadEnter')) {
-			this.start(this.selected, false);
+			if (this.time >= this.enterLockUntil) this.start(this.selected, false);
 			return true;
 		}
 		const dirs: Record<string, [number, number]> = {
@@ -541,7 +553,16 @@ export class App {
 		return false;
 	}
 	keyUp(code: string) {
-		if (code === 'Escape') this.escHeld = false;
+		if (code === 'Escape') {
+			// (also sent when the window loses focus)
+			this.escHeld = false;
+			this.bsHeld = false;
+		}
+		if ((code === 'Backspace' || code === 'Delete') && this.bsHeld) {
+			this.bsHeld = false;
+			// a short press is a backspace; a longer one was heading for a quit
+			if (this.screen === 'game' && this.quitT < QUIT_SHOW && !this.escHeld) this.backspace();
+		}
 	}
 	pointerDown(x: number, y: number, id: number) {
 		if (this.screen === 'title' && inRect(this.mapR, x, y) && this.cam)
@@ -576,7 +597,7 @@ export class App {
 		if (this.quitPointer === id) {
 			this.quitPointer = null;
 			// a short press on the backspace/quit key is a backspace
-			if (this.quitT < QUIT_SHOW && !this.escHeld) this.backspace();
+			if (this.quitT < QUIT_SHOW && !this.escHeld && !this.bsHeld) this.backspace();
 		}
 	}
 
@@ -599,7 +620,7 @@ export class App {
 		texHost.layer?.begin();
 		ctx.clearRect(0, 0, this.W, this.H);
 		if (this.screen === 'game' && this.game) {
-			const holding = this.escHeld || this.quitPointer !== null;
+			const holding = this.escHeld || this.bsHeld || this.quitPointer !== null;
 			this.quitT = holding ? this.quitT + dt : 0;
 			if (this.quitT >= QUIT_HOLD) return this.quit();
 			this.game.update(dt);
@@ -701,9 +722,10 @@ export class App {
 			ctx.stroke();
 			ctx.strokeStyle = '#ff5a5a';
 			ctx.beginPath();
-			ctx.arc(cx, cy, 50, -Math.PI / 2, -Math.PI / 2 + (this.quitT / QUIT_HOLD) * Math.PI * 2);
+			// fills over the last quarter second of the hold
+			const f = (this.quitT - QUIT_SHOW) / (QUIT_HOLD - QUIT_SHOW);
+			ctx.arc(cx, cy, 50, -Math.PI / 2, -Math.PI / 2 + Math.min(1, f) * Math.PI * 2);
 			ctx.stroke();
-			text(ctx, `${Math.ceil(QUIT_HOLD - this.quitT)}`, cx, cy, 36, '#fff', 'center');
 			text(ctx, 'Keep holding to quit', cx, cy + 80, 22, '#fff', 'center');
 		}
 	}
