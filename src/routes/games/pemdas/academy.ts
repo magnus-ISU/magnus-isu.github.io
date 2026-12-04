@@ -848,14 +848,22 @@ const angles = (all: boolean): Angle[] => {
 	for (let k = 1; k < 8; k += 2) out.push({ k, d: 4 });
 	return all ? out : out.filter((a) => a.k / a.d <= 0.5);
 };
+type TrigFn = keyof typeof TRIG;
+/** 0 and ±1 are the giveaway values */
+const trivial = (v: number) => Math.abs(v) < 1e-9 || Math.abs(Math.abs(v) - 1) < 1e-9;
+/**
+ * A trig value at a special angle. `all`: any angle in [0, 2π), else the first quadrant.
+ * `real`: never 0 or ±1; otherwise those come up only about 1 time in 5.
+ */
 const trigValue =
-	(all: boolean, fns: (keyof typeof TRIG)[]): Gen =>
+	(all: boolean, fns: TrigFn[], real = false): Gen =>
 	() => {
 		for (;;) {
 			const a = pick(angles(all));
 			const fn = pick(fns);
 			const v = TRIG[fn]((Math.PI * a.k) / a.d);
 			if (Math.abs(v) > 1e6) continue;
+			if (trivial(v) && (real || Math.random() < 0.75)) continue;
 			const s = exact(v);
 			if (s === null) continue;
 			const t = `\\${fn}\\left(${angleTex(a)}\\right)`;
@@ -864,30 +872,116 @@ const trigValue =
 	};
 export const trigEasy = trigValue(false, ['sin', 'cos']);
 export const trigMid = trigValue(true, ['sin', 'cos', 'tan']);
-export const trigSolve: Gen = () => {
+/** one sin, cos or tan with a real answer (not 0 or ±1): first quadrant, or any angle */
+export const trigReal = (fn: TrigFn, all: boolean) => trigValue(all, [fn], true);
+
+/** every special angle θ in [0, 2π·turns) with f(θ) = v, smallest first */
+const solutionsOf = (f: (x: number) => number, v: number, turns: number): Angle[] => {
+	const out: Angle[] = [];
+	for (let t = 0; t < turns; t++)
+		for (const a of angles(true)) {
+			const b = { k: a.k + 2 * a.d * t, d: a.d };
+			const y = f((Math.PI * b.k) / b.d);
+			if (Math.abs(y) < 1e6 && Math.abs(y - v) < 1e-9) out.push(b);
+		}
+	return out.sort((x, y) => x.k / x.d - y.k / y.d);
+};
+/** solve f(x) = v: the smallest x > 0 */
+export const trigSmallest: Gen = () => {
 	for (;;) {
 		const a = pick(angles(true));
 		const fn = pick(['sin', 'cos', 'tan'] as const);
-		const f = TRIG[fn];
-		const v = f((Math.PI * a.k) / a.d);
+		const v = TRIG[fn]((Math.PI * a.k) / a.d);
 		const s = exact(v);
 		if (s === null || Math.abs(v) > 1e6) continue;
-		// every special angle in (0, 2π] with that value, smallest first
-		const sols = [...angles(true), { k: 2, d: 1 }]
-			.filter((b) => b.k > 0 && Math.abs(f((Math.PI * b.k) / b.d) - v) < 1e-9)
-			.sort((x, y) => x.k / x.d - y.k / y.d);
-		if (!sols.length) continue;
-		const eq = `\\${fn} x = ${solTex(s)}`;
-		if (Math.random() < 0.3) {
-			const inRange =
-				sols.filter((b) => b.k / b.d < 2).length + (Math.abs(f(0) - v) < 1e-9 ? 1 : 0);
-			const t = `${eq},\\ \\text{solutions in } [0, 2\\pi)`;
-			return int(t, texToText(t), inRange);
-		}
-		const best = sols[0];
-		const t = `${eq},\\ \\text{smallest } x > 0`;
+		const best = solutionsOf(TRIG[fn], v, 2).find((b) => b.k > 0);
+		if (!best) continue;
+		const t = `\\${fn} x = ${solTex(s)},\\ \\text{smallest } x > 0`;
 		return special(t, texToText(t), num((Math.PI * best.k) / best.d), angleSol(best));
 	}
+};
+const listAns = (xs: Angle[]): Ans => setAns(xs.map((b) => re((Math.PI * b.k) / b.d)));
+const listSol = (xs: Angle[]) => xs.map(angleSol).join(', ');
+/**
+ * a·f(x) + b = 0 written with whole numbers and roots, e.g. 2 sin x − √3 = 0 or √3 tan x + 1 = 0:
+ * [equation, the value f(x) equals]
+ */
+const LINEAR: Record<TrigFn, [string, number][]> = {
+	sin: [],
+	cos: [],
+	tan: [
+		['\\tan x = 0', 0],
+		['\\tan x - 1 = 0', 1],
+		['\\tan x + 1 = 0', -1],
+		['\\tan x - \\sqrt{3} = 0', Math.sqrt(3)],
+		['\\tan x + \\sqrt{3} = 0', -Math.sqrt(3)],
+		['\\sqrt{3}\\tan x - 1 = 0', 1 / Math.sqrt(3)],
+		['\\sqrt{3}\\tan x + 1 = 0', -1 / Math.sqrt(3)],
+	],
+};
+for (const fn of ['sin', 'cos'] as const)
+	LINEAR[fn] = [
+		[`\\${fn} x = 0`, 0],
+		[`\\${fn} x - 1 = 0`, 1],
+		[`\\${fn} x + 1 = 0`, -1],
+		[`2\\${fn} x - 1 = 0`, 0.5],
+		[`2\\${fn} x + 1 = 0`, -0.5],
+		[`2\\${fn} x - \\sqrt{2} = 0`, Math.SQRT2 / 2],
+		[`2\\${fn} x + \\sqrt{2} = 0`, -Math.SQRT2 / 2],
+		[`2\\${fn} x - \\sqrt{3} = 0`, Math.sqrt(3) / 2],
+		[`2\\${fn} x + \\sqrt{3} = 0`, -Math.sqrt(3) / 2],
+	];
+/** angles whose sin/cos/tan come from the sum and difference formulas: odd multiples of π/12 */
+const TWELFTHS = [1, 5, 7, 11, 13, 17, 19, 23];
+/** exact sin/cos/tan of kπ/12 for odd k, as typed */
+const twelfth = (fn: TrigFn, k: number): string => {
+	const v = TRIG[fn]((Math.PI * k) / 12);
+	const forms: [number, string][] = [
+		[(Math.sqrt(6) + Math.sqrt(2)) / 4, '\\frac{\\sqrt{6}+\\sqrt{2}}{4}'],
+		[(Math.sqrt(6) - Math.sqrt(2)) / 4, '\\frac{\\sqrt{6}-\\sqrt{2}}{4}'],
+		[-(Math.sqrt(6) + Math.sqrt(2)) / 4, '-\\frac{\\sqrt{6}+\\sqrt{2}}{4}'],
+		[-(Math.sqrt(6) - Math.sqrt(2)) / 4, '\\frac{\\sqrt{2}-\\sqrt{6}}{4}'],
+		[2 + Math.sqrt(3), '2+\\sqrt{3}'],
+		[2 - Math.sqrt(3), '2-\\sqrt{3}'],
+		[-2 - Math.sqrt(3), '-2-\\sqrt{3}'],
+		[-2 + Math.sqrt(3), '\\sqrt{3}-2'],
+	];
+	const hit = forms.find(([x]) => Math.abs(x - v) < 1e-9);
+	if (!hit) throw new Error(`no exact form for ${fn}(${k}π/12)`);
+	return hit[1];
+};
+/**
+ * Brutes, three kinds:
+ * - every solution in [0, 2π) of an equation like 2 sin x − √3 = 0 (one or two of them);
+ * - every solution in [0, 2π) of f(2x) = value (2x goes around twice, so up to four);
+ * - sin/cos/tan of an odd multiple of π/12, from the sum and difference formulas
+ *   (π/12 = π/3 − π/4, 5π/12 = π/4 + π/6, ...).
+ */
+export const trigHard: Gen = () => {
+	const kind = r(0, 2);
+	const fn = pick(['sin', 'cos', 'tan'] as const);
+	if (kind === 0) {
+		const [eq, v] = pick(LINEAR[fn]);
+		const xs = solutionsOf(TRIG[fn], v, 1);
+		const t = `${eq},\\ \\text{all } x \\text{ in } [0, 2\\pi)`;
+		return special(t, texToText(t), listAns(xs), listSol(xs));
+	}
+	if (kind === 1) {
+		for (;;) {
+			const a = pick(angles(true));
+			const v = TRIG[fn]((Math.PI * a.k) / a.d);
+			const s = exact(v);
+			if (s === null || Math.abs(v) > 1e6) continue;
+			// 2x in [0, 4π), so x = θ/2
+			const xs = solutionsOf(TRIG[fn], v, 2).map((b) => ({ k: b.k, d: b.d * 2 }));
+			const t = `\\${fn} 2x = ${solTex(s)},\\ \\text{all } x \\text{ in } [0, 2\\pi)`;
+			return special(t, texToText(t), listAns(xs), listSol(xs));
+		}
+	}
+	const k = pick(TWELFTHS);
+	const a = { k, d: 12 };
+	const t = `\\${fn}\\left(${angleTex(a)}\\right)`;
+	return special(t, texToText(t), num(TRIG[fn]((Math.PI * k) / 12)), twelfth(fn, k));
 };
 
 // =================== Linear algebra (Grid Works) ===================
@@ -910,8 +1004,9 @@ export const dotOrSum: Gen = () => {
 	const w = u.map((x, i) => x + v[i]);
 	return special(`${vtex(u)} + ${vtex(v)}`, `${vsol(u)} + ${vsol(v)}`, vecAns(w), vsol(w));
 };
-export const vecCombo: Gen = () => {
-	if (Math.random() < 0.35) {
+/** troopers: the length of a 3D vector, or a 2×2 matrix times a vector */
+export const vecMid: Gen = () => {
+	if (Math.random() < 0.5) {
 		const [a, b, c] = pick([
 			[3, 4, 0],
 			[2, 3, 6],
@@ -922,26 +1017,52 @@ export const vecCombo: Gen = () => {
 		const v = [a, b, c].map((x) => x * pick([1, -1]));
 		return int(`\\left\\lVert ${vtex(v)} \\right\\rVert`, `|${vsol(v)}|`, Math.hypot(a, b, c));
 	}
-	const [u, v] = [vec(3, -4, 5), vec(3, -4, 5)];
-	const k = r(2, 3);
-	const w = u.map((x, i) => k * x - v[i]);
-	return special(`${k}${vtex(u)} - ${vtex(v)}`, `${k}${vsol(u)} − ${vsol(v)}`, vecAns(w), vsol(w));
+	const A = mat(2, 2);
+	const v = vec(2, -4, 5);
+	const w = A.map((row) => row[0] * v[0] + row[1] * v[1]);
+	return special(
+		`${mtex(A)}${mtex(v.map((x) => [x]))}`,
+		`${mtext(A)} ${vsol(v)}`,
+		vecAns(w),
+		vsol(w),
+	);
 };
-export const matVecCross: Gen = () => {
-	if (Math.random() < 0.5) {
-		const A = mat(2, 2);
-		const v = vec(2, -4, 5);
-		const w = A.map((row) => row[0] * v[0] + row[1] * v[1]);
-		return special(
-			`${mtex(A)}${mtex(v.map((x) => [x]))}`,
-			`${mtext(A)} ${vsol(v)}`,
-			vecAns(w),
-			vsol(w),
-		);
-	}
-	const [u, v] = [vec(3, -3, 4), vec(3, -3, 4)];
+/** brutes: a(x, y, z) ± b(x, y, z) with a, b from 2 to 5 */
+export const vecLin: Gen = () => {
+	const [u, v] = [vec(3, -4, 5), vec(3, -4, 5)];
+	const [a, b] = [r(2, 5), r(2, 5)];
+	const sg = pick([1, -1]);
+	const w = u.map((x, i) => a * x + sg * b * v[i]);
+	const op = sg > 0 ? '+' : '-';
+	return special(
+		`${a}${vtex(u)} ${op} ${b}${vtex(v)}`,
+		`${a}${vsol(u)} ${op} ${b}${vsol(v)}`,
+		vecAns(w),
+		vsol(w),
+	);
+};
+/**
+ * Boss: u × v. The scope shows each component as its own 2×2 determinant:
+ * x = u₂v₃ − u₃v₂, y = u₃v₁ − u₁v₃, z = u₁v₂ − u₂v₁.
+ */
+export const crossBoss: Gen = () => {
+	const [u, v] = [vec(3, -4, 5), vec(3, -4, 5)];
 	const w = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
-	return special(`${vtex(u)} \\times ${vtex(v)}`, `${vsol(u)} × ${vsol(v)}`, vecAns(w), vsol(w));
+	// no zero components, so every step is real work
+	if (w.some((x) => x === 0)) return crossBoss();
+	const p = (n: number) => (n < 0 ? `(${n})` : `${n}`);
+	const det = (name: string, a: number, b: number, c: number, d: number) =>
+		part(
+			`${name}:\\ ${p(a)}\\cdot${p(b)} - ${p(c)}\\cdot${p(d)}`,
+			`${name}: ${p(a)}·${p(b)} − ${p(c)}·${p(d)}`,
+			a * b - c * d,
+			0,
+		);
+	return special(`${vtex(u)} \\times ${vtex(v)}`, `${vsol(u)} × ${vsol(v)}`, vecAns(w), vsol(w), [
+		det('x', u[1], v[2], u[2], v[1]),
+		det('y', u[2], v[0], u[0], v[2]),
+		det('z', u[0], v[1], u[1], v[0]),
+	]);
 };
 const productGen =
 	(lo: number, hi: number): Gen =>

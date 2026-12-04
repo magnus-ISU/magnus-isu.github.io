@@ -4,6 +4,7 @@ export type UpgradeKey =
 	| 'scope'
 	| 'targeting'
 	| 'antimatter'
+	| 'eraser'
 	| 'frag'
 	| 'pulse'
 	| 'forcefield'
@@ -106,6 +107,12 @@ export const UPGRADES: Upgrade[] = [
 		name: 'Antimatter Bullets',
 		price: 2000,
 		desc: 'Targets die in half the time.',
+	},
+	{
+		key: 'eraser',
+		name: 'Quick Eraser',
+		price: 3000,
+		desc: 'Backspace takes back typing up to 2 seconds old, not just 1.',
 	},
 ];
 

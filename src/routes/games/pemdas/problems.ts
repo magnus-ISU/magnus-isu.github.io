@@ -339,19 +339,18 @@ export const addUpTo =
 			b = r(1, max);
 		return { text: `${a} + ${b}`, answer: a + b };
 	};
-/** single-digit subtraction, never negative */
+/** a number up to 10 minus a single digit, never negative */
 export const subSingle: Gen = () => {
-	const a = r(1, 9),
-		b = r(0, a);
+	const a = r(1, 10),
+		b = r(0, Math.min(a, 9));
 	return { text: `${a} − ${b}`, answer: a - b };
 };
-/** a × b with both from 1..max (ones are rare) */
+/** a × b with both from 2..max (× 1 doesn't change anything) */
 export const mulUpTo =
 	(max: number): Gen =>
 	() => {
-		const f = () => (Math.random() < 0.1 ? 1 : r(2, max));
-		const a = f(),
-			b = f();
+		const a = r(2, max),
+			b = r(2, max);
 		return { text: `${a} × ${b}`, answer: a * b };
 	};
 /** first number under 20, second under 10 */
@@ -382,7 +381,8 @@ export const juniorChain: Gen = () => {
 		return { text, answer: total };
 	}
 	const max = n === 2 ? 9 : n === 3 ? 5 : 3;
-	const fs = Array.from({ length: n }, () => r(n === 2 ? 2 : 1, max));
+	// never × 1: it doesn't change the answer
+	const fs = Array.from({ length: n }, () => r(2, max));
 	return { text: fs.join(' × '), answer: fs.reduce((a, b) => a * b, 1) };
 };
 const onesOk = (n: number) => n % 10 !== 0;
@@ -416,10 +416,10 @@ export const sub2Parts: Gen = () => {
 		parts: [part(`${a} − ${tens}`, a - tens, 0), part(`${a - tens} − ${b % 10}`, a - b, 1)],
 	};
 };
-/** a × b with 10 < a, b < 21: 10a + 10(b − 10) and (a − 10)(b − 10), then their sum */
+/** a × b with 11 < a, b < 21: 10a + 10(b − 10) and (a − 10)(b − 10), then their sum (no 11s, so no × 1 step) */
 export const teenMulParts: Gen = () => {
-	const a = r(11, 20),
-		b = r(11, 20);
+	const a = r(12, 20),
+		b = r(12, 20);
 	const big = 10 * a + 10 * (b - 10);
 	const small = (a - 10) * (b - 10);
 	return {

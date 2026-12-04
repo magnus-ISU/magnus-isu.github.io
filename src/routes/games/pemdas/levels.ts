@@ -125,7 +125,7 @@ function academy(
 	requires: string[],
 	node: [number, number],
 	[easy, mid, hard]: [Gen, Gen, Gen],
-	opts: { boss?: Spawn; palette?: PaletteKey[]; depth: number },
+	opts: { boss?: Spawn; palette?: PaletteKey[]; depth: number; waves?: Wave[] },
 ): LevelDef {
 	const br = BRANCH[id[0]];
 	const last: Wave = opts.boss
@@ -146,13 +146,30 @@ function academy(
 		theme: br.theme,
 		...(opts.palette ? { latex: { palette: opts.palette } } : {}),
 		bounty: pay(4, 8 + opts.depth, 34 + 2 * opts.depth, 44 + 2 * opts.depth),
-		waves: [[s('janitor', easy, 4)], [s('janitor', easy, 2), s('trooper', mid, 3)], last],
+		waves: opts.waves ?? [
+			[s('janitor', easy, 4)],
+			[s('janitor', easy, 2), s('trooper', mid, 3)],
+			last,
+		],
 	};
 }
 
 /**
- * Junior levels: three waves, each robot paying `n` (so every level pays a little more, all
- * well under Old Town's ~$158). J1 drops robots in as close as level 1 does; each later level
+ * What each Toy Town level pays per robot. A full clear comes to (before multi-kill bonuses):
+ * J1 $15, J2 $30 (its boss included), J3 $30, J4 $50, J5 $100, J6 $75, J7 $100, J8 $150.
+ */
+const JUNIOR_PAY: Record<number, Partial<Record<RobotType, number>>> = {
+	1: { janitor: 1 },
+	2: { janitor: 1, brute: 16 },
+	3: { janitor: 2 },
+	4: { janitor: 3, trooper: 4 },
+	5: { janitor: 4, trooper: 5, toybox: 40 },
+	6: { janitor: 5, trooper: 5 },
+	7: { janitor: 6, trooper: 8 },
+	8: { janitor: 6, trooper: 9, toybox: 54 },
+};
+/**
+ * Junior levels: three waves, paying what JUNIOR_PAY says. J1 drops robots in as close as level 1 does; each later level
  * drops them further away (more time per problem as the problems get longer).
  */
 function junior(
@@ -176,7 +193,7 @@ function junior(
 		node: [n - 6.5, -2.6],
 		district: 'Toy Town',
 		theme: 'toy',
-		bounty: pay(n, n, n, 15),
+		bounty: JUNIOR_PAY[n],
 		waves,
 	};
 }
@@ -573,20 +590,54 @@ export const LEVELS: LevelDef[] = [
 	academy(
 		'a4',
 		'Trigonometry',
-		'Exact values in radians, then trig equations.',
+		'Exact values in radians, then trig equations. Brutes: all solutions, double angles, and sum and difference angles.',
 		['a3'],
 		[5, 6.2],
-		[A.trigEasy, A.trigMid, A.trigSolve],
-		{ depth: 4, palette: ['frac', 'sqrt', 'pi'] },
+		[A.trigEasy, A.trigMid, A.trigHard],
+		{
+			depth: 4,
+			palette: ['frac', 'sqrt', 'pi', 'plus', 'comma'],
+			// every wave has a sin, a cos and a tan whose answer isn't 0 or ±1
+			waves: [
+				[
+					s('janitor', A.trigReal('sin', false)),
+					s('janitor', A.trigReal('cos', false)),
+					s('janitor', A.trigReal('tan', false)),
+					s('janitor', A.trigEasy),
+				],
+				[
+					s('janitor', A.trigEasy),
+					s('trooper', A.trigReal('sin', true)),
+					s('trooper', A.trigReal('cos', true)),
+					s('trooper', A.trigReal('tan', true)),
+					s('trooper', A.trigSmallest),
+				],
+				[
+					s('trooper', A.trigReal('sin', true)),
+					s('trooper', A.trigReal('cos', true)),
+					s('trooper', A.trigReal('tan', true)),
+					s('brute', A.trigHard, 3),
+				],
+			],
+		},
 	),
 	academy(
 		'l1',
 		'Vectors',
-		'Dot products, sums, lengths, matrix × vector, cross products. Vectors as (a, b, c).',
+		'Dot products, sums, lengths, matrix × vector, a(x, y, z) ± b(x, y, z). Boss: cross products. Type vectors as a, b, c.',
 		['5'],
 		[6.5, 2],
-		[A.dotOrSum, A.vecCombo, A.matVecCross],
-		{ depth: 1, palette: ['vec2', 'vec3', 'comma'] },
+		[A.dotOrSum, A.vecMid, A.vecLin],
+		{
+			depth: 1,
+			palette: ['comma'],
+			boss: s('titan', A.crossBoss),
+			waves: [
+				[s('janitor', A.dotOrSum, 4)],
+				[s('titan', A.crossBoss), s('janitor', A.dotOrSum, 2), s('trooper', A.vecMid, 2)],
+				[s('titan', A.crossBoss), s('trooper', A.vecMid, 2), s('brute', A.vecLin, 2)],
+			],
+		},
 	),
 	academy(
 		'l2',
@@ -743,6 +794,7 @@ const BOSS_REMATCHES: [string, [number, number], string][] = [
 	['j5', [-1.5, -3.8], 'Toybox'],
 	['j8', [1.5, -3.8], 'Teen Times'],
 	['n4', [0.6, 6.2], 'Chinese Congruence'],
+	['l1', [7.4, 2], 'Cross Product'],
 	['p2', [3.9, 3.4], 'Big Binomial'],
 	['a2', [5.75, 2.7], 'Third Power'],
 	['l2', [7.4, 3.4], 'Triple Matrix'],

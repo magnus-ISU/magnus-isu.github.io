@@ -184,6 +184,8 @@ export class Game {
 	locked = false;
 	/** you just took damage: clearing what you'd typed costs nothing (until you type anew) */
 	freeClear = false;
+	/** wrong answers in a row; the second one hurts */
+	missRun = 0;
 	time = 0;
 	waveIdx = -1;
 	waveStart = 0;
@@ -381,8 +383,13 @@ export class Game {
 			this.fire = null;
 			this.jam(JAM_TIME * (this.up.targeting ? 0.5 : 1));
 			this.flash(escaped ? 'Jammed! Targets escaped' : 'Jammed!');
+			if (++this.missRun >= 2) {
+				this.missRun = 0;
+				this.backfire();
+			}
 			return 'miss';
 		}
+		this.missRun = 0;
 		found.sort((a, b) => b.p - a.p);
 		const target = found[0].t;
 		// right but not fully simplified (2/4, √8): the volley takes twice as long and locks the guns
@@ -845,6 +852,19 @@ export class Game {
 			);
 			const pos = this.screen(r.p, r.lane);
 			this.effects.push({ x: pos.x, y: pos.y - 40 * this.k, t: 0, dur: 0.6, kind: 'shield' });
+		}
+	}
+
+	/** two wrong answers in a row: the guns backfire for one heart (no shield stops it) */
+	backfire() {
+		this.shake = 0.5;
+		this.hurtT = 0.5;
+		this.hp = Math.max(0, this.hp - 1);
+		this.damaged = true;
+		this.flash('Two misses in a row! −1 ♥');
+		if (this.hp <= 0 && !this.ending) {
+			this.ending = { won: false, at: this.time + LOSE_DELAY };
+			this.fire = null;
 		}
 	}
 

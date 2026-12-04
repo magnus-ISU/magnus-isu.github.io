@@ -792,6 +792,12 @@ export function drawIcon(ctx: C2D, key: IconKey, x: number, y: number, size: num
 				dot(ctx, Math.cos(a) * 14, Math.sin(a) * 6, 1.8, '#e0a0ff');
 			}
 			break;
+		case 'eraser':
+			// a two-tone pencil eraser, tipped over
+			ctx.rotate(-0.45);
+			plate(ctx, -17, -8, 20, 16, 3, ['#ffd0da', '#e8708e', '#8a2a4a'], lw);
+			plate(ctx, 3, -8, 14, 16, 3, ['#bcd8ff', '#4a7ad6', '#1a2a6a'], lw);
+			break;
 		case 'frag':
 			// pineapple grenade: ribbed olive body, lever and pin ring
 			circ(ctx, 0, 4, 13, vgrad(ctx, -9, 17, ['#a8b86a', '#5a6a2a', '#2a3410']), lw);

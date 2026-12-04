@@ -169,6 +169,9 @@ export class App {
 	input = '';
 	/** where typing goes in `input` (LaTeX levels); a □ right here is the box being filled */
 	cursor = 0;
+	/** when each character of `input` was typed, and which keypress put it there */
+	typed: { t: number; id: number; box?: boolean }[] = [];
+	typeId = 0;
 	feedback: { kind: 'hit' | 'miss' | 'blocked'; t: number } | null = null;
 	hits: Hit[] = [];
 	time = 0;
@@ -294,6 +297,7 @@ export class App {
 		);
 		this.selected = lv;
 		this.input = '';
+		this.typed = [];
 		this.cursor = 0;
 		// typeset problems: LaTeX levels, and Academy levels with whole-number answers
 		if (lv.latex || lv.crate().tex) void loadTex();
@@ -384,7 +388,10 @@ export class App {
 		}
 		if (g.level.latex) return this.insert(ch);
 		if (ch === '-' && this.input !== '') return;
-		if (this.input.length < 8) this.input += ch;
+		if (this.input.length < 8) {
+			this.input += ch;
+			this.typed.push({ t: this.time, id: ++this.typeId });
+		}
 	}
 	/** LaTeX levels: put text (or a template) at the cursor, filling the box there if there is one */
 	insert(s: string) {
@@ -392,15 +399,48 @@ export class App {
 		const at = this.cursor;
 		const fill = this.input[at] === '□' ? 1 : 0;
 		this.input = this.input.slice(0, at) + s + this.input.slice(at + fill);
+		const id = ++this.typeId;
+		this.typed.splice(at, fill, ...Array.from(s, () => ({ t: this.time, id, box: fill === 1 })));
 		// a template puts the cursor on its first box; anything else leaves it just after
 		const box = s.indexOf('□');
 		this.cursor = box >= 0 ? at + box : at + s.length;
+	}
+	/**
+	 * Backspace right after a typo: whatever was typed just before the cursor in the last second
+	 * (2 with the Quick Eraser) is taken back, free. A template goes as a whole, along with what
+	 * was typed into it, and an emptied box gets its □ back.
+	 */
+	undoRecent(): boolean {
+		const g = this.game;
+		if (!g) return false;
+		const at = g.level.latex ? this.cursor : this.input.length;
+		const last = this.typed[at - 1];
+		if (!last || this.time - last.t > (g.up.eraser ? 2 : 1)) return false;
+		let lo = at - 1;
+		let hi = at;
+		if (g.level.latex) {
+			// the whole insertion this character came from, and anything typed inside it
+			const idx = this.typed.flatMap((x, i) => (x.id === last.id ? [i] : []));
+			lo = Math.min(...idx);
+			hi = Math.max(...idx) + 1;
+		}
+		// it had filled a box: the box comes back empty
+		const put = last.box ? '□' : '';
+		this.input = this.input.slice(0, lo) + put + this.input.slice(hi);
+		this.typed.splice(lo, hi - lo, ...Array.from(put, () => ({ t: -Infinity, id: 0 })));
+		this.cursor = lo;
+		return true;
 	}
 	/** jump to the next empty box (wrapping around), or to the end once they're all filled */
 	nextSlot() {
 		const after = this.input.indexOf('□', this.cursor + 1);
 		const first = this.input.indexOf('□');
 		this.cursor = after >= 0 ? after : first >= 0 ? first : this.input.length;
+	}
+	/** Enter / FIRE: on to the next empty box while there is one, otherwise fire */
+	fireOrNext() {
+		if (this.game?.level.latex && this.input.includes('□')) this.nextSlot();
+		else this.submit();
 	}
 	submit() {
 		const g = this.game;
@@ -414,22 +454,26 @@ export class App {
 		this.feedback = { kind: res, t: 0.35 };
 		g.freeClear = false;
 		this.input = '';
+		this.typed = [];
 		this.cursor = 0;
 	}
 	/** Backspace / X: does nothing with nothing typed; otherwise clears it (and may waste a volley) */
 	backspace() {
 		const g = this.game;
 		if (!g || this.input === '') return;
+		if (this.undoRecent()) return;
 		// just took a hit: drop what you'd typed without wasting a volley
 		if (g.freeClear) {
 			g.freeClear = false;
 			this.input = '';
+			this.typed = [];
 			this.cursor = 0;
 			return;
 		}
 		if (g.blocked) return;
 		g.backspace();
 		this.input = '';
+		this.typed = [];
 		this.cursor = 0;
 	}
 
@@ -444,8 +488,8 @@ export class App {
 			const it = ITEMS.find((i) => i.code === code);
 			if (it) this.game?.useItem(it.key);
 			else if (this.game?.level.latex) {
-				// LaTeX levels take any typed character; Enter fires, Tab jumps to the next box
-				if (code === 'Enter' || code === 'NumpadEnter') this.submit();
+				// LaTeX levels take any typed character; Enter fills the next box or fires, Tab jumps
+				if (code === 'Enter' || code === 'NumpadEnter') this.fireOrNext();
 				else if (code === 'Tab') this.nextSlot();
 				else if (code === 'Backspace' || code === 'Delete') this.backspace();
 				else if (key.length === 1) this.type(key);
@@ -726,10 +770,10 @@ export class App {
 			ctx.globalAlpha = 1;
 		});
 
-		// LaTeX levels: a row (or two) of template keys over the keypad, then → to the next box
+		// LaTeX levels: a row (or two) of template keys over the keypad
 		const pal = g.level.latex?.palette;
 		if (pal) {
-			const keys = [...pal.map((k) => PALETTE[k]), { label: '→', ins: '' }];
+			const keys = pal.map((k) => PALETTE[k]);
 			const rows = keys.length > 7 ? 2 : 1;
 			const per = Math.ceil(keys.length / rows);
 			const ph = Math.min(44, (keysR.h - 6 * (3 + rows)) / (4 + rows * 0.8)) * 0.8;
@@ -742,9 +786,9 @@ export class App {
 					h: ph,
 				};
 				this.button(ctx, r, k.label, {
-					color: k.ins ? '#3a4a6a' : '#6a5a2a',
+					color: '#3a4a6a',
 					size: Math.min(18, ph * 0.5),
-					down: () => (k.ins ? this.type(k.ins) : this.nextSlot()),
+					down: () => this.type(k.ins),
 				});
 			});
 			const used = rows * (ph + 5) + 3;
@@ -781,7 +825,7 @@ export class App {
 		key(1, 3, '0', () => this.type('0'));
 		// tap: backspace (fires on release); hold: quit
 		key(2, 3, '', undefined, '#8a2a2a', 1, { icon: 'quit', hold: true });
-		key(3, 0, 'FIRE', () => this.submit(), '#2d7d46', 4);
+		key(3, 0, 'FIRE', () => this.fireOrNext(), '#2d7d46', 4);
 	}
 
 	drawAnswer(ctx: C2D, g: Game, r: Rect) {
@@ -1340,17 +1384,22 @@ export class App {
 			});
 		});
 		upgradeCards(UPGRADES, 'Weapon upgrade', '#74e0ff');
-		// 4 rows of 4: consumables, item upgrades, armor, weapon upgrades
-		const cols = 4;
-		const rows = Math.ceil(cards.length / cols);
+		// 4 rows, 5 columns: consumables, item upgrades, armor, weapon upgrades (one row each)
+		const rowLens = [ITEMS.length, ITEM_UPGRADES.length, ARMOR.length, UPGRADES.length];
+		const cols = 5;
+		const rows = rowLens.length;
 		const gap = 8;
 		const cw = (area.w - gap * (cols - 1)) / cols;
 		const ch = Math.min(this.landscape ? 170 : 260, (area.h - gap * (rows - 1)) / rows);
 		const tall = cw < 200;
+		const cell: [number, number][] = rowLens.flatMap((n, row) =>
+			Array.from({ length: n }, (_, col) => [row, col] as [number, number]),
+		);
 		cards.forEach((c, i) => {
+			const [row, col] = cell[i];
 			const r = {
-				x: area.x + (i % cols) * (cw + gap),
-				y: area.y + Math.floor(i / cols) * (ch + gap),
+				x: area.x + col * (cw + gap),
+				y: area.y + row * (ch + gap),
 				w: cw,
 				h: ch,
 			};
