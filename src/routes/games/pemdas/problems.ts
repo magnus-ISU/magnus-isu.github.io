@@ -23,6 +23,8 @@ export type Problem = {
 	/** one way to type the answer (tests check it's judged exactly right) */
 	sol?: string;
 	parts?: Part[];
+	/** the parts add up to the answer: shown joined by "+" (multiplication bosses) */
+	sumParts?: boolean;
 };
 export type Gen = () => Problem;
 
@@ -164,6 +166,7 @@ export const mulParts =
 		while (bad(b)) b = digits(db);
 		const p: Problem = { text: `${a} × ${b}`, answer: a * b };
 		if (showParts) {
+			p.sumParts = true;
 			p.parts = [];
 			// 3-digit × 3-digit: one row per place of a, read as a sum like the citadel titan's
 			const rowed = da === 3 && db === 3;
@@ -425,10 +428,31 @@ export const teenMulParts: Gen = () => {
 	return {
 		text: `${a} × ${b}`,
 		answer: a * b,
+		sumParts: true,
 		parts: [
 			part(`${10 * a} + ${10 * (b - 10)}`, big, 0),
 			part(`${a - 10} × ${b - 10}`, small, 0),
 			part(`${big} + ${small}`, a * b, 1),
+		],
+	};
+};
+/**
+ * 11 × abcd (no 0 digits): add each digit to its neighbour. The five sub-problems add up to the
+ * answer: a0000 + (a000 + b000) + (b00 + c00) + (c0 + d0) + d.
+ */
+export const elevenParts: Gen = () => {
+	const [a, b, c, d] = Array.from({ length: 4 }, () => r(1, 9));
+	const n = 1000 * a + 100 * b + 10 * c + d;
+	return {
+		text: `11 × ${n}`,
+		answer: 11 * n,
+		sumParts: true,
+		parts: [
+			part(`${a * 10000}`, a * 10000),
+			part(`${a * 1000} + ${b * 1000}`, (a + b) * 1000),
+			part(`${b * 100} + ${c * 100}`, (b + c) * 100),
+			part(`${c * 10} + ${d * 10}`, (c + d) * 10),
+			part(`${d}`, d),
 		],
 	};
 };

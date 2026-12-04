@@ -156,17 +156,18 @@ function academy(
 
 /**
  * What each Toy Town level pays per robot. A full clear comes to (before multi-kill bonuses):
- * J1 $15, J2 $30 (its boss included), J3 $30, J4 $50, J5 $100, J6 $75, J7 $100, J8 $150.
+ * J1 $15, J2 $30 ($15 of it the boss), J3 $30, J4 $45, J5 $90 ($30 boss), J6 $75,
+ * J7 $120 ($45 boss), J8 $175 ($75 boss).
  */
 const JUNIOR_PAY: Record<number, Partial<Record<RobotType, number>>> = {
 	1: { janitor: 1 },
-	2: { janitor: 1, brute: 16 },
+	2: { janitor: 1, brute: 15 },
 	3: { janitor: 2 },
-	4: { janitor: 3, trooper: 4 },
-	5: { janitor: 4, trooper: 5, toybox: 40 },
+	4: { janitor: 3, trooper: 3 },
+	5: { janitor: 4, trooper: 5, toybox: 30 },
 	6: { janitor: 5, trooper: 5 },
-	7: { janitor: 6, trooper: 8 },
-	8: { janitor: 6, trooper: 9, toybox: 54 },
+	7: { janitor: 5, trooper: 5, toybox: 45 },
+	8: { janitor: 6, trooper: 10, juggernaut: 75 },
 };
 /**
  * Junior levels: three waves, paying what JUNIOR_PAY says. J1 drops robots in as close as level 1 does; each later level
@@ -432,7 +433,7 @@ export const LEVELS: LevelDef[] = [
 		'Adding numbers up to 9. Boss: a brute with two-digit addition.',
 		2,
 		[
-			[s('janitor', P.addUpTo(9), 4)],
+			[s('janitor', P.addUpTo(9), 5)],
 			[s('janitor', P.addUpTo(9), 5)],
 			[{ ...s('brute', P.add2Parts), boss: true }, s('janitor', P.addUpTo(9), 5)],
 		],
@@ -465,20 +466,31 @@ export const LEVELS: LevelDef[] = [
 		[s('janitor', P.addSubTeens, 3), s('trooper', P.addSubTeens, 2)],
 		[s('janitor', P.addSubTeens, 3), s('trooper', P.addSubTeens, 3)],
 	]),
-	junior('j7', 'Times Tables', 'Multiplying numbers up to 11.', 7, [
-		[s('janitor', P.mulUpTo(11), 4)],
-		[s('janitor', P.mulUpTo(11), 3), s('trooper', P.mulUpTo(11), 2)],
-		[s('janitor', P.mulUpTo(11), 3), s('trooper', P.mulUpTo(11), 3)],
-	]),
+	junior(
+		'j7',
+		'Times Tables',
+		'Multiplying numbers up to 11. Boss: the Toybox, with 11 × a 4-digit number.',
+		7,
+		[
+			[s('janitor', P.mulUpTo(11), 4)],
+			[s('janitor', P.mulUpTo(11), 3), s('trooper', P.mulUpTo(11), 2)],
+			[s('toybox', P.elevenParts), s('janitor', P.mulUpTo(11), 3), s('trooper', P.mulUpTo(11), 3)],
+		],
+		P.mulUpTo(11),
+	),
 	junior(
 		'j8',
 		'Long Problems',
-		'Two to four numbers, all adding and taking away, or all times. Boss: the Toybox, with teen × teen.',
+		'Two to four numbers, all adding and taking away, or all times. Boss: the Juggernaut, with teen × teen.',
 		8,
 		[
 			[s('janitor', P.juniorChain, 4)],
 			[s('janitor', P.juniorChain, 3), s('trooper', P.juniorChain, 2)],
-			[s('toybox', P.teenMulParts), s('janitor', P.juniorChain, 3), s('trooper', P.juniorChain, 2)],
+			[
+				s('juggernaut', P.teenMulParts),
+				s('janitor', P.juniorChain, 3),
+				s('trooper', P.juniorChain, 2),
+			],
 		],
 		P.teenMulParts,
 	),
@@ -792,6 +804,7 @@ export const LEVELS: LevelDef[] = [
 const BOSS_REMATCHES: [string, [number, number], string][] = [
 	['j2', [-4.5, -3.8], 'Brute'],
 	['j5', [-1.5, -3.8], 'Toybox'],
+	['j7', [0.5, -3.8], 'Elevens'],
 	['j8', [1.5, -3.8], 'Teen Times'],
 	['n4', [0.6, 6.2], 'Chinese Congruence'],
 	['l1', [7.4, 2], 'Cross Product'],

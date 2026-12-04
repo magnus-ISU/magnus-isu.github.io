@@ -1541,7 +1541,7 @@ function robotBlock(ctx: C2D, g: Game, rb: Robot): LabelBlock {
 				part.revealed ? undefined : part.tex,
 			),
 		);
-		items.push(...layoutParts(ctx, parts, sub, pfs, -mainH - 6));
+		items.push(...layoutParts(ctx, parts, sub, pfs, -mainH - 6, !!rb.problem.sumParts));
 	}
 	return block(rb, pos.x, ay, items, 1, rb.p);
 }
@@ -1558,10 +1558,12 @@ function layoutParts(
 	sub: LabelItem[],
 	fs: number,
 	bottom: number,
+	sum: boolean,
 ): LabelItem[] {
-	const summed = parts.every((p) => p.row !== undefined);
+	const rowed = parts.every((p) => p.row !== undefined);
+	const summed = sum || rowed;
 	const rows: number[][] = [];
-	if (summed) {
+	if (rowed) {
 		const keys = [...new Set(parts.map((p) => p.row!))];
 		for (const k of keys) rows.push(parts.flatMap((p, i) => (p.row === k ? [i] : [])));
 	} else {
