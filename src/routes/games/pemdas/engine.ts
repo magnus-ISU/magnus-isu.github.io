@@ -185,7 +185,7 @@ export class Game {
 	locked = false;
 	/** you just took damage: clearing what you'd typed costs nothing (until you type anew) */
 	freeClear = false;
-	/** wrong answers in a row; the second one hurts */
+	/** wrong answers in a row; every one after the first hurts */
 	missRun = 0;
 	time = 0;
 	waveIdx = -1;
@@ -392,8 +392,8 @@ export class Game {
 			this.fire = null;
 			this.jam(JAM_TIME * (this.up.targeting ? 0.5 : 1));
 			this.flash(escaped ? 'Jammed! Targets escaped' : 'Jammed!');
+			// every miss right after another miss costs a heart (a third in a row costs another)
 			if (++this.missRun >= 2) {
-				this.missRun = 0;
 				this.backfire();
 			}
 			return 'miss';
@@ -864,13 +864,13 @@ export class Game {
 		}
 	}
 
-	/** two wrong answers in a row: the guns backfire for one heart (no shield stops it) */
+	/** a wrong answer right after another: the guns backfire for one heart (no shield stops it) */
 	backfire() {
 		this.shake = 0.5;
 		this.hurtT = 0.5;
 		this.hp = Math.max(0, this.hp - 1);
 		this.damaged = true;
-		this.flash('Two misses in a row! −1 ♥');
+		this.flash('Missed again! −1 ♥');
 		if (this.hp <= 0 && !this.ending) {
 			this.ending = { won: false, at: this.time + LOSE_DELAY };
 			this.fire = null;
