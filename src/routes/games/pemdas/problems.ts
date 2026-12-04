@@ -416,10 +416,10 @@ export const sub2Parts: Gen = () => {
 		parts: [part(`${a} − ${tens}`, a - tens, 0), part(`${a - tens} − ${b % 10}`, a - b, 1)],
 	};
 };
-/** a × b with 11 < a, b < 21: 10a + 10(b − 10) and (a − 10)(b − 10), then their sum (no 11s, so no × 1 step) */
+/** a × b with both from 12 to 19: 10a + 10(b − 10) and (a − 10)(b − 10), then their sum */
 export const teenMulParts: Gen = () => {
-	const a = r(12, 20),
-		b = r(12, 20);
+	const a = r(12, 19),
+		b = r(12, 19);
 	const big = 10 * a + 10 * (b - 10);
 	const small = (a - 10) * (b - 10);
 	return {
