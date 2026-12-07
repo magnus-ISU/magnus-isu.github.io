@@ -67,13 +67,13 @@ A collection of useful mundane items such as chalk, poles, spikes, ropes, etc. W
 Not tasty, but not bad either.
 
 [5 Coin] [1 Weight] **Bandages** *slow* [3 uses]  
-See the Bandage recovery move.
+Heals 4 health. See the Bandage recovery move.
 
-[10 Coin] [1 Weight] **Poultices and Herbs** *slow* [2 uses]  
-See the Bandage recovery move.
+[25 Coin] [1 Weight] **Poultices and Herbs** *slow* [2 uses]  
+Heals 4 more health. See the Bandage recovery move.
 
 [50 Coin] [1 Weight] **Healing Potion** [1 use]  
-When you **drink an entire healing potion**, choose: heal 10 damage or remove one debility.
+When you **drink an entire healing potion**, heal 10 health. If you healed less than 10 health, remove one debility.
 
 [30 Coin] [1 Weight] **Antitoxin** [3 uses]  
 When you **sip a use of antitoxin**, you're cured of one poison affecting you.

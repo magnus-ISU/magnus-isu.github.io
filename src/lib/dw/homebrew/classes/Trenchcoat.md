@@ -1,11 +1,44 @@
-# Trenchcoat
-Damage: d6
-HP: 9+Constitution
-Load: 5+STR
+# The Trenchcoat
+Look at you. A perfectly normal, very tall adventurer in a long coat and a low hat. Nothing strange here. Certainly not two small creatures stacked on each other's shoulders, one swinging the sword and one waving the wand, arguing in whispers about which way to walk.
+
+You play both of you. The one on the bottom is the brawn; the one on top is the brains and the magic. Together, you are one whole, slightly wobbly hero. Nobody can ever find out.
+
+## Stats
+Damage: d6, HP: 9+Constitution, Load: 5+STR
+
+## Background (?)
+
+### Goblins in a Coat
+You were run out of the warren together and have stuck together since. When you **sneak, scrounge, or steal**, take +1 forward if you split up to do it.
+
+### Kobold Twins
+You hatched from the same egg and think alike. When you **Aid each other** (top and bottom), you don't need to roll; you just give +1.
+
+### Familiar and Apprentice
+The top half is a wizard's runaway apprentice; the bottom half is their familiar. When you **Spout Lore about magic**, take +1.
+
+## Gear
+Your load is 5+STR. You start with dungeon rations (5 uses, 1 weight), the Trenchcoat itself (0 weight, many pockets), a wide-brimmed hat, and choose two:
+- A short sword (close, 1 weight)
+- A wand of bent willow (0 weight)
+- A fake mustache (0 weight)
+- A suspiciously official-looking badge (0 weight)
+- Stilts, for emergencies (1 weight)
+
+### Look
+[Tan Trenchcoat | Black Trenchcoat | Patched Trenchcoat | Far Too Fancy Trenchcoat](?)  
+[Fedora | Wide-Brimmed Hat | Bowler | Hood Pulled Low](?)  
+[Glowing Eyes Under the Brim | Sunglasses at Night | Fake Mustache | Scarf Up to the Nose](?)  
+[Lurches | Sways | Walks Very Carefully | Occasionally Giggles](?)
+
+### Names
+[Mr. Totally Normal | Sir Talman | Vincent Adultman | Big Dave | Detective Stack | Trent Coates | Gerald Tallfellow](?)
 
 ## Alignments (?)
 Good: Defend those weaker than you
+Lawful: Keep your cover story straight, no matter how ridiculous
 Neutral: Defeat a worthy opponent
+Chaotic: Split up in the middle of something important
 Evil: Kill a defenseless or surrendered enemy
 
 ## Bonds
@@ -14,6 +47,7 @@ _ would lose their respect of me if they knew the truth.
 _ thinks I'm a wise old owl who they'd best listen to.
 _ is the only one we fully trust with our secret.
 _ knew one of us, but doesn't realize it's me.
+_ keeps asking why I never take off my coat.
 
 ## Starting Moves
 
@@ -59,5 +93,33 @@ When you **both do something conspicuous in order to avoid an attack**, take the
 
 ### Freakishly tall
 You've practiced looking menacing. When you draw yourself up to your full height, grow to about 4 feet, plus another 4 feet. Roll+CON: On a 10+, you look incredibly imposing. On a 7-9, you have to brace yourself against something, or else look foolish.
+
+### Divide and Conquer
+When you **split apart and act separately**, each half can act independently using the same stats, but each has half your current HP and deals d4 damage until you're back together.
+
+### Deep Pockets
+When you **reach into the trenchcoat for a mundane item**, you have it, as long as it could fit. Once per session.
+
+## Mastery Moves (?>Starting Moves)
+
+### Three in a Trenchcoat
+A third friend has joined the stack. Gain one starting move from any other class; they're the one doing it.
+
+### Master of Disguise
+When you **swap hats and coats**, you look like a completely different person to anyone who doesn't look closely.
+
+### Perfect Cover
+When someone **would discover your secret**, roll+CHA. On a 10+, they don't, and they feel silly for suspecting. On a 7–9, they don't, but you need to give them a reason.
+
+### Twin Strike
+When you **Double and in Trouble**, on a 12+ you deal your damage twice.
+
+### Grand Illusion
+*Requires Spellcaster*  
+You can prepare spells equal to your level + 1.
+
+### Tower of Power
+*Requires Freakishly Tall*  
+When you **stand at full height**, you have reach, and you take +1 ongoing to intimidate.
 
 *A playbook by Magnus Anderson*

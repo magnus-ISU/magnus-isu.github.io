@@ -125,7 +125,7 @@ When you **lead the charge into combat**, those who charge with you take +1 forw
 When you defend you always get +1 hold, even on a 6-.
 
 ### Setup Strike
-When you hack and slash, choose an ally. Their next attack against your target does +1d4 damage.
+When you hack and slash, choose an ally. They take +1d6 damage forward against your target.
 
 ### Holy Protection
 You get +1 armor while on a quest.
@@ -156,7 +156,7 @@ When you defend you always get +1 hold, even on a 6-. When you get a 12+ to defe
 
 ### Tandem Strike
 *Replaces Setup Strike*  
-When you hack and slash, choose an ally. Their next attack against your target does +1d4 damage and they take +1 forward against them.
+When you hack and slash, choose an ally. They take +1 forward against your target, and +1d6 damage forward against your target.
 
 ### Divine Protection
 *Replaces Holy Protection*  

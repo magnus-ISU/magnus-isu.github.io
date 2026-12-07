@@ -33,10 +33,10 @@ In the hands of a paladin, it strikes true and strong. A paladin wielding it inc
 
 Argo-Thaan, while not intelligent, will forever be drawn to a cause of true Good, like iron to a magnet.
 
-### [2 Weight] Frostmourne _close, two-handed, +2 damage_
-A great runeblade of black ice, taken from a frozen throne at the top of the world. Cold mist pours from its fuller and it drinks the warmth from any room it enters. When you **strike at most weapons with Frostmourne**, their weapon turns to ice and shatters. When you **slay a foe with Frostmourne**, their soul is bound into the blade and you take +1 forward.
+### [2 Weight] Frostmourne _close, two-handed, messy, +2 damage_
+Cold mist pours from this blade of black ice. When you **swing Frostmourne**, whatever you hit freezes to ice and shatters. When you **slay a foe with Frostmourne**, their soul is bound into the blade and you take +1 forward.
 
-The more you kill, the more it whispers. Each time you would **lay the blade down for good**, roll+WIS — on anything but a 12+ you find a reason to keep it. In time, Frostmourne will cause your betrayal of the one you love most. It always gets what it wants; the only question is when.
+Each time you would **give up Frostmourne**, roll+WIS — on anything but a 12+ you find a reason to keep it. In time, Frostmourne will cause your betrayal of what you love most.
 
 ### [1 Weight] Mnemonic Edge _close_
 A slim, silver-chased longsword with a hollow pommel set with a single sliver of moonstone. While you bear the Mnemonic Edge, you may memorize one additional Wizard Spell, even if you are not a mage. If you let go of the sword, the spell slips your mind until the blade is in your hand again.
@@ -47,10 +47,13 @@ A living quarterstaff of pale ashwood that never quite stops growing. When you *
 - The brush thickens into cover or parts into a clear path, your choice
 - You draw forth water, fruit, or fresh herbs enough for your company
 
-### [1 Weight] The Coward's Friend _hand, precise_
-A slender, unremarkable dagger with a mother-of-pearl grip. It is wickedly fond of opportunity. When you **attack a creature that is unaware, helpless, or who trusts you**, deal +1d6 damage and ignore their armor. The blade is happiest pointed at a friend's back, and it lets you know it.
+### [1 Weight] The Coward's Friend _hand, precise, 1 piercing_
+A slender dagger with a mother-of-pearl grip. When you **attack a creature that is unaware, helpless, or who trusts you**, deal +1d6 damage and ignore their armor.
 
-### [3 Weight] Stormcleaver _two-handed, reach, near, far, +1 damage_
+### [1 Weight] Sword of Life Stealing _close, messy_
+This ornate blade is red like the blood it drinks. When you **Hack and Slash the living and roll 12+**, deal +1d6 damage and heal equal to the total damage you dealt.
+
+### [3 Weight] Stormcleaver _two-handed, reach, far, +1 damage_
 A great two-handed sword of blued steel, its edge crackling faintly in dry air. When you **hurl a bolt of lightning down the blade** at a distant foe, roll+CON. On a 10+, deal 1d10+1 damage. On a 7–9, the lightning also strikes yourself or others around you, your choice.
 
 ### [2 Weight] [+1 Armor] Staff of the Bulwark _close_
@@ -100,8 +103,11 @@ When you **would be affected by any spell**, you may roll+INT.
 
 ## Artifacts
 
+### [1 Weight] Alchemic Chalice
+When you **whisper the name of any nonmagical liquid** to the chalice, this decorated goblet fills with it.
+
 ### [0 Weight] Bag of Holding
-A bag of holding is larger on the inside than the outside, it can contain an infinite number of items, and its weight never increases. When you try to retrieve an item from a bag of holding, roll+WIS. On a 10+, it’s right there. On a 7-9, choose one:
+A bag of holding can and often does already contain an infinite number of items, though its weight never increases. When you try to retrieve an item from a bag of holding, roll+WIS. On a 10+, it’s right there. On a 7-9, choose one:
 - You get the exact item, but it takes a while
 - You get a similar item of the GM’s choice, but it only takes a moment
 
@@ -112,9 +118,6 @@ A brass naval horn, curled and ornate, carved with symbols of the gods of Plenty
 
 ### [1 Weight] The Epoch Lens
 An archmage, old and too frail to leave his tower, crafted this intricate and fragile device of glass and gold to examine the histories and relics he so loved. Looking at an object through the lens reveals visions of who made it and where it came from.
-
-### [0 Weight] Flask of Breath
-A simple thing, but useful when you need a breath of fresh air. The flask appears empty but cannot be filled, anything added to it simply spills out. This is because the flask is eternally full of air. If placed underwater, it will bubble forever. If pressed to the mouth, one can breathe normally—smoke is no concern, for example. I’m sure you’ll find all sorts of unusual uses for it.
 
 ### [1 Weight] Folly Held Aloft, The Wax Wings, A Huge Mistake
 Who hasn’t always wanted to soar the pretty blue sky? In an attempt to grant the wishes of land-bound folk, these great magical wings were created. Known by many names and crafted by as many mages, they commonly take the shape of the wings of whatever local birds hold affection. Worn by means of a harness or, in some dire cases, a surgical procedure.
@@ -130,10 +133,16 @@ Rough-hewn glass in wooden frames. Dinged up and barely held together, they some
 ### [1 Weight] Infinite Book
 This book contains an infinite number of pages in a finite space. With no limit to the pages, everything that ever was, is, or will be is contained somewhere in the book. Luckily the index is great.
 
-When you spout lore while consulting the book you gain an extra clause: On a 12+, the GM will give a solution to a problem or situation you’re in.
+When you **spout lore while consulting the Infinite Book** you gain an extra clause: On a 12+, the GM will give a solution to a problem or situation you’re in.
+
+### [5 Weight] The Words of Creation
+When you **Spout Lore using the Words of Creation and roll 10+**, you can answer the question yourself instead of the GM, and your answer becomes true.
+
+### [1 Weight] The Book of Peace
+These astral pages are a beacon of grace. The light promises an age of prosperity for a kingdom, and an age of ruin when stolen away.
 
 ### [1 Weight] The Ku’meh Maneuver
-A great, leathery tome worn shiny by the hands of a hundred great generals, this book is often passed from warrior to warrior, from father to son along the great battle lines that have divided Dungeon World’s past. Anyone reading it may, upon finishing for the first time, hold 2 Remembrance.
+A great, leathery tome worn shiny by the hands of a hundred great generals, this book is often passed from warrior to warrior, from father to son along the great battle lines that have divided the past. Anyone reading it may, upon finishing for the first time, hold 2 Remembrance.
 
 You may spend Remembrance to advise a companion on some matter of strategic or tactical significance. They can then, at any time, regardless of distance, have you roll+INT to use the advice to aid them in service of that matter.
 - On a 10+, they succeed automatically.
@@ -150,10 +159,13 @@ When you read from the Fiasco Codex, Roll+WIS. On a 10+, ask two of the question
 
 The codex gives up its answers only once to each reader and takes 2 to 3 hours to read.
 
+### [0 Weight] Flask of Breath
+A simple thing, but useful when you need a breath of fresh air. The flask appears empty but cannot be filled, anything added to it simply spills out. This is because the flask is eternally full of air. If placed underwater, it will bubble forever. If pressed to the mouth, one can breathe normally.
+
 ### [1 Weight] Farsight Stone
 Swirling clouds fill this smoky orb and those in its presence often hear strange whispers. In ancient times, it was part of a network of such stones, used to communicate and surveil across great distances. When you gaze into the stone, name a location and roll+WIS.
 - On a 10+, you see a clear vision of the location and can maintain it as long as you concentrate on the orb.
-- On a 7–9, you still see the vision, but you draw the attention of some other thing \(an angel, a demon, or the holder of another Farsight stone\) that uses the stone to surveil you, as well.
+- On a 7–9, you still see the vision, but you draw the attention of some other thing (an angel, a demon, or the holder of another Farsight stone) that uses the stone to surveil you, as well.
 
 ### [0 Weight] Immovable Rod
 A funny metal rod with a button on it. Press the button and the rod just sticks. It freezes in place—in midair, standing up or lying down. It can’t be moved. Pull it, push it, try as hard as you like, the rod stays. Maybe it can be destroyed, maybe it can’t. Push the button again and it’s free—take it along with you. Might be useful to have such a stubborn thing along.
@@ -165,7 +177,7 @@ An ancient order of brave rangers once patrolled the land, protecting villages a
 An old skull, missing its jaw and very much worse-for-wear. The skull remembers the folly of its former owner—a man with more honor than sense. Once per night, the owner of the skull can ask “Who has it in for me?” and the skull will give up one name in a sad, lonely voice. If the owner of the skull is ever killed, it disappears surreptitiously. No one knows where it might turn up next.
 
 ### [0 Weight] Nightsider’s Key
-This key unlocks any door for you, provided you don’t belong where you intend to go. So long as you do nothing that would alert another to your presence \(remaining unheard, unseen and unnoticed\) and takes nothing more than your memories out with you, the key’s magic will prevent your intrusion from ever being discovered. It’s like you were never there at all.
+This key unlocks any door for you, provided you don’t belong where you intend to go. So long as you do nothing that would alert another to your presence (remaining unheard, unseen and unnoticed) and takes nothing more than your memories out with you, the key’s magic will prevent your intrusion from ever being discovered. It’s like you were never there at all.
 
 ### [0 Weight] The Sartar Duck
 An odd, hand-carved wooden duck. Who would make such a funny thing? While you bear it, you find yourself an exceptionally gifted storyteller—no matter the language, you can make yourself and your story clear to any audience. They will understand your meaning, if not your words.
@@ -245,59 +257,62 @@ Once used, the Burning Wheel ignites and burns with brilliant light. It does not
 
 Potions typically last an hour or so.
 
+### [1 Weight] Healing Potion
+When you **drink an entire healing potion**, heal 10 health. If you healed less than 10 health, remove one debility.
+
 ### [1 Weight] Potion of Resistance To \_\_\_\_
-When you **drink**, you take a maximum of 1 damage from whatever is on the label.
+You take a maximum of 1 damage from whatever is on the label.
 
 ### [1 Weight] Potion of Disgust
 When you **choke this foul-tasting potion down**, you begin to have bad taste. If something that **loves the taste of flesh bites you**, it recoils in disgust.
 
 ### [1 Weight] Potion of Invisibility
-When you **drink**, you're invisible for a minute. When you **pour it on something**, you can instead see through it.
+You're invisible for a minute. When you **pour it on something**, you can see through it.
 
 ### [1 Weight] Potion of Undeath
-When you **drink**, you appear to be a corpse, and mindless undead will not attack you.
+You appear to be a corpse, and mindless undead will not attack you.
 
 ### [1 Weight] Potion of Water Breathing
-When you **drink**, you can breathe water instead of air.
+You can breathe water instead of air.
 
 ### [1 Weight] Potion of Invincibility
-When you **drink**, you are immune to damage for a short time.
+You are immune to damage.
 
 ### [1 Weight] Potion of True Sight
-When you **drink**, you see all things as they truly are, including the effects of magic, for a short time.
+You see all things as they truly are, including the effects of magic.
 
 ### [1 Weight] Potion of Nondetection
-When you **drink**, you stop appearing in mirrors and cannot be scryed by most magics.
+You stop appearing in mirrors and cannot be scryed by most magics.
 
 ### [1 Weight] Potion of Polymorph
-When you **drop in a piece of an animal and drink**, you transform into an exact copy of that creature, but mostly keep your mind unaffected.
+When you **drop in a drop of blood and drink**, you transform into an exact copy of whatever it came from, but mostly keep your mind unaffected.
 
 ### [1 Weight] Potion of Beauty
-When you **drink**, you increase your CHA by 1, permanently.
+You increase your CHA by 1, permanently.
 
 ### [1 Weight] Potion of Courage
-When you **drink**, you cannot become afraid, and might even do something rash. When **something would otherwise frighten you**, take +4 damage forward against it.
+You cannot become afraid, and might even do something rash. When **something would otherwise frighten you**, take +4 damage forward against it.
 
 ### [1 Weight] Potion of Levitation
-When you **drink**, you rise up to wherever you want to go.
+When you **drink**, for the next hour you can float up to wherever you want to go.
 
 ### [1 Weight] Bottle of Silver Dust
-Can be poured for about a doorway's length. Demons cannot cross lines of silver.
+The dust can be poured for about a doorway's length. Demons cannot cross lines of silver.
 
 ### [1 Weight] Potion of Forgetfulness
-When you **drink**, you forget everything that happened since you woke up.
+You forget everything that happened since you woke up.
 
 ### [1 Weight] Potion of Frost *dangerous*
-When you **pour it onto a liquid**, an area the size of a small lake freezes and creates a solid surface of ice to walk on. When you **pour it all out directly on someone**, it expands rapidly and they're completely frozen in ice until it thaws, and might die.
+When you **pour it onto a liquid**, an area up to the size of a small lake freezes and creates a solid surface of ice to walk on. When you **pour it all out directly on someone**, it expands rapidly and they're completely frozen in ice until it thaws.
 
 ### [1 Weight] Potion of Flame *dangerous*
-When it **shatters**, everything nearby is consumed in fire and takes 2d6 damage (ignores armor).
+When it **shatters or opens**, everything nearby is consumed in fire and takes 2d6 damage (ignores armor).
+
+### [1 Weight] Potion of Ooze *dangerous*
+An ooze lives in this bottle, highly compressed.
 
 ### [1 Weight] Sovereign Glue *dangerous*
 When it **touches anything except glass**, it won't come off, ever. If it's on you, you might be able to slowly scrape yourself off without permanent harm.
 
-### [1 Weight] Bottled Slime *dangerous*
-An ooze lives in this bottle, highly compressed.
-
 ### [1 Weight] Bottled Void *dangerous*
-When you **drink**, nothing else you swallow today will affect you in any way. If poured on the ground, instead creates a bottomless hole about 2 meters in diameter.
+When you **drink the void**, nothing else you swallow today will affect you in any way. If poured on the ground, instead creates a bottomless hole about 2 meters in diameter.

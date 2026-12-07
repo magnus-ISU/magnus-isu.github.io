@@ -88,7 +88,7 @@ When you **settle in to rest and consume a ration**, when you wake up from at le
 If you’re somewhere dangerous decide the watch order as well. If you have enough XP you may Level Up.
 
 ### Bandage
-When you **spend a few minutes bandaging someone else's wounds as they eat to restore strength**, consume a ration and a bandage. They heal 4 hit points, and cannot benefit from this move again until they take damage again. If you also apply poultices, that's the first step to recovering from a debility in the field and will temporarily ensure serious wounds do not get worse.
+When you **spend a few minutes bandaging someone else's wounds as they eat to restore strength**, consume a ration and a bandage. They heal 4 health, or 8 health if you also use Poultices and Herbs. They cannot benefit from this move again until they take damage again.
 
 ### Recover
 When you **do nothing but rest in comfort and safety** after a day of rest you recover all your HP. After two days of rest you remove one debility of your choice.
@@ -130,10 +130,12 @@ When you **carry more than your Load**, you're encumbered (_noisy, slow, hot, qu
 When you **have downtime and Level+7 XP**:
 - Spend Level+7 XP to increase your Level by 1.
 - Choose a new advanced move from your class.
-- At even levels, increase a stat modifier by 1; the stat caps at +2 at level 2, or +3 at higher levels. If it is CON then increase your current and maximum HP by 3.
+- At even levels, increase a stat modifier by 1; the stat caps at +2 at level 2, or +3 at higher levels. If it is CON then increase your current and maximum HP by 3. If it is STR, increase your Load by 1.
 
 ### End of Session
-When you **reach the end of a session**, describe how your opinion of or relationship with another character (PC or NPC) has changed. If no one objects, mark XP. Then everyone marks XP for each of the following questions:
+When you **reach the end of a session**, mark XP for each of the following questions (if no one objects):
+- Did my opinion of, or relationship with, another PC or NPC change?
+- Did I fulfill my alignment?
 - Did we learn something new and important about the world?
 - Did we overcome a notable challenge?
 - Did we gain a significant treasure or boon?

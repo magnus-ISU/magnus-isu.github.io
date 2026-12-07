@@ -74,11 +74,12 @@ You start with: (?*)
 Choose one for your defenses: (?)
 [1 Weight] [1 Armor] Chainmail and [1 Weight] Adventuring Gear [3 uses]
 [3 Weight] [2 Armor] Scale Armor
-Choose two: (?2)
+Choose three: (?2)
 [22 Coin]
-[2 Weight] 2 Healing Potions [2 uses]
+[1 Weight] 1 Healing Potion [1 use]
+[1 Weight] 1 Healing Potion [1 use]
 [2 Weight] [+1 Armor] Shield
-[1 Weight] Antitoxin [1 use] and [1 Weight] Dungeon Rations [5 rations] and [1 Weight] Poultices and Herbs [2 uses]
+[1 Weight] Antitoxin [1 use] and [1 Weight] Bandages [3 uses] and [1 Weight] Poultices and Herbs [2 uses]
 
 ## Stats
 Damage: d10, HP: 10+Constitution, Load: 12+STR
@@ -121,7 +122,7 @@ Choose one extra enhancement for your signature weapon.
 When you discern realities during combat, you take +1.
 
 ### Scent of Blood
-When you hack and slash an enemy, the next attack someone else makes against that same foe deals +1d8 damage.
+When you hack and slash an enemy, the next attack that foe suffers deals +1d6 damage.
 
 ### Iron Hide
 You gain +1 armor.
@@ -167,7 +168,7 @@ When you **enter combat**, roll+CHA. On a 10+, hold 2. On a 7-9, hold 1. Spend y
 
 ### Taste of Blood
 *Replaces Scent of Blood*  
-When you hack and slash an enemy, all subsequent attacks made by anyone against that same foe deal +1d8 damage.
+When you hack and slash an enemy, all future attacks made by anyone against that same foe deal +1d6 damage until they heal.
 
 ### Multiclass Initiate
 *Requires Multiclass Dabbler*  
