@@ -27,9 +27,9 @@ A legendary blade said to have been thrust backwards in time from some grim futu
 Sharp as anything, this simple-seeming sword means to separate one thing from another—the limb from the body or folk from their lives. When you deal damage with the Vorpal Sword, your enemy must choose something (an item, an advantage, a limb) and lose it, permanently.
 
 ### [3 Weight] Argo-Thaan, Holy Avenger _close_
-There are many swords in this world, but there is only one Argo-Thaan. It is a blade of gold, silver and light, revered as a holy relic by all orders and religions for whom Good rings true. Its touch is a blessing and to many, the sight of it brings tears of joy.
+Argo-Thaan is a blade of gold, silver and light, revered as a holy relic by all orders and religions for whom Good rings true. Its touch is a blessing and to many, the sight of it brings tears of joy. In the hands of any non-paladin, it is merely a sword, heavier and more cumbersome than most—it gains the *awkward* tag.
 
-In the hands of a paladin, it strikes true and strong. A paladin wielding it increases their damage die to d12 and has access to every paladin move. As well, Argo-Thaan can harm any creature of Evil, regardless of any defenses it may have. No Evil creature may touch it without suffering agony. In the hands of any non-paladin, it is merely a sword, heavier and more cumbersome than most—it gains the awkward tag.
+In the hands of a paladin, it strikes true and strong. A paladin wielding it increases their damage die to d12 and has +1 ongoing. Argo-Thaan can harm any creature of Evil, regardless of any defenses it may have. No Evil creature may touch it without suffering agony.
 
 Argo-Thaan, while not intelligent, will forever be drawn to a cause of true Good, like iron to a magnet.
 
@@ -50,11 +50,11 @@ A living quarterstaff of pale ashwood that never quite stops growing. When you *
 ### [1 Weight] The Coward's Friend _hand, precise_
 A slender, unremarkable dagger with a mother-of-pearl grip. It is wickedly fond of opportunity. When you **attack a creature that is unaware, helpless, or who trusts you**, deal +1d6 damage and ignore their armor. The blade is happiest pointed at a friend's back, and it lets you know it.
 
-### [3 Weight] Stormcleaver _reach, two-handed, near, +1 damage_
-A great two-handed sword of blued steel, its edge crackling faintly in dry air. When you **hurl a bolt of lightning down the blade** at a distant foe, roll+CON. On a 10+, deal 1d6 damage. On a 7–9, the lightning strikes yourself or others also, your choice.
+### [3 Weight] Stormcleaver _two-handed, reach, near, far, +1 damage_
+A great two-handed sword of blued steel, its edge crackling faintly in dry air. When you **hurl a bolt of lightning down the blade** at a distant foe, roll+CON. On a 10+, deal 1d10+1 damage. On a 7–9, the lightning also strikes yourself or others around you, your choice.
 
-### [1 Weight] [+1 Armor] Staff of the Bulwark _close, two-handed_
-A heavy oaken staff bound in iron rings which belonged to a hedge-priest who turned aside a baron's cavalry alone at a ford. When you successfully **Defend** with it, you hold one more Vigilance, and you can go on the offensive without losing your hold.
+### [2 Weight] [+1 Armor] Staff of the Bulwark _close_
+This staff is one of two used by a lone warrior to drive off an army. When you successfully **Defend** with it, you hold one more Vigilance, and you can go on the offensive without losing your hold.
 
 ### [2 Weight] Sun-Caller's Maul _close, two-handed, +1 damage_
 A great warhammer of brass and gilded oak, its head shaped like a rising sun. When you **smash the head of the maul against stone or hard ground**, undead turn toward you, and they must approach you before doing anything else.
@@ -63,10 +63,10 @@ A great warhammer of brass and gilded oak, its head shaped like a rising sun. Wh
 A thin stiletto with a hilt of polished bone. When you **kill a living creature with the Dagger of Last Words**, you may ask the corpse a single question, and it must answer truthfully with whatever it knew in life.
 
 ### [1 Weight] Starlit Bow _near, far_
-A slender pole of moon-pale wood, strung with a single strand of starlight. When you **infuse the starlight into your arrow**, it finds its way, no matter how impossible. Until you stand under new stars again, it is then merely a fine bow.
+A pale wood bow, strung with a single strand of starlight. When you **infuse the starlight into your arrow**, it finds its way, no matter how impossible. Until you stand under new stars again, it is then merely a fine bow.
 
 ### [0 Weight] Arrow of Slaying
-A finely-made arrow with fletching of a single, specific color and a head inscribed with a true name—the name of the one it was made to kill. When the named target is struck by the Arrow of Slaying, they die.
+A finely-made black arrow inscribed with a true name. When the named target is struck by the Arrow of Slaying, they die.
 
 ## Armor
 
@@ -79,22 +79,22 @@ A stealthy suit of armor, it appears as many things to many people and blends in
 ### [1 Weight] The Eyes of Truth
 The wearer of this helm can see through shadow and falsehood.
 
-### [1 Weight] [+1 Armor] Helm of Opposite Alignment *cursed*
-Whosoever wears this helm is undone, their mind inverted. All that they loved becomes hated, and all evil seems right and just.
+### [1 Weight] [+3 Armor] Helm of Opposite Alignment *cursed*
+Whosoever wears this helm is turned Opposite. All that they loved becomes hated, all evil seems right and just.
 
 ### [0 Weight] Ring of Protection
-A slender band of nearly invisible silver. Prince Edrin wore the ring upon his finger during his long captivity in the dungeons of the Usurper. Despite the tortures he endured, blades and blow alike seemed to slide away from his flesh, leaving him bruised but unbroken.
+A slender band of nearly invisible silver. Korgo hid the ring upon his finger during his long torture and captivity, and never broke.
 
-When you would **take Damage**, instead don't. You can use this move again in one hour.
+The first time you would **take Damage**, instead don't. You can use this move again in one hour.
 
-### [1 Weight] [5 Armor] Adamantium Mail *clumsy*
-Impossibly light and impossibly strong, adamantium can only be found deep in Hell, and mortals have at great cost obtained precious little of it. A single man in adamantium is worth more than an army, and that rule has been tested. There is no shortage of kingdoms who hope to get their hands on a suit. When anything **would deform the Adamantium Mail**, it instead doesn't.
+### [1 Weight] [5 Armor] Adamantium Mail
+Impossibly light and impossibly strong, adamantium can only be found deep in Hell, and mortals have at great cost obtained precious little of it. A single man in adamantium is worth more than an army, and that rule has been tested. There is no shortage of kingdoms who hope to get their hands on a suit.
 
 ### [1 Weight] [2 Armor] Robes of the Evil Archmagi *requires evil*
-When you **kill with an arcane spell**, take +1 forward to work magic.
+When you **kill with an arcane spell**, take +2 forward to work magic.
 
 ### [1 Weight] [2 Armor] Robes of the Good Archmagi *requires good*
-When you **would be affected by any spell**, roll+INT.
+When you **would be affected by any spell**, you may roll+INT.
 - On a 10+, you cancel the casting. If you could have memorized the spell, choose a new target instead.
 - On a 7-9, you are unaffected, and the robes lose this move until you take an hour to Prepare Spells.
 
