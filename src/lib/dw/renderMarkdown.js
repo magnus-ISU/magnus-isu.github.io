@@ -169,8 +169,12 @@ export function renderMarkdown(src, opts = {}) {
 		inBlockquote = false;
 	}
 
-	function listItem(text, idx) {
+	// `more`: the item's continuation lines (indented lines right below it),
+	// each rendered on a line of its own within the item.
+	function listItem(text, idx, more = []) {
 		const role = choiceRoles.get(idx);
+		const body = (t) =>
+			[inline(t.trimEnd(), idx), ...more.map((m) => inline(m.trim()))].join('<br>');
 		if (role?.prompt) {
 			const label = chooseLabel(role.prompt.choice);
 			const shown = splitChoiceMarker(text.trimEnd()).text;
@@ -178,9 +182,9 @@ export function renderMarkdown(src, opts = {}) {
 		}
 		if (role?.option && choiceScope) {
 			const move = isOpenChoice(role.option.group.choice) ? ' choice-move' : '';
-			return `<li class="choice-opt${move}"${optAttrs(role.option.group.id, role.option.index)}>${inline(text, idx)}</li>`;
+			return `<li class="choice-opt${move}"${optAttrs(role.option.group.id, role.option.index)}>${body(text)}</li>`;
 		}
-		return `<li>${inline(text, idx)}</li>`;
+		return `<li>${body(text)}</li>`;
 	}
 
 	function closePendingList() {
@@ -531,7 +535,11 @@ export function renderMarkdown(src, opts = {}) {
 				inList = true;
 				listTag = 'ul';
 			}
-			html += listItem(ul[1], lineIdx);
+			const more = [];
+			while (isContinuation(lines[lineIdx + 1 + more.length]))
+				more.push(lines[lineIdx + 1 + more.length]);
+			html += listItem(ul[1], lineIdx, more);
+			lineIdx += more.length;
 			continue;
 		}
 
@@ -569,6 +577,11 @@ export function renderMarkdown(src, opts = {}) {
 	closePendingList();
 	closeH2Section();
 	return html;
+}
+
+// A list item's continuation: an indented line that is not itself a list item.
+function isContinuation(line) {
+	return line != null && /^\s{2,}\S/.test(line) && !/^\s*(?:[-*]|\d+\.)\s/.test(line);
 }
 
 // Split a document into independently renderable chunks so an edit only

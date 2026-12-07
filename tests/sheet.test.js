@@ -282,7 +282,7 @@ test("the wizard's spellbook weighs nothing", () => {
 	assert.match(sheet('homebrew/classes/Living_Magus.md'), /^\[0 Weight\] Your Spellbook$/m);
 });
 
-test('the alchemist learns brews into Simple Brews, from mastery moves and backgrounds too', () => {
+test('the alchemist learns brews into the Book of Brews, from mastery moves and backgrounds too', () => {
 	let body = sheet('homebrew/classes/Alchemist.md').split('\n').slice(4);
 	const pick = (start) => {
 		for (const g of parseChoices(body).groups.values()) {
@@ -295,7 +295,7 @@ test('the alchemist learns brews into Simple Brews, from mastery moves and backg
 	pick('- **Hedge Remedy**');
 	pick('### Elixir of Life');
 	pick('- **Firebreath**');
-	const from = body.indexOf('### Simple Brews');
+	const from = body.indexOf('### Book of Brews');
 	const to = body.findIndex((l, i) => i > from && l.startsWith('#'));
 	const learned = body.slice(from, to).filter((l) => l.startsWith('- **'));
 	assert.deepEqual(
@@ -304,7 +304,7 @@ test('the alchemist learns brews into Simple Brews, from mastery moves and backg
 	);
 	// The mastery move's heading does not come along, or stay behind.
 	assert.ok(!body.some((l) => l.startsWith('### Elixir of Life')));
-	assert.ok(body.some((l) => l.startsWith('### Universal Solvent (>Simple Brews)')));
+	assert.ok(body.some((l) => l.startsWith('### Universal Solvent (>Book of Brews)')));
 });
 
 test("the alchemist's other backgrounds, but not Construct, become advanced moves", () => {
@@ -319,4 +319,17 @@ test("the alchemist's other backgrounds, but not Construct, become advanced move
 	assert.ok(adv.includes('### Natural Philosopher'));
 	assert.ok(!body.some((l) => l.startsWith('### Construct')));
 	assert.ok(!body.some((l) => l.includes('(>)')));
+});
+
+test('a brew and its indented effect line are picked together', () => {
+	let body = sheet('homebrew/classes/Alchemist.md').split('\n').slice(4);
+	const g = [...parseChoices(body).groups.values()].find(
+		(x) => x.choice.dest === 'Book of Brews' && x.heading,
+	);
+	const at = g.options.findIndex((o) => body[o.start].startsWith('- **Stink Bomb**'));
+	assert.equal(g.options[at].end - g.options[at].start, 2);
+	body = pickChoice(body, g.id, at);
+	const i = body.findIndex((l) => l.startsWith('- **Stink Bomb**'));
+	assert.match(body[i + 1], /^ {2}When you break it open/);
+	assert.equal(body.filter((l) => l.includes('break it open')).length, 1);
 });

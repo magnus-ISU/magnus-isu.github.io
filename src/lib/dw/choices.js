@@ -84,6 +84,8 @@ export function findInlineChoices(line) {
 }
 
 const isBlank = (l) => !l.trim();
+// An indented line under a list item continues that item (see renderMarkdown).
+const isContinuation = (l) => /^\s{2,}\S/.test(l) && !/^\s*(?:[-*]|\d+\.)\s/.test(l);
 // "---": a rule. Among an h2's moves it ends one set of columns and starts the
 // next (see renderMarkdown), so it stands between options, part of none.
 const RULE_RE = /^---+$/;
@@ -192,7 +194,10 @@ export function parseChoices(lines) {
 						bodyEnd = j;
 						break;
 					}
-					if (kind[j] === 'text') options.push({ start: j, end: j + 1 });
+					if (kind[j] !== 'text') continue;
+					const last = options[options.length - 1];
+					if (last && last.end === j && isContinuation(lines[j])) last.end = j + 1;
+					else options.push({ start: j, end: j + 1 });
 				}
 			}
 			addGroup({
@@ -210,7 +215,9 @@ export function parseChoices(lines) {
 			const options = [];
 			let j = i + 1;
 			while (j < lines.length && kind[j] === 'text' && !promptOf(j)) {
-				options.push({ start: j, end: j + 1 });
+				const last = options[options.length - 1];
+				if (last && isContinuation(lines[j])) last.end = j + 1;
+				else options.push({ start: j, end: j + 1 });
 				j++;
 			}
 			addGroup({
