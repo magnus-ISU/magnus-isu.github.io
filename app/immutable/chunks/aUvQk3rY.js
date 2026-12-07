@@ -85,7 +85,7 @@ Choose four: (?4)
 [1 Weight] Potion of Forgetfulness
 [1 Weight] Sovereign Glue
 [3 Weight] Portable Alembic and Burner; you can brew without a laboratory
-[15 Weight] Bombard drawn by a loyal horse
+[10 Weight] Bombard *slow, innaccurate, far, messy, +10 damage* drawn by a loyal horse
 
 ## Stats
 Damage: d4, HP: 16+Constitution, Load: 10+STR
