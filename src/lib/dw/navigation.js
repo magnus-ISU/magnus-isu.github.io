@@ -28,6 +28,7 @@ export const pageArt = {
 	princess: `${A}/princess.jpg`,
 	'arcane-duelist': `${A}/arcane-duelist.jpg`,
 	dog: { url: `${A}/dog.jpg`, mirror: false },
+	alchemist: `${A}/alchemist.webp`,
 	// Monster Zones
 	'cavern-dwellers': `${A}/cavern-dwellers.jpeg`,
 	'dark-woods': `${A}/dark-woods.jpeg`,
