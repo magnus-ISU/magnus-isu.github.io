@@ -74,7 +74,7 @@ You start with: (?*)
 Choose one for your defenses: (?)
 [1 Weight] [1 Armor] Chainmail and [1 Weight] Adventuring Gear [3 uses]
 [3 Weight] [2 Armor] Scale Armor
-Choose three: (?2)
+Choose three: (?3)
 [22 Coin]
 [1 Weight] 1 Healing Potion [1 use]
 [1 Weight] 1 Healing Potion [1 use]

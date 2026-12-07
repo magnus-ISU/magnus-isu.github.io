@@ -3,6 +3,7 @@
 all: build publish
 
 build:
+	bun install
 	bun run build
 
 publish: build

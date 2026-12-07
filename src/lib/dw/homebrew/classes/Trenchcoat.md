@@ -3,9 +3,6 @@ Look at you. A perfectly normal, very tall adventurer in a long coat and a low h
 
 You play both of you. The one on the bottom is the brawn; the one on top is the brains and the magic. Together, you are one whole, slightly wobbly hero. Nobody can ever find out.
 
-## Stats
-Damage: d6, HP: 18+Constitution, Load: 5+STR
-
 ## Background (?)
 
 ### Goblins in a Coat
@@ -24,6 +21,9 @@ Your load is 5+STR. You start with dungeon rations (5 uses, 1 weight), the Trenc
 - A fake mustache (0 weight)
 - A suspiciously official-looking badge (0 weight)
 - Stilts, for emergencies (1 weight)
+
+## Stats
+Damage: d6, HP: 18+Constitution, Load: 5+STR
 
 ### Look
 [Tan Trenchcoat | Black Trenchcoat | Patched Trenchcoat | Far Too Fancy Trenchcoat](?)  
