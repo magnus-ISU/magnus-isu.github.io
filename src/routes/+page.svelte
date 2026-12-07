@@ -1,26 +1,39 @@
 <script>
-import Header from '$lib/components/Header.svelte';
-import { siteTitle } from '$lib/config';
+import Pagination from '$lib/components/Pagination.svelte';
+import PostsList from '$lib/components/PostsList.svelte';
+import { siteDescription, siteTitle } from '$lib/config';
+import GamesGallery from './games/GamesGallery.svelte';
 
 let { data } = $props();
 </script>
 
 <svelte:head>
 	<title>{siteTitle}</title>
+	<meta data-key="description" name="description" content={siteDescription} />
 </svelte:head>
 
-<Header />
+<h1>Games</h1>
 
-<!-- This is the README.md file in the root of the repo. It serves double duty as the homepage's content. If you'd rather use your own HTML and/or Svelte, you can delete/modify everything in this file. -->
-<div class="home">
-	<data.ReadMe />
-</div>
+<GamesGallery />
+
+<section class="blog">
+	<h1>Blog</h1>
+	<PostsList posts={data.posts} />
+	<Pagination currentPage={1} totalPosts={data.total} />
+</section>
 
 <style>
-	.home :global(a) {
+	h1 {
+		text-align: center;
+	}
+	.blog :global(a) {
 		color: #8ab4f8;
 	}
-	.home :global(a:visited) {
+	.blog :global(a:visited) {
 		color: #c58af9;
+	}
+	.blog {
+		margin-top: 64px;
+		padding: 0 16px;
 	}
 </style>

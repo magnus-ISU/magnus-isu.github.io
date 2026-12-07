@@ -65,12 +65,12 @@ You have wandered from village to village, fixing what superstition couldn't. Wh
 ## Gear
 You start with: (?*)
 [1 Weight] Dungeon Rations [5 rations]
-[3 Weight] Reagents [3 uses]
+[3 Weight] Reagents [3 uses], which you may have already brewed into any brew you know
 [0 Weight] Your Book of Brews
 Choose four: (?4)
 [1 Weight] Dagger _hand_
 [0 Weight] Sling _near_ and [3 Weight] Bag of Bullets [1 ammo]
-[1 Weight] [1 Armor] Leather Robe and [1 Weight] Plague Mask
+[1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask *airtight*
 [0 Weight] 2 Weightless Health Potions [2 uses]
 [1 Weight] Potion of Invulnerability
 [1 Weight] Potion of Flame

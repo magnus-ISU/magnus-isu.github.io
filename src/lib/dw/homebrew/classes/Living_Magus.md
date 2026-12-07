@@ -63,10 +63,10 @@ Choose one for your defenses: (?)
 [1 Weight] [1 Armor] Leather Armor
 [2 Weight] Bag of Books [3 uses] and [0 Weight] 3 Weightless Healing Potions [3 uses]
 Choose one for your weapon: (?)
-[0 Weight] Dagger (hand)
-[1 Weight] Staff (close, two-handed)
+[0 Weight] Dagger *hand*
+[1 Weight] Staff *close, two-handed*
 [1 Weight] Orb of Magical Focus
-[0 Weight] Sling (near) and [3 Weight] Bag of Bullets [1 ammo]
+[0 Weight] Sling *near* and [3 Weight] Bag of Bullets [1 ammo]
 Choose one: (?)
 [1 Weight] Healing Potion [1 use]
 [1 Weight] Antitoxin [3 uses]
