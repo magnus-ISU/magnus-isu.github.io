@@ -4,6 +4,27 @@ Mages tempt fate by playing with arcane forces beyond their control, and clerics
 
 ## Starting Moves
 
+### Book of Brews
+You know these simple brews, and 2*INT others from the Brews list. If your INT increases, learn 2 more.
+- **Lesser Healing Potion**  *Boil fruit juice and correctly stir in mercury.*  
+  When you drink it, heal 1d6 health.
+- **Black Powder**  *Grind saltpeter, charcoal, and sulfur, and pack it.*  
+  When you light and throw it (*near*), it explodes, dealing 1d8 damage to everyone around.
+
+### Simple Brews
+You must use reagents to work your alchemy. For you, they are not difficult to find: when it's reasonable and you spend time searching, you can find at least 3. But they might be hard to get, cost coin, or drive some other bargain. Both reagents and brews are 1 Load each. For others, they are *dangerous*.
+
+When you **spend an hour or so brewing back at the lab**, spend reagents and roll+INT. On a 10+, make one simple brew for each reagent spent, and take +1 forward as you are well-prepared. On a 7–9, make one simple brew for each reagent spent, but choose 1:
+- One vial you brewed is flawed; hold one Failure (max 1). The GM will spend it.
+- It takes all night. Furthermore, you're exhausted: take -1 forward.
+- You have to spend two reagents for each brew created.
+
+### Calculated Throw
+When you **throw a brew in the heat of danger**, roll+DEX. On a 10+, it lands right where you meant it to. On a 7–9, it works, but choose 1:
+- You fumble; lose a reagent or another brew you're carrying.
+- You're forced to accept a less optimal target; the GM will offer you one.
+- It isn't easy. You have to aim for a while, or move into position, or cannot pay attention nearby; and the GM will move against you.
+
 ### Potion Master
 When you **want to brew a tincture or potion**, describe what effects you want it to have when drunk/splashed/boiled/applied. The GM will tell you zero to 5 of the following:
 - you must reference a certain alchemical text to learn the process
@@ -21,24 +42,6 @@ When you **meet with another alchemist and tell them secrets you've learned**, a
 
 ### Taste Test
 When you **taste, sniff, or handle an unknown substance, residue, or wound**, roll+CON. On a 10+, the GM tells you what it is, what it does, and how it was made. On a 7–9, the GM tells you two of those, or all three if you suffer a mild dose of its effects.
-
-### Simple Brews
-You must use reagents to work your alchemy. For you, they are not difficult to find: when it's reasonable and you spend time searching, you can find at least 3. But they might be hard to get, cost coin, or drive some other bargain. Both reagents and brews are 1 Load each. For others, they are *dangerous*.
-
-When you **spend an hour or so brewing back at the lab**, spend reagents and roll+INT. On a 10+, make one simple brew for each reagent spent, and take +1 forward as you are well-prepared. On a 7–9, make one simple brew for each reagent spent, but choose 1:
-- One vial you brewed is flawed; hold one Failure (max 1). The GM will spend it.
-- It takes all night. Furthermore, you're exhausted: take -1 forward.
-- You have to spend two reagents for each brew created.
-
-You know these simple brews, and 2*INT others from the Brews list. If your INT increases, learn 2 more.
-- **Lesser Healing Potion**  When you **drink it**, heal 1d6 health. *Boil fruit juice and correctly stir in mercury.*
-- **Black Powder**  When you **light and throw it** (*near*), it explodes, dealing 1d8 damage to everyone around. *Grind saltpeter, charcoal, and sulfur, and pack it.*
-
-### Calculated Throw
-When you **throw a brew in the heat of danger**, roll+DEX. On a 10+, it lands right where you meant it to. On a 7–9, it works, but choose 1:
-- You fumble; lose a reagent or another brew you're carrying.
-- You're forced to accept a less optimal target; the GM will offer you one.
-- It isn't easy. You have to aim for a while, or move into position, or cannot pay attention nearby; and the GM will move against you.
 
 ## Background (?>>Advanced Moves)
 
@@ -58,8 +61,9 @@ On a miss, they help, but the College wants something from you in return.
 ### Hedge Brewer
 You learned your craft from village wise-women and back-alley apothecaries, not books. When you **search for reagents in the wild**, you always find at least 4.
 
-You also know the Hedge Remedy simple brew: (?>Simple Brews)
-- **Hedge Remedy**  When you **drink it**, it cures one poison or disease affecting you. *Steep willow bark, garlic, and bitter moss in vinegar.*
+You also know the Hedge Remedy simple brew: (?>Book of Brews)
+- **Hedge Remedy**  *Steep willow bark, garlic, and bitter moss in vinegar.*  
+  When you drink it, it cures one poison or disease affecting you.
 
 ### Natural Philosopher
 You have wandered from village to village, fixing what superstition couldn't. When you **arrive in a steading**, ask the GM what problem it has that science could solve; the GM will answer honestly.
@@ -165,6 +169,10 @@ When you **choose "It takes all night" while making Simple Brews**, you're not e
 ### Multiclass Dabbler
 Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lower, and your casting level as three lower.
 
+### Sovereign Glue (>Book of Brews)
+- **Sovereign Glue**  *Heat wood vinegar and magical collagen to just under boiling.*  
+  When it touches anything except glass, it won't come off, ever.
+
 ## Mastery Moves (?>Starting Moves)
 
 ### Philosopher's Stone
@@ -196,26 +204,40 @@ When you **make Simple Brews**, you can give each damaging brew you make either 
 *Requires Multiclass Dabbler*  
 Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lower, and your casting level as three lower.
 
-### Elixir of Life (>Simple Brews)
-- **Elixir of Life**  When you **drink it**, heal 3d6 health and it turns back your age by a year. *Distill quicksilver with gold leaf and the blood of something very old.*
+### Elixir of Life (>Book of Brews)
+- **Elixir of Life**  *Distill quicksilver with gold leaf and the blood of something very old.*  
+  When you drink it, heal 3d6 health and become a year younger.
 
-### Universal Solvent (>Simple Brews)
-- **Universal Solvent**  When you **pour it out**, it dissolves anything it touches but glass, about a doorway's worth per vial. *Boil aqua regia with powdered salamander scale.*
+### Universal Solvent (>Book of Brews)
+- **Universal Solvent**  *Boil aqua regia with powdered salamander scale.*  
+  When you pour it out, it dissolves anything it touches but glass, burning its way into the earth.
 
-## Brews (?>Simple Brews)
+## Brews (?>Book of Brews)
 
-- **Hydrochloric Acid**  When **splashed on a creature**, reduce their armor by 1 until repaired and deal 1d6 damage, ignoring armor. When you **pour it on an object**, it dissolves. *Warm salt in oil of vitriol, and bubble the fumes through cold water.*
-- **Firebreath**  When you **spit it over its built-in flame**, a gout of fire deals 1d10+2 damage. You take 1 damage, ignoring armor. *Distill spirit of wine, and steep it with pine.*
-- **Chlorine Gas**  When you **unstopper it**, a yellow-green fog spills across the floor and lingers for a minute. Those caught in it are blinded. Everyone who breathes it takes 1d4 damage, ignoring armor. *Warm sea salt and black manganese in oil of vitriol, catch the fumes.*
-- **Nitrous Oxide**  When you **release it**, everyone who breathes it is giddy and lightheaded, and cannot feel pain. They also ignore their debilities. When you **release 3 vials at once in a closed space**, everyone who breathes it falls asleep instead. *Gently heat nitrum flammans, and bottle the gas.*
-- **Smelling Salts**  When you **hold it under someone's nose**, they wake at once from sleep, unconsciousness, or a charm. *Heat sal ammoniac with chalk to produce crystals.*
-- **Fulminating Mercury**  When you **set it down**, the next creature to step on or strike it takes 1d8 damage as it explodes. *Dissolve quicksilver in aqua fortis and spirit of wine, then dry.*
-- **Stink Bomb**  When you **break it open**, a stench of rotten eggs fills the room: leave, or retch. *Fuse potash with brimstone, and wet it with vinegar.*
-- **Lethe Water**  When someone **drinks it or breathes it in**, they grow dazed and pliant for a moment, and afterwards forget the last few minutes. *Steep henbane seed and poppy in sweet wine, and strain it.*
-- **Magnetic Tincture**  When you **cleverly throw or apply it**, you can pull or push iron around; tear a weapon away from someone or jam a door behind you. *Grind lodestone into iron filings and oil.*
-- **Smoke Bomb**  When you **light and throw it**, a thick white smoke billows out and fills the area. No one can see into or through it, and it rises high in the sky. *Melt saltpeter with sugar into a paper twist.*
-- **Emerald Sea Brew**  When you **carefully pour it on a plant**, the plant grows exactly how you want. When you **splash it on anything organic**, a violent mass of weeds or overgrowth entangles the area. *Culture yeast in honey and quicksilver.*
-- **Amber Stasis**  When you **splash it on a creature or object**, it freezes in time for a few moments: nothing can harm or move it, and it can't act. *Dissolve amber in spirit of wine with a pinch of hourglass sand.*
+- **Hydrochloric Acid**  *Warm salt in oil of vitriol, and bubble the fumes through cold water.*  
+  When splashed on a creature, reduce their armor by 1 until repaired and deal 1d6 damage, ignoring armor. When you pour it on an object, it dissolves.
+- **Firebreath**  *Distill spirit of wine, and steep it with pine.*  
+  When you spit it over its built-in flame, a gout of fire deals 1d10+2 damage. You take 1 damage, ignoring armor.
+- **Chlorine Gas**  *Warm sea salt and black manganese in oil of vitriol, catch the fumes.*  
+  When you unstopper it, a yellow-green fog spills across the floor and lingers for a minute. Those caught in it are blinded. Everyone who breathes it takes 1d4 damage, ignoring armor.
+- **Nitrous Oxide**  *Gently heat nitrum flammans, and bottle the gas.*  
+  When you release it, everyone who breathes it is giddy and lightheaded, and cannot feel pain. They also ignore their debilities. When you release multiple vials at once, everyone who breathes it falls asleep instead.
+- **Smelling Salts**  *Heat sal ammoniac with chalk to produce crystals.*  
+  When you hold it under someone's nose, they wake at once from sleep, unconsciousness, or a charm.
+- **Fulminating Mercury**  *Dissolve quicksilver in aqua fortis and spirit of wine, then dry.*  
+  When you set it down, the next creature to step on or strike it takes 1d8 damage as it explodes.
+- **Stink Bomb**  *Fuse potash with brimstone, and wet it with vinegar.*  
+  When you break it open, a stench of rotten eggs fills the room: leave, or retch.
+- **Lethe Water**  *Steep henbane seed and poppy in sweet wine, and strain it.*  
+  When someone drinks it or breathes it in, they grow dazed and pliant for a moment, and afterwards forget the last few minutes.
+- **Magnetic Tincture**  *Grind lodestone into iron filings and oil.*  
+  When you cleverly throw or apply it, you can pull or push iron around; tear a weapon away from someone or jam a door behind you.
+- **Smoke Bomb**  *Melt saltpeter with sugar into a paper twist.*  
+  When you light and throw it, a thick white smoke billows out and fills the area. No one can see into or through it, and it rises high in the sky.
+- **Emerald Sea Brew**  *Culture yeast in honey and quicksilver.*  
+  When you carefully pour it on a plant, the plant grows exactly how you want. When you splash it on anything organic, a violent mass of weeds or overgrowth entangles the area.
+- **Amber Stasis**  *Dissolve amber in spirit of wine with a pinch of hourglass sand.*  
+  When you splash it on a creature or object, it freezes in time for a few moments: nothing can harm or move it, and it can't act.
 
 *A playbook by Magnus Anderson*
 `;export{e as default};
