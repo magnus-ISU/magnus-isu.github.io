@@ -281,3 +281,28 @@ test('every class in the sidebar has a stat spread of +2, +1, +1, 0, 0, -1', () 
 test("the wizard's spellbook weighs nothing", () => {
 	assert.match(sheet('homebrew/classes/Living_Magus.md'), /^\[0 Weight\] Your Spellbook$/m);
 });
+
+test('the alchemist learns brews into Simple Brews, from mastery moves and backgrounds too', () => {
+	let body = sheet('homebrew/classes/Alchemist.md').split('\n').slice(4);
+	const pick = (start) => {
+		for (const g of parseChoices(body).groups.values()) {
+			const at = g.options?.findIndex((o) => body[o.start].startsWith(start)) ?? -1;
+			if (at !== -1) return void (body = pickChoice(body, g.id, at));
+		}
+		assert.fail(start);
+	};
+	pick('### Hedge Brewer');
+	pick('- **Hedge Remedy**');
+	pick('### Elixir of Life');
+	pick('- **Firebreath**');
+	const from = body.indexOf('### Simple Brews');
+	const to = body.indexOf('### Taste Test');
+	const learned = body.slice(from, to).filter((l) => l.startsWith('- **'));
+	assert.deepEqual(
+		learned.map((l) => l.match(/\*\*(.+?)\*\*/)[1]),
+		['Hedge Remedy', 'Elixir of Life', 'Firebreath'],
+	);
+	// The mastery move's heading does not come along, or stay behind.
+	assert.ok(!body.some((l) => l.startsWith('### Elixir of Life')));
+	assert.ok(body.some((l) => l.startsWith('### Universal Solvent (>Simple Brews)')));
+});

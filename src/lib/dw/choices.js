@@ -22,6 +22,10 @@
 //   ## Techniques (?>Student of the Blade)
 //   - **Burning**  Your attack lights anything flammable.
 //
+// An option heading can send itself elsewhere (see headings.js): picked from
+// "## Mastery Moves (?>Starting Moves)", "### Elixir of Life (>Simple Brews)"
+// leaves its heading behind and its body goes to the end of Simple Brews.
+//
 // See headings.js for the marker itself. This module finds the groups in a
 // document (the renderer uses that to mark what is clickable) and rewrites the
 // text when an option is picked.
@@ -368,7 +372,11 @@ function pickFromGroup(lines, g, opt, parsed) {
 	// picks gather in another section.
 	const unbullet = (l) =>
 		g.kind === 'lines' && !dest ? l.replace(/^\s*(?:[-*]|\d+\.)\s+/, '') : l;
-	const chosen = trimBlank(lines.slice(o.start, o.end)).map(unbullet);
+	let chosen = trimBlank(lines.slice(o.start, o.end)).map(unbullet);
+	// An option heading marked "(>Dest)" sends its body there, heading left behind.
+	const moveTo = g.kind === 'blocks' ? parsed.heads[o.start]?.moveTo : null;
+	if (moveTo) chosen = trimBlank(chosen.slice(1));
+	const target = moveTo ?? dest;
 	const spanEnd = g.heading ? g.end : g.options[g.options.length - 1].end;
 	const before = lines.slice(0, g.prompt);
 	const after = lines.slice(spanEnd);
@@ -404,13 +412,13 @@ function pickFromGroup(lines, g, opt, parsed) {
 		return s;
 	};
 
-	if (dest) {
-		if (h && done && Number.isFinite(count)) {
+	if (target) {
+		if (dest && h && done && Number.isFinite(count)) {
 			// A section that was there to pick a few things out of has done its
 			// job: it goes, heading, introduction and all. A stand-in keeps
 			// its place while the pick is put where it belongs.
 			const gone = `${'#'.repeat(h.level)} \x00`;
-			const out = insertIntoSection([...before, gone, ...after], dest, chosen, g.prompt);
+			const out = insertIntoSection([...before, gone, ...after], target, chosen, g.prompt);
 			const at = out.indexOf(gone);
 			out.splice(at, 1);
 			if (at > 0 && isBlank(out[at - 1]) && (at === out.length || isBlank(out[at]))) {
@@ -419,7 +427,7 @@ function pickFromGroup(lines, g, opt, parsed) {
 			return out;
 		}
 		const out = [...before, ...seam(withPrompt(leftover)), ...after];
-		return insertIntoSection(out, dest, chosen, g.prompt);
+		return insertIntoSection(out, target, chosen, g.prompt);
 	}
 
 	if (!h) {

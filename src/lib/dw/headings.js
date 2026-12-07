@@ -3,6 +3,9 @@
 //   ## Text (?2>Dest>Rest)  ::
 //
 //   (?…)   choice marker — the items below are options (see choices.js)
+//   (>Dest) move-to marker, on an option's own heading: when picked, the
+//          option's body (without its heading) moves to the section called
+//          Dest instead of wherever its choice would put it
 //   "  "   two or more trailing spaces — break mode: every newline in the
 //          section renders as a line break
 //   ::     collapsed (h2 only)
@@ -48,6 +51,9 @@ export function formatChoiceMarker({ count, dest, rest }) {
 	return `(?${count > 1 ? count : ''})`;
 }
 
+// "### Elixir of Life (>Simple Brews)" — see the top of this file.
+const MOVE_TO_RE = /(?:^|\s)\(>\s*([^()>]+?)\s*\)$/;
+
 // Sections that break on every newline without needing the trailing spaces.
 const AUTO_BREAK_RE = /^(?:gear|items|inventory|bonds)$/i;
 
@@ -68,13 +74,20 @@ export function parseHeading(line) {
 		rest = rest.replace(/###\s*$/, '');
 	}
 	if (/ {2,}$/.test(rest)) breaks = true;
-	const { text, choice } = splitChoiceMarker(rest.trim());
-	return { level, text, choice, breaks, collapsed, glow };
+	let { text, choice } = splitChoiceMarker(rest.trim());
+	let moveTo = null;
+	const mt = !choice && text.match(MOVE_TO_RE);
+	if (mt) {
+		moveTo = mt[1];
+		text = text.slice(0, mt.index).trimEnd();
+	}
+	return { level, text, choice, moveTo, breaks, collapsed, glow };
 }
 
 export function formatHeading(h) {
 	let out = `${'#'.repeat(h.level)} ${h.text}`;
 	if (h.choice) out += ` ${formatChoiceMarker(h.choice)}`;
+	else if (h.moveTo) out += ` (>${h.moveTo})`;
 	if (h.breaks) out += '  ';
 	const pad = h.breaks ? '' : ' ';
 	if (h.collapsed && h.level === 2) out += `${pad}::`;

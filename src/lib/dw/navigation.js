@@ -355,7 +355,7 @@ export const navigation = [
 				slug: 'alchemist',
 				source: 'homebrew',
 				file: 'classes/Alchemist',
-				stats: 'STR -1, DEX 1, CON 1, INT 2, WIS 0, CHA 0',
+				stats: 'STR 0, DEX 1, CON 1, INT 2, WIS -1, CHA 0',
 				homebrew: true,
 			},
 			{

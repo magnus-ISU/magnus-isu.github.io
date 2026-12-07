@@ -5,7 +5,7 @@ Battle is not a means to an end: it is an art. Where others see nothing but chao
 ## Starting Moves
 
 ### Student of the Blade
-You know 2 \* INT techniques - magical effects you can apply to your swordplay. When your INT increases, learn 2 more techniques.
+You know 2 \* INT techniques, which are magical effects you can apply to your swordplay. When your INT increases, learn 2 more techniques.
 
 When you **focus through a practiced kata**, you cause one of your techniques to take effect with your sword - you might create a stunning display of fire, leave an enchantment unraveled, conjure a warding sphere, or repel yourself upwards.
 
