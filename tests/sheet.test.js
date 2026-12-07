@@ -296,11 +296,11 @@ test('the alchemist learns brews into Simple Brews, from mastery moves and backg
 	pick('### Elixir of Life');
 	pick('- **Firebreath**');
 	const from = body.indexOf('### Simple Brews');
-	const to = body.indexOf('### Taste Test');
+	const to = body.findIndex((l, i) => i > from && l.startsWith('#'));
 	const learned = body.slice(from, to).filter((l) => l.startsWith('- **'));
 	assert.deepEqual(
 		learned.map((l) => l.match(/\*\*(.+?)\*\*/)[1]),
-		['Hedge Remedy', 'Elixir of Life', 'Firebreath'],
+		['Lesser Healing Potion', 'Black Powder', 'Hedge Remedy', 'Elixir of Life', 'Firebreath'],
 	);
 	// The mastery move's heading does not come along, or stay behind.
 	assert.ok(!body.some((l) => l.startsWith('### Elixir of Life')));

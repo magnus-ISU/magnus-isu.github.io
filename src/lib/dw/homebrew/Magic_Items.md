@@ -275,7 +275,7 @@ You appear to be a corpse, and mindless undead will not attack you.
 ### [1 Weight] Potion of Water Breathing
 You can breathe water instead of air.
 
-### [1 Weight] Potion of Invincibility
+### [1 Weight] Potion of Invulnerability
 You are immune to damage.
 
 ### [1 Weight] Potion of True Sight
