@@ -16,7 +16,7 @@ The top half is a wizard's runaway apprentice; the bottom half is their familiar
 
 ## Gear
 Your load is 5+STR. You start with dungeon rations (5 uses, 1 weight), the Trenchcoat itself (0 weight, many pockets), a wide-brimmed hat, and choose two:
-- A short sword (close, 1 weight)
+- A short sword *close* (1 weight)
 - A wand of bent willow (0 weight)
 - A fake mustache (0 weight)
 - A suspiciously official-looking badge (0 weight)

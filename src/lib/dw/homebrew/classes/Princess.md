@@ -56,16 +56,16 @@ Your kingdom's strongholds and agents are spread throughout the lands. Whenever 
 You start with: (?*)
 [1 Weight] Dungeon Rations [5 rations]
 Choose one for your arms: (?)
-[1 Weight] Rapier (close, precise)
-[1 Weight] Masterwork Short Sword (close, +1 damage)
-[1 Weight] Ornate Bow (near) and [0 Weight] Quiver of Masterwork Arrows [1 ammo]
+[1 Weight] Rapier *close, precise*
+[1 Weight] Masterwork Short Sword *close, +1 damage*
+[1 Weight] Ornate Bow *near* and [0 Weight] Quiver of Masterwork Arrows [1 ammo]
 Choose one for your defenses: (?)
 [1 Weight] [1 Armor] Cloth Armor
 [0 Weight] A Loaf of Bread from Your Kingdom [3 rations] and [1 Weight] Healing Potion [1 use]
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses]
 [1 Weight] Bandages [3 uses] and Silk Robes
-[0 Weight] Ornate Jewelry (valuable)
+[0 Weight] Ornate Jewelry *valuable*
 [0 Weight] Looking Glass
 
 ## Stats

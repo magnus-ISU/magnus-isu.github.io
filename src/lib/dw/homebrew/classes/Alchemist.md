@@ -68,8 +68,8 @@ You start with: (?*)
 [3 Weight] Reagents [3 uses], which you may have already brewed into any brew you know
 [0 Weight] Your Book of Brews
 Choose four: (?4)
-[1 Weight] Dagger _hand_
-[0 Weight] Sling _near_ and [3 Weight] Bag of Bullets [1 ammo]
+[0 Weight] Dagger *hand*
+[0 Weight] Sling *near* and [3 Weight] Bag of Bullets [1 ammo]
 [1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask *airtight*
 [0 Weight] 2 Weightless Health Potions [2 uses]
 [1 Weight] Potion of Invulnerability

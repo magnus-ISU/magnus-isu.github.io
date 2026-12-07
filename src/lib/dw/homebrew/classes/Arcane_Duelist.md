@@ -37,11 +37,11 @@ You start with: (?*)
 [1 Weight] Dungeon Rations [5 rations]
 Choose your attire: (?)
 [0 Weight] Noble's Silks and [10 Coin]
-[1 Weight] [1 Armor] Duelist's Leathers (worn)
+[1 Weight] [1 Armor] Duelist's Leathers *worn*
 Choose your weapon: (?)
-[2 Weight] Bastard Sword (+1 damage, two-handed, close)
-[2 Weight] Rapier (precise, close)
-[0 Weight] Dagger (hand) and [1 Weight] [+1 Armor] Parrying Dagger (hand)
+[2 Weight] Bastard Sword *+1 damage, two-handed, close*
+[2 Weight] Rapier *precise, close*
+[0 Weight] Dagger *hand* and [1 Weight] [+1 Armor] Parrying Dagger *hand*
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses] and [1 Weight] Dungeon Rations [5 rations]
 [1 Weight] Healing Potion [1 use]

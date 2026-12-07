@@ -79,13 +79,13 @@ Choose your instrument or make up your own: (?)
 [40 Weight] A grand piano, on your estate grounds
 Choose your clothing: (?)
 [1 Weight] [1 Armor] Leather armor
-[0 Weight] A thick, worn cloak and [1 Weight] Poultices and Herbs (slow) [2 uses]
+[0 Weight] A thick, worn cloak and [1 Weight] Poultices and Herbs *slow* [2 uses]
 [0 Weight] Ostentatious clothes
 Choose one for your armaments: (?)
-[2 Weight] An elaborately crafted longsword (close, +1 damage, precious)
-[0 Weight] A slender short sword (close, precise) and [1 Weight] An easily concealed dagger (hand, thrown)
-[2 Weight] Worn bow (near), [1 Weight] Bundle of arrows [1 ammo], and [1 Weight] Short sword (close)
-[1 Weight] Your axe-guitar, with a sharp steel edge (close, musical)
+[2 Weight] An elaborately crafted longsword *close, +1 damage, precious*
+[0 Weight] A slender short sword *close, precise* and [1 Weight] An easily concealed dagger *hand, thrown*
+[2 Weight] Worn bow *near*, [1 Weight] Bundle of arrows [1 ammo], and [1 Weight] Short sword *close*
+[1 Weight] Your axe-guitar, with a sharp steel edge *close, musical*
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses]
 [1 Weight] Bandages [3 uses]

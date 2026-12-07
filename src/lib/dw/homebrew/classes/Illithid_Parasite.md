@@ -42,8 +42,8 @@ You and your host struck a bargain in the dark, and now you share the body more 
 
 ## Gear
 Your load is 8+STR. You start with dungeon rations (5 uses, 1 weight), whatever your host was wearing, and choose two:
-- A dagger (hand, 1 weight)
-- A staff (close, two-handed, 1 weight)
+- A dagger *hand* (1 weight)
+- A staff *close, two-handed* (1 weight)
 - A heavy hooded cloak that hides your host's eyes (0 weight)
 - A keepsake of the host's former life that you can't bring yourself to throw away (0 weight)
 - A jar of brine for when the body fails you (1 weight)
