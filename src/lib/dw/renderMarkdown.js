@@ -295,6 +295,8 @@ export function renderMarkdown(src, opts = {}) {
 			.replace(/&/g, '&amp;')
 			.replace(/</g, '&lt;')
 			.replace(/>/g, '&gt;')
+			// Runs of spaces inside a line all show (HTML would collapse them).
+			.replace(/(\S) {2,}(?=\S)/g, (m, c) => `${c} ${'&nbsp;'.repeat(m.length - 2)}`)
 			.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 			.replace(/__(.+?)__/g, '<strong>$1</strong>')
 			.replace(/\*(.+?)\*/g, '<em>$1</em>')
