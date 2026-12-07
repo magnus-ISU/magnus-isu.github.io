@@ -23,7 +23,7 @@ When you **meet with another alchemist and tell them secrets you've learned**, a
 When you **taste, sniff, or handle an unknown substance, residue, or wound**, roll+CON. On a 10+, the GM tells you what it is, what it does, and how it was made. On a 7–9, the GM tells you two of those, or all three if you suffer a mild dose of its effects.
 
 ### Simple Brews
-You must use reagents to work your alchemy. For you, they are not difficult to find: when it's reasonable and you spend time searching, you can find at least 3. But they might be hard to get, cost coin, or drive some other bargain. Both reagents and brews both are 1 Load each. For others, they are *dangerous*.
+You must use reagents to work your alchemy. For you, they are not difficult to find: when it's reasonable and you spend time searching, you can find at least 3. But they might be hard to get, cost coin, or drive some other bargain. Both reagents and brews are 1 Load each. For others, they are *dangerous*.
 
 When you **spend an hour or so brewing back at the lab**, spend reagents and roll+INT. On a 10+, make one simple brew for each reagent spent, and take +1 forward as you are well-prepared. On a 7–9, make one simple brew for each reagent spent, but choose 1:
 - One vial you brewed is flawed; hold one Failure (max 1). The GM will spend it.
@@ -32,18 +32,18 @@ When you **spend an hour or so brewing back at the lab**, spend reagents and rol
 
 You know these simple brews, and 2*INT others from the Brews list. If your INT increases, learn 2 more.
 - **Lesser Healing Potion**  When you **drink it**, heal 1d6 health. *Boil fruit juice and correctly stir in mercury.*
-- **Black Powder**  When you **light and throw it** (*near*), it explodes, dealing 1d6 damage to everyone around. *Grind saltpeter, charcoal, and sulfur, and pack it into a clay pot with a fuse.*
+- **Black Powder**  When you **light and throw it** (*near*), it explodes, dealing 1d8 damage to everyone around. *Grind saltpeter, charcoal, and sulfur, and pack it into a clay pot with a fuse.*
 
 ### Calculated Throw
 When you **throw a brew in the heat of danger**, roll+DEX. On a 10+, it lands right where you meant it to. On a 7–9, it works, but choose 1:
 - You fumble; lose a reagent or another brew you're carrying.
-- It goes off a moment early or late; the GM says what's different.
+- You're forced to accept a less optimal target; the GM will offer you one.
 - It isn't easy. You have to aim for a while, or move into position, or cannot pay attention nearby; and the GM will move against you.
 
 ## Background (?)
 
 ### Construct
-You are not a man, but a creation of Alchemy. As such, you do not need to eat or breathe. You have a Seal on you somewhere; if it is destroyed, you will forget who you are until it is restored or remade.
+You are a creation of Alchemy. As such, you do not need to eat or breathe. You have a Seal on you somewhere; if it is destroyed, you will forget who you are until it is restored or remade.
 
 ### College Arcanist
 You were once a student, professor, or researcher of the College Arcana, and its scholars still remember your name. When you **call on a College scholar, chapterhouse, or alumnus for help with your research**, roll+CHA. On a 10+, choose 2. On a 7–9, choose 1:
@@ -126,13 +126,13 @@ When you **explain an alchemical principle to someone who doesn't understand it*
 Learn 3 more brews of your choice from the Brews list.
 
 ### Steady Hands
-Brews you throw have *near* and *far* range. When you **throw a brew**, you choose exactly who it splashes or catches in its blast, if it is remotely possible.
+Brews you throw have *near* and *far* range. When you **throw a brew**, on a 10+ you choose exactly who it splashes or catches in its blast, if it is remotely possible.
 
 ### Iron Gut
 You are immune to your own brews' harmful effects, and you take +1 to Defy Danger against other alchemists or poisons.
 
 ### Volatile Mixture
-Your brews that deal damage deal +1d4 damage and ignore armor. You can throw a raw reagent with Calculated Throw as if it were Black Powder.
+Your brews that deal damage deal +1d4 damage. You can throw a raw reagent with Calculated Throw as if it were Black Powder.
 
 ### Homunculus
 You have made a tiny creature of clay and salt. It can fetch, carry 1 load, and spy for you. You can make another with 4 reagents.
@@ -141,10 +141,10 @@ You have made a tiny creature of clay and salt. It can fetch, carry 1 load, and 
 When you **spend time teaching or building something to solve a community's problem** (soap against plague, lenses for failing eyes, a pump for a flooded mine), describe your invention and roll+INT. On a 10+, it works, and the community is grateful: they'll shelter you, trade fairly with you, and spread your name. On a 7–9, it works, but you need something you don't have first; the GM will tell you what, and who has it.
 
 ### Materials Pouch
-Reagents you carry weigh nothing. When you **fumble on Calculated Throw**, you lose a Brew, never a reagent.
+Reagents you carry weigh nothing. When you **fumble on Calculated Throw**, you lose a brew, never a reagent.
 
 ### Night Owl
-When you **choose *It takes all night* while making Simple Brews**, you're not exhausted. Even on a miss, you succeed after choosing on the 7-9 list in addition to whatever the GM says.
+When you **choose *It takes all night* while making Simple Brews**, you're not exhausted. When you miss, you still make your brews on a 7-9, but the GM also makes a move.
 
 ### Multiclass Dabbler
 Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lower, and your casting level as three lower.
@@ -168,12 +168,16 @@ When you **make Simple Brews**, make two brews for each reagent you spend.
 *Requires Homunculus*  
 When you **stitch together a body from the dead and spark it with lightning**, spend 4 reagents and a stormy night's work. It rises: a follower with Quality +3, Loyalty -2, and the skills of a strong, tireless laborer and brawler. Its Cost is acceptance: someone new treats it with kindness. Best not to get too attached; if it's destroyed, you can salvage 4 reagents from it.
 
+### Unstable Compounds
+*Requires Volatile Mixture*  
+When you **make Simple Brews**, you can give each damaging brew you make either the *messy* or the *forceful* tag.
+
 ### Multiclass Initiate
 *Requires Multiclass Dabbler*  
 Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lower, and your casting level as three lower.
 
 ### Elixir of Life (>Simple Brews)
-- **Elixir of Life**  When you **drink it**, heal 3d6 HP and it turns back your age by a year. *Distill quicksilver with gold leaf and the blood of something very old.*
+- **Elixir of Life**  When you **drink it**, heal 3d6 health and it turns back your age by a year. *Distill quicksilver with gold leaf and the blood of something very old.*
 
 ### Universal Solvent (>Simple Brews)
 - **Universal Solvent**  When you **pour it out**, it dissolves anything it touches but glass, about a doorway's worth per vial. *Boil aqua regia with powdered salamander scale.*
@@ -189,7 +193,7 @@ Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lo
 - **Stink Bomb**  When you **break it open**, a stench of rotten eggs fills the room: leave, or retch. *Fuse potash with brimstone, and wet it with vinegar.*
 - **Lethe Water**  When someone **drinks it or breathes it in**, they grow dazed and pliant for a moment, and afterwards forget the last few minutes. *Steep henbane seed and poppy in sweet wine, and strain it through linen.*
 - **Magnetic Tincture**  When you **cleverly throw or apply it**, you can pull or push iron around; tear a weapon away from someone or jam a door behind you. *Grind lodestone into iron filings and oil.*
-- **Emerald Sea Brew**  When you **carefully pour it on a plant**, the plant grows exactly how you want. When you **splash it on the grass**, a violent mass of weeds entangles the area. *Culture yeast in honey and quicksilver.*
+- **Emerald Sea Brew**  When you **carefully pour it on a plant**, the plant grows exactly how you want. When you **splash it on anything organic**, a violent mass of weeds or overgrowth entangles the area. *Culture yeast in honey and quicksilver.*
 - **Vial of Night**  When you **open it**, it spills a supernatural darkness that fills the room for a few minutes. *Dissolve fine lead into crushed hyacinth, and seal it in glass.*
 - **Amber Stasis**  When you **splash it on a creature or object**, it freezes in time for a few moments: nothing can harm or move it, and it can't act. *Dissolve amber in spirit of wine with a pinch of hourglass sand.*
 
