@@ -306,3 +306,17 @@ test('the alchemist learns brews into Simple Brews, from mastery moves and backg
 	assert.ok(!body.some((l) => l.startsWith('### Elixir of Life')));
 	assert.ok(body.some((l) => l.startsWith('### Universal Solvent (>Simple Brews)')));
 });
+
+test("the alchemist's other backgrounds, but not Construct, become advanced moves", () => {
+	let body = sheet('homebrew/classes/Alchemist.md').split('\n').slice(4);
+	const g = [...parseChoices(body).groups.values()].find((x) =>
+		x.options?.some((o) => body[o.start].startsWith('### College Arcanist')),
+	);
+	const at = g.options.findIndex((o) => body[o.start].startsWith('### College Arcanist'));
+	body = pickChoice(body, g.id, at);
+	const adv = body.slice(body.findIndex((l) => l.startsWith('## Advanced Moves')));
+	assert.ok(adv.includes('### Hedge Brewer'));
+	assert.ok(adv.includes('### Natural Philosopher'));
+	assert.ok(!body.some((l) => l.startsWith('### Construct')));
+	assert.ok(!body.some((l) => l.includes('(>)')));
+});

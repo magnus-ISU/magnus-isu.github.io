@@ -23,7 +23,7 @@ When you **take time to sniff around, or perk your ears up to listen carefully**
 
 ## Starting Choices (?2>Starting Moves>Advanced Moves)
 
-You can later choose these moves as Advanced Moves as well.
+You can later choose these moves as Advanced Moves.
 
 ### Tough Pelt
 When you **are in the heat of battle**, your thick and loose hide provides natural armor, granting you additional protection against harm. You gain +2 armor.

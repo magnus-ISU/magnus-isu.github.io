@@ -354,7 +354,7 @@ function applyGroup(lines, g, opt, parsed) {
 	if (!out || !rest || !done) return out;
 	// The choice is made: the options not taken move on instead of going away.
 	const left = g.options
-		.filter((_, k) => k !== opt)
+		.filter((x, k) => k !== opt && !(g.kind === 'blocks' && parsed.heads[x.start]?.moveTo === ''))
 		.map((x) => trimBlank(lines.slice(x.start, x.end)));
 	if (!left.length) return out;
 	const block = g.kind === 'blocks' ? left.flatMap((b, i) => (i ? ['', ...b] : b)) : left.flat();
@@ -376,7 +376,7 @@ function pickFromGroup(lines, g, opt, parsed) {
 	// An option heading marked "(>Dest)" sends its body there, heading left behind.
 	const moveTo = g.kind === 'blocks' ? parsed.heads[o.start]?.moveTo : null;
 	if (moveTo) chosen = trimBlank(chosen.slice(1));
-	const target = moveTo ?? dest;
+	const target = moveTo || dest;
 	const spanEnd = g.heading ? g.end : g.options[g.options.length - 1].end;
 	const before = lines.slice(0, g.prompt);
 	const after = lines.slice(spanEnd);
