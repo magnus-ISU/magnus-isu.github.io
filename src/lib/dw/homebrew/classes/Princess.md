@@ -50,7 +50,12 @@ When you **prove your worth to a group of naysayers**, many will become your mos
 You have been sent to many cities on diplomatic missions from your country. When you **enter a new city**, tell the GM one unique cultural fact about it.
 
 ### A Warring Kingdom
-Your kingdom's strongholds and agents are spread throughout the lands. Whenever you come to them they will provide shelter. Additionally, increase your damage die.
+Your kingdom's strongholds and agents are scattered throughout the lands. Whenever you come to them they will provide shelter. Additionally, increase your damage die.
+
+### A Secret Heir
+You were raised as a commoner, and few know who you truly are. No one recognizes you as royalty unless you tell them. Once, **when you reveal your true lineage**, those loyal to your bloodline rally to your side.
+
+When you **hold an heirloom or relic** of your bloodline, it recognizes you as its rightful heir. 
 
 ## Gear
 You start with: (?*)
