@@ -10,28 +10,23 @@ You are the wall—let every danger smash itself to nothing on you. In the end, 
 
 ## Starting Moves
 
-### Bend Bars, Lift Gates
-When you **use pure strength to destroy an inanimate obstacle**, roll+STR. On a 10+, choose 3. On a 7-9 choose 2.
-- It doesn't take a very long time
-- Nothing of value is damaged
-- It doesn't make an inordinate amount of noise
-- You can fix the thing again without a lot of effort
-
-### Armored
-You ignore the *clumsy* tag on armor you wear.
-
-### Signature Weapon
-You carry a unique weapon, describe it and give it a name/title. It might be weightless, or you're just used to carrying it around; for you, it is 0 Load.  
-Range: [Hand | Close | Reach](?)  
-Choose one enhancement or another range: (?)
+### Signature Weapon  
+You carry a unique weapon, describe it and give it a name/title. It might be weightless, or you're just used to carrying it around; for you, it is 0 Load.
+Range: [Hand | Close | Reach](?)
+<div style="text-align:center">
+Choose two other ranges or enhancements: (?2)
+</div>
+<div style="display:flex;justify-content:space-evenly"> <div>
 - messy
 - forceful
 - precise
 - thrown
+</div> <div>
 - +2 piercing
 - +1 damage
+- +1 damage
 - +1 armor
-
+</div> </div>
 Choose its unique power: (?)
 - It keeps you alive: when it kills a mortal foe, recover 1d4hp
 - It always returns to your hand when you will it
@@ -45,6 +40,16 @@ Choose its unique power: (?)
 - It glows in the presence of a certain type of enemy
 - It is simply an instrument of death, choose two more enhancements or ranges (including range *far*)
 - Your choice, ask your GM...
+
+### Bend Bars, Lift Gates
+When you **use pure strength to destroy an inanimate obstacle**, roll+STR. On a 10+, choose 3. On a 7-9 choose 2.
+- It doesn't take a very long time
+- Nothing of value is damaged
+- It doesn't make an inordinate amount of noise
+- You can fix the thing again without a lot of effort
+
+### Armored
+You ignore the *clumsy* tag on armor you wear.
 
 ## Background (?)
 
