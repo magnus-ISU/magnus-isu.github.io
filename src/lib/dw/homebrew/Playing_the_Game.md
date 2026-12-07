@@ -88,7 +88,7 @@ Cuts, bruises, and mortal wounds are common dangers for adventurers in Dungeon W
 
 A character's HP is a measure of their stamina, endurance, and health. More HP means the character can fight longer and endure more before facing Death's cold stare.
 
-Your maximum HP is your class's base HP + 9 + (3 x CON). HP can never drop below 0 or rise above your maximum. If your CON permanently changes during play, adjust your HP to match.
+Your maximum HP is your class's base HP + (3 x CON). HP can never drop below 0 or rise above your maximum. If your CON permanently changes during play, adjust your HP to match.
 
 ### Armor
 

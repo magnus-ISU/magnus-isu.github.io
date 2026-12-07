@@ -79,7 +79,7 @@ Choose one: (?)
 [1 Weight] Bundle of Arrows [1 ammo]
 
 ## Stats
-Damage: d8, HP: 8+Constitution, Load: 11+STR
+Damage: d8, HP: 17+Constitution, Load: 11+STR
 
 ### Look
 [Wild Eyes | Sharp Eyes | Animal Eyes](?)  

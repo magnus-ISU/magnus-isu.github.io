@@ -82,7 +82,7 @@ Choose three: (?2)
 [1 Weight] Antitoxin [1 use] and [1 Weight] Bandages [3 uses] and [1 Weight] Poultices and Herbs [2 uses]
 
 ## Stats
-Damage: d10, HP: 10+Constitution, Load: 12+STR
+Damage: d10, HP: 19+Constitution, Load: 12+STR
 
 ### Look
 [Hard Eyes | Dead Eyes | Eager Eyes](?)  

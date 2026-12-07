@@ -357,7 +357,6 @@ export const navigation = [
 				file: 'classes/Alchemist',
 				stats: 'STR -1, DEX 1, CON 1, INT 2, WIS 0, CHA 0',
 				homebrew: true,
-				hidden: true,
 			},
 			{
 				title: 'The Illithid Parasite',

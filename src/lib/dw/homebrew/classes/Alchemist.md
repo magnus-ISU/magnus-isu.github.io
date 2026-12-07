@@ -4,18 +4,8 @@ Mages tempt fate by playing with arcane forces beyond their control, and clerics
 
 ## Starting Moves
 
-### Brew Lore
-You have a list of Brews you can make. When you **spend an hour or so brewing**, make as many simple brews as you have reagents for. You start knowing how to make Minor Health potions and 2 others from this list.
-- Minor Health Potion: Boil any fruit juice and slowly stir in mercury. Heals 1d6 health.
-- Hydrochloric Acid: Mix sulfuric acid and salt to create a vial of Hydrogen Chloride gas. When it comes into contact with water, the odorless gas produces the acid.
-- Firebreath: Melt vitriol and pour it into oil. When you drink it and spit it out, the oil erupts in flames around boiling sulfur.
-- Vial of Night: Dissolve fine lead into crushed hyacinth, and pour it into a sealed glass container. When opened, the lead clings to whatever is nearby, and glows if there is magic, or causes supernatural shadow if not.
-- Nitrous Oxide: Heat iron filings mixed with nitric acid and 1 Mercury. The gas causes euphoria, and inability to feel pain for a few hours. If carefully applied or 3 potions are dispersed into air, then it instead causes rapid sleep.
-- Time Draught: Mix the sap of ancient trees with sal alembroth. When poured on something, time passes incredibly quickly. Skin withers and dies unless cleaned, iron rusts, clay sets.
-- Lifebrew: Take Mercury and culture yeast in it. When you pour this on an organism, it grows incredibly quickly: good for plants, bad for animals.
-
 ### Potion Master
-When you begin to **brew a tincture or potion**, describe what effects you want it to have when drunk/splashed/boiled/applied. The GM will tell you zero to 5 of the following:
+When you **want to brew a tincture or potion**, describe what effects you want it to have when drunk/splashed/boiled/applied. The GM will tell you zero to 5 of the following:
 - you must reference a certain alchemical text to learn the process
 - you must get some expensive extra ingredient, the GM will tell you which
 - you must brew it under the supervision of a (possibly specific) master
@@ -24,13 +14,18 @@ When you begin to **brew a tincture or potion**, describe what effects you want 
 - you have to create it near a Primal Manifestation of one of the four basic elements
 - the best you can think of right now is a lesser or somewhat different effect
 
-When you **finish brewing such a potion**, write down it's recipe in your Brews. Ask the GM what you learned which makes brewing it again easier.
-
-### Rare Suppliers
-You must use reagents to work your alchemy, which weigh 1 Load. For you, they are not difficult to find: when it's reasonable and you spend time searching for materials, you can find at least 3. But they might be hard to get, cost coin, or drive some other bargain.
+Write down its recipe. When you **finish brewing the potion**, ask the GM what you learned which makes brewing it again easier. They might even become new simple brews!
 
 ### Information War
 When you **meet with another alchemist and tell them secrets you've learned**, ask them a question. Then they'll tell you something they've learned, related to your question if they know anything.
+
+### Rare Suppliers
+You must use reagents to work your alchemy, which weigh 1 Load. For you, they are not difficult to find: when it's reasonable and you spend time searching for materials, you can find at least 3. But they might be hard to get, cost coin, or drive some other bargain. For others, they are *dangerous*.
+
+When you **spend an hour or so brewing**, make as many simple brews as you have reagents for.
+
+### Taste Test
+When you **sniff, lick, or swallow an unknown substance to learn what it is**, if it is dangerous roll+CON. On a 10+, the GM tells you what it is, what it does, and what it's made of. On a 7–9, you learn exactly what it is, but you suffer a dose of its effects. On a miss, you suffer its full effects and you're still not sure.
 
 ## Background (?)
 
@@ -38,15 +33,16 @@ When you **meet with another alchemist and tell them secrets you've learned**, a
 You are not a man, but a creation of Alchemy. As such, you do not need to eat or breathe. You have a Seal on you somewhere; if it is destroyed, you will forget who you are until it is restored or remade.
 
 ### College Arcanist
-You were once a student, professor, researcher, or otherwise involved with the College Arcana. When you **call upon the prestige of the College**, roll+CHA. On a 10+, choose 2. On a 7–9, choose 1:
-- They grant you access to a library, laboratory, or archive
+You were once a student, professor, or researcher of the College Arcana, and its scholars still remember your name. When you **call on a College scholar, chapterhouse, or alumnus for help with your research**, roll+CHA. On a 10+, choose 2. On a 7–9, choose 1:
+- They let you use their library, laboratory, or archive
 - They lend you a rare reagent or tool, to be returned
-- They take your word as truth on matters of alchemy
+- They vouch for you to anyone who respects the College
 
-On a miss, someone from the College hears of it, and they have questions.
+On a miss, they help, but the College wants something from you in return.
 
 ### Hedge Brewer
-You learned your craft from village wise-women and back-alley apothecaries, not books. When you **gather Reagents in the wild**, you find 1 more than usual, and you can always make a brew that cures a mundane poison or disease.
+You learned your craft from village wise-women and back-alley apothecaries, not books. When you **search for Reagents in the wild**, you always find at least 4. You also know the Hedge Remedy simple brew:
+- **Hedge Remedy**  Steep willow bark, garlic, and bitter moss in vinegar. When drunk, it cures one poison or disease affecting you.
 
 ## Gear
 You start with: (?*)
@@ -56,21 +52,21 @@ You start with: (?*)
 Choose three: (?3)
 [1 Weight] Dagger _hand_
 [0 Weight] Sling _near_ and [3 Weight] Bag of Bullets [1 ammo]
-[1 Weight] Potion of Flame
+[1 Weight] [1 Armor] Leather Apron and [1 Weight] Gas Mask
+[0 Weight] 2 Weightless Health Potions [2 uses]
 [1 Weight] Potion of Invulnerability
+[1 Weight] Potion of Flame
 [1 Weight] Potion of Forgetfulness
 [1 Weight] Sovereign Glue
-[0 Weight] 2 Weightless Health Potions [2 uses]
-[1 Weight] [1 Armor] Leather Apron and [1 Weight] Gas Mask
 [3 Weight] Portable Alembic and Burner; you can brew without a laboratory
 
 ## Stats
-Damage: d4, HP: 7+Constitution, Load: 7+STR
+Damage: d4, HP: 16+Constitution, Load: 10+STR
 
 ### Look
 [Singed Eyebrows | Goggled Eyes | Squinting Eyes | Mismatched Eyes](?)  
 [Stained Fingers | Burn-Scarred Hands | Gloved Hands | Missing a Finger](?)  
-[Lab Coat | Leather Apron | Scholar's Robes | Patched Traveling Clothes](?)  
+[Lab Coat | Scholar's Robes | Patched Traveling Clothes](?)  
 [Wild Hair | Bald and Shiny | Neat Bun | Hair Tinted Green](?)
 
 ### Names
@@ -107,7 +103,7 @@ When you **break down something alchemically magical**, gain a use of Reagents.
 When you **explain an alchemical principle to someone who doesn't understand it**, roll+INT. On a 10+, they believe you and act accordingly. On a 7–9, they believe you, but they'll want a demonstration.
 
 ### Bottled Lightning
-Add 2 more brews of your choice from Brew Lore to your Brews.
+Add 2 more brews of your choice from the Simple Brews list.
 
 ### Steady Hands
 When you **throw a brew**, it has the *near* tag, and you choose exactly who it splashes.
@@ -119,25 +115,22 @@ You are immune to your own brews' harmful effects, and you take +1 to resist poi
 When you **Make Camp**, you may spend 1 Reagent to brew a single simple brew without a laboratory.
 
 ### Volatile Mixture
-When you **throw a brew to cause harm**, deal 1d8 damage to everyone it splashes, ignoring armor.
+When you **throw a Reagent to cause harm**, deal 1d10 damage to everyone it touches, ignoring armor.
 
 ### Experimental Subject
-When you **give an ally a brew still in development**, they take +1 ongoing to one stat of your choice until the scene ends. Then roll 1d6; on a 1, the GM chooses a side effect.
+When you **give an ally a brew still in development**, use a Reagent. They defy danger with CON. Regardless of the outcome, they take +2 forward to one stat of your choice.
 
 ### Homunculus
-You have made a tiny creature of clay and salt. It can fetch, carry 1 weight, and spy for you. If it dies, you can make a new one with 3 Reagents and a day's work.
+You have made a tiny creature of clay and salt. It can fetch, carry 1 load, and spy for you. You can make another with 4 Reagents.
 
 ## Mastery Moves (?>Starting Moves)
 
 ### Philosopher's Stone
-*Requires Salvager*  
-You have created the Stone. When you **touch base metal with it**, it turns to gold; when you **press it to a dying ally**, they need not take their Last Breath. Each use cracks it; after 3 uses, it shatters.
-
-### Elixir of Life
-You no longer age. When you **brew a Health Potion**, it heals 2d6 instead.
+*Requires Transmutation and the Elixir of Life brew*  
+You have achieved the height of Alchemy. When your Stone **touches base metal**, the metal turns to gold; when **it is held**, it grants immortality; when **it's pressed against the dying**, they are pulled back from the Black Gates, even if they rolled their Last Breath. Can you keep this secret?
 
 ### Grand Opus
-When you **Potion Master**, the GM tells you one fewer requirement.
+When you use **Potion Master**, choose one requirement the GM gave you to ignore.
 
 ### Transmutation
 When you **spend a Reagent and touch a nonliving object**, you can change what it's made of (stone to glass, iron to wood). Its shape and size stay the same.
@@ -145,7 +138,17 @@ When you **spend a Reagent and touch a nonliving object**, you can change what i
 ### Mass Production
 When you **spend an hour or so brewing**, make twice as many simple brews as you have Reagents for.
 
-### Universal Solvent
-When you **spend 2 Reagents**, you make a liquid that dissolves anything it touches except the vial you store it in.
+## Brews (?>Rare Suppliers)
+You start knowing how to make Minor Health potions and 1+INT others from the Brews list.
+
+- **Minor Health Potion**  Boil any fruit juice and correctly stir in mercury. Heals 1d6 health.
+- **Hydrochloric Acid**  Mix sulfuric acid and salt to create a vial of hydrogen chloride gas. When it comes into contact with water, the odorless gas produces the acid.
+- **Firebreath**  Melt vitriol and pour it into oil. When you drink it and spit it out, the oil erupts in flames around boiling sulfur.
+- **Vial of Night**  Dissolve fine lead into crushed hyacinth, and pour it into a sealed glass container. When opened, the lead clings to whatever is nearby, and glows if there is magic, or causes supernatural shadow if not.
+- **Nitrous Oxide**  Heat iron filings mixed with nitric acid and 1 Mercury. The gas causes euphoria, and inability to feel pain for a few hours. If carefully applied or 3 potions are dispersed into air, then it instead causes rapid sleep.
+- **Time Draught**  Mix the sap of ancient trees with sal alembroth. When poured on something, time passes incredibly quickly. Skin withers and dies unless cleaned, iron rusts, clay sets.
+- **Lifebrew**  Take Mercury and culture yeast in it. When you pour this on an organism, it grows incredibly quickly: good for plants, bad for animals.
+- **Elixir of Life**  Distill quicksilver with gold leaf and the blood of something very old. When drunk, it heals 2d6 health and turns back your age by a year.
+- **Universal Solvent**  Boil aqua regia with powdered salamander scale, and store it only in glass. When poured out, it dissolves anything it touches but glass, about a doorway's worth per vial.
 
 *A playbook by Magnus Anderson*

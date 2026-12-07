@@ -76,7 +76,7 @@ Choose one: (?)
 [1 Weight] Dungeon Rations [5 rations] and [1 Weight] Healing Potion [1 use]
 
 ## Stats
-Damage: d10, HP: 10+Constitution, Load: 12+STR
+Damage: d10, HP: 19+Constitution, Load: 12+STR
 
 ### Look
 [Kind Eyes | Fiery Eyes | Glowing Eyes](?)  

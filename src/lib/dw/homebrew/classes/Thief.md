@@ -76,7 +76,7 @@ Choose one: (?)
 [1 Weight] Healing Potion [1 use]
 
 ## Stats
-Damage: d8, HP: 6+Constitution, Load: 9+STR
+Damage: d8, HP: 15+Constitution, Load: 9+STR
 
 ### Look
 [Shifty Eyes | Criminal Eyes](?)  

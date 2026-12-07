@@ -54,7 +54,7 @@ Choose two: (?2)
 A noble steed, describe it
 
 ## Stats
-Damage: d8, HP: 8+Constitution, Load: 7+STR
+Damage: d8, HP: 17+Constitution, Load: 7+STR
 
 ### Look
 [Confident Eyes | Bright Eyes | Always Closed Eyes](?)  

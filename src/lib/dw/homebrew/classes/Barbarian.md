@@ -68,7 +68,7 @@ Choose one: (?)
 [1 Weight] [1 Armor] Chainmail
 
 ## Stats
-Damage: d10, HP: 8+Constitution, Load: 8+STR
+Damage: d10, HP: 17+Constitution, Load: 8+STR
 
 ### Look
 [Tormented Eyes | Haunted Eyes | Wild Eyes | Shrouded Eyes](?)  

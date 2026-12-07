@@ -47,7 +47,7 @@ Choose one: (?)
 [1 Weight] Healing Potion [1 use]
 
 ## Stats
-Damage: d8, HP: 8+Constitution, Load: 8+STR
+Damage: d8, HP: 17+Constitution, Load: 8+STR
 
 ### Look
 [Fiery Eyes | Cold Eyes | Weary Eyes](?)  

@@ -69,7 +69,7 @@ Choose one: (?)
 [0 Weight] Looking Glass
 
 ## Stats
-Damage: d4, HP: 6+Constitution, Load: 5+STR
+Damage: d4, HP: 15+Constitution, Load: 5+STR
 
 ### Look
 [Soft Eyes | Sparkling Eyes | Sharp Eyes](?)  

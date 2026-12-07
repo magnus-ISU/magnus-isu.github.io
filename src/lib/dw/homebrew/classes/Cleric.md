@@ -89,7 +89,7 @@ Choose one: (?)
 [1 Weight] Healing Potion [1 use]
 
 ## Stats
-Damage: d6, HP: 8+Constitution, Load: 10+STR
+Damage: d6, HP: 17+Constitution, Load: 10+STR
 
 ### Look
 [Kind Eyes | Sharp Eyes | Sad Eyes](?)  

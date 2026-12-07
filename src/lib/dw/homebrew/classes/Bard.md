@@ -93,7 +93,7 @@ Choose one: (?)
 [2 Weight] Bag of Books [3 uses]
 
 ## Stats
-Damage: d6, HP: 6+Constitution, Load: 9+STR
+Damage: d6, HP: 15+Constitution, Load: 9+STR
 
 ### Look
 [Knowing Eyes | Fiery Eyes | Joyous Eyes](?)  

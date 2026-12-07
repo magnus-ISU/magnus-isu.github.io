@@ -4,7 +4,7 @@ Look at you. A perfectly normal, very tall adventurer in a long coat and a low h
 You play both of you. The one on the bottom is the brawn; the one on top is the brains and the magic. Together, you are one whole, slightly wobbly hero. Nobody can ever find out.
 
 ## Stats
-Damage: d6, HP: 9+Constitution, Load: 5+STR
+Damage: d6, HP: 18+Constitution, Load: 5+STR
 
 ## Background (?)
 

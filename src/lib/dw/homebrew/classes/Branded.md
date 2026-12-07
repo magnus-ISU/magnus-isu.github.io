@@ -54,7 +54,7 @@ Choose two: (?2)
 [10 Coin]
 
 ## Stats
-Damage: d8, HP: 4+Constitution, Load: 9+STR
+Damage: d8, HP: 13+Constitution, Load: 9+STR
 
 ### Look
 [Strange Brands | Ritual Scars | Perfect Skin](?)  

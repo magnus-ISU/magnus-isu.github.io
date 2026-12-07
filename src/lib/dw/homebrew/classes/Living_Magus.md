@@ -72,7 +72,7 @@ Choose one: (?)
 [1 Weight] Antitoxin [3 uses]
 
 ## Stats
-Damage: d4, HP: 4+Constitution, Load: 6+STR
+Damage: d4, HP: 13+Constitution, Load: 6+STR
 
 ### Look
 [Haunted Eyes | Sharp Eyes | Crazy Eyes](?)  

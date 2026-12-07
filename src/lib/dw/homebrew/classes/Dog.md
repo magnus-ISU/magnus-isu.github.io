@@ -69,7 +69,7 @@ A tiny friend that follows you everywhere, what is it? \_\_\_\_\_
 A sack with 2 coins, tied to your neck
 
 ## Stats
-Damage: d6, HP: 8+Constitution, Load: 0 + STR. You don't carry items like people do, and can only carry a couple of items at a time in your mouth.
+Damage: d6, HP: 17+Constitution, Load: 0 + STR. You don't carry items like people do, and can only carry a couple of items at a time in your mouth.
 
 ### Look
 [Pup | Adult | Grayfur](?)  

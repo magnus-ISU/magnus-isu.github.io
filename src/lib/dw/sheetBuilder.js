@@ -211,9 +211,11 @@ export function buildCharacterSheet(raw, artUrl, opts = {}) {
 	const nameMatch = raw.match(/^#\s+(?:The\s+)?(.+)/m);
 	const className = nameMatch ? nameMatch[1].trim() : 'Unknown';
 
-	// Extract HP from "HP: X+Constitution" or "Your maximum HP is X+Constitution."
-	const hpMatch = raw.match(/HP:\s*(\d+)\s*\+/i) || raw.match(/maximum HP is (\d+)\+/i);
-	const baseHp = (hpMatch ? +hpMatch[1] : 0) + 9;
+	// Base HP at CON 0. Homebrew lists it directly ("HP: 13+Constitution");
+	// the SRD lists HP before its Constitution score ("maximum HP is 4+Constitution"), so add 9.
+	const homebrewHp = raw.match(/HP:\s*(\d+)\s*\+/i);
+	const srdHp = raw.match(/maximum HP is (\d+)\+/i);
+	const baseHp = homebrewHp ? +homebrewHp[1] : (srdHp ? +srdHp[1] : 0) + 9;
 
 	// Extract Damage from "Damage: dX" or "Your base damage is dX."
 	const dmgMatch = raw.match(/Damage:\s*(d\d+)/i) || raw.match(/base damage is (d\d+)/i);

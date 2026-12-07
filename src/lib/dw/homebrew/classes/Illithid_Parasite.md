@@ -49,7 +49,7 @@ Your load is 8+STR. You start with dungeon rations (5 uses, 1 weight), whatever 
 - A jar of brine for when the body fails you (1 weight)
 
 ## Stats
-Damage: d8, HP: 8+Constitution, Load: 8+STR
+Damage: d8, HP: 17+Constitution, Load: 8+STR
 
 ### Look
 [Host was a warrior | Host was a scholar | Host was a child | Host was a priest](?)  

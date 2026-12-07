@@ -71,7 +71,7 @@ Choose one: (?)
 [1 Weight] Antitoxin [3 uses]
 
 ## Stats
-Damage: d6, HP: 6+Constitution, Load: 6+STR
+Damage: d6, HP: 15+Constitution, Load: 6+STR
 
 ### Look
 [Wise Eyes | Wild Eyes | Haunting Eyes](?)  
