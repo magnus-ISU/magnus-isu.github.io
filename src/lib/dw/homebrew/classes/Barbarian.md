@@ -25,7 +25,7 @@ Choose two appetites: (?2)
 </div> </div>
 
 ### The Upper Hand
-You take +1 ongoing to last breath rolls. When you take your last breath, on a 7-9 you make an offer to Death in return for your life. If Death accepts he will return you to life. If not, you die.
+Before you roll your Last Breath you may make an offer to Death in return for your life. If Death accepts he will heal all your health and return you to your full strength. If not, roll your Last Breath with a +1 bonus.
 
 ### Musclebound
 While you wield a weapon it gains the forceful and messy tags.
