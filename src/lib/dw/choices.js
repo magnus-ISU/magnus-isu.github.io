@@ -84,6 +84,8 @@ export function findInlineChoices(line) {
 }
 
 const isBlank = (l) => !l.trim();
+// A line of nothing but <div> tags, as used to lay a list out in columns.
+const LAYOUT_RE = /^\s*(?:<\/?div\b[^>]*>\s*)+$/i;
 // An indented line under a list item continues that item (see renderMarkdown).
 const isContinuation = (l) => /^\s{2,}\S/.test(l) && !/^\s*(?:[-*]|\d+\.)\s/.test(l);
 // "---": a rule. Among an h2's moves it ends one set of columns and starts the
@@ -214,16 +216,31 @@ export function parseChoices(lines) {
 			if (!choice) continue;
 			const options = [];
 			let j = i + 1;
-			while (j < lines.length && kind[j] === 'text' && !promptOf(j)) {
+			const isOption = (k) => k < lines.length && kind[k] === 'text' && !promptOf(k);
+			for (;;) {
+				// Layout-only <div> lines (columns) may stand between options.
+				let k = j;
+				while (k < lines.length && LAYOUT_RE.test(lines[k])) k++;
+				if (!isOption(k)) break;
+				j = k;
 				const last = options[options.length - 1];
 				if (last && isContinuation(lines[j])) last.end = j + 1;
 				else options.push({ start: j, end: j + 1 });
 				j++;
 			}
+			// Columns wrapping the options belong to the group, so they go with it.
+			const layout = options.length > 0 && LAYOUT_RE.test(lines[i + 1] ?? '');
+			if (layout) while (j < lines.length && LAYOUT_RE.test(lines[j])) j++;
+			const wrapped =
+				layout &&
+				/^\s*<div\b[^>]*>\s*$/i.test(lines[i - 1] ?? '') &&
+				/^\s*<\/div>/i.test(lines[i + 1]);
 			addGroup({
 				id: String(i),
 				kind: 'lines',
 				heading: false,
+				layout,
+				...(wrapped ? { wrapStart: i - 1 } : {}),
 				prompt: i,
 				end: j,
 				choice,
@@ -384,7 +401,11 @@ function pickFromGroup(lines, g, opt, parsed) {
 	const moveTo = g.kind === 'blocks' ? parsed.heads[o.start]?.moveTo : null;
 	if (moveTo) chosen = trimBlank(chosen.slice(1));
 	const target = moveTo || dest;
-	const spanEnd = g.heading ? g.end : g.options[g.options.length - 1].end;
+	// `done`: this pick uses up the choice (computed again below, for the span).
+	const spanEnd =
+		g.heading || (g.layout && (!(count - 1 > 0) || g.options.length <= 1))
+			? g.end
+			: g.options[g.options.length - 1].end;
 	const before = lines.slice(0, g.prompt);
 	const after = lines.slice(spanEnd);
 
@@ -407,6 +428,7 @@ function pickFromGroup(lines, g, opt, parsed) {
 	for (let j = g.prompt + 1; j < spanEnd; j++) {
 		if (inChosen(j)) continue;
 		if (done && optionLines.has(j)) continue;
+		if (done && g.layout && LAYOUT_RE.test(lines[j])) continue;
 		leftover.push(lines[j]);
 	}
 	const withPrompt = (body) => (promptLine === null ? body : [promptLine, ...body]);
@@ -446,12 +468,15 @@ function pickFromGroup(lines, g, opt, parsed) {
 			if (x.kind !== 'lines' || x.heading) continue;
 			for (let j = x.prompt; j < x.end; j++) listOf.set(j, x);
 		}
-		let top = g.prompt;
-		while (listOf.has(top - 1)) top = listOf.get(top - 1).prompt;
+		// A prompt in a <div> of its own: picks go above the div, and the div
+		// goes with the prompt once the choice is made.
+		const wrapped = g.wrapStart != null;
+		let top = wrapped ? g.wrapStart : g.prompt;
+		while (listOf.has(top - 1)) top = listOf.get(top - 1).wrapStart ?? listOf.get(top - 1).prompt;
 		return [
 			...lines.slice(0, top),
 			...chosen,
-			...lines.slice(top, g.prompt),
+			...(wrapped && done ? lines.slice(top, g.wrapStart) : lines.slice(top, g.prompt)),
 			...seam(withPrompt(leftover)),
 			...after,
 		];

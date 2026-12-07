@@ -2084,6 +2084,10 @@ function expandSection(sectionName) {
 		max-width: 100%;
 		cursor: text;
 	}
+	/* A fit-content paragraph can't be centered by text-align alone. */
+	.char-body :global([style*='text-align:center'] > p) {
+		margin-inline: auto;
+	}
 
 	.char-body :global(td),
 	.char-body :global(th),
