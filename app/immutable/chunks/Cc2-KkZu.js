@@ -2,7 +2,7 @@ import{Ct as e,I as t,P as n}from"./CxxoAy4t.js";import"./D-lUqesG.js";import"./
 [1 Weight] Dungeon Rations [5 rations][1 Weight] Dueling Rapier</em>close, precise<em>[1 Weight][1 Armor] Shining Armor
 Choose your backup weapon: (?)
 [1 Weight] Hidden Stiletto</em>hand<em>, which is never found when you are searched
-[1 Weight] 3 Throwing Daggers</em>thrown, near<em>[3 charges][2 Weight] [+1 Armor] Parrying Gauntlet</em>hand*
+[1 Weight] 3 Throwing Daggers</em>thrown, near<em>[3 uses][2 Weight] [+1 Armor] Parrying Gauntlet</em>hand*
 Choose two: (?2)
 [1 Weight] Adventuring Gear [3 uses] and a map, describe it
 [1 Weight] Bandages [3 uses] and [9 Coin]
