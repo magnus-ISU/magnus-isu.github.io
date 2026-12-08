@@ -34,6 +34,21 @@ export function isSpent(text) {
 	return counters > 0;
 }
 
+// What an item weighs now. Uses and rations lighten it as they go: its weight
+// scales with the share left, rounded up, so 1 of 5 rations still weighs 1.
+// Charges and ammo come back, so they leave the weight alone until spent.
+export function currentWeight(weight, text) {
+	if (isSpent(text)) return 0;
+	let share = null;
+	for (const kind of ['uses', 'rations']) {
+		for (const m of text.matchAll(counterRe(kind))) {
+			const total = +(m[2] ?? m[1]);
+			if (total > 0) share = Math.max(share ?? 0, Math.min(+m[1], total) / total);
+		}
+	}
+	return share === null ? weight : Math.ceil(weight * share);
+}
+
 // An item is written weight first — "[1 Weight] Bundle of Arrows [3 ammo]" —
 // so the text a weight marker speaks for runs from the marker to the next one.
 // `from` is the offset just past the marker.
@@ -77,7 +92,7 @@ export function carriedLoad(body) {
 			const val = (m[1] === '-' ? -1 : 1) * +m[2];
 			const type = m[3].toLowerCase();
 			if (type === 'weight') {
-				if (!isSpent(weighedItem(line, m.index + m[0].length))) weight += val;
+				weight += currentWeight(val, weighedItem(line, m.index + m[0].length));
 			} else if (type === 'coin') coins += val;
 			else if (m[1]) bonusArmor += val;
 			else baseArmor = Math.max(baseArmor, val);

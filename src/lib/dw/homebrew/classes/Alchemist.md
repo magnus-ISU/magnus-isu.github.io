@@ -85,7 +85,7 @@ Choose four: (?4)
 [0 Weight] Dagger *hand*
 [0 Weight] Sling *near* and [3 Weight] Bag of Bullets [1 ammo]
 [1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask *airtight*
-[0 Weight] 2 Weightless Health Potions [2 uses]
+[2 Weight] 2 Health Potions [2 uses]
 [1 Weight] Potion of Invulnerability
 [1 Weight] Potion of Flame
 [1 Weight] Potion of Forgetfulness
