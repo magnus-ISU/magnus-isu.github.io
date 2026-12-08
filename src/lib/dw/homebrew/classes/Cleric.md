@@ -28,7 +28,7 @@ Choose one precept of your religion: (?)
 When you **petition your deity according to the precept of your religion**, you are granted some useful knowledge or boon related to your deity's domain. The GM will tell you what.
 
 ### Hallowed Hold
-When you **stand on sanctified, holy ground** for a short time, hold 1 Miracle. You may spend one hour and inexpensive materials (Adventuring Gear) to temporarily sanctify a small campsite until it is disturbed by evil.
+When you **stand on sanctified, holy ground** for a short time, hold 1 Miracle. You may spend one hour and Adventuring Gear to sanctify a small campsite until it is disturbed by evil.
 
 When you **stand in a place of holy worship or significance to your deity**, ask your god what you must do in order to channel power. They will respond with 1 of the following requests:
 - You must redeem someone before the holy site
