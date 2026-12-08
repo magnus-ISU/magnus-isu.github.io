@@ -94,7 +94,7 @@ Choose four: (?4)
 [10 Weight] Bombard *slow, innaccurate, far, messy, +15 damage* drawn by a loyal horse
 
 ## Stats
-Damage: d4, HP: 16+Constitution, Load: 10+STR
+Damage: d4, HP: 16+Constitution, Load: 12+STR
 
 ### Look
 [Singed Eyebrows | Goggled Eyes | Squinting Eyes | Mismatched Eyes](?)  
