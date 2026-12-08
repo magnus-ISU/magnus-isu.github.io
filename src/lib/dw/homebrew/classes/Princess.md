@@ -138,7 +138,7 @@ When you Discern Realities you may also choose from the following: *Who here is 
 Take one non-multiclass move from the Fighter. Your damage die increases.
 
 ### Rebellious Princess
-Take one non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as one lower, and your casting level as three lower.
+Take one non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as 2 lower.
 
 ## Mastery Moves (?[Level Up]>Starting Moves)
 
@@ -169,6 +169,6 @@ Take one more non-multiclass move from the Fighter. Your damage increases.
 
 ### Wicked Princess
 *Requires Rebellious Princess*  
-Take one more non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as one lower, and your casting level as three lower.
+Take one more non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as 2 lower.
 
 *A playbook by June Shores*

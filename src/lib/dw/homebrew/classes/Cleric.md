@@ -182,6 +182,6 @@ When you Work Miracles, on a 10-11 you have the option of choosing from the 7-9 
 - The Miracle's targets are doubled
 
 ### Multiclass Dabbler
-Get one move from another class. Treat your level as one lower, and your casting level as three lower.
+Get one move from another class. Treat your level as 2 lower.
 
 *A playbook by Sage LaTorra, Adam Koebel, and Magnus Anderson*
