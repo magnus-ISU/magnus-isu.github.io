@@ -31,8 +31,8 @@ When you **want to brew a tincture or potion**, describe what effects you want i
 - you must get some expensive extra ingredient, the GM will tell you which
 - you must brew it under the supervision of a (possibly specific) master
 - you must create it with incredibly high heat, pressure, cold, vacuum, or some other limiting condition
-- it will take hours/days/weeks
 - you have to create it near a Primal Manifestation of one of the four basic elements
+- it will take hours/days/weeks
 - the best you can think of right now is a lesser or somewhat different effect
 
 Write down its recipe. When you **finish brewing the potion**, ask the GM what you learned which makes brewing it again easier. They might even become new simple brews!
@@ -58,7 +58,7 @@ You were once a student, professor, or researcher of the College Arcana, and its
 
 On a miss, they help (don't mark XP), but the College wants something from you in return.
 
-### Hedge Brewer (>Starting Moves)
+### Hedge Brewer (>Background)
 You learned your craft from village wise-women and back-alley apothecaries, not books. When you **search for reagents in the wild**, you always find at least 4 safely.
 
 You also know the Hedge Remedy simple brew: (?>Book of Brews)
