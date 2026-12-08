@@ -51,7 +51,7 @@ You're weaker than the other races. -1 STR
 When you defy danger and **use your small size to your advantage**, take +1.
 
 ### Tabaxi
-You are a cat, and hold 9 Lives. When you are reduced to 0 hit points, mark off a Life and cheat death. Your body remains - you really did die - but you soon reappear, fully refreshed nearby and ready to continue the fight, or back at some safer location. Only when you lose your last Life do you roll your Last Breath. [9 Charges]
+You are a cat, and hold 9 Lives. When you are reduced to 0 hit points, mark off a Life and cheat death. You soon reappear: fully refreshed and ready to continue the fight, or back at some safer location. Only when you lose your last Life do you roll your Last Breath. [9 Charges]
 
 ### Sniper
 When you attack with a ranged weapon, deal +2 damage.
@@ -69,7 +69,7 @@ Choose one for your arms: (?)
 [0 Weight] Dagger *hand* and [1 Weight] Short Sword *close*
 [1 Weight] Rapier *close, precise*
 Choose a ranged weapon: (?)
-[1 Weight] 3 Throwing Daggers *thrown, near* [3 charges]
+[1 Weight] 3 Throwing Daggers *thrown, near* [3 uses]
 [2 Weight] Ragged Bow *near* and [1 Weight] Bundle of Arrows [1 ammo]
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses]

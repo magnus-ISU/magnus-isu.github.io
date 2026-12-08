@@ -226,8 +226,22 @@ export function renderMarkdown(src, opts = {}) {
 					return hasBreak ? `${rendered}<br>` : rendered;
 				}
 
-				const hasConsumable = /\[\d+(?:\/\d+)?\s+(?:uses?|rations?)\]/i.test(l);
+				const hasConsumable = /\[\d+(?:\/\d+)?\s+(?:uses?|rations?|ammo)\]/i.test(l);
 				const hasChoice = l.includes('](?') && findInlineChoices(l).length > 0;
+				// Used-up items are crossed out; clicking one deletes it. A line can
+				// hold several items joined by " and ", each crossed out alone.
+				if (hasConsumable && !hasChoice && !isPrompt) {
+					const parts = stripped.split(' and ');
+					if (parts.some(isSpent)) {
+						rendered = parts
+							.map((part, pi) =>
+								isSpent(part)
+									? `<span class="spent-item" data-part="${pi}" title="Click to delete">${inline(part, p.idx)}</span>`
+									: inline(part, p.idx),
+							)
+							.join(' and ');
+					}
+				}
 				if (!isPrompt && !hasChoice && (/^\[/.test(l.trim()) || hasConsumable)) {
 					const afterCoin = l
 						.trim()
@@ -244,7 +258,7 @@ export function renderMarkdown(src, opts = {}) {
 							.replace(/</g, '&lt;')
 							.replace(/>/g, '&gt;')
 							.replace(/"/g, '&quot;');
-						rendered = `<span class="copy-line" data-copy="${esc}" data-src="${srcEsc}" onclick="if(this.classList.contains('fading-line'))return;if(event.target.closest('.consumable-group'))return;navigator.clipboard.writeText(this.dataset.copy);this.classList.add('copied');clearTimeout(this._t);this._t=setTimeout(()=>this.classList.remove('copied'),1200)">${rendered}</span>`;
+						rendered = `<span class="copy-line" data-copy="${esc}" data-src="${srcEsc}" onclick="if(event.target.closest('.consumable-group, .spent-item'))return;navigator.clipboard.writeText(this.dataset.copy);this.classList.add('copied');clearTimeout(this._t);this._t=setTimeout(()=>this.classList.remove('copied'),1200)">${rendered}</span>`;
 					}
 				}
 

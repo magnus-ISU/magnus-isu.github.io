@@ -1,9 +1,11 @@
 // Item markers: what a thing weighs, and how much of it is left.
 //
 //   [1 Weight]  [2 Armor]  [+1 Armor]  [10 Coin]
-//   [3 uses]  [5 rations]     consumed: ticked off one by one, and the item
-//                             goes with the last
-//   [3 charges]  [3 ammo]     spent and had back: the item stays at none
+//   [3 uses]  [5 rations]  [3 ammo]   stock: how much of the item is left. Its
+//                                     weight shrinks with it, and once all is
+//                                     gone the item is crossed out, to be
+//                                     deleted or had back
+//   [3 charges]                       a power the item holds: weight unchanged
 //
 // A counter that has been drawn on is written "[1/3 ammo]": one left of three.
 
@@ -18,34 +20,32 @@ export const COUNTER_KINDS = Object.keys(COUNTER_WORDS);
 export const counterRe = (kind) =>
 	new RegExp(String.raw`\[(\d+)(?:\/(\d+))?\s+(${COUNTER_WORDS[kind]})\]`, 'gi');
 
-const ANY_COUNTER_RE = new RegExp(
-	String.raw`\[(\d+)(?:\/(\d+))?\s+(?:${Object.values(COUNTER_WORDS).join('|')})\]`,
+const STOCK_RE = new RegExp(
+	String.raw`\[(\d+)(?:\/(\d+))?\s+(?:${COUNTER_WORDS.uses}|${COUNTER_WORDS.rations}|${COUNTER_WORDS.ammo})\]`,
 	'gi',
 );
 const WEIGHT_RE = /\[([^\]]+) Weight\]/gi;
 
-// Whether the item described by `text` has counters, all of them run out.
-export function isSpent(text) {
-	let counters = 0;
-	for (const m of text.matchAll(ANY_COUNTER_RE)) {
-		if (Math.min(+m[1], +(m[2] ?? m[1])) > 0) return false;
-		counters++;
+// The share of the item described by `text` that is left, by its stock
+// counters (the fullest wins); null when it has none.
+function stockLeft(text) {
+	let share = null;
+	for (const m of text.matchAll(STOCK_RE)) {
+		const total = +(m[2] ?? m[1]);
+		if (total > 0) share = Math.max(share ?? 0, Math.min(+m[1], total) / total);
 	}
-	return counters > 0;
+	return share;
 }
 
-// What an item weighs now. Uses and rations lighten it as they go: its weight
-// scales with the share left, rounded up, so 1 of 5 rations still weighs 1.
-// Charges and ammo come back, so they leave the weight alone until spent.
+// Whether the item described by `text` has stock, and all of it is gone.
+export function isSpent(text) {
+	return stockLeft(text) === 0;
+}
+
+// What an item weighs now: its weight scaled by the stock left, rounded up,
+// so 1 of 5 rations still weighs 1. Charges leave it alone.
 export function currentWeight(weight, text) {
-	if (isSpent(text)) return 0;
-	let share = null;
-	for (const kind of ['uses', 'rations']) {
-		for (const m of text.matchAll(counterRe(kind))) {
-			const total = +(m[2] ?? m[1]);
-			if (total > 0) share = Math.max(share ?? 0, Math.min(+m[1], total) / total);
-		}
-	}
+	const share = stockLeft(text);
 	return share === null ? weight : Math.ceil(weight * share);
 }
 
@@ -59,8 +59,7 @@ export function weighedItem(line, from) {
 }
 
 // What a sheet's body adds up to: the weight carried and the armor worn.
-// - Something that has run out weighs nothing: an empty quiver, daggers that
-//   have all been thrown.
+// - Stock lightens an item as it goes; one used up weighs nothing.
 // - Options of a choice nobody has made yet are not the character's.
 // - A hundred coins weigh 1. "[2 Armor]" is armor worn, of which only the best
 //   counts; "[+1 Armor]" adds to it.

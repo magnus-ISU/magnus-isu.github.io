@@ -369,88 +369,28 @@ function commitExpRaw(raw) {
 let hpDcRef = $state();
 let expDcRef = $state();
 
-// --- Fade-out then delete lines whose consumable was clicked to 0 ---
-// Fade is *only* triggered by clicking the last empty icon. Manual edits or
-// undo never start a fade; clicking a fading line cancels it.
-let fadingLineKeys = $state(new Set());
-const fadeTimers = new Map(); // line text -> timer id
-
-const FADE_PART_RE = /\[0\/\d+\s+(uses?|rations?)\]/i;
-
-function removeFadingPart(lineText) {
-	const trailingWs = lineText.match(/\s*$/)[0];
-	const core = lineText.replace(/\s*$/, '');
-	const parts = core.split(' and ');
-	if (parts.length === 1) return null; // signal: drop the whole line
-	const partIdx = parts.findIndex((p) => FADE_PART_RE.test(p));
-	if (partIdx === -1) return lineText;
-	parts.splice(partIdx, 1);
-	return parts.join(' and ') + trailingWs;
-}
-
-function startFade(lineKey) {
-	if (fadingLineKeys.has(lineKey)) return;
-	fadingLineKeys = new Set([...fadingLineKeys, lineKey]);
-	const timerId = setTimeout(() => {
-		const cur = cs.value.split('\n');
-		const idx = cur.indexOf(lineKey);
-		if (idx !== -1) {
-			pushUndo();
-			const newLine = removeFadingPart(cur[idx]);
-			if (newLine === null) {
-				cur.splice(idx, 1);
-			} else {
-				cur[idx] = newLine;
-			}
-			cs.value = cur.join('\n');
-		}
-		cancelFade(lineKey);
-	}, 5000);
-	fadeTimers.set(lineKey, timerId);
-}
-
-function cancelFade(lineKey) {
-	const timerId = fadeTimers.get(lineKey);
-	if (timerId) clearTimeout(timerId);
-	fadeTimers.delete(lineKey);
-	if (fadingLineKeys.has(lineKey)) {
-		const next = new Set(fadingLineKeys);
-		next.delete(lineKey);
-		fadingLineKeys = next;
+// --- Deleting a used-up item: click its crossed-out text ---
+// A line can hold several items joined by " and "; only the clicked one goes,
+// and the line goes with its last item.
+function deleteSpentItem(el) {
+	const src = el.closest('.copy-line')?.dataset.src;
+	if (src === undefined) return;
+	const lines = cs.value.split('\n');
+	const idx = lines.indexOf(src);
+	if (idx === -1) return;
+	const trailingWs = src.match(/\s*$/)[0];
+	const parts = src.replace(/\s*$/, '').split(' and ');
+	pushUndo();
+	if (parts.length === 1) lines.splice(idx, 1);
+	else {
+		parts.splice(+el.dataset.part, 1);
+		lines[idx] = parts.join(' and ') + trailingWs;
 	}
+	cs.value = lines.join('\n');
 }
-
-// Apply/remove .fading-line class on rendered copy-lines based on state
-$effect(() => {
-	void bodyChunks;
-	const keys = fadingLineKeys;
-	if (!charBodyEl) return;
-	// Nothing fading and nothing marked: skip the full-document scan.
-	if (keys.size === 0 && !charBodyEl.querySelector('.copy-line.fading-line')) return;
-	for (const cl of charBodyEl.querySelectorAll('.copy-line')) {
-		if (cl.dataset.src && keys.has(cl.dataset.src)) {
-			cl.classList.add('fading-line');
-		} else {
-			cl.classList.remove('fading-line');
-		}
-	}
-});
-
-// Cancel any fade whose line has been edited away or removed (undo, manual edit)
-$effect(() => {
-	void cs.value;
-	if (fadingLineKeys.size === 0) return;
-	const present = new Set(cs.value.split('\n'));
-	for (const key of [...fadingLineKeys]) {
-		if (!present.has(key)) cancelFade(key);
-	}
-});
 
 // --- Counter click-to-toggle (uses / charges / ammo / rations) ---
 const COUNTER_ICON_SEL = COUNTER_KINDS.map((k) => `.${k}-icon`).join(', ');
-// Used up, these go: the line fades out and is deleted. Charges and ammo are
-// had back, so their item stays.
-const CONSUMED = new Set(['uses', 'rations']);
 
 function handleConsumableClick(icon) {
 	const kind = COUNTER_KINDS.find((k) => icon.classList.contains(`${k}-icon`));
@@ -479,7 +419,6 @@ function toggleConsumable(kind, idx, delta) {
 		for (const m of matches) {
 			if (count === idx) {
 				pushUndo();
-				const oldLineText = lines[i];
 				const max = m[2] ? +m[2] : +m[1];
 				const cur = Math.min(+m[1], max);
 				const newCur = Math.max(0, Math.min(max, cur + delta));
@@ -488,13 +427,7 @@ function toggleConsumable(kind, idx, delta) {
 				const before = lines[i].slice(0, m.index);
 				const after = lines[i].slice(m.index + m[0].length);
 				lines[i] = before + replacement + after;
-				const newLineText = lines[i];
 				cs.value = lines.join('\n');
-				if (delta < 0 && newCur === 0 && CONSUMED.has(kind)) {
-					startFade(newLineText);
-				} else if (fadingLineKeys.has(oldLineText)) {
-					cancelFade(oldLineText);
-				}
 				return;
 			}
 			count++;
@@ -1500,12 +1433,6 @@ function expandSection(sectionName) {
 				<div class="char-body" bind:this={charBodyEl} onmousedown={(e) => {
 					if (e.target.closest(COUNTER_ICON_SEL)) e.preventDefault();
 				}} onclick={(e) => {
-					const fading = e.target.closest('.copy-line.fading-line');
-					if (fading && fading.dataset.src) {
-						e.stopPropagation();
-						cancelFade(fading.dataset.src);
-						return;
-					}
 					// An unresolved choice: clicking anywhere on an option picks it,
 					// ahead of whatever the option's content would do once it is yours.
 					const option = e.target.closest('.choice-opt');
@@ -1518,6 +1445,12 @@ function expandSection(sectionName) {
 					if (icon) {
 						e.stopPropagation();
 						handleConsumableClick(icon);
+						return;
+					}
+					const spentItem = e.target.closest('.spent-item');
+					if (spentItem) {
+						e.stopPropagation();
+						deleteSpentItem(spentItem);
 						return;
 					}
 					const dBlock = e.target.closest('.dungeon-block');
@@ -2497,15 +2430,15 @@ function expandSection(sectionName) {
 		transform: translateY(-3px) scale(1.15);
 	}
 
-	:global(.char-body .copy-line.fading-line) {
-		animation: fade-line-out 5s ease-in-out forwards;
+	:global(.char-body .spent-item) {
+		text-decoration: line-through;
+		opacity: 0.55;
+		cursor: pointer;
 	}
 
-	@keyframes fade-line-out {
-		0% { opacity: 1; }
-		15% { opacity: 0.5; }
-		85% { opacity: 0.15; }
-		100% { opacity: 0; }
+	:global(.char-body .spent-item:hover:not(:has(.consumable-group:hover))) {
+		text-decoration-color: #c33;
+		opacity: 0.8;
 	}
 
 	.armor-display {
