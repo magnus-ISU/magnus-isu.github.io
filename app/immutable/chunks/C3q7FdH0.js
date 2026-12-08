@@ -2,7 +2,7 @@ import{Ct as e,I as t,P as n}from"./CxxoAy4t.js";import"./D-lUqesG.js";import"./
 [1 Weight] Dungeon Rations [5 rations][3 Weight] Reagents [3 uses], which you may have already brewed into any brew you know
 [0 Weight] Your Book of Brews
 Choose four: (?4)
-[0 Weight] Dagger</em>hand<em>[0 Weight] Sling</em>near<em>and [3 Weight] Bag of Bullets [1 ammo][1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask</em>airtight<em>[0 Weight] 2 Weightless Health Potions [2 uses][1 Weight] Potion of Invulnerability
+[0 Weight] Dagger</em>hand<em>[0 Weight] Sling</em>near<em>and [3 Weight] Bag of Bullets [1 ammo][1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask</em>airtight<em>[2 Weight] 2 Health Potions [2 uses][1 Weight] Potion of Invulnerability
 [1 Weight] Potion of Flame
 [1 Weight] Potion of Forgetfulness
 [1 Weight] Sovereign Glue
