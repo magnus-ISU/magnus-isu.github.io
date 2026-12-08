@@ -5,7 +5,7 @@ Mages tempt fate by playing with arcane forces beyond their control, and clerics
 ## Starting Moves
 
 ### Book of Brews
-You know these simple brews, and 2*INT others from the Brews list. If your INT increases, learn 2 more.
+You know these simple brews and 2*INT others from the Brews list. If your INT increases, learn two more.
 - **Lesser Healing Potion**   *Boil fruit juice and correctly stir in mercury.*  
   When you drink it, heal 1d6 health.
 - **Black Powder**   *Grind saltpeter, charcoal, and sulfur, and pack it.*  
@@ -58,7 +58,7 @@ You were once a student, professor, or researcher of the College Arcana, and its
 
 On a miss, they help (don't mark XP), but the College wants something from you in return.
 
-### Hedge Brewer
+### Hedge Brewer (>Starting Moves)
 You learned your craft from village wise-women and back-alley apothecaries, not books. When you **search for reagents in the wild**, you always find at least 4 safely.
 
 You also know the Hedge Remedy simple brew: (?>Book of Brews)
@@ -176,7 +176,8 @@ When you **choose "It takes all night" while making Simple Brews**, you're not e
 ### Multiclass Dabbler
 Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lower, and your casting level as three lower.
 
-### Sovereign Glue (>Book of Brews)
+### Sovereign Glue (>)
+Add the Sovereign Glue to your Book of Brews. (?>Book of Brews)
 - **Sovereign Glue**   *Heat wood vinegar and magical collagen to just under boiling.*  
   When it touches anything except glass, after a minute it won't come off, ever.
 
@@ -194,7 +195,7 @@ When you use **Potion Master**, choose one requirement the GM gave you to ignore
 You can use Equivalent Exchange simply by touching a nonliving object, rather than drawing a transmutation circle on it.
 
 ### Gates you do not open
-You have trancended Leucippus. When you **spend a fortune refining heart of pitchblende**, you can build one device. When you detonate it, you destroy everything for miles for centuries, and create an explosion only slightly worse than any peril left in these fading years.
+You have trancended Leucippus. When you **spend a fortune refining heart of pitchblende**, you can build one device. When you detonate it, you destroy everything for miles and for centuries, and create an explosion only slightly worse than any peril left in these fading years.
 
 ### Mass Production
 When you **make Simple Brews**, make two brews for each reagent you spend. Each pair is 1 Load.
@@ -211,11 +212,13 @@ When you **make Simple Brews**, you can give each damaging brew you make either 
 *Requires Multiclass Dabbler*  
 Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lower, and your casting level as three lower.
 
-### Elixir of Life (>Book of Brews)
+### Elixir of Life (>)
+Add the Elixir of Life to your Book of Brews. (?>Book of Brews)
 - **Elixir of Life**   *Distill quicksilver with gold leaf and the blood of something very old.*  
   When you drink it, heal 3d6 health and become a year younger.
 
-### Universal Solvent (>Book of Brews)
+### Universal Solvent (>)
+Add the Universal Solvent to your Book of Brews. (?>Book of Brews)
 - **Universal Solvent**   *Boil aqua regia with powdered salamander scale.*  
   When you pour it out, it dissolves anything it touches but glass, burning its way into the earth.
 

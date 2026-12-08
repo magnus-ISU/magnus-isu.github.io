@@ -5,12 +5,12 @@ Battle is not a means to an end: it is an art. Where others see nothing but chao
 ## Starting Moves
 
 ### Student of the Blade
-You know 2 \* INT techniques, which are magical effects you can apply to your swordplay. When your INT increases, learn 2 more techniques.
+You know INT + Level techniques, which are magical effects you can apply to your swordplay. When your INT or Level increases, or you study under a master or in a place of power, learn another technique.
 
 When you **focus through a practiced kata**, you cause one of your techniques to take effect with your sword - you might create a stunning display of fire, leave an enchantment unraveled, conjure a warding sphere, or repel yourself upwards.
 
 ### Arcane Bladework
-When you **strike with magic and steel**, roll to **Hack & Slash**. On a 10+, apply 1 technique.
+When you **strike with magic and steel** during your **Hack & Slash**, on a 10+ apply 1 technique.
 
 ### Throw Down the Gauntlet
 When you **challenge someone to a duel** (with or without your companions), roll+CHA. On a 10+, they choose 2 if they do not accept. On a 7-9, they choose 1 if they do not accept.
@@ -91,7 +91,7 @@ When you **slash entirely through an arcane spell**, roll+INT. On a 10+, you rip
 You have +1 armor against any opponent that you have challenged to a duel.
 
 ### Floating Step
-When you get a 10+ to **Hack & Slash**, take +1 forward to any Defy Danger rolls to navigate the battlefield.
+When you get a 10+ to **Hack & Slash**, imbue your next leap with wind magic and take +1 forward to any Defy Danger rolls to navigate the battlefield.
 
 ### Know Your Enemy
 When you **re-encounter somebody who has wronged you**, roll+INT. On a 10+, choose 2. On a 7-9, choose 1:
@@ -101,10 +101,10 @@ When you **re-encounter somebody who has wronged you**, roll+INT. On a 10+, choo
 
 ### Flawless Bladework
 *Replaces Arcane Bladework*  
-When you **strike with magic and steel**, roll to **Hack & Slash**. On a 10+, apply INT techniques.
+When you **strike with magic and steel** during your **Hack & Slash**, on a 10+ apply INT techniques.
 
 ### Blade Artist
-Learn 3 techniques; you know a total of 3 + 2 \* INT.
+Learn INT techniques; you know a total of Level + 2 \* INT.
 
 ### Show Off
 When you **attempt to wow an audience with a display of your power**, roll+INT. On a 10+, choose 2. On a 7-9, choose 1.
@@ -118,14 +118,14 @@ Get one move from another class. Treat your level as one lower, and your casting
 ## Mastery Moves (?>Starting Moves)
 
 ### Blade Savant
-Learn many techniques; you know a total of Level + 2 \* INT techniques.
+Learn INT techniques; you know a total of Level + 3 \* INT techniques.
 
 ### Two Men Enter, One Man Leaves
 *Replaces To the Death*  
 You have +1 armor. Against any opponent that you have challenged to a duel (whether they declined or accepted) you have +2 armor instead.
 
 ### Master's Bladework
-When you **strike with magic and steel**, on a 7-9 apply 1 technique.
+When you **strike with magic and steel** during your **Hack and Slash**, on a 7-9 apply 1 technique.
 
 ### Hurricane Slash
 *Replaces Wind Slash*  
