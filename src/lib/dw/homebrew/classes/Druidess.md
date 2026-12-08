@@ -144,11 +144,11 @@ When you call on the primal spirits of fire, water, earth or air to perform a ta
 - You retain control
 
 ### Red of Tooth and Claw
-When you **Shapechange**, increase your damage die to a d10.
+When you **Shapechange**, increase your damage die to a d10.  
 When you **have rolled a 10 to Shapechange** you can at any time choose one of the 7-9 or 6- Shapechange options to take +1 forward.
 
 ### Formcrafter
-When you **Shapechange to an appropriate form**, you can swap one of your physical stats with one of your mental ones. If you do, choose a debility for one of those two stats when the form ends.
+When you **Shapechange to an appropriate form**, you can swap one of your physical stats with one of your mental ones.
 
 ### Austere Serenity
 Your personality is as distant and inevitable as Nature herself. You become immune to charms and enchantment magic, and know when and why it is being used on you.
