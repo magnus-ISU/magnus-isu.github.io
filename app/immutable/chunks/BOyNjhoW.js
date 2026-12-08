@@ -9,18 +9,18 @@ You know these simple brews, and 2*INT others from the Brews list. If your INT i
 - **Lesser Healing Potion**   *Boil fruit juice and correctly stir in mercury.*  
   When you drink it, heal 1d6 health.
 - **Black Powder**   *Grind saltpeter, charcoal, and sulfur, and pack it.*  
-  When you light and throw it (*near*), it explodes, dealing 1d8 damage to everyone around.
+  When you light and throw it (*near*), it explodes for 1d8 damage in a Large area.
 
 ### Simple Brews
-You must use reagents to work your alchemy. For you, they are not difficult to find: when it's reasonable and you spend time searching, you can find at least 3. But they might be hard to get, cost coin, or drive some other bargain. Both reagents and brews are 1 Load each. For others, they are *dangerous*.
+You must use reagents to work your alchemy. For you, they are not difficult to find: when it's reasonable and you spend time searching, such as while you **Make Camp**, you can find at least 3 safely. You'll likely find more, but they might be hard to get, cost coin, or drive some other bargain. Both reagents and brews are 1 Load each. For others, they are *dangerous*.
 
 When you **spend an hour or so brewing back at the lab**, spend reagents and roll+INT. On a 10+, make one simple brew for each reagent spent, and take +1 forward as you are well-prepared. On a 7–9, make one simple brew for each reagent spent, but choose 1:
 - One vial you brewed is flawed; hold one Failure (max 1). The GM will spend it.
 - It takes all night. Furthermore, you're exhausted: take -1 forward.
-- You have to spend two reagents for each brew created.
+- You waste a lot of material. You have to spend two reagents for each brew created.
 
 ### Calculated Throw
-When you **throw a brew in the heat of danger**, roll+DEX. On a 10+, it lands right where you meant it to. On a 7–9, it works, but choose 1:
+When you **throw a brew in the heat of danger**, roll+DEX. On a 10+, it lands right where you meant it to and affects what you thought it would. On a 7–9, it works, but choose 1:
 - You fumble; lose a reagent or another brew you're carrying.
 - You're forced to accept a less optimal target; the GM will offer you one.
 - It isn't easy. You have to aim for a while, or move into position, or cannot pay attention nearby; and the GM will move against you.
@@ -41,14 +41,14 @@ Write down its recipe. When you **finish brewing the potion**, ask the GM what y
 When you **meet with another alchemist and tell them secrets you've learned**, ask them a question. Then they'll tell you something they've learned, related to your question if they know anything.
 
 ### Taste Test
-When you **taste, sniff, or handle an unknown substance, residue, or wound**, roll+CON. On a 10+, the GM tells you what it is, what it does, and how it was made. On a 7–9, the GM tells you two of those, or all three if you suffer a mild dose of its effects.
+When you **taste, sniff, or handle an unknown substance, residue, or wound** if it is dangerous, roll+CON. If it is safe or on a 10+, the GM tells you how it got there, what it does and is, and how it was made. On a 7–9, the GM tells you two of those, or all three if you suffer a mild dose of its effects.
 
 ## Background (?>>Advanced Moves)
 
 You can later choose these as advanced moves, except Construct.
 
 ### Construct (>)
-You are a creation of Alchemy. As such, you do not need to eat or breathe. You have a Seal on you somewhere; if it is destroyed, you will forget who you are until it is restored or remade.
+You are a creation of Alchemy. As such, you do not need to eat or breathe, and may be immune to disease, poison, rot, or other effects depending on your nature. You have a Seal on you somewhere; if it is destroyed, you will forget who you are until it is restored or remade.
 
 ### College Arcanist
 You were once a student, professor, or researcher of the College Arcana, and its scholars still remember your name. When you **call on a College scholar, chapterhouse, or alumnus for help with your research**, roll+CHA. On a 10+, choose 2. On a 7–9, choose 1:
@@ -56,23 +56,25 @@ You were once a student, professor, or researcher of the College Arcana, and its
 - They lend you a rare reagent or tool, to be returned
 - They vouch for you to anyone who respects the College
 
-On a miss, they help, but the College wants something from you in return.
+On a miss, they help (don't mark XP), but the College wants something from you in return.
 
 ### Hedge Brewer
-You learned your craft from village wise-women and back-alley apothecaries, not books. When you **search for reagents in the wild**, you always find at least 4.
+You learned your craft from village wise-women and back-alley apothecaries, not books. When you **search for reagents in the wild**, you always find at least 4 safely.
 
 You also know the Hedge Remedy simple brew: (?>Book of Brews)
 - **Hedge Remedy**   *Steep willow bark, garlic, and bitter moss in vinegar.*  
   When you drink it, it cures one poison or disease affecting you.
 
 ### Natural Philosopher
-You have wandered from village to village, fixing what superstition couldn't. When you **arrive in a steading**, ask the GM what problem it has that science could solve; the GM will answer honestly.
+You have wandered from village to village, fixing what superstition couldn't. When you **arrive in a steading**, ask the GM what problem it has that science could solve; take +1 forward acting on the answer.
 
 ### Plague Doctor
 When you **tend to the sick or poisoned**, you can tell exactly what ails them, how long they have, and what might help them. You can't catch mundane diseases.
 
 ### Court Poisoner
-Any brew you make can be tasteless and scentless, and no one notices you slipping something into food or drink. If they would notice, you know who it would be before they catch on to you.
+Any brew you make can be tasteless and scentless. When you would **slip something into food or drink**, the GM chooses one:
+- No one notices you, and you pull it off.
+- You can tell who would find you out, and they're none the wiser.
 
 ## Gear
 You start with: (?*)
@@ -88,7 +90,7 @@ Choose four: (?4)
 [1 Weight] Potion of Flame
 [1 Weight] Potion of Forgetfulness
 [1 Weight] Sovereign Glue
-[3 Weight] Portable Alembic and Burner; you can brew without a laboratory
+[2 Weight] Portable Alembic and Burner; you can brew without a laboratory
 [10 Weight] Bombard *slow, innaccurate, far, messy, +15 damage* drawn by a loyal horse
 
 ## Stats
@@ -128,7 +130,12 @@ When you **alter or inspect a magical device**, roll+INT. On a 7+, you know how 
 - Changing it won't be very conspicuous
 
 ### Equivalent Exchange
-When you **slowly and deliberately draw a transmutation circle on a nonliving object**, you can change its form (a door into a cube, a house into a catapult, ore into a blade). You can change what it's made of if you have an equivalent offering (stone to glass, iron to wood). You can use a Reagent as an equivalent offering for about 10kg of material.
+When you **slowly and deliberately draw a transmutation circle on a nonliving object**, roll+INT. On a 7+, you can change its form (a door into a cube, a house into a catapult, ore into a blade). You can change what it's made of if you have an equivalent offering (stone to glass, iron to wood). You can use a Reagent as an equivalent offering for about 10kg of most materials.
+
+On a 10+, choose 1. On a 7-9, choose 2:
+- You deplete the alchemic energy in the nearby vicinity, about a *far* distance, for the rest of the day.
+- You can only transmute material weighing equal to your body weight.
+- You can't form fine details, sharp edges, interlocking parts, or complex shapes.
 
 ### Waste Not, Want Not
 When you **Make Camp**, you may spend 1 reagent to brew a single simple brew without a laboratory, and without rolling.
@@ -171,7 +178,7 @@ Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lo
 
 ### Sovereign Glue (>Book of Brews)
 - **Sovereign Glue**   *Heat wood vinegar and magical collagen to just under boiling.*  
-  When it touches anything except glass, it won't come off, ever.
+  When it touches anything except glass, after a minute it won't come off, ever.
 
 ## Mastery Moves (?>Starting Moves)
 
@@ -184,13 +191,13 @@ When you use **Potion Master**, choose one requirement the GM gave you to ignore
 
 ### Instant Transmutation
 *Requires Equivalent Exchange*  
-When you **touch a nonliving object**, you can change its form (a door into a cube, a house into a catapult, ore into a blade). You can change what it's made of if you have an equivalent offering (stone to glass, iron to wood). You can use a Reagent as an equivalent offering for about 10kg of material.
+You can use Equivalent Exchange simply by touching a nonliving object, rather than drawing a transmutation circle on it.
 
 ### Gates you do not open
 You have trancended Leucippus. When you **spend a fortune refining heart of pitchblende**, you can build one device. When you detonate it, you destroy everything for miles for centuries, and create an explosion only slightly worse than any peril left in these fading years.
 
 ### Mass Production
-When you **make Simple Brews**, make two brews for each reagent you spend.
+When you **make Simple Brews**, make two brews for each reagent you spend. Each pair is 1 Load.
 
 ### Frankenstein
 *Requires Homunculus*  
@@ -219,21 +226,21 @@ Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lo
 - **Firebreath**   *Distill spirit of wine, and steep it with pine.*  
   When you spit it over its built-in flame, a gout of fire deals 1d10+2 damage. You take 1 damage, ignoring armor.
 - **Chlorine Gas**   *Warm sea salt and black manganese in oil of vitriol, catch the fumes.*  
-  When you unstopper it, a yellow-green fog spills across the floor and lingers for a minute. Those caught in it are blinded. Everyone who breathes it takes 1d4 damage, ignoring armor.
-- **Nitrous Oxide**   *Gently heat nitrum flammans, and bottle the gas.*  
-  When you release it, everyone who breathes it is giddy and lightheaded, and cannot feel pain. They also ignore their debilities. When you release multiple vials at once, everyone who breathes it falls asleep instead.
-- **Smelling Salts**   *Heat sal ammoniac with chalk to produce crystals.*  
-  When you hold it under someone's nose, they wake at once from sleep, unconsciousness, or a charm.
+  When you unstopper it, a yellow-green fog spills across the floor and lingers. Those caught in it are blinded. Everyone who breathes it takes 1d4 damage, ignoring armor.
 - **Fulminating Mercury**   *Dissolve quicksilver in aqua fortis and spirit of wine, then dry.*  
   When you set it down, the next creature to step on or strike it takes 1d8 damage as it explodes.
 - **Stink Bomb**   *Fuse potash with brimstone, and wet it with vinegar.*  
   When you break it open, a stench of rotten eggs fills the room: leave, or retch.
+- **Smoke Bomb**   *Melt saltpeter with sugar into a paper twist.*  
+  When you light and throw it, a thick white smoke billows out and fills the area. No one can see into or through it, and it rises high in the sky.
+- **Nitrous Oxide**   *Gently heat nitrum flammans, and bottle the gas.*  
+  When you release it, everyone who breathes it is giddy and lightheaded, and cannot feel pain. They also ignore their debilities. When you release multiple vials at once, everyone around the room who breathes it falls asleep instead.
+- **Smelling Salts**   *Heat sal ammoniac with chalk to produce crystals.*  
+  When you hold it under someone's nose, they wake at once from sleep, unconsciousness, or a charm.
 - **Lethe Water**   *Steep henbane seed and poppy in sweet wine, and strain it.*  
   When someone drinks it or breathes it in, they grow dazed and pliant for a moment, and afterwards forget the last few minutes.
 - **Magnetic Tincture**   *Grind lodestone into iron filings and oil.*  
   When you cleverly throw or apply it, you can pull or push iron around; tear a weapon away from someone or jam a door behind you.
-- **Smoke Bomb**   *Melt saltpeter with sugar into a paper twist.*  
-  When you light and throw it, a thick white smoke billows out and fills the area. No one can see into or through it, and it rises high in the sky.
 - **Emerald Sea Brew**   *Culture yeast in honey and quicksilver.*  
   When you carefully pour it on a plant, the plant grows exactly how you want. When you splash it on anything organic, a violent mass of weeds or overgrowth entangles the area.
 - **Amber Stasis**   *Dissolve amber in spirit of wine with a pinch of hourglass sand.*  

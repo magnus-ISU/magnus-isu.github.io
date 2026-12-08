@@ -312,7 +312,7 @@ When it **shatters or opens**, everything nearby is consumed in fire and takes 2
 An ooze lives in this bottle, highly compressed.
 
 ### [1 Weight] Sovereign Glue *dangerous*
-When it **touches anything except glass**, it won't come off, ever. If it's on you, you might be able to slowly scrape yourself off without permanent harm.
+When it **touches anything except glass**, after a minute it won't come off, ever. If it's on you, you might be able to slowly scrape yourself off without permanent harm.
 
 ### [1 Weight] Bottled Void *dangerous*
 When you **drink the void**, nothing else you swallow today will affect you in any way. If poured on the ground, instead creates a bottomless hole about 2 meters in diameter.
