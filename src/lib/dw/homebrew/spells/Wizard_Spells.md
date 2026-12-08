@@ -95,7 +95,7 @@ One object or creature no larger than a wagon you can see becomes weightless, ex
 ### Embrace of the Lost Star <span style="float:right" >Conjuration 4</span>
 You raise your hand and with a brilliant flash of light, you teleport a creature or object you touch to another location on the ground which you can see. It teleports instantly upon contact, leaving you unharmed in melee.
 ### Withering Aura  <span style="float:right" >Necromancy 4</span>
-All life around you is drained; plants wither to dust, living creatures take 1d6 damage when they come nearby and again while they linger. Concentration
+All life around you is drained; plants wither to dust, living creatures take 1d6 damage (ignore armor) when they come nearby and again while they linger. Concentration
 
 ## Level 5
 ### Cage  <span style="float:right" >Abjuration 5</span>
