@@ -224,7 +224,7 @@ Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lo
 - **Hydrochloric Acid**   *Warm salt in oil of vitriol, and bubble the fumes through cold water.*  
   When splashed on a creature, reduce their armor by 1 until repaired and deal 1d6 damage, ignoring armor. When you pour it on an object, it dissolves.
 - **Firebreath**   *Distill spirit of wine, and steep it with pine.*  
-  When you spit it over its built-in flame, a gout of fire deals 1d10+2 damage. You take 1 damage, ignoring armor.
+  When you spit it over its built-in flame, a gout of fire deals 1d10+2 damage with *reach* range. You take 1 damage, ignoring armor.
 - **Chlorine Gas**   *Warm sea salt and black manganese in oil of vitriol, catch the fumes.*  
   When you unstopper it, a yellow-green fog spills across the floor and lingers. Those caught in it are blinded. Everyone who breathes it takes 1d4 damage, ignoring armor.
 - **Fulminating Mercury**   *Dissolve quicksilver in aqua fortis and spirit of wine, then dry.*  
