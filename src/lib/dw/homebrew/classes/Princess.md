@@ -98,7 +98,7 @@ I have seen \_\_\_\_\_ in my nightmares.
 \_\_\_\_\_ is my trusted confidant.
 \_\_\_\_\_ trusts my word completely.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Unicorn
 You have a UNICORN. Tell the GM their name, temperament, build, and color.
@@ -140,7 +140,7 @@ Take one non-multiclass move from the Fighter. Your damage die increases.
 ### Rebellious Princess
 Take one non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as one lower, and your casting level as three lower.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Princess's Promise
 When you **meet somebody new** and they express a need for something immaterial, give them reason to believe that you can help them attain it and they will follow your word as long as they have reason to believe you.

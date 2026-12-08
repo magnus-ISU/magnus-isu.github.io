@@ -1,6 +1,6 @@
 import { findInlineChoices, parseChoices } from './choices.js';
 import { headingBreaks, parseHeading, splitChoiceMarker } from './headings.js';
-import { counterRe, currentWeight, isSpent, weighedItem } from './items.js';
+import { WEIGHT_RE, counterRe, currentWeight, isSpent, weighedItem } from './items.js';
 import { collapseTooltips } from './tooltips.js';
 
 export { collapseTooltips };
@@ -346,9 +346,9 @@ export function renderMarkdown(src, opts = {}) {
 			)
 			// The counters are still text here, so a weight can see whether the
 			// item it belongs to has run out.
-			.replace(/\[([^\]]+) Weight\]/gi, (m, value, at, whole) => {
+			.replace(WEIGHT_RE, (m, value, stored, at, whole) => {
 				const item = weighedItem(whole, at + m.length);
-				if (isSpent(item)) return weightIcon(value, true);
+				if (stored || isSpent(item)) return weightIcon(value, true);
 				return weightIcon(/^\d+$/.test(value) ? currentWeight(+value, item) : value, false);
 			})
 			.replace(counterRe('uses'), counterIcons('uses'))

@@ -71,7 +71,7 @@ Evil: Kill a defenseless or surrendered enemy to prove your superiority.
 I may have killed a relative of \_\_\_\_\_ at some point in the past.
 \_\_\_\_\_ seems like they would fold at the first sign of trouble. I don't trust them.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Armored
 Ignore the *clumsy* tag on any armor you wear.
@@ -115,7 +115,7 @@ When you **attempt to wow an audience with a display of your power**, roll+INT. 
 ### Multiclass Dabbler
 Get one move from another class. Treat your level as one lower, and your casting level as three lower.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Blade Savant
 Learn INT techniques; you know a total of Level + 3 \* INT techniques.

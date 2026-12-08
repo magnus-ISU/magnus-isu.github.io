@@ -77,7 +77,7 @@ On a 7-9, choose one:
 ### Hey, I've Got One
 When you **produce something inconceivable from the folds of your trenchcoat**, the specific details of when you got it or from what you conjured it will become clearer over time.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Spellcaster
 Gain the Wizard's Cast a Spell and Prepare Spells moves. You can prepare half your level + 1 spells.
@@ -100,7 +100,7 @@ When you **split apart and act separately**, each half can act independently usi
 ### Deep Pockets
 When you **reach into the trenchcoat for a mundane item**, you have it, as long as it could fit. Once per session.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Three in a Trenchcoat
 A third friend has joined the stack. Gain one starting move from any other class; they're the one doing it.

@@ -76,7 +76,7 @@ Evil: Infect a new mind with an illithid tadpole.
 \_\_\_\_\_ would make a fine host.
 \_\_\_\_\_ keeps my host's memory alive, and I don't know why I let them.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Thrall
 When you **Psionic Lash and choose to stun**, you may instead give them one simple command, which they obey before they realize what happened.
@@ -105,7 +105,7 @@ When you **study someone for a few minutes**, you can mimic their voice, manneri
 ### Brood Sense
 You can always tell when another illithid or tadpole is near, and they can't hide from you.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Ceremorphosis
 *Requires Tentacle Graft*  

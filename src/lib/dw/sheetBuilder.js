@@ -1,7 +1,9 @@
 // Turns a class's markdown (and, for casters, its spell list) into the text of
 // a new character sheet.
 
+import { autoResolve } from './choices.js';
 import { formatHeading, headingBreaks, parseHeading } from './headings.js';
+import { collapseTooltips } from './tooltips.js';
 
 const DEFAULT_STATS = 'STR 2, DEX 1, CON 1, INT 0, WIS 0, CHA -1';
 
@@ -236,5 +238,8 @@ export function buildCharacterSheet(raw, artUrl, opts = {}) {
 		artUrl || '',
 	].join('\n');
 
-	return `${header}\n${transformClassForSheet(raw, opts)}`;
+	// What every character starts with ("You start with: (?*)") is taken already.
+	const body = autoResolve(collapseTooltips(transformClassForSheet(raw, opts)).split('\n'));
+	// eslint-disable-next-line no-control-regex
+	return `${header}\n${body.join('\n').replace(/\x01/g, '\n')}`;
 }

@@ -77,7 +77,7 @@ export function findInlineChoices(line) {
 			start: m.index,
 			end: m.index + m[0].length,
 			options,
-			choice: makeChoice(m[2], m[3], m[4]),
+			choice: makeChoice(m[2], m[3], m[4], m[5]),
 		});
 	}
 	return found;
@@ -353,7 +353,7 @@ function applyInline(lines, g, opt, parsed, header) {
 	const remaining = count - 1;
 	const more = remaining > 0 && rest.length > 0;
 	const restMarkup = more
-		? `[${rest.join(' | ')}]${formatChoiceMarker({ count: remaining, dest, rest: g.choice.rest })}`
+		? `[${rest.join(' | ')}]${formatChoiceMarker({ ...g.choice, count: remaining })}`
 		: '';
 	const replacement = dest ? restMarkup : more ? `${chosen}, ${restMarkup}` : chosen;
 	const out = lines.slice();
@@ -400,6 +400,8 @@ function pickFromGroup(lines, g, opt, parsed) {
 	// An option heading marked "(>Dest)" sends its body there, heading left behind.
 	const moveTo = g.kind === 'blocks' ? parsed.heads[o.start]?.moveTo : null;
 	if (moveTo) chosen = trimBlank(chosen.slice(1));
+	// "(>)" only kept it out of the leftovers; once picked it has done its job.
+	else if (moveTo === '') chosen[0] = formatHeading({ ...parsed.heads[o.start], moveTo: null });
 	const target = moveTo || dest;
 	// `done`: this pick uses up the choice (computed again below, for the span).
 	const spanEnd =
@@ -414,7 +416,7 @@ function pickFromGroup(lines, g, opt, parsed) {
 	const inChosen = (j) => j >= o.start && j < o.end;
 
 	const h = g.heading ? parsed.heads[g.prompt] : null;
-	const nextChoice = { count: remaining, dest, rest };
+	const nextChoice = { ...g.choice, count: remaining };
 	let promptLine = null;
 	if (h) {
 		promptLine = formatHeading({ ...h, choice: done ? null : nextChoice });
@@ -500,7 +502,8 @@ function pickFromGroup(lines, g, opt, parsed) {
 		const body = [];
 		for (let j = g.prompt + 1; j < spanEnd; j++) {
 			if (optionLines.has(j) && !inChosen(j)) continue;
-			body.push(inChosen(j) ? unbullet(lines[j]) : lines[j]);
+			if (j === o.start && moveTo === '') body.push(chosen[0]);
+			else body.push(inChosen(j) ? unbullet(lines[j]) : lines[j]);
 		}
 		if (g.kind === 'blocks') {
 			while (body.length && isBlank(body[body.length - 1])) body.pop();
@@ -530,13 +533,43 @@ function pickFromGroup(lines, g, opt, parsed) {
 }
 
 // Pick option `optIndex` of group `id` in a document body (an array of lines).
-// `header.setName(name)` is called when a character name is picked. Returns the
-// new lines, or null if the group or option no longer exists.
+// `header.setName(name)` is called when a character name is picked, and
+// `header.levelUp()` when the choice is marked "[Level Up]" (an advanced
+// move). Returns the new lines, or null if the group or option no longer
+// exists.
 export function pickChoice(lines, id, optIndex, header) {
 	const parsed = parseChoices(lines);
 	const g = parsed.groups.get(String(id));
 	if (!g) return null;
-	return g.kind === 'inline'
-		? applyInline(lines, g, optIndex, parsed, header)
-		: applyGroup(lines, g, optIndex, parsed);
+	const out =
+		g.kind === 'inline'
+			? applyInline(lines, g, optIndex, parsed, header)
+			: applyGroup(lines, g, optIndex, parsed);
+	if (out && /^level up$/i.test(g.choice.effect ?? '')) header?.levelUp?.();
+	return out;
+}
+
+// Take every option of each "*" choice ("You start with: (?*)", "(?*>Book of
+// Brews)") that stands on its own: one inside an option not yet picked waits
+// until that option is taken. Returns the new lines (the same array if there
+// was nothing to take).
+export function autoResolve(lines) {
+	for (let guard = 0; guard < 1000; guard++) {
+		const parsed = parseChoices(lines);
+		const inOption = new Set();
+		for (const g of parsed.groups.values()) {
+			if (g.kind === 'inline') continue;
+			for (const o of g.options) for (let j = o.start; j < o.end; j++) inOption.add(j);
+		}
+		let next = null;
+		for (const g of parsed.groups.values()) {
+			if (!g.choice.auto || !g.options.length) continue;
+			if (inOption.has(g.kind === 'inline' ? g.line : g.prompt)) continue;
+			next = pickChoice(lines, g.id, 0);
+			if (next) break;
+		}
+		if (!next) return lines;
+		lines = next;
+	}
+	return lines;
 }

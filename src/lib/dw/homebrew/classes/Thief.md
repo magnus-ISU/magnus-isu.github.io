@@ -99,7 +99,7 @@ I stole something from \_\_\_\_\_.
 \_\_\_\_\_ knows incriminating details about me.
 \_\_\_\_\_ and I have a con running.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Hide In Shadows
 When you keep still in shadows or darkness, enemies never spot you until you make a movement.
@@ -148,7 +148,7 @@ When you **tell someone something they're inclined to be skeptical of**, roll+CH
 - They'll want some additional proof before they allow you to do anything that could get them in trouble.
 - They'll decide within a few minutes that they were right to be skeptical of you.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Walk Through Shadows
 *Requires Hide In Shadows*  

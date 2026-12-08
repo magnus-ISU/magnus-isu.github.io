@@ -97,7 +97,7 @@ Which of you knew my previous owner? \_\_\_\_\_
 Which of you had a dog like me when you were young? \_\_\_\_\_
 Which of you truly understands me? \_\_\_\_\_
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### The Dog Did It
 When an **ally untruthfully blames you for something and you look guilty and play along**, roll+CHA. On a 10+ the lie is believed, and you suffer the blame instead. On a 7-9 the lie is believed, but you take the blame to heart and suffer a debility.
@@ -132,7 +132,7 @@ When you **bury an object outdoors**, no one else can find it without your help,
 ### Comfort
 When you **stay with an ally while they Make Camp**, curling up against them through the night, they may ignore one of their debilities, fears, or despairs for as long as you stay close to them. If you leave their side, the effect returns.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Phantom Finder
 *Requires Ruh-Roh!*  

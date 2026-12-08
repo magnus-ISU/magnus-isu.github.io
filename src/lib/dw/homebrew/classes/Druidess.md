@@ -109,7 +109,7 @@ Which of you has shared in my adventures?
 Which of you is often the butt of my jokes?
 Which of you most enjoys my tales?
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### God Amidst The Wastes
 You can cast Bindings; it's up to you whether you serve one God or many or none, and if the powers you serve have been forgotten or how they are practiced by others.
@@ -157,7 +157,7 @@ Additionally, when you Parley, those who look on nature with awe and without kno
 ### Flesh of my Flesh
 When you **borrow a form**, you may spend a minute to grant the form to your companions as well. They may change back at will but after each time they roll (except damage) they take -1 ongoing while shapechanged until they revert to their natural form.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Doppelganger's Dance
 When you **Shapechange**, you can take -1 to the roll in order to take on the form of a specific individual or creature you have seen. Even if you succeed, take -1 ongoing until you release the form.

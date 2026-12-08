@@ -78,7 +78,7 @@ Chaotic: Dethrone or destabilize a person in power.
 \_\_\_\_\_ needs to work on their appearance.
 \_\_\_\_\_ needs education on this heroing business, and I will provide it whether they want it or not.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Anything You Can Do...
 You are a quick student, and a bit of a showboat. When you **Make Camp**, choose one move another player knows and hold Showoff equal to the number of bonds you have with that player. You can spend 1 Showoff to use that move. When you **Make Camp**, lose any remaining Showoff. [3 Charges]
@@ -118,7 +118,7 @@ Gain one move from another class. Treat your level as one lower, and your castin
 ### The Best Defense
 When you **hold your blade and see a projectile** loosed at you, you can parry it, causing it to miss you. Explosives, boulders, or magical attacks might still harm you.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### A Knight in Shining Armor Appears
 When you **dramatically appear in the middle of a tense situation**, deliver a quick speech and roll+CHA. On a 10+, all three. On a 7-9, choose two:

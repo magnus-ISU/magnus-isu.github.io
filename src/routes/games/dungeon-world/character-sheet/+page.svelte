@@ -4,7 +4,7 @@ import BattleBlock from '$lib/components/BattleBlock.svelte';
 import DraggableCounter from '$lib/components/DraggableCounter.svelte';
 import TextBox from '$lib/components/TextBox.svelte';
 import { characterSheet } from '$lib/dw/characterSheet.svelte.js';
-import { pickChoice } from '$lib/dw/choices.js';
+import { autoResolve, pickChoice } from '$lib/dw/choices.js';
 import { diceHistory } from '$lib/dw/diceHistory.svelte.js';
 import {
 	extractBattleBlocks,
@@ -794,11 +794,15 @@ function pickOption(el) {
 	const body = collapseTooltips(all.slice(hc).join('\n')).split('\n');
 	const picked = pickChoice(body, id, +el.dataset.co, {
 		setName: hc === 4 ? (name) => (header[0] = header[0].replace(/^[^,]*/, () => name)) : null,
+		// "Name, Class 3" → "Name, Class 4"
+		levelUp:
+			hc === 4 ? () => (header[0] = header[0].replace(/(,.*\s)(\d+)\s*$/, (_, a, n) => a + (+n + 1))) : null,
 	});
 	if (!picked) return;
 	pushUndo();
+	// A pick can free a "*" choice that was inside it: that one takes itself.
 	// eslint-disable-next-line no-control-regex
-	cs.value = [...header, ...picked].join('\n').replace(/\x01/g, '\n');
+	cs.value = [...header, ...autoResolve(picked)].join('\n').replace(/\x01/g, '\n');
 }
 const hasBody = $derived(bodyChunks.some((c) => c));
 

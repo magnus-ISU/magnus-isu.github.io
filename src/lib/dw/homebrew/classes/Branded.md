@@ -82,7 +82,7 @@ I will teach \_\_\_\_\_ the true meaning of sacrifice. They don't understand.
 I once cast something into the fire for \_\_\_\_\_, and I will collect my due.
 \_\_\_\_\_ is such a stick in the mud; it's up to me to show them how to have fun.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Burning Bridges
 You take +1 ongoing to Last Breath rolls. When you would **take your Last Breath**, you can offer to sacrifice something to Death which is inherent and valuable to you instead of your eternal soul. If Death accepts, he will return you to life. If not, roll your Last Breath.
@@ -121,7 +121,7 @@ When you **channel the flames of fate**, you may treat one of your missed rolls 
 ### Burn Down the House
 When you **carouse**, you roll+CHA instead of spending any coin. If there's already a gathering happening, you may Carouse without having returned triumphant.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Fanning the Flames
 When you **incite a mob into a frenzy**, roll+CHA. On a 10+, hold 3. On a 7-9, hold 1. Spend your hold, 1-for-1, to make the mob: [3 Charges]

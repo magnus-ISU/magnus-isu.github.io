@@ -113,7 +113,7 @@ Evil: Harm another to prove the superiority of your church or god.
 \_\_\_\_\_ is in constant danger, I will keep them safe.
 I am working on converting \_\_\_\_\_ to my faith.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Invigorate
 When you **heal someone** they take +2 forward to their damage.
@@ -147,7 +147,7 @@ When you or your allies stand on sanctified, holy ground, they have +1 armor.
 ### Devoted Healer
 When you heal someone else of damage, add your level to the amount of damage healed.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Apotheosis
 The first time you **spend time in prayer as appropriate to your god** after taking this move, choose a feature associated with your deity (rending claws, wings of sapphire feathers, an all-seeing third eye, etc.). When you emerge from prayer, you permanently gain that physical feature.

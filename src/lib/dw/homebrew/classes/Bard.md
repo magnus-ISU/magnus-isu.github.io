@@ -76,7 +76,7 @@ Choose your instrument or make up your own: (?)
 [0 Weight] A stolen horn
 [0 Weight] A fiddle, never before played
 [0 Weight] A songbook in a forgotten tongue
-[40 Weight] A grand piano, on your estate grounds
+[40 Weight Stored] A grand piano, on your estate grounds
 Choose your clothing: (?)
 [1 Weight] [1 Armor] Leather armor
 [0 Weight] A thick, worn cloak and [1 Weight] Poultices and Herbs *slow* [2 uses]
@@ -148,7 +148,7 @@ There’s something about \_\_\_\_\_\_\_\_\_\_\_\_ that they aren’t telling me
 - Which of you has long travelled with me?
 - Which of you is also an outcast?
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Words of Fire
 When you **speak to enflame the passions of a group**, roll+CHA. On a 10+, choose two. On a 7-9, choose one:
@@ -212,7 +212,7 @@ Get one move from another class. Treat your level as one lower, and your casting
 ### Multiclass Initiate
 Get one move from another class. Treat your level as one lower, and your casting level as three lower.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Silver Tongued
 When you **use words to avoid suspicion or trouble**, roll+CHA: on a 10+, hold 2 Nerve; on a 7-9, hold 1 Nerve. You may spend Nerve, 1-for-1, to: [2 Charges]

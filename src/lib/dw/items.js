@@ -24,7 +24,9 @@ const STOCK_RE = new RegExp(
 	String.raw`\[(\d+)(?:\/(\d+))?\s+(?:${COUNTER_WORDS.uses}|${COUNTER_WORDS.rations}|${COUNTER_WORDS.ammo})\]`,
 	'gi',
 );
-const WEIGHT_RE = /\[([^\]]+) Weight\]/gi;
+// "[40 Weight Stored]": it is the character's, but not on them (a piano at
+// home, a cannon the horse pulls), so it counts for nothing toward Load.
+export const WEIGHT_RE = /\[([^\]]+?) Weight( Stored)?\]/gi;
 
 // The share of the item described by `text` that is left, by its stock
 // counters (the fullest wins); null when it has none.
@@ -87,10 +89,11 @@ export function carriedLoad(body) {
 		for (const [start, end] of (inlineSpans.get(i) ?? []).slice().reverse()) {
 			line = line.slice(0, start) + line.slice(end);
 		}
-		for (const m of line.matchAll(/\[([+-]?)(\d+)\s+(Weight|Armor|Coin)\]/gi)) {
+		for (const m of line.matchAll(/\[([+-]?)(\d+)\s+(Weight|Armor|Coin)( Stored)?\]/gi)) {
 			const val = (m[1] === '-' ? -1 : 1) * +m[2];
 			const type = m[3].toLowerCase();
 			if (type === 'weight') {
+				if (m[4]) continue;
 				weight += currentWeight(val, weighedItem(line, m.index + m[0].length));
 			} else if (type === 'coin') coins += val;
 			else if (m[1]) bonusArmor += val;

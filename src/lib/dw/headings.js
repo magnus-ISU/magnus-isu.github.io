@@ -15,24 +15,31 @@
 // Everything that reads or rewrites a heading line goes through parseHeading /
 // formatHeading, so toggling one marker can never drop another.
 
-// --- Choice marker: (?)  (?2)  (?*)  (?>Dest)  (?2>Dest)  (?2>Dest>Rest) ---
-// A count means "choose that many"; "*" means "as many as you like", which
-// with no destination amounts to taking every option one click at a time.
+// --- Choice marker: (?)  (?2)  (?*)  (?>Dest)  (?*>Dest)  (?2>Dest)  (?2>Dest>Rest) ---
+// A count means "choose that many". "*" means "all of them": every option is
+// taken on its own, without a click, once the marker is no longer inside an
+// option not yet picked (see autoResolve in choices.js).
 // ">Dest" means "a picked item moves to the end of the section called Dest".
-// With a destination and no count the choice is open-ended too. An open-ended
-// choice never deletes an option; its marker goes when the last one is taken.
+// With a destination and no count the choice is open-ended, clicked one at a
+// time. An open-ended choice never deletes an option; its marker goes when
+// the last one is taken.
 // A second ">Rest" means "once the choice is made, the options not taken move
 // to the end of the section called Rest" instead of being deleted.
 // Captures: count, Dest, Rest.
-export const CHOICE_MARKER_SRC = String.raw`\(\?(\d+|\*)?(?:\s*>\s*([^()>]*?))?(?:\s*>\s*([^()>]*?))?\s*\)`;
+export const CHOICE_MARKER_SRC = String.raw`\(\?(\d+|\*)?(?:\[([^\[\]()]*)\])?(?:\s*>\s*([^()>]*?))?(?:\s*>\s*([^()>]*?))?\s*\)`;
 const CHOICE_SUFFIX_RE = new RegExp(String.raw`(?:^|\s)${CHOICE_MARKER_SRC}$`);
 
-export function makeChoice(countStr, dest, rest) {
+export function makeChoice(countStr, effect, dest, rest) {
 	dest = dest?.trim() || null;
 	rest = rest?.trim() || null;
 	const open = countStr === '*' || (!countStr && dest);
 	const count = open ? Infinity : countStr ? Math.max(1, +countStr) : 1;
-	return rest ? { count, dest, rest } : { count, dest };
+	const choice = rest ? { count, dest, rest } : { count, dest };
+	// "*" takes every option on its own, without a click (see autoResolve).
+	if (countStr === '*') choice.auto = true;
+	// "[Level Up]": what picking an option does besides (see pickChoice).
+	if (effect?.trim()) choice.effect = effect.trim();
+	return choice;
 }
 
 // Split a trailing choice marker off a line or heading text. The marker must
@@ -41,15 +48,17 @@ export function makeChoice(countStr, dest, rest) {
 export function splitChoiceMarker(text) {
 	const m = text.match(CHOICE_SUFFIX_RE);
 	if (!m) return { text, choice: null };
-	return { text: text.slice(0, m.index).trimEnd(), choice: makeChoice(m[1], m[2], m[3]) };
+	return { text: text.slice(0, m.index).trimEnd(), choice: makeChoice(m[1], m[2], m[3], m[4]) };
 }
 
-export function formatChoiceMarker({ count, dest, rest }) {
+export function formatChoiceMarker({ count, dest, rest, auto, effect }) {
 	const finite = Number.isFinite(count);
-	if (rest) return `(?${finite ? count : dest ? '' : '*'}>${dest ?? ''}>${rest})`;
-	if (dest) return `(?${finite ? count : ''}>${dest})`;
-	if (!finite) return '(?*)';
-	return `(?${count > 1 ? count : ''})`;
+	const e = effect ? `[${effect}]` : '';
+	const n = `${finite ? count : auto || !dest ? '*' : ''}${e}`;
+	if (rest) return `(?${n}>${dest ?? ''}>${rest})`;
+	if (dest) return `(?${n}>${dest})`;
+	if (!finite) return `(?*${e})`;
+	return `(?${count > 1 ? count : ''}${e})`;
 }
 
 // "### Elixir of Life (>Simple Brews)" — see the top of this file.

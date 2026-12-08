@@ -102,7 +102,7 @@ I have guided \_\_\_\_\_ before and they owe me for it.
 \_\_\_\_\_ has no respect for nature, so I have no respect for them.
 \_\_\_\_\_ does not understand life in the wild, so I will teach them.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Half-Elven
 Somewhere in your lineage lies mixed blood and it begins to show its presence. You gain the elf or human starting move.
@@ -156,7 +156,7 @@ Whether through your craftsmanship, its own resilience, or special training, you
 ### A Safe Place
 When you **set the watch for the night**, everyone takes +1 to take watch.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Trap Mastery
 *Requires Trapper*  

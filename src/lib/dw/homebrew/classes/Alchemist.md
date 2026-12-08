@@ -58,10 +58,10 @@ You were once a student, professor, or researcher of the College Arcana, and its
 
 On a miss, they help (don't mark XP), but the College wants something from you in return.
 
-### Hedge Brewer (>Background)
+### Hedge Brewer
 You learned your craft from village wise-women and back-alley apothecaries, not books. When you **search for reagents in the wild**, you always find at least 4 safely.
 
-You also know the Hedge Remedy simple brew: (?>Book of Brews)
+You also know the Hedge Remedy simple brew: (?*>Book of Brews)
 - **Hedge Remedy**   *Steep willow bark, garlic, and bitter moss in vinegar.*  
   When you drink it, it cures one poison or disease affecting you.
 
@@ -91,7 +91,7 @@ Choose four: (?4)
 [1 Weight] Potion of Forgetfulness
 [1 Weight] Sovereign Glue
 [2 Weight] Portable Alembic and Burner; you can brew without a laboratory
-[10 Weight] Bombard *slow, innaccurate, far, messy, +15 damage* drawn by a loyal horse
+[10 Weight Stored] Bombard *slow, innaccurate, far, messy, +15 damage* drawn by a loyal horse
 
 ## Stats
 Damage: d4, HP: 16+Constitution, Load: 12+STR
@@ -120,7 +120,7 @@ Evil: Stretch science beyond what the Gods allow.
 \_\_\_\_\_ has drunk one of my brews, and it went poorly.
 \_\_\_\_\_ is the perfect subject for my next experiment.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Tinkerer
 When you **alter or inspect a magical device**, roll+INT. On a 7+, you know how it works. On a 10+, choose 2; on a 7–9, choose 1:
@@ -176,12 +176,12 @@ When you **choose "It takes all night" while making Simple Brews**, you're not e
 ### Multiclass Dabbler
 Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lower, and your casting level as three lower.
 
-### Sovereign Glue (>)
-Add the Sovereign Glue to your Book of Brews. (?>Book of Brews)
+### Sovereign Glue (>Book of Brews)
+Add the Sovereign Glue to your Book of Brews. (?*>Book of Brews)
 - **Sovereign Glue**   *Heat wood vinegar and magical collagen to just under boiling.*  
   When it touches anything except glass, after a minute it won't come off, ever.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Philosopher's Stone
 *Requires Equivalent Exchange and Elixir of Life*  
@@ -212,13 +212,13 @@ When you **make Simple Brews**, you can give each damaging brew you make either 
 *Requires Multiclass Dabbler*  
 Get one move from the Wizard, Thief, or Ranger class. Treat your level as one lower, and your casting level as three lower.
 
-### Elixir of Life (>)
-Add the Elixir of Life to your Book of Brews. (?>Book of Brews)
+### Elixir of Life (>Book of Brews)
+Add the Elixir of Life to your Book of Brews. (?*>Book of Brews)
 - **Elixir of Life**   *Distill quicksilver with gold leaf and the blood of something very old.*  
   When you drink it, heal 3d6 health and become a year younger.
 
-### Universal Solvent (>)
-Add the Universal Solvent to your Book of Brews. (?>Book of Brews)
+### Universal Solvent (>Book of Brews)
+Add the Universal Solvent to your Book of Brews. (?*>Book of Brews)
 - **Universal Solvent**   *Boil aqua regia with powdered salamander scale.*  
   When you pour it out, it dissolves anything it touches but glass, burning its way into the earth.
 

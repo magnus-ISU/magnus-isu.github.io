@@ -97,7 +97,7 @@ Good: Endanger yourself to protect someone weaker than you.
 I respect the beliefs of \_\_\_\_\_ but hope they will someday see the true way.
 \_\_\_\_\_ is a brave soul, I have much to learn from them.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Divine Favor
 Dedicate yourself to a deity, and be granted a cleric's spells. When you **stand on sanctified, holy ground** for a short time, hold 1 Miracle. You may spend one hour and inexpensive materials (Adventuring Gear) to temporarily sanctify a small campsite until it is disturbed by evil. When you **complete a Quest**, hold 3 Miracles. [3 Charges]
@@ -136,7 +136,7 @@ Take +1 to order hirelings.
 ### Hospitaller
 When you heal an ally, you heal +1d8 damage.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Evidence of Faith
 *Requires Divine Favor*  

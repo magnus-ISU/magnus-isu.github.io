@@ -95,7 +95,7 @@ Neutral: Teach someone the ways of your people.
 \_\_\_\_\_ is always getting into trouble — I must protect them from themselves.
 \_\_\_\_\_ shares my hunger for glory; the earth will tremble at our passing!
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Still Hungry
 Choose an additional appetite.
@@ -136,7 +136,7 @@ When you **defy a danger caused by movement** (maybe falling off a narrow bridge
 ### A Good Day to Die
 As long as you have 4 or less health take +1 ongoing.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Kill 'em All
 *Requires Appetite for Destruction*  

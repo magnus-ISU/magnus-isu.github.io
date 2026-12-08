@@ -112,7 +112,7 @@ I have sworn to protect \_\_\_\_\_.
 I worry about the ability of \_\_\_\_\_ to survive in the dungeon.
 \_\_\_\_\_ is soft, but I will make them hard like me.
 
-## Advanced Moves (?>Starting Moves)
+## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Merciless
 When you deal damage, deal +1d4 damage.
@@ -157,7 +157,7 @@ You know the lore of the ancients. When you **examine how armies move**, you can
 ### Multiclass Dabbler
 Get one move from another class. Treat your level as one lower, and your casting level as three lower.
 
-## Mastery Moves (?>Starting Moves)
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Bloodthirsty
 *Replaces Merciless*  
