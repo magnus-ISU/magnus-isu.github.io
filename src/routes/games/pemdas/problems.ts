@@ -10,6 +10,10 @@ export type Part = {
 	row?: number;
 	tex?: string;
 	ans?: Ans;
+	/** one way to type the answer (tests check it's judged exactly right) */
+	sol?: string;
+	/** once solved, shown as this (LaTeX) instead of the bare answer: the finished step */
+	doneTex?: string;
 };
 export type Problem = {
 	/** plain-text form (also the fallback when LaTeX can't be shown) */
@@ -25,6 +29,11 @@ export type Problem = {
 	parts?: Part[];
 	/** the parts add up to the answer: shown joined by "+" (multiplication bosses) */
 	sumParts?: boolean;
+	/**
+	 * the parts are steps, one stage each: the step being worked on shows with the solved step
+	 * before it (the last step with the two before it), one step per row
+	 */
+	trail?: boolean;
 };
 export type Gen = () => Problem;
 

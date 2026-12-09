@@ -142,6 +142,16 @@ let nextId = 1;
 function shownParts(p: Problem): Part[] {
 	const parts = p.parts ?? [];
 	const open = parts.filter((x) => !x.revealed).map((x) => x.stage ?? 0);
+	if (p.trail && parts.length) {
+		const last = Math.max(...parts.map((x) => x.stage ?? 0));
+		// once every step is solved, the last step and the two before it stay up
+		const stage = open.length ? Math.min(...open) : last;
+		const back = stage === last ? 2 : 1;
+		return parts.filter((x) => {
+			const s = x.stage ?? 0;
+			return s <= stage && s >= stage - back;
+		});
+	}
 	if (!open.length) return parts.filter((x) => (x.stage ?? 0) === 0);
 	const stage = Math.min(...open);
 	return parts.filter((x) => (x.stage ?? 0) === stage);
@@ -1541,13 +1551,13 @@ function robotBlock(ctx: C2D, g: Game, rb: Robot): LabelBlock {
 		const sub = parts.map((part) =>
 			item(
 				ctx,
-				part.revealed ? `${part.answer}` : part.text,
+				part.revealed ? (part.doneTex ? `${part.text} ✓` : `${part.answer}`) : part.text,
 				pfs,
 				part.revealed ? 'rgba(40,160,80,0.95)' : 'rgba(60,10,10,0.88)',
 				part.revealed ? '#fff' : '#ff9a9a',
 				0,
 				0,
-				part.revealed ? undefined : part.tex,
+				part.revealed ? part.doneTex : part.tex,
 			),
 		);
 		items.push(...layoutParts(ctx, parts, sub, pfs, -mainH - 6, !!rb.problem.sumParts));
@@ -1557,9 +1567,10 @@ function robotBlock(ctx: C2D, g: Game, rb: Robot): LabelBlock {
 
 /**
  * Sub-problem boxes as a centered grid, top row first, 3 to a row (4 make a 2×2); a short
- * last row is centered too. Parts that carry a `row` (the overlord's nine partial products)
- * are laid out like the citadel titan's sum instead: one row per digit of the first factor,
- * joined by "+" signs, every row after the first starting with "+".
+ * last row is centered too. Parts that carry a `row` get one row each (the overlord's partial
+ * products, one row per digit of the first factor; the cubic's steps, one per row). With
+ * `sum` (multiplication bosses) the boxes are joined by "+" signs, every row after the first
+ * starting with "+".
  */
 function layoutParts(
 	ctx: C2D,
@@ -1570,7 +1581,6 @@ function layoutParts(
 	sum: boolean,
 ): LabelItem[] {
 	const rowed = parts.every((p) => p.row !== undefined);
-	const summed = sum || rowed;
 	const rows: number[][] = [];
 	if (rowed) {
 		const keys = [...new Set(parts.map((p) => p.row!))];
@@ -1580,7 +1590,7 @@ function layoutParts(
 		for (let i = 0; i < parts.length; i += per)
 			rows.push(parts.slice(i, i + per).map((_, j) => i + j));
 	}
-	const plus = summed ? item(ctx, '+', fs, 'rgba(0,0,0,0)', '#ffd2d2', 0, 0) : null;
+	const plus = sum ? item(ctx, '+', fs, 'rgba(0,0,0,0)', '#ffd2d2', 0, 0) : null;
 	const gap = plus ? plus.w : 6;
 	const colW = Math.max(...sub.map((i) => i.w)) + gap;
 	const h = Math.max(...sub.map((i) => i.h));

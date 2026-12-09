@@ -701,45 +701,112 @@ export const quadFormula: Gen = () => {
 		sol,
 	);
 };
+/** the whole-number divisors of n (n ≠ 0), smallest first */
+const divisorsOf = (n: number) => {
+	const m = Math.abs(n);
+	const out: number[] = [];
+	for (let k = 1; k <= m; k++) if (m % k === 0) out.push(k);
+	return out;
+};
 /**
- * Boss: all three roots of a cubic with one whole-number root. By the rational root theorem a
- * whole-number root divides the constant term, so you try the small divisors (it's always
- * ±1 or ±2), divide that factor out, and use the quadratic formula on what's left.
- * The scope's breakdown: p(1), p(−1), p(2), p(−2) (one of them is 0), then the leftover
- * quadratic's coefficients, then its discriminant.
+ * Boss: all three roots of a cubic with one whole-number root r and two irrational or complex
+ * ones. The scope walks through it a step at a time (each step shows with the one before):
+ * 1. the rational root theorem: the candidates are ± the divisors of the constant term;
+ * 2. which candidate is the root;
+ * 3. p(x) divided by (x − r), the quadratic x² + bx + c;
+ * 4. that quadratic's roots, by the quadratic formula;
+ * 5. the root of the linear factor x − r = 0 (shown with steps 3 and 4: all three roots).
  */
 export const cubicBoss: Gen = () => {
-	const root = pick([1, -1, 2, -2]);
+	const root = nz(-5, 5);
 	const b = r(-6, 6);
 	const c = nz(-9, 9);
 	const D = b * b - 4 * c;
-	if (isSquare(D) || Math.abs(D) > 120) return cubicBoss();
+	const k0 = -root * c;
+	const divs = divisorsOf(k0);
+	// a short candidate list (at most 6 divisors) that still takes some trying
+	if (isSquare(D) || Math.abs(D) > 120 || Math.abs(k0) < 4 || divs.length > 6) return cubicBoss();
 	const coefs = polyMul([1, -root], [1, b, c]);
+	const quad = [1, b, c];
 	const { vs, sol } = quadFormulaRoots(1, b, c);
 	const factor = `x ${root > 0 ? '-' : '+'} ${Math.abs(root)}`;
-	const factorText = `x ${root > 0 ? '−' : '+'} ${Math.abs(root)}`;
-	return special(
-		`\\text{all roots of } p(x) = ${polyTex(coefs)}`,
-		`all roots of p(x) = ${texToText(polyTex(coefs))}`,
-		setAns([re(root), ...vs]),
-		`${root}, ${sol}`,
-		[
-			...[1, -1, 2, -2].map((k) => part(`p(${k})`, `p(${k})`, polyAt(coefs, k), 0)),
-			part(
-				`\\frac{p(x)}{${factor}} = x^{2} + \\boxed{?}\\,x + \\cdots`,
-				`p(x) ÷ (${factorText}) = x² + ?x + …`,
-				b,
-				1,
+	const factorText = minus(factor);
+	const cands = divs.map((d) => `\\pm${d}`).join(', ');
+	const step = (
+		stage: number,
+		tex: string,
+		text: string,
+		answer: number,
+		ans: Ans | undefined,
+		sol: string,
+		doneTex: string,
+	): Part => ({
+		tex,
+		text: minus(text),
+		answer,
+		revealed: false,
+		stage,
+		row: stage,
+		sol,
+		doneTex,
+		...(ans ? { ans } : {}),
+	});
+	return {
+		...special(
+			`\\text{all roots of } p(x) = ${polyTex(coefs)}`,
+			`all roots of p(x) = ${texToText(polyTex(coefs))}`,
+			setAns([re(root), ...vs]),
+			`${root}, ${sol}`,
+		),
+		trail: true,
+		parts: [
+			step(
+				0,
+				`\\text{rational root theorem: possible roots}`,
+				'rational root theorem: possible roots',
+				Number.NaN,
+				setAns(divs.flatMap((d) => [re(d), re(-d)])),
+				cands,
+				`\\text{possible roots: } ${cands}`,
 			),
-			part(
-				`\\frac{p(x)}{${factor}} = x^{2} + \\cdots + \\boxed{?}`,
-				`p(x) ÷ (${factorText}) = x² + … + ?`,
-				c,
+			step(
 				1,
+				`\\text{which of them is a root?}`,
+				'which of them is a root?',
+				root,
+				undefined,
+				String(root),
+				`p(${root}) = 0`,
 			),
-			part(`b^{2} - 4ac`, 'b² − 4ac', D, 2),
+			step(
+				2,
+				`\\frac{p(x)}{${factor}}`,
+				`p(x) ÷ (${factorText})`,
+				Number.NaN,
+				{ kind: 'expr', form: 'poly', f: (x) => polyAt(quad, x) },
+				polyTex(quad),
+				`\\frac{p(x)}{${factor}} = ${polyTex(quad)}`,
+			),
+			step(
+				3,
+				`\\text{solve } ${polyTex(quad)} = 0`,
+				`solve ${texToText(polyTex(quad))} = 0`,
+				Number.NaN,
+				setAns(vs),
+				sol,
+				`${polyTex(quad)} = 0:\\ x = ${sol}`,
+			),
+			step(
+				4,
+				`${factor} = 0`,
+				`${factorText} = 0`,
+				root,
+				undefined,
+				String(root),
+				`${factor} = 0:\\ x = ${root}`,
+			),
 		],
-	);
+	};
 };
 const cpar = (re0: number, im0: number) => `(${cx(re0, im0)})`;
 export const complexAdd: Gen = () => {
