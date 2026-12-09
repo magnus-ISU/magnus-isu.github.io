@@ -49,6 +49,8 @@ You invoke a hungry spirit to possess a recently-dead body and serve you. This c
 You or an ally you touch becomes immune to fear, charm, and magical compulsion until you die or forget or recast this miracle.
 ### Protection from Energy
 Each time you prepare this Miracle, you or your deity choose fire, ice, poison, acid, lightning, or shadow. This Miracle renders one person you can see completely immune to any harm from your chosen energy. *Concentration*
+### Holy Nova
+Divine light bathes you or an ally. Enemies of your god around them take 1d4 damage (ignores armor). Your target heals for the total damage dealt.
 
 ## Level 5
 ### Warding Prayer
