@@ -9,7 +9,7 @@ You are a force of nature with opinions about treasure. Gods help whoever gets b
 ## Starting Moves
 
 ### Herculean Appetites  
-Others may content themselves with just a taste of wine, or dominion over a servant or two, but you want more. While pursuing one of your appetites if you would roll for a move, instead of rolling 2d6 you roll 1d6+1d8. If the d6 is the higher die of the pair, the GM will also introduce a complication or danger that comes about due to your heedless pursuits.
+Others may content themselves with just a taste of wine, or dominion over a servant or two, but you want more. While pursuing one of your appetites if you would roll for a move, instead of rolling 2d6 you roll 1d6+1d8. On a 6-, the GM will further introduce a complication or danger that comes about due to your heedless pursuits.
 
 <div style="text-align:center">
 Choose two appetites: (?2)
@@ -100,9 +100,6 @@ Neutral: Teach someone the ways of your people.
 ### Still Hungry
 Choose an additional appetite.
 
-### Appetite for Destruction
-Take a non-multiclass move from the fighter, bard or thief class list.
-
 ### My Love For You Is Like a Truck
 When you **perform a feat of strength**, name someone present whom you have impressed and take +1 forward to parley with them.
 
@@ -136,11 +133,10 @@ When you **defy a danger caused by movement** (maybe falling off a narrow bridge
 ### A Good Day to Die
 As long as you have 4 or less health take +1 ongoing.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+### Appetite for Destruction
+Take a non-multiclass move from the fighter, bard or thief class list.
 
-### Kill 'em All
-*Requires Appetite for Destruction*  
-Take another move from the fighter, bard or thief class list. You may not take multiclass moves from those classes.
+## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### War Cry
 When you **enter battle with a show of force** (a shout, a rallying cry, a battle dance) roll+CHA. On a 10+ both, on a 7-9 one or the other.
@@ -161,6 +157,9 @@ Whenever the unclean magic wielded by mortal men causes you to defy danger, trea
 
 ### For the Blood God
 You are initiated in the old ways, the ways of sacrifice. Choose something your gods (or the ancestor spirits, or your totem, etc) value — gold, blood, bones or the like. When you **sacrifice those things as per your rites and rituals**, roll+WIS. On a 10+ the GM will grant you insight into your current trouble or a boon to help you. On a 7-9 the sacrifice is not enough and your gods take of your flesh as well, but still grant you some insight or boon. On a miss, you earn the ire of the fickle spirits.
+
+### Kill 'em All
+Take a non-multiclass move from the fighter, bard or thief class list.
 
 *A playbook by Sage LaTorra and Adam Koebel*
 `;export{e as default};
