@@ -715,17 +715,10 @@ const stepPart = (
 	doneTex,
 	...(ans ? { ans } : {}),
 });
-/** √D simplified, as typed: 2\sqrt{7}, \sqrt{5}i, 3i */
-const rootTex = (D: number) => {
-	const [s0, m] = squarePart(D);
-	const k = s0 === 1 ? '' : `${s0}`;
-	if (D > 0) return `${k}\\sqrt{${m}}`;
-	return m === 1 ? `${s0}i` : `${k}\\sqrt{${m}}i`;
-};
 /**
  * Solve ax² + bx + c = 0 by the quadratic formula: irrational or complex roots, simplified.
- * `sign`: 1 for real roots only, −1 for complex only, 0 for either. `parts`: the scope walks
- * through it: the discriminant, then its square root simplified (each shown once solved).
+ * `sign`: 1 for real roots only, −1 for complex only, 0 for either. `parts`: the scope shows
+ * the formula's three pieces with this equation's numbers in: −b, b² − 4ac and 2a.
  */
 const quadFormulaGen =
 	(sign: -1 | 0 | 1, parts: boolean): Gen =>
@@ -746,23 +739,17 @@ const quadFormulaGen =
 				sol,
 			);
 			if (!parts) return p;
-			const sq = rootTex(D);
-			const sqTex = `\\sqrt{${D}}`;
+			// the formula's three pieces with this equation's numbers in place of a, b, c
+			const par = (n: number) => (n < 0 ? `(${n})` : `${n}`);
+			const negB = `-${par(b)}`;
+			const disc = `${par(b)}^{2} - 4(${a})(${c})`;
+			const twoA = `2(${a})`;
+			const piece = (tex: string, v: number) =>
+				stepPart(0, tex, texToText(tex), v, undefined, String(v), `${tex} = ${v}`);
 			return {
 				...p,
 				trail: true,
-				parts: [
-					stepPart(0, 'b^{2} - 4ac', 'b² − 4ac', D, undefined, String(D), `b^{2} - 4ac = ${D}`),
-					stepPart(
-						1,
-						`\\text{simplify } ${sqTex}`,
-						`simplify √(${D})`,
-						Number.NaN,
-						D > 0 ? num(Math.sqrt(D)) : num(0, Math.sqrt(-D)),
-						sq,
-						`${sqTex} = ${sq}`,
-					),
-				],
+				parts: [piece(negB, -b), piece(disc, D), piece(twoA, 2 * a)],
 			};
 		}
 	};
