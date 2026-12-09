@@ -110,11 +110,11 @@ Your touch reshapes a creature entirely, they stay in the form you craft until y
 - The creature’s mind will be altered as well
 - The form has an unintended benefit or weakness
 ### Summon Monster  <span style="float:right" >Conjuration 5</span>
-A monster appears and aids you as best it can, until it dies or you dismiss it. It has a +1 modifier for all stats, triggers core moves, does 1d4 damage, and has 1 HP. *Concentration*, and choose 3. Tell the GM what kind of monster you want; the GM will tell you what monster you get.
+A monster appears and aids you as best it can, until it dies or you dismiss it. It has a +1 modifier for all stats, triggers core moves, does 1d4 damage, and has 1 health. *Concentration*, and choose 3. Tell the GM what kind of monster you want; the GM will tell you what monster you get.
 - It has +2 instead of +1 to one stat
 - It’s not reckless
 - It does 1d8 damage
-- Its bond to your plane is strong: +2 HP for each level you have
+- Its bond to your plane is strong: +2 health for each level you have
 - It has some useful adaptation
 - It is the specific kind of monster you wanted.
 ### Doubling <span style="float:right" >Conjuration 5</span>
@@ -158,7 +158,7 @@ Your mind is separated from the rest of the world, and cannot be targeted by any
 ### Forked Lightning <span style="float:right" >Evocation 7</span>
 Lightning strikes out at your foes. Roll 2d10, then pick one die to be the number of enemy targets to pick, and the other to be the amount of damage each one takes (ignoring armor).
 ### Greater Invisibility <span style="float:right" >Illusion 7</span>
-Reach out and touch someone else or an object smaller than yourself. Poof! They are invisible. The spell persists until you dismiss it. *Concentration*, until they cannot see you for a few seconds.
+Reach out and touch someone else or an object smaller than yourself. Poof! They are invisible. The spell persists until you dismiss it or they leave your sight. *Concentration*
 ### Bubble <span style="float:right" >Transmutation 7</span>
 You create a fixed bubble of time around you. Within, time passes extremely quickly or slowly, and the world outside is frozen or very fast. The spell lasts until something leaves or enters the bubble.
 

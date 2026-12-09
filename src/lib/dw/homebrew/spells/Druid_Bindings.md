@@ -8,32 +8,30 @@ The pebbles, sand, dirt, or other small objects or powder you choose within arms
 When you cast this spell name your recipient, and a small animal, such as a squirrel, songbird, rat, or lizard will approach, if any nearby could deliver your message. Tell them your message, and they will find and deliver the words.
 
 ## Level 1
-### Cure Light Wounds
-At your touch wounds scab and bones cease to ache. Heal someone you touch of 1d8 damage.
+### Cure Wounds
+At your touch wounds scab and bones cease to ache. Heal someone you touch 1d8 + Level health.
 ### Shillelagh
-The wooden weapon you hold while casting does +1d4 damage until you let go of it. Concentration
+The wooden weapon you hold while casting does +1d4 damage until you let go of it. *Concentration*
 ### Breath
 Breathe in, or breathe into another's mouth. You or they don't need to take another breath for an hour or two.
 ### Heat Metal
-Raise out your hand and call upon a spirit of molten fire. All the metal in a small area you can see begins heating up, eventually glowing red-hot. The spell ends when cancelled by enough water, or when the full energy is released (when a chunk of iron begins to melt). Concentration
+Raise out your hand and call upon a spirit of molten fire. All the metal in a small area you can see begins heating up, eventually glowing red-hot. The spell ends when cancelled by enough water, or when the full energy is released (when a chunk of iron begins to melt). *Concentration*
 ### Nature's Protection
-You and the person you touch while casting this spell will be treated as friends and stewards by the natural wilds, those whose ancestors grew and hunted and grazed on the earth. Concentration
+You and the person you touch while casting this spell will be treated as friends and stewards by the natural wilds, those whose ancestors grew and hunted and grazed on the earth. *Concentration*
 ### Bendbark
 For a moment, you control a living tree, bending it temporarily or permanently into a shape you desire like a stair or hollow, or wielding it as a weapon with fast-swinging branches. The closer you are to the tree, the more precise control you have. If this spell deals damage, it deals 2d4.
 ### Feather fall
-You and all those you can see drift slowly down, just above the ground. Concentration
+You and all those you can see drift slowly down, just above the ground. *Concentration*
 ### Trailsense
 Touch the ground. For the rest of the day, you and your companions cannot become lost in natural terrain — the path reveals itself through bent branches, parting undergrowth, and birdsong.
 
 ## Level 3
-### Cure Moderate Wounds
-You staunch bleeding and set bones through magic. Heal an ally you touch of 2d8 damage.
 ### Hold Person
 Choose a person you can see. Until you cast a spell or leave their presence they cannot act except to speak. This effect ends immediately if the target takes damage from any source.
 ### Fog Cloud
-Choose an area you can see: it’s filled with a thick fog which makes it difficult to see into or out of. Concentration
+Choose an area you can see: it’s filled with a thick fog which makes it difficult to see into or out of. *Concentration*
 ### Conjure Animals
-You call to the spirits of animals. If remotely possible, a physical animal answers your call under your command and choose two. Otherwise, a spirit answers and choose one. It has a +1 modifier for all stats, triggers core moves, deals 1d6 damage, and has 1 HP. Concentration.
+You call to the spirits of animals. If remotely possible, a physical animal answers your call under your command and choose two. Otherwise, a spirit answers and choose one. It has a +1 modifier for all stats, triggers core moves, deals 1d6 damage, and has 1 health. *Concentration*.
 - It has +1 forward
 - It has 4 armor
 - You conjure three animals
@@ -41,17 +39,17 @@ You call to the spirits of animals. If remotely possible, a physical animal answ
 ### Transmute Earth
 Stone to mud, or mud to stone; touch one, and it will change in a large area into the other.
 ### Feign Death
-You or an ally you touch is drawn into a seeming death, though they can still feel and hear their surroundings, and they can at any moment spring back to life. Concentration
+You or an ally you touch is drawn into a seeming death, though they can still feel and hear their surroundings, and they can at any moment spring back to life. *Concentration*
 ### Confounding Circle
-Walk a wide circle as you cast this spell. Those who walk into the circle become confused, losing their memory of the last few hours and what exactly their intents were. Concentration
+Walk a wide circle as you cast this spell. Those who walk into the circle become confused, losing their memory of the last few hours and what exactly their intents were. *Concentration*
 ### Weedwrap
-Nearby grasses begin to grow very rapidly, a meter or two in a few seconds. You can give them a two word command, which they will try to follow for a few minutes. Examples: Bind them, Cushion ground, Extinguish fire, Show path, Hide sword. Concentration
+Nearby grasses begin to grow very rapidly, a meter or two in a few seconds. You can give them a two word command, which they will try to follow for a few minutes. Examples: Bind them, Cushion ground, Extinguish fire, Show path, Hide sword. *Concentration*
 ### Rootbridge
 Roots and vines weave themselves into a bridge, ladder, raft, or other simple structure you describe. It holds until you dismiss it.
 
 ## Level 5
 ### Contagion
-Choose a creature you can see. Until you end this spell, the target suffers from a disease of your choice. Concentration
+Choose a creature you can see. Until you end this spell, the target suffers from a disease of your choice. *Concentration*
 ### Words of the Unspeaking
 With a touch you speak to the spirits within things. The non-living object you touch answers three questions you pose, as best it can.
 ### Control Weather
@@ -67,15 +65,13 @@ All who stand amidst the flowers can do nothing but listen to you, so long as yo
 ### Vortex of Thales
 You create or destroy water, under the right conditions. If you destroy it, a whirlpool forms which pushes the water into the fountains of the deep. If you create it, a geyser erupts, spilling over everywhere.
 ### Tar Pit
-The earth bubbles and sears, dealing d8 damage in a small area and quickly forming a burning pit of tar. The pit is sticky, hard to escape, and those who fully sink into its depths probably die. Concentration.
+The earth bubbles and sears, dealing d8 damage in a small area and quickly forming a burning pit of tar. The pit is sticky, hard to escape, and those who fully sink into its depths probably die. *Concentration*
 ### Awaken Grove
 The trees in a large area become watchful and hostile to those you name. Branches grab, roots trip, paths close. Lasts until the next sunrise.
 
 ## Level 7
 ### Harm
-Touch an enemy and strike them with divine wrath — deal 2d8 damage to them and 1d6 damage to yourself, ignoring armor.
-### Cure Critical Wounds
-Heal an ally you touch of 3d8 damage.
+Touch an enemy and strike them with divine wrath — reduce them to 1 health. Your health is reduced by the same number, to a minimum of 1.
 ### Sever
 Choose an appendage on a nearby living target, such as an arm, tentacle, or wing. The appendage is magically severed from their body, causing no damage or pain. The two pieces are magically linked; undisturbed, blood will flow from one side of the severed part to the other, organs will function, and placed together the two halves will fuse (this is why a larger piece, like splitting the whole torso, is usually fruitless). But missing an appendage may, for example, keep a winged creature from flying, or a bull from goring you on its horns.
 ### Bones of the Earth
@@ -89,12 +85,12 @@ You look back through the ages, and see the history of this place. You can descr
 
 ## Level 9
 ### True Seeing
-You see all things as they truly are, including the effects of magic. This effect persists until you tell a lie or dismiss the spell. Concentration
+You see all things as they truly are, including the effects of magic. This effect persists until you tell a lie or dismiss the spell. *Concentration*
 ### Flesh to Stone
 You begin the process of returning to nature one who has defied it. Shout your accusation at another; if accepted by the spirits, first your target increases in density; then they become incredibly drowsy; finally, their arms, chest, and head turn to stone. You cannot cast any other spells while you focus on this process, and your target must remain nearby the entire duration.
 Alternatively, reverse this and turn Stone to Flesh.
 ### Mooncalling
-You bring the Moon Spirit to your cause. It moves across the sky to where you want, and glows full or vanishes. You can cause an eclipse, bring the tides in or out, use her power to illuminate your foes and force them back to their true forms, or something else. Concentration
+You bring the Moon Spirit to your cause. It moves across the sky to where you want, and glows full or vanishes. You can cause an eclipse, bring the tides in or out, use her power to illuminate your foes and force them back to their true forms, or something else. *Concentration*
 ### Mould Earth
 You reshape the earth itself as you work this magic over several hours, your will extending far beyond what your eye can see. Widen entire rivers or dry them up; move mountains, dig valleys; open great rifts in the land.
 

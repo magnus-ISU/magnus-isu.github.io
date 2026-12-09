@@ -46,7 +46,7 @@ You invoke a hungry spirit to possess a recently-dead body and serve you. This c
 ### Shield of Faith
 You or an ally you touch becomes immune to fear, charm, and magical compulsion until you die or forget or recast this miracle.
 ### Protection from Energy
-When you are granted this Miracle, choose fire, ice, poison, acid, lightning, or shadow. This Miracle renders one person you can see completely immune to any harm from your choice. *Concentration*
+When you are granted this Miracle, choose fire, ice, poison, acid, lightning, or shadow. This Miracle renders one person you can see completely immune to any harm from your chosen energy. *Concentration*
 
 ## Level 5
 ### Warding Prayer
@@ -63,6 +63,8 @@ Your deity answers your prayers with a moment of perfect understanding. The GM w
 With a touch you speak to the spirits within things. The non-living object you touch answers three questions you pose, as best it can.
 ### Trap the Soul
 You trap the soul of a dying creature within a gem. The trapped creature is aware of its imprisonment but can still be manipulated through spells, parley, and other effects. All moves against the trapped creature are at +1. You can free the soul at any time but it can never be recaptured once freed.
+### Protection from Weapons
+When you are granted this Miracle, choose a type of weapon, such as swords, spears, arrows, claws, teeth, tails, or bombs. This Miracle renders one person you can see completely immune to any harm from your chosen weapon. *Concentration*
 
 ## Level 7
 ### Heal
