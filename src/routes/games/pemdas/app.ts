@@ -145,12 +145,13 @@ const NUMPAD_KEY = 'pemdas-numpad';
 /** template keys over the keypad on LaTeX levels; □ marks a box to fill */
 const PALETTE: Record<PaletteKey, { label: string; ins: string }> = {
 	frac: { label: 'a/b', ins: '\\frac{□}{□}' },
+	qf: { label: '(□±□)/□', ins: '\\frac{□ \\pm □}{□}' },
 	sqrt: { label: '√', ins: '\\sqrt{□}' },
 	pi: { label: 'π', ins: '\\pi ' },
 	i: { label: 'i', ins: 'i' },
 	x: { label: 'x', ins: 'x' },
 	pow: { label: 'xⁿ', ins: '^{□}' },
-	paren: { label: '( )', ins: '(□)' },
+	paren: { label: '( )( )', ins: '(□)(□)' },
 	plus: { label: '+', ins: '+' },
 	pm: { label: '±', ins: '\\pm ' },
 	comma: { label: ',', ins: ', ' },
@@ -162,6 +163,34 @@ const PALETTE: Record<PaletteKey, { label: string; ins: string }> = {
 		ins: '\\begin{pmatrix}□&□&□\\\\□&□&□\\\\□&□&□\\end{pmatrix}',
 	},
 };
+/**
+ * The brace box that closes right at `at` (input[at] is its "}"): what it belongs to and where
+ * its "{" is. Null if input[at] isn't a "}".
+ */
+function braceBox(
+	input: string,
+	at: number,
+): { kind: 'sqrt' | 'pow' | 'num' | 'den' | 'other'; open: number } | null {
+	if (input[at] !== '}') return null;
+	let depth = 0;
+	for (let k = at; k >= 0; k--) {
+		if (input[k] === '}') depth++;
+		else if (input[k] === '{' && --depth === 0) {
+			const before = input.slice(0, k);
+			const kind = before.endsWith('\\sqrt')
+				? 'sqrt'
+				: before.endsWith('^')
+					? 'pow'
+					: before.endsWith('\\frac')
+						? 'num'
+						: before.endsWith('}')
+							? 'den'
+							: 'other';
+			return { kind, open: k };
+		}
+	}
+	return null;
+}
 const starStr = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
 export class App {
@@ -422,6 +451,7 @@ export class App {
 	/** LaTeX levels: put text (or a template) at the cursor, filling the box there if there is one */
 	insert(s: string) {
 		if (this.input.length + s.length > 120) return;
+		this.stepOut(s);
 		const at = this.cursor;
 		const fill = this.input[at] === '□' ? 1 : 0;
 		this.input = this.input.slice(0, at) + s + this.input.slice(at + fill);
@@ -458,6 +488,32 @@ export class App {
 		this.typed.splice(lo, hi - lo, ...Array.from(put, () => ({ t: -Infinity, id: 0 })));
 		this.cursor = lo;
 		return true;
+	}
+	/**
+	 * Some keys can't belong at the end of a filled-in box, so they step out of it first (there's
+	 * no arrow key on a phone): + − ± leave a root, a power or a denominator (x^{2} then + gives
+	 * x² + …), a comma leaves every brace box, and i or π leaves a root (√7 then i gives √7 i).
+	 * Brackets keep what's typed in them: (x + 6).
+	 */
+	stepOut(s: string) {
+		const t = s.trim();
+		const leaves: Record<string, string[]> = {
+			'+': ['sqrt', 'pow', 'den'],
+			'-': ['sqrt', 'pow', 'den'],
+			'\\pm': ['sqrt', 'pow', 'den'],
+			',': ['sqrt', 'pow', 'den', 'num'],
+			i: ['sqrt'],
+			'\\pi': ['sqrt'],
+		};
+		const ok = leaves[t];
+		if (!ok) return;
+		for (;;) {
+			const at = this.cursor;
+			const box = braceBox(this.input, at);
+			// only at the very end of a box with something in it
+			if (!box || !ok.includes(box.kind) || at === box.open + 1) return;
+			this.cursor = at + 1;
+		}
 	}
 	/** jump to the next empty box (wrapping around), or to the end once they're all filled */
 	nextSlot() {

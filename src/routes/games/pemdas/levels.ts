@@ -42,6 +42,7 @@ export const ROBOTS: Record<
 export type Spawn = { type: RobotType; gen: Gen; count: number; boss?: boolean };
 export type PaletteKey =
 	| 'frac'
+	| 'qf'
 	| 'pm'
 	| 'sqrt'
 	| 'pi'
@@ -242,8 +243,10 @@ function secret(
 		...(opts.sheet ? { sheet: opts.sheet, weekdays: true } : {}),
 	};
 }
-/** A2's keys (and A2.1's and A2.5's) */
-const A2_KEYS: PaletteKey[] = ['x', 'pow', 'paren', 'plus', 'pm', 'comma', 'frac', 'sqrt', 'i'];
+/** A2's keys (and A2.5's): (□)(□) for factoring, (□ ± □)/□ for the quadratic formula */
+const A2_KEYS: PaletteKey[] = ['x', 'pow', 'paren', 'plus', 'pm', 'comma', 'qf', 'sqrt', 'i'];
+/** A2.1 also needs plain fractions, for possible roots like ±1/3 */
+const A21_KEYS: PaletteKey[] = [...A2_KEYS, 'frac'];
 /** A2's three kinds of problem, for A2.1's spiders */
 const A2_MIX: Gen = () => pick([A.quadRoots, A.factorMonic, A.quadFormula])();
 /** the round numbers for 2-digit close-together products */
@@ -842,7 +845,7 @@ export const LEVELS: LevelDef[] = [
 		crate: A.possibleRoots,
 		node: [5.75, 2.7],
 		theme: 'acad',
-		latex: { palette: A2_KEYS },
+		latex: { palette: A21_KEYS },
 		bounty: pay(4, 10, 38, 48),
 		waves: [
 			[s('janitor', A.possibleRoots, 3), s('spider', A2_MIX, 3), s('brute', A.cubicDivide)],
