@@ -26,6 +26,9 @@ Choose one precept of your religion: (?)
 - Your religion believes in trial by combat, add Petition: Personal Victory
 - Your religion teaches the joy of proselytizing, add Petition: Converting Souls
 
+### Divine Guidance
+When you **petition your deity according to the precept of your religion**, you are granted some useful knowledge or boon related to your deity's domain. The GM will tell you what. When your deity wishes you to know something, it may give you visions, dreams, or messages hidden in the world.
+
 ### Vessel of Power
 When you **kneel on sanctified or holy ground and close your eyes in prayer**, even for a moment, if you and your deity wish:
 - Lose all your granted miracles.
@@ -38,9 +41,6 @@ When you **unleash a miracle or rote**, roll+WIS. On a 10+, it goes off. On a 7-
 - The miracle slips away from you and your deity will have to grant it again to you.
 - Take -1 ongoing to Work Miracles until you prove yourself to your god.
 - The casting takes longer than expected; or you call attention to yourself; or are put in a spot; or your connection is off and the Miracle has unexpected/lesser effects.
-
-### Divine Guidance
-When you **petition your deity according to the precept of your religion**, you are granted some useful knowledge or boon related to your deity's domain. The GM will tell you what. When your deity wishes you to know something, it may give you visions, dreams, or messages hidden in the world.
 
 ### Turn Undead
 When you **hold your holy symbol aloft and call on your deity for protection**, roll+WIS. On a 7+, so long as you continue to pray and brandish your holy symbol, no undead may come within reach of you. On a 10+, you also momentarily daze intelligent undead and cause mindless undead to flee. Aggression breaks the effects and they are able to act as normal. Intelligent undead may still find ways to harry you from afar. They're clever like that.
