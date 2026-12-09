@@ -745,6 +745,43 @@ export function judge(ans: Ans, n: Node | null): Verdict {
 	}
 }
 
+/** a constant (and not 0) at every sample point */
+function constantRatio(f: (x: C) => C, g: (x: C) => C): boolean {
+	const ks = SAMPLES.map((x) => div(f(c(x)), g(c(x))));
+	return (
+		Math.hypot(ks[0].re, ks[0].im) > 1e-9 &&
+		ks.every((k) => Number.isFinite(k.re) && Number.isFinite(k.im) && close(k, ks[0]))
+	);
+}
+/** (x − v₁)(x − v₂)… */
+const fromRoots =
+	(vs: C[]) =>
+	(x: C): C =>
+		vs.reduce((acc, v) => mul(acc, sub(x, v)), c(1));
+/**
+ * The right answer in the wrong form: the roots typed where a factoring was asked ('roots'),
+ * or the factored polynomial where its roots were asked ('factored'). Null otherwise.
+ */
+export function swappedForm(ans: Ans, n: Node | null): 'roots' | 'factored' | null {
+	if (!n) return null;
+	try {
+		if (ans.kind === 'set' && hasX(n) && factoredForm(n)) {
+			return constantRatio((x) => evalC(n, x), fromRoots(ans.vs)) ? 'factored' : null;
+		}
+		const items = n.t === 'list' ? n.items : [n];
+		if (ans.kind === 'expr' && ans.form === 'factored' && !items.some(hasX)) {
+			const expanded = items.map(expandPm);
+			if (expanded.some((e) => !e)) return null;
+			const vs = (expanded.flat() as Node[]).map((e) => evalC(e));
+			const f = (x: C) => c(ans.f(x.re));
+			return constantRatio(f, fromRoots(vs)) ? 'roots' : null;
+		}
+	} catch {
+		return null;
+	}
+	return null;
+}
+
 /** judge against a whole-number answer (problems without a special Ans) */
 export const judgeInt = (answer: number, n: Node | null): Verdict =>
 	judge({ kind: 'num', v: c(answer) }, n);

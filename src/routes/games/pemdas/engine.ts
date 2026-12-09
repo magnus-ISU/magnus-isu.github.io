@@ -9,7 +9,7 @@ import {
 	type Rect,
 } from './labels';
 import { type LevelDef, ROBOTS, type RobotType, type Spawn, themeOf } from './levels';
-import { judge, judgeInt, type Node, parse, type Verdict } from './mathin';
+import { judge, judgeInt, type Node, parse, swappedForm, type Verdict } from './mathin';
 import { type Part, type Problem, pick } from './problems';
 import type { ItemKey, UpgradeKey } from './save';
 import { drawDistrict, drawIcon, drawSkyline, hash, THEMES } from './scenery';
@@ -328,6 +328,21 @@ export class Game {
 		});
 	}
 
+	/** what the answer would be right for if it were in the other form (see swappedForm) */
+	mixedUp(node: Node): 'roots' | 'factored' | null {
+		for (const rb of this.robots) {
+			if (rb.targeted || rb.drop < 1) continue;
+			const ps: (Problem | Part)[] = [rb.problem];
+			if (this.up.scope && !rb.attack && rb.blownT === null)
+				ps.push(...shownParts(rb.problem).filter((p) => !p.revealed));
+			for (const p of ps) {
+				const k = p.ans ? swappedForm(p.ans, node) : null;
+				if (k) return k;
+			}
+		}
+		return null;
+	}
+
 	killTime(t: Target) {
 		return (t.kind === 'part' ? PART_FIRE_TIME : FIRE_TIME) * (this.up.antimatter ? 0.5 : 1);
 	}
@@ -340,9 +355,10 @@ export class Game {
 		if (this.blocked) return 'busy';
 		// LaTeX levels read typed math; the others want a plain whole number
 		let check: (p: Problem | Part) => Verdict;
+		let node: Node | null = null;
 		if (this.level.latex) {
 			if (raw.trim() === '') return 'busy';
-			const node: Node | null = parse(raw);
+			node = parse(raw);
 			if (!node) {
 				this.flash(raw.includes('□') ? 'Fill in every box' : "Can't read that answer");
 				return 'unreadable';
@@ -379,6 +395,20 @@ export class Game {
 		}
 		const took = this.time - this.readyAt;
 		this.readyAt = this.time;
+		// roots where a factoring was asked (or the other way round): a wasted volley, not a jam
+		if (!found.length && node) {
+			const mixed = this.mixedUp(node);
+			if (mixed) {
+				this.solveTimes.push(took);
+				this.backspace();
+				this.flash(
+					mixed === 'roots'
+						? 'Those are the roots: it says factor'
+						: "That's the factored form: it asks for the roots",
+				);
+				return 'miss';
+			}
+		}
 		if (!found.length) {
 			this.solveTimes.push(took);
 			const escaped = this.fire?.targets.length ?? 0;
