@@ -17,19 +17,21 @@ Choose your deity's Domain: (?)
 - Domain: Knowledge and Hidden Things
 - Domain: The Downtrodden and Forgotten
 - Domain: What Lies Beneath
+- A different domain, such as the Sun, Fire, Metalworking, Death, Storms, Trickery, Love, or Chastity
 
 Choose one precept of your religion: (?)
 - Your religion preaches the sanctity of suffering, add Petition: Suffering
 - Your religion is cultish and insular, add Petition: Gaining Secrets
 - Your religion has important sacrificial rites, add Petition: Offering
 - Your religion believes in trial by combat, add Petition: Personal Victory
+- Your religion teaches the joy of proselytizing, add Petition: Converting Souls
 
 ### Vessel of Power
 When you **kneel on sanctified or holy ground and close your eyes in prayer**, even for a moment, if you and your deity wish:
 - Lose all your granted miracles.
 - Ask for WIS miracles which you have been granted in the past that are your level or lower. Your deity grants them, and all your rotes.
 - Your deity chooses one more miracle to grant you based on what it believes you will need most coming up or what it wishes you to do.
-You may spend one hour and Adventuring Gear to sanctify a small campsite until it is disturbed by evil.
+You may spend one hour and Adventuring Gear to sanctify a small campsite or shrine until it is desecrated by evil.
 
 ### Work Miracles
 When you **unleash a miracle or rote**, roll+WIS. On a 10+, it goes off. On a 7-9, choose 1:
@@ -38,7 +40,7 @@ When you **unleash a miracle or rote**, roll+WIS. On a 10+, it goes off. On a 7-
 - The casting takes longer than expected; or you call attention to yourself; or are put in a spot; or your connection is off and the Miracle has unexpected/lesser effects.
 
 ### Divine Guidance
-When you **petition your deity according to the precept of your religion**, you are granted some useful knowledge or boon related to your deity's domain. The GM will tell you what.
+When you **petition your deity according to the precept of your religion**, you are granted some useful knowledge or boon related to your deity's domain. The GM will tell you what. When your deity wishes you to know something, it may give you visions, dreams, or messages hidden in the world.
 
 ### Turn Undead
 When you **hold your holy symbol aloft and call on your deity for protection**, roll+WIS. On a 7+, so long as you continue to pray and brandish your holy symbol, no undead may come within reach of you. On a 10+, you also momentarily daze intelligent undead and cause mindless undead to flee. Aggression breaks the effects and they are able to act as normal. Intelligent undead may still find ways to harry you from afar. They're clever like that.
@@ -59,6 +61,9 @@ Your order trained you to root out corruption. When you **study a person or plac
 
 ### Templar
 You served alongside soldiers. You ignore the *clumsy* tag on armor you wear, and your deity's symbol is etched into your shield or weapon. When you **Defend the favored of your god**, you always hold at least one Vigilance.
+
+### Pilgrim
+Your god smiles upon your many travels. Any road between cities counts as holy ground for you. When you **arrive somewhere new**, ask the GM what holy thing happened here or nearby.
 
 ## Gear
 You start with: (?*)
@@ -138,13 +143,25 @@ When you **sacrifice something of value to your deity and pray for guidance**, y
 ### Divine Protection
 When you or your allies stand on sanctified or holy ground, they have +1 armor. When they leave, it lingers for a couple minutes.
 
+### Zone of Truth
+When you stand on sanctified or holy ground, no lie can be spoken without your knowledge or consent.
+
+### Consecration
+When you consecrate an area through **Vessel of Power**, no demon, planar being, spirit, or curse can enter without being invited. If they're somehow within anyway, they must reveal themselves and fight you openly, or be banished if they cannot.
+
+### Excommunicate
+When you declare someone an enemy of your faith before witnesses, word spreads. No faithful will knowingly shelter, trade with, or aid them.
+
+### Keeper of the Order
+Get one non-multiclass move from the Paladin or Princess.
+
 ## Mastery Moves (?[Level Up]>Starting Moves)
 
 ### Apotheosis
 The first time you **spend time in prayer as appropriate to your god** after taking this move, choose a feature associated with your deity (rending claws, wings of sapphire feathers, an all-seeing third eye, etc.). When you emerge from prayer, you permanently gain that physical feature.
 
 ### Anointed
-Your god chooses 2 spells to give you when you use **Vessel for Power**.
+Your god chooses 2 spells to give you when you use **Vessel of Power**.
 
 ### Reaper
 When you **take time after a conflict to dedicate your victory to your deity and deal with the dead**, take +1 forward.
@@ -170,6 +187,13 @@ When you or your allies stand on sanctified or holy ground, they have +2 armor. 
 When you Work Miracles, on a 10-11 you have the option of choosing from the 7-9 list. If you do, you may choose one of these effects as well. On a 12+ you get to choose both of these effects for free.
 - The Miracle's effects are doubled
 - The Miracle's targets are doubled
+
+### Confessor
+*Replaces Zone of Truth*  
+When you stand on sanctified or holy ground, no lie can be spoken without your knowledge or consent and you can compel the full truth, no matter how damning, from any who resist it.
+
+### Defender of the Faith
+Get one non-multiclass move from the Paladin or Princess.
 
 ### Multiclass Dabbler
 Get one move from another class. Treat your level as 2 lower.
