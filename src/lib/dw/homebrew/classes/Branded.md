@@ -11,7 +11,7 @@ Live fast, die young, and make sure you're not the one who's gotta pick up all t
 ## Starting Moves
 
 ### Firebrand
-When you **conjure a weapon of pure flame**, roll+CON. You may treat your DEX as your STR when making attacks with this weapon. It always begins with the *fiery*, *hand*, and *dangerous* tags, and lasts for as long as you need it. On a 10+, choose two of the following tags. On a 7-9, choose one. On a miss, choose no additional tags, and the GM will introduce a complication caused by your reckless behaviour.
+When you **conjure a weapon of pure flame**, roll+CON. It always begins with the *fiery*, *hand*, *precise*, and *dangerous* tags, and lasts for as long as you need it. On a 10+, choose two of the following tags. On a 7-9, choose one. On a miss, choose no additional tags, and the GM will introduce a complication caused by your reckless behaviour.
 - *Close*
 - *Thrown & Near*
 - +1 Damage
@@ -20,9 +20,8 @@ When you **conjure a weapon of pure flame**, roll+CON. You may treat your DEX as
 ### Fuel for the Pyre
 When you **take damage while unarmoured**, the flames within you come to your aid. Hold +1 fuel. At any time, you may spend 1 fuel to:
 - Heal 1d4 HP
-- Take +1 forward to conjure your Firebrand
+- Take +1 forward to conjure or wield fire
 - Take +1d4 forward to your next damage roll
-
 You must spend all your fuel when you receive healing from any other source.
 
 ### Give Me Fuel, Give Me Fire
