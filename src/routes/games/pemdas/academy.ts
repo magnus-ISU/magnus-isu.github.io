@@ -685,28 +685,134 @@ function quadFormulaRoots(a: number, b: number, c: number): { vs: C[]; sol: stri
 	return { vs, sol: roots.join(', ') };
 }
 const isSquare = (n: number) => n >= 0 && Number.isInteger(Math.sqrt(n));
-/** solve ax² + bx + c = 0 by the quadratic formula: irrational or complex roots, simplified */
-export const quadFormula: Gen = () => {
-	const a = Math.random() < 0.75 ? 1 : r(2, 3);
-	const b = r(-8, 8);
-	const c = nz(-12, 12);
-	const D = b * b - 4 * a * c;
-	if (isSquare(D) || Math.abs(D) > 150 || gcd(gcd(a, b), c) !== 1) return quadFormula();
-	const coefs = [a, b, c];
-	const { vs, sol } = quadFormulaRoots(a, b, c);
-	return special(
-		`\\text{solve } ${polyTex(coefs)} = 0`,
-		`solve ${texToText(polyTex(coefs))} = 0`,
-		setAns(vs),
-		sol,
-	);
-};
 /** the whole-number divisors of n (n ≠ 0), smallest first */
 const divisorsOf = (n: number) => {
 	const m = Math.abs(n);
 	const out: number[] = [];
 	for (let k = 1; k <= m; k++) if (m % k === 0) out.push(k);
 	return out;
+};
+/**
+ * A step in a worked breakdown (Problem.trail): one stage and one row each, and once solved it
+ * shows as `doneTex`, the finished statement.
+ */
+const stepPart = (
+	stage: number,
+	tex: string,
+	text: string,
+	answer: number,
+	ans: Ans | undefined,
+	sol: string,
+	doneTex: string,
+): Part => ({
+	tex,
+	text: minus(text),
+	answer,
+	revealed: false,
+	stage,
+	row: stage,
+	sol,
+	doneTex,
+	...(ans ? { ans } : {}),
+});
+/** √D simplified, as typed: 2\sqrt{7}, \sqrt{5}i, 3i */
+const rootTex = (D: number) => {
+	const [s0, m] = squarePart(D);
+	const k = s0 === 1 ? '' : `${s0}`;
+	if (D > 0) return `${k}\\sqrt{${m}}`;
+	return m === 1 ? `${s0}i` : `${k}\\sqrt{${m}}i`;
+};
+/**
+ * Solve ax² + bx + c = 0 by the quadratic formula: irrational or complex roots, simplified.
+ * `sign`: 1 for real roots only, −1 for complex only, 0 for either. `parts`: the scope walks
+ * through it: the discriminant, then its square root simplified (each shown once solved).
+ */
+const quadFormulaGen =
+	(sign: -1 | 0 | 1, parts: boolean): Gen =>
+	() => {
+		for (;;) {
+			const a = Math.random() < 0.75 ? 1 : r(2, 3);
+			const b = r(-8, 8);
+			const c = nz(-12, 12);
+			const D = b * b - 4 * a * c;
+			if (isSquare(D) || Math.abs(D) > 150 || gcd(gcd(a, b), c) !== 1) continue;
+			if (sign * D < 0) continue;
+			const coefs = [a, b, c];
+			const { vs, sol } = quadFormulaRoots(a, b, c);
+			const p = special(
+				`\\text{solve } ${polyTex(coefs)} = 0`,
+				`solve ${texToText(polyTex(coefs))} = 0`,
+				setAns(vs),
+				sol,
+			);
+			if (!parts) return p;
+			const sq = rootTex(D);
+			const sqTex = `\\sqrt{${D}}`;
+			return {
+				...p,
+				trail: true,
+				parts: [
+					stepPart(0, 'b^{2} - 4ac', 'b² − 4ac', D, undefined, String(D), `b^{2} - 4ac = ${D}`),
+					stepPart(
+						1,
+						`\\text{simplify } ${sqTex}`,
+						`simplify √(${D})`,
+						Number.NaN,
+						D > 0 ? num(Math.sqrt(D)) : num(0, Math.sqrt(-D)),
+						sq,
+						`${sqTex} = ${sq}`,
+					),
+				],
+			};
+		}
+	};
+export const quadFormula = quadFormulaGen(0, false);
+/** A2's brutes: real roots (wave 2) and complex roots (wave 3), with the scope's steps */
+export const quadFormulaReal = quadFormulaGen(1, true);
+export const quadFormulaComplex = quadFormulaGen(-1, true);
+
+/** every ±p/q with p dividing c and q dividing a, in lowest terms: [value, as typed] */
+const rationalCandidates = (a: number, c: number): [number, string][] => {
+	const seen = new Map<number, string>();
+	for (const p of divisorsOf(c))
+		for (const q of divisorsOf(a)) {
+			const g = gcd(p, q);
+			const [n, d] = [p / g, q / g];
+			if (!seen.has(n / d)) seen.set(n / d, d === 1 ? `${n}` : `\\frac{${n}}{${d}}`);
+		}
+	return [...seen].sort((x, y) => x[0] - y[0]);
+};
+/**
+ * The rational root theorem on ax² + bx + c (a and c from 1 to 5, either sign for c): every
+ * possible rational root ±p/q, p dividing c and q dividing a.
+ */
+export const possibleRoots: Gen = () => {
+	const a = r(1, 5);
+	const c = r(1, 5) * pick([1, -1]);
+	const b = r(-9, 9);
+	const coefs = [a, b, c];
+	const cs = rationalCandidates(a, c);
+	return special(
+		`\\text{possible rational roots of } ${polyTex(coefs)}`,
+		`possible rational roots of ${texToText(polyTex(coefs))}`,
+		setAns(cs.flatMap(([v]) => [re(v), re(-v)])),
+		cs.map(([, t]) => `\\pm${t}`).join(', '),
+	);
+};
+/** (x³ + …) ÷ (x − r): the quadratic left over, with no remainder (A2.1's brutes) */
+export const cubicDivide: Gen = () => {
+	const root = nz(-6, 6);
+	const b = r(-6, 6);
+	const c = nz(-9, 9);
+	const quad = [1, b, c];
+	const coefs = polyMul([1, -root], quad);
+	const factor = `x ${root > 0 ? '-' : '+'} ${Math.abs(root)}`;
+	return special(
+		`\\frac{${polyTex(coefs)}}{${factor}}`,
+		`(${texToText(polyTex(coefs))}) ÷ (${minus(factor)})`,
+		{ kind: 'expr', form: 'poly', f: (x) => polyAt(quad, x) },
+		polyTex(quad),
+	);
 };
 /**
  * Boss: all three roots of a cubic with one whole-number root r and two irrational or complex
@@ -732,25 +838,6 @@ export const cubicBoss: Gen = () => {
 	const factor = `x ${root > 0 ? '-' : '+'} ${Math.abs(root)}`;
 	const factorText = minus(factor);
 	const cands = divs.map((d) => `\\pm${d}`).join(', ');
-	const step = (
-		stage: number,
-		tex: string,
-		text: string,
-		answer: number,
-		ans: Ans | undefined,
-		sol: string,
-		doneTex: string,
-	): Part => ({
-		tex,
-		text: minus(text),
-		answer,
-		revealed: false,
-		stage,
-		row: stage,
-		sol,
-		doneTex,
-		...(ans ? { ans } : {}),
-	});
 	return {
 		...special(
 			`\\text{all roots of } p(x) = ${polyTex(coefs)}`,
@@ -760,7 +847,7 @@ export const cubicBoss: Gen = () => {
 		),
 		trail: true,
 		parts: [
-			step(
+			stepPart(
 				0,
 				`\\text{rational root theorem: possible roots}`,
 				'rational root theorem: possible roots',
@@ -769,7 +856,7 @@ export const cubicBoss: Gen = () => {
 				cands,
 				`\\text{possible roots: } ${cands}`,
 			),
-			step(
+			stepPart(
 				1,
 				`\\text{which of them is a root?}`,
 				'which of them is a root?',
@@ -778,7 +865,7 @@ export const cubicBoss: Gen = () => {
 				String(root),
 				`p(${root}) = 0`,
 			),
-			step(
+			stepPart(
 				2,
 				`\\frac{p(x)}{${factor}}`,
 				`p(x) ÷ (${factorText})`,
@@ -787,7 +874,7 @@ export const cubicBoss: Gen = () => {
 				polyTex(quad),
 				`\\frac{p(x)}{${factor}} = ${polyTex(quad)}`,
 			),
-			step(
+			stepPart(
 				3,
 				`\\text{solve } ${polyTex(quad)} = 0`,
 				`solve ${texToText(polyTex(quad))} = 0`,
@@ -796,7 +883,7 @@ export const cubicBoss: Gen = () => {
 				sol,
 				`${polyTex(quad)} = 0:\\ x = ${sol}`,
 			),
-			step(
+			stepPart(
 				4,
 				`${factor} = 0`,
 				`${factorText} = 0`,

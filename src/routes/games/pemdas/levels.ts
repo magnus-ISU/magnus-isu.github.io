@@ -1,6 +1,7 @@
 import * as A from './academy';
 import type { Gen } from './problems';
 import * as P from './problems';
+import { pick } from './problems';
 import * as S from './secrets';
 
 export type RobotType =
@@ -241,6 +242,10 @@ function secret(
 		...(opts.sheet ? { sheet: opts.sheet, weekdays: true } : {}),
 	};
 }
+/** A2's keys (and A2.1's and A2.5's) */
+const A2_KEYS: PaletteKey[] = ['x', 'pow', 'paren', 'plus', 'pm', 'comma', 'frac', 'sqrt', 'i'];
+/** A2's three kinds of problem, for A2.1's spiders */
+const A2_MIX: Gen = () => pick([A.quadRoots, A.factorMonic, A.quadFormula])();
 /** the round numbers for 2-digit close-together products */
 const TENS = [20, 30, 40, 50, 60, 70, 80, 90];
 const HUNDREDS = [200, 300, 400, 500, 600, 700, 800, 900];
@@ -806,16 +811,66 @@ export const LEVELS: LevelDef[] = [
 	academy(
 		'a2',
 		'Polynomials',
-		'Roots (as a list like 2, −3), factoring, then the quadratic formula: irrational and complex roots, simplified (± works). Boss: a cubic; a whole-number root divides the constant term.',
+		'Roots (as a list like 2, −3) and factoring. Brutes: the quadratic formula, simplified (± works): real roots in wave 2, complex in wave 3.',
 		['a1'],
 		[5, 3.4],
 		[A.quadRoots, A.factorMonic, A.quadFormula],
 		{
 			depth: 2,
-			palette: ['x', 'pow', 'paren', 'plus', 'pm', 'comma', 'frac', 'sqrt', 'i'],
-			boss: s('titan', A.cubicBoss),
+			palette: A2_KEYS,
+			waves: [
+				[s('janitor', A.quadRoots, 4)],
+				[
+					s('janitor', A.quadRoots, 2),
+					s('trooper', A.factorMonic, 3),
+					// the brute drops in last
+					{ ...s('brute', A.quadFormulaReal), boss: true },
+				],
+				[s('trooper', A.factorMonic, 3), { ...s('brute', A.quadFormulaComplex), boss: true }],
+			],
 		},
 	),
+	{
+		id: 'a2.1',
+		name: 'Rational Roots',
+		desc: "Possible rational roots of ax² + bx + c: ±(divisors of c)/(divisors of a). Brutes: divide a cubic by x − r. Spiders: A2's problems.",
+		badge: 'A2.1',
+		requires: ['a2'],
+		walkTime: WALK,
+		spawn: [0, 0.4],
+		waveTime: 75,
+		crate: A.possibleRoots,
+		node: [5.75, 2.7],
+		theme: 'acad',
+		latex: { palette: A2_KEYS },
+		bounty: pay(4, 10, 38, 48),
+		waves: [
+			[s('janitor', A.possibleRoots, 3), s('spider', A2_MIX, 3), s('brute', A.cubicDivide)],
+			[
+				s('janitor', A.possibleRoots, 2),
+				s('trooper', A.possibleRoots, 2),
+				s('spider', A2_MIX, 3),
+				s('brute', A.cubicDivide, 2),
+			],
+			[s('trooper', A.possibleRoots, 3), s('spider', A2_MIX, 4)],
+		],
+	},
+	{
+		id: 'a2.5',
+		name: 'Third Power',
+		desc: 'The cubic boss, twice: all three roots. Use the Infrared Scope to walk through the rational root theorem.',
+		badge: 'A2.5',
+		requires: ['a2.1'],
+		walkTime: WALK,
+		spawn: [0, 0.4],
+		waveTime: 90,
+		crate: A.factorMonic,
+		node: [5.75, 4.1],
+		theme: 'acad',
+		latex: { palette: A2_KEYS },
+		bounty: pay(4, 10, 38, 48),
+		waves: [[s('titan', A.cubicBoss)], [s('titan', A.cubicBoss)]],
+	},
 	academy(
 		'a3',
 		'Complex Numbers',
@@ -1035,7 +1090,6 @@ const BOSS_REMATCHES: [string, [number, number], string][] = [
 	['n4', [0.6, 6.2], 'Chinese Congruence'],
 	['l1', [7.4, 2], 'Cross Product'],
 	['p2', [3.9, 3.4], 'Big Binomial'],
-	['a2', [5.75, 2.7], 'Third Power'],
 	['l2', [7.4, 3.4], 'Triple Matrix'],
 	['l3', [7.4, 4.8], 'Determination'],
 	['c5', [5.5, 8.6], 'Definite Integral'],
