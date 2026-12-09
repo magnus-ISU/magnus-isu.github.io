@@ -9,27 +9,25 @@ The symbol of your deity appears before you and gestures towards the direction o
 
 ## Level 1
 ### Bless
-Your deity smiles upon a combatant of your choice. They take +1 ongoing so long as battle continues and they stand and fight. Concentration
-### Cure Light Wounds
-At your touch wounds scab and bones cease to ache. Heal an ally you touch of 1d8 damage.
+Your deity smiles upon a combatant of your choice. They take +1 ongoing so long as battle continues and they stand and fight. *Concentration*
+### Cure Wounds
+At your touch wounds scab and bones cease to ache. Heal an ally you touch 1d8 + Level health.
 ### Cause Fear
-Choose a target you can see and a nearby object. The target is afraid of the object so long as you maintain the spell. Their reaction is up to them: flee, panic, beg, fight. You cannot target entities with less than animal intelligence (magical constructs, undead, automatons, and the like). Concentration
+Choose a target you can see and a nearby object. The target is afraid of the object so long as you maintain the spell. Their reaction is up to them: flee, panic, beg, fight. You cannot target entities with less than animal intelligence (magical constructs, undead, automatons, and the like). *Concentration*
 ### Holy Weapon
-The weapon you hold while casting does +1d4 damage until you lose sight of it or dismiss this spell. Concentration
+The weapon you hold while casting does +1d4 damage until you lose sight of it or dismiss this spell. *Concentration*
 ### Martyr's Bond
-Touch an ally. When you see them take damage, you may choose to take it instead. Concentration.
+Touch an ally. When you see them take damage, you may choose to take it instead. *Concentration*.
 ### Sanctuary
-As you cast this spell, you walk the perimeter of an area, consecrating it to your deity. As long as you stay within that area you are alerted whenever someone acts with malice within the sanctuary (including entering with harmful intent). Anyone who receives healing within a sanctuary heals +1d4 HP.
+As you cast this spell, you walk the perimeter of an area, consecrating it to your deity. As long as you stay within that area you are alerted whenever someone acts with malice within the sanctuary (including entering with harmful intent). Anyone who receives healing within a sanctuary heals +1d4 health.
 ### Speak With Dead
 A corpse converses with you briefly. It will answer any three questions you pose to it to the best of the knowledge it had in life and the knowledge it gained in death.
 ### Detect Alignment
 When you cast this spell choose an alignment: Good, Evil, Lawful, or Chaotic. One of your senses is briefly able to detect that alignment. The GM will tell you what here is of that alignment.
 
 ## Level 3
-### Cure Moderate Wounds
-You staunch bleeding and set bones through magic. Heal an ally you touch of 2d8 damage.
 ### Darkness
-Choose an area you can see: it’s filled with supernatural darkness and shadow. Concentration
+Choose an area you can see: it’s filled with supernatural darkness and shadow. *Concentration*
 ### Resurrection
 Tell the GM you would like to resurrect a corpse whose soul has not yet fully departed this world. Resurrection is always possible, but the GM will give you one or more (possibly all) of these conditions to fulfill:
 - It’s going to take days/weeks/months
@@ -40,23 +38,23 @@ The GM may, depending on the circumstances, allow you to resurrect the corpse no
 ### Hold Person
 Choose a person you can see. Until you cast a spell or leave their presence they cannot act except to speak. This effect ends immediately if the target takes damage from any source.
 ### Animate Dead
-You invoke a hungry spirit to possess a recently-dead body and serve you. This creates a zombie that follows your orders to the best of its limited abilities. The zombie has a +1 modifier for all stats, triggers core moves, deals your damage, and has 1 HP. Concentration, and choose 2:
+You invoke a hungry spirit to possess a recently-dead body and serve you. This creates a zombie that follows your orders to the best of its limited abilities. The zombie has a +1 modifier for all stats, triggers core moves, deals your damage, and has 1 health. *Concentration*, and choose 2:
 - It’s talented. Give one stat a +2 modifier.
 - It's a horde. Create up to 4 zombies, if there are enough corpses.
 - It has a functioning brain and can complete complex tasks.
 - It does not appear obviously dead, at least for a day or two.
 ### Shield of Faith
-You or an ally you touch becomes immune to fear, charm, and magical compulsion until you die or recast this spell.
+You or an ally you touch becomes immune to fear, charm, and magical compulsion until you die or forget or recast this miracle.
+### Protection from Energy
+When you are granted this Miracle, choose fire, ice, poison, acid, lightning, or shadow. This Miracle renders one person you can see completely immune to any harm from your choice. *Concentration*
 
 ## Level 5
-### Cure Critical Wounds
-Heal an ally you touch of 3d8 damage.
 ### Warding Prayer
-Speak a prayer over your camp or surroundings. The first spell or supernatural effect that targets someone in the warded area is absorbed harmlessly. Concentration.
+Speak a prayer over your camp or surroundings. The first spell or supernatural effect that targets someone in the warded area is absorbed harmlessly. *Concentration*.
 ### Contagion
-Choose a creature you can see. Until you end this spell, the target suffers from a disease of your choice. Concentration
+Choose a creature you can see. Until you end this spell, the target suffers from a disease of your choice. *Concentration*
 ### True Seeing
-You see all things as they truly are, including the effects of magic. You pierce illusions and see things that have been hidden. This effect persists until you tell a lie. Concentration
+You see all things as they truly are, including the effects of magic. You pierce illusions and see things that have been hidden. This effect persists until you tell a lie. *Concentration*
 ### Divination
 Name a person, place, or thing you want to learn about. Your deity grants you visions of the target, as clear as if you were there.
 ### Revelation
@@ -68,9 +66,9 @@ You trap the soul of a dying creature within a gem. The trapped creature is awar
 
 ## Level 7
 ### Heal
-Touch an ally and you may heal their damage a number of points up to your maximum HP.
+Touch an ally and you may heal their damage a number of points up to your maximum health.
 ### Harm
-Touch an enemy and strike them with divine wrath — deal 2d8 damage to them and 1d6 damage to yourself, ignoring armor.
+Touch an enemy and strike them with divine wrath — reduce them to 1 health. Your health is reduced by the same number, to a minimum of 1.
 ### Sever
 Choose an appendage on a nearby living target, such as an arm, tentacle, or wing. The appendage is magically severed from their body, causing no damage or pain. The two pieces are magically linked; undisturbed, blood will flow from one side of the severed part to the other, organs will function, and placed together the two halves will fuse (this is why a larger piece, like splitting the whole torso, is usually fruitless). But missing an appendage may, for example, keep a winged creature from flying, or a bull from goring you on its horns.
 ### Word of Recall
@@ -84,12 +82,17 @@ Pray for rain—or sun, wind, or snow. Within a day or so, your god will answer.
 ### Storm of Vengeance
 Your deity brings the unnatural weather of your choice to pass. Rain of blood or acid, clouds of souls, wind that can carry away buildings, or any other weather you can imagine: ask and it shall come.
 ### Divine Presence
-Every creature must ask your leave to enter your presence, and you must give permission aloud for them to enter. Any creature without your leave takes an extra 1d10 damage whenever they take damage in your presence. Concentration
+Every creature must ask your leave to enter your presence, and you must give permission aloud for them to enter. Any creature without your leave takes an extra 1d10 damage whenever they take damage in your presence. *Concentration*
 ### Plague
-Name a city, town, encampment, or other place where people live. As long as this spell is active that place is beset by a plague appropriate to your deity’s domains (locusts, death of the first born, etc). Concentration
+Name a city, town, encampment, or other place where people live. As long as this spell is active that place is beset by a plague appropriate to your deity’s domains (locusts, death of the first born, etc). *Concentration*
 ### Consume Unlife
 The mindless undead creatures you can see are destroyed and you steal their death energy to heal yourself or your nearby allies. The amount of damage healed is equal to the HP that the creatures had remaining before you destroyed them.
 ### Prince's Invulnerability
-Up to 6 creatures you choose are immune to damage for 6 seconds. This miracle is cast in an instant, and never fails to cast.
+Hold 1 Prince's Invulnerability. Spend it at any time to make up to 6 creatures you choose immune to damage for 6 seconds.
+
+---
+
+### Concentration
+While the spell is ongoing, take -1 ongoing to cast a spell. You can dismiss it just by stopping your focus on it.
 
 *By Magnus Anderson*

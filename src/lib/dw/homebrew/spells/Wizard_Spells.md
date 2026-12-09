@@ -33,7 +33,7 @@ Receive a brief vision of your own death, overwhelming your senses, answering "W
 ### Visibility <span style="float:right" >Divination 1</span>
 Touch an object. While you Concentrate on this spell, you can see the object, no matter where it is. A thin layer of lead blocks this.
 ### Calm Emotions <span style="float:right" >Enchantment 1</span>
-You begin to speak, and those who can hear your voice feel the lingering magic in it. Anyone affected by a magical compulsion below your level is freed from it, and regular emotions - such as greed, anger, regret, or happiness - dull. Concentration
+You begin to speak, and those who can hear your voice feel the lingering magic in it. Anyone affected by a magical compulsion below your level is freed from it, and regular emotions - such as greed, anger, regret, or happiness - dull. *Concentration*
 ### Gust <span style="float:right" >Evocation 1</span>
 You summon a single powerful gust of air. The strong must brace themselves; the weak are blown off their feet.
 ### Illusory Script <span style="float:right" >Illusion 1</span>
@@ -71,15 +71,15 @@ Mark a shape with chalk, ink, or some other marking. A plane of force fills the 
 ### Dimension Door <span style="float:right" >Conjuration 3</span>
 Choose a pair of solid surfaces you can see. A sparking, glowing portal opens between them. It starts big enough to comfortably step through, but slowly closes over time with increasing pressure.
 ### Water Dragon <span style="float:right" >Conjuration 3</span>
-You pull water from an existing body into a large serpentine shape that you can direct around you in long, sweeping arcs. The water is *forceful*. Concentration
+You pull water from an existing body into a large serpentine shape that you can direct around you in long, sweeping arcs. The water is *forceful*. *Concentration*
 ### Locate <span style="float:right" >Divination 3</span>
-Name a single word, such as "axe" or "dress" or "ruby". While ongoing, this spell will indicate which direction the nearest one is, and where it is exactly if it is within a short walking distance. Concentration
+Name a single word, such as "axe" or "dress" or "ruby". While ongoing, this spell will indicate which direction the nearest one is, and where it is exactly if it is within a short walking distance. *Concentration*
 ### Amnesia <span style="float:right" >Enchantment 3</span>
 One creature which can see you forgets everything you and those with you do after casting this spell, once you leave and it stops being able to see you.
 ### Frostwalk <span style="float:right" >Evocation 3</span>
 The ground and any liquids around you becomes slick with ice, and you can skate along it at rapid speeds if uninterrupted. The ice is robust enough to hold other creatures that don't test it.
 ### Minor Image <span style="float:right" >Illusion 3</span>
-Describe a figment of your imagination that you would like to manifest nearby, smaller than a house. It can move as directed by your thoughts and make noises, but not intelligible speech. Anyone who touches the illusion will pass right through it and realize it is fake. Concentration
+Describe a figment of your imagination that you would like to manifest nearby, smaller than a house. It can move as directed by your thoughts and make noises, but not intelligible speech. Anyone who touches the illusion will pass right through it and realize it is fake. *Concentration*
 ### Plant Growth <span style="float:right" >Necromancy 3</span>
 A plant, living or dead, fragment or whole, that you touch begins growing quickly out of control, soon entangling everything nearby except you, sprouting new limbs and foliage, and rapidly warping in shape.
 ### Ray of Sickness <span style="float:right" >Necromancy 3</span>
@@ -89,17 +89,19 @@ An object you touch becomes a powerful magnet for as long as it is in your sight
 ### Silence <span style="float:right" >Transmutation 3</span>
 Nothing you could normally hear makes any noise at all.
 ### Weightlessness <span style="float:right" >Transmutation 3</span>
-One object or creature no larger than a wagon you can see becomes weightless, experiencing no gravity as long as you watch. Concentration
+One object or creature no larger than a wagon you can see becomes weightless, experiencing no gravity as long as you watch. *Concentration*
 
 ## Level 4
+### Stoneskin  <span style="float:right" >Abjuration 4</span>
+A protective shell of stone forms around your body. The next time something physical would cause you to take damage, the stone skin breaks and you do not. *Concentration*
 ### Embrace of the Lost Star <span style="float:right" >Conjuration 4</span>
 You raise your hand and with a brilliant flash of light, you teleport a creature or object you touch to another location on the ground which you can see. It teleports instantly upon contact, leaving you unharmed in melee.
 ### Withering Aura  <span style="float:right" >Necromancy 4</span>
-All life around you is drained; plants wither to dust, living creatures take 1d6 damage (ignore armor) when they come nearby and again while they linger. Concentration
+All life around you is drained; plants wither to dust, living creatures take 1d6 damage (ignore armor) when they come nearby and again while they linger. *Concentration*
 
 ## Level 5
 ### Cage  <span style="float:right" >Abjuration 5</span>
-The target is held in a cage of magical force. Nothing can get in or out of the cage. The cage remains until you cast another spell or dismiss it. While the spell is ongoing, the caged creature can hear your thoughts and you cannot leave sight of the cage.
+The target is held in a cage of magical force. Nothing can get in or out of the cage. The caged creature can hear your thoughts. The cage remains until you cast another spell, leave sight of the cage, or dismiss it.
 ### Sending  <span style="float:right" >Divination 5</span>
 You send a request to anyone, even on another plane. Specify who or what you’d like to contact by location, type of creature, name, or title. You open a two-way communication with that creature. Your communication can be cut off at any time by you or the creature you contacted.
 ### Polymorph  <span style="float:right" >Transmutation 5</span>
@@ -108,7 +110,7 @@ Your touch reshapes a creature entirely, they stay in the form you craft until y
 - The creature’s mind will be altered as well
 - The form has an unintended benefit or weakness
 ### Summon Monster  <span style="float:right" >Conjuration 5</span>
-A monster appears and aids you as best it can, until it dies or you dismiss it. It has a +1 modifier for all stats, triggers core moves, does 1d4 damage, and has 1 HP. Concentration, and choose 3. Tell the GM what kind of monster you want; the GM will tell you what monster you get.
+A monster appears and aids you as best it can, until it dies or you dismiss it. It has a +1 modifier for all stats, triggers core moves, does 1d4 damage, and has 1 HP. *Concentration*, and choose 3. Tell the GM what kind of monster you want; the GM will tell you what monster you get.
 - It has +2 instead of +1 to one stat
 - It’s not reckless
 - It does 1d8 damage
@@ -129,13 +131,17 @@ Lay your hands on a creature, which may be difficult in combat. It takes 2d8 dam
 ### Deepcrush <span style="float:right" >Transmutation 5</span>
 A sphere of water is pulled into place from existing sources, keeping water away from where you don't want it and enveloping no more than a horse and subjecting all within to crushing, suffocating pressure. Only the strongest or fastest can swim free of the sphere, and those that can’t will soon drown. The sphere lasts until you do (or are forced to do) anything more complex than walking around.
 ### Fly <span style="float:right" >Transmutation 5</span>
-You touch another person, who sprouts wings. They can fly faster than a horse, until you end the spell. Concentration
+You touch another person (not you), who sprouts wings. They can fly faster than a horse, until you end the spell. *Concentration*
+
+## Level 6
+### Globe of Invulnerability  <span style="float:right" >Abjuration 6</span>
+A shimmering Large sphere appears around you until you leave it. It is not physical and can be passed through, but spells cast without cannot affect what is within. *Concentration*
 
 ## Level 7
 ### Shadow Walk <span style="float:right" >Conjuration 7</span>
 The shadows you target with this spell becomes a portal for you and your allies. Name a location, describing it with no more words than your level. Once you're in complete darkness, you and any allies present with you you cast the spell find yourselves within the nearest shadows to the location you described.
 ### True Seeing <span style="float:right" >Divination 7</span>
-You see all things as they truly are, including the effects of magic. You pierce illusions and see things that have been hidden. This effect persists until you tell a lie. Concentration
+You see all things as they truly are, including the effects of magic. You pierce illusions and see things that have been hidden. This effect persists until you tell a lie. *Concentration*
 ### Dominate <span style="float:right" >Enchantment 7</span>
 Your touch pushes your mind into someone else’s. Hold 3 Domination. Spend one Domination to make the target:
 - Speak some words of your choice
@@ -152,19 +158,20 @@ Your mind is separated from the rest of the world, and cannot be targeted by any
 ### Forked Lightning <span style="float:right" >Evocation 7</span>
 Lightning strikes out at your foes. Roll 2d10, then pick one die to be the number of enemy targets to pick, and the other to be the amount of damage each one takes (ignoring armor).
 ### Greater Invisibility <span style="float:right" >Illusion 7</span>
-Reach out and touch someone else or an object smaller than yourself. Poof! They are invisible. The spell persists until you dismiss it. Concentration, until they cannot see you for a few seconds.
+Reach out and touch someone else or an object smaller than yourself. Poof! They are invisible. The spell persists until you dismiss it. *Concentration*, until they cannot see you for a few seconds.
 ### Bubble <span style="float:right" >Transmutation 7</span>
 You create a fixed bubble of time around you. Within, time passes extremely quickly or slowly, and the world outside is frozen or very fast. The spell lasts until something leaves or enters the bubble.
 
 ## Level 9
 ### Gate <span style="float:right" >Conjuration 9</span>
-You teleport a creature to your presence. Name a creature or give a short description of a type of creature. If you named a creature, that creature appears before you. If you described a type of creature, a creature of that type appears before you.
-
+You teleport a creature to your presence. Name a creature or give a short description of a type of creature. If you named a creature, that creature appears before you. If you described a type of creature, a creature of that type appears before you.  
 Alternatively, open a portal to a location you have heard about. It is accurate and stable as long as you can see it.
 ### Alert <span style="float:right" >Divination 9</span>
 Describe an event. The GM will tell you when that event occurs, no matter where you are or how far away the event is. If you choose, you can view the location of the event as though you were there in person. You can only have one Alert active at a time.
 ### Antipathy <span style="float:right" >Abjuration 9</span>
-Choose a target and describe a type of creature or an alignment. Creatures of the specified type or alignment cannot come within sight of the target. If a creature of the specified type does find itself within sight of the target, it immediately flees. This effect continues until you leave the target’s presence or dismiss the spell. Concentration
+Choose a target and describe a type of creature or an alignment. Creatures of the specified type or alignment cannot come within sight of the target. If a creature of the specified type does find itself within sight of the target, it immediately flees. This effect continues until you leave the target’s presence or dismiss the spell. *Concentration*
+### Absolute Immunity <span style="float:right" >Abjuration 9</span>
+You are absolutely immune until this greatest protection is dispelled. When this spell ends, suffer all damage and healing you would have taken while it was in effect. *Concentration*
 ### Trap the Soul <span style="float:right" >Necromancy 9</span>
 You trap the soul of a dying creature within a gem. The trapped creature is aware of its imprisonment but can still be manipulated through spells, parley, and other effects. All moves against the trapped creature are at +1. You can free the soul at any time but you may never recapture it once freed.
 ### Shelter <span style="float:right" >Conjuration 9</span>
@@ -177,5 +184,10 @@ You take a star from the sky and bring it low. It roughly strikes your target an
 A perfect illusory duplicate of yourself steps into being. Your Simulacrum is a separate person, identical to you at the point of casting, with 1 hit point. It cannot memorize more spells, and when it casts a spell, you roll for it. Otherwise it is controlled by the GM and may acquire different goals over time (in addition to goals you might already have, such as staying alive). If you die nearby, your Simulacrum steals your soul and becomes a real person.
 ### Unmaking <span style="float:right" >Transmutation 9</span>
 Touch a nonliving object or structure. In an instant it reverts to its raw materials — a sword becomes ore and coal, a wall becomes clay and straw, a golem becomes mud and gemstones. Magical objects resist: you must overcome their enchantment, and the GM will tell you what lingers.
+
+---
+
+### Concentration
+While the spell is ongoing, take -1 ongoing to cast a spell. You can dismiss it just by stopping your focus on it.
 
 *By Magnus Anderson*

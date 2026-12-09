@@ -98,4 +98,9 @@ You bring the Moon Spirit to your cause. It moves across the sky to where you wa
 ### Mould Earth
 You reshape the earth itself as you work this magic over several hours, your will extending far beyond what your eye can see. Widen entire rivers or dry them up; move mountains, dig valleys; open great rifts in the land.
 
+---
+
+### Concentration
+While the spell is ongoing, take -1 ongoing to cast a spell. You can dismiss it just by stopping your focus on it.
+
 *By Magnus Anderson*
