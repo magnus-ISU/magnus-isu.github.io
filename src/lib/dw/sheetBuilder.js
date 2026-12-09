@@ -95,10 +95,23 @@ function insertBlock(lines, at, block) {
 //
 // `heading` renames "Spells" ("Miracles", "Bindings"). With `emptyNote` the
 // class knows no spells to begin with: its section holds just that note, and
-// the first group is offered with the rest. `collapsed` starts that section
-// collapsed.
-function spellSections({ raw, heading = 'Spells', emptyNote = '', collapsed = false }) {
-	const lines = raw.split('\n');
+// the first group is offered with the rest. `note` heads the section without
+// emptying it. `optionsIntro` heads "Spell Options" (how a caster comes by
+// spells). `collapsed` starts that section collapsed.
+//
+// What follows the page's last "---" (notes such as Concentration, and the
+// credit) is for reading the page, not for the sheet.
+function spellSections({
+	raw,
+	heading = 'Spells',
+	emptyNote = '',
+	note = '',
+	optionsIntro = '',
+	collapsed = false,
+}) {
+	let lines = raw.split('\n');
+	const lastRule = lines.findLastIndex((l) => /^---\s*$/.test(l));
+	if (lastRule >= 0) lines = lines.slice(0, lastRule);
 	const credit = takeCredit(lines);
 	const groups = [];
 	let group = null;
@@ -128,7 +141,7 @@ function spellSections({ raw, heading = 'Spells', emptyNote = '', collapsed = fa
 	const known = emptyNote ? { intro: [emptyNote], spells: [] } : groups[0];
 	const rest = emptyNote ? groups : groups.slice(1);
 	const blocks = (spells) => spells.flatMap((s) => [...trimEnd(s), '']);
-	const intro = trimEnd(known.intro).filter(
+	const intro = trimEnd([...(note ? [note, ''] : []), ...known.intro]).filter(
 		(l, i, a) => !(isBlank(l) && (i === 0 || isBlank(a[i - 1]))),
 	);
 	return {
@@ -146,6 +159,7 @@ function spellSections({ raw, heading = 'Spells', emptyNote = '', collapsed = fa
 				collapsed: true,
 			}),
 			...(credit ? [credit] : []),
+			...(optionsIntro ? [optionsIntro] : []),
 			'',
 			...rest
 				.filter((g) => g.spells.length)

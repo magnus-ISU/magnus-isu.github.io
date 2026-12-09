@@ -112,6 +112,9 @@ When you **attempt to wow an audience with a display of your power**, roll+INT. 
 - The crowd does not keep their attention on you and demand an encore after you're done.
 - The performance does not fatigue you, causing -1 ongoing to all rolls to use techniques until you have a chance to rest.
 
+### Spellblade
+Take the Wizard's **Prepare Spells** and **Cast a Spell** moves. Treat your level as one lower.
+
 ### Multiclass Dabbler
 Get one move from another class. Treat your level as 2 lower.
 

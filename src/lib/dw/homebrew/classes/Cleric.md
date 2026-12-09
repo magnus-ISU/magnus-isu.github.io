@@ -25,9 +25,9 @@ Choose one precept of your religion: (?)
 - Your religion believes in trial by combat, add Petition: Personal Victory
 
 ### Vessel of Power
-When you **stand on sanctified or holy ground and request power**, even for a moment, whenever you and your deity wish:
+When you **stand on sanctified or holy ground and request power**, even for a moment, if you and your deity wish:
 - Lose all your granted miracles.
-- Ask for WIS miracles which you have worked in the past that are your level or lower. Your deity grants them, and all your rotes.
+- Ask for WIS miracles which you have been granted in the past that are your level or lower. Your deity grants them, and all your rotes.
 - Your deity chooses one more miracle to grant you based on what it believes you will need most coming up or what it wishes you to do.
 You may spend one hour and Adventuring Gear to sanctify a small campsite until it is disturbed by evil.
 
@@ -113,10 +113,10 @@ When **someone takes their last breath in your presence**, they take +1 to the r
 When you Work Miracles you ignore the first -1 penalty from ongoing concentration Miracles.
 
 ### First Aid
-You may work the Miracle of Cure Light Wounds even if you do not hold any Miracles. You cannot choose to spend a Miracle in that case on a 7-9.
+Cure Wounds is a rote for you.
 
 ### Divine Intervention
-When you gain Miracle(s) from Hallowed Hold, also hold 1 Intervention. Spend Intervention when you or an ally takes damage to call on your deity, who intervenes with an appropriate manifestation (a sudden gust of wind, a lucky slip, a burst of light) and negates the damage. [1 Charge]
+When you **stand on holy ground**, once per day hold 1 Intervention. Spend Intervention when you or an ally takes damage to call on your deity, who intervenes with an appropriate manifestation (a sudden gust of wind, a lucky slip, a burst of light) and negates the damage. [1 Charge]
 
 ### Penitent
 When you **take 4 or more damage**, take +1 forward to Work Miracles.
@@ -133,7 +133,7 @@ When you **sacrifice something of value to your deity and pray for guidance**, y
 When you or your allies stand on sanctified, holy ground, they have +1 armor.
 
 ### Devoted Healer
-When you heal someone else of damage, add your level to the amount of damage healed.
+When you heal someone else of damage, add your level to the healing.
 
 ## Mastery Moves (?[Level Up]>Starting Moves)
 
@@ -147,13 +147,9 @@ When you **take time after a conflict to dedicate your victory to your deity and
 *Replaces Serenity*  
 You ignore the -1 penalty from two ongoing concentration Miracles you maintain.
 
-### Greater First Aid
-*Requires First Aid*  
-You may work the Miracle of Cure Moderate Wounds even if you do not hold any Miracles.
-
 ### Divine Invincibility
 *Replaces Divine Intervention*  
-When you gain Miracle(s) from Hallowed Hold, also hold 2 Intervention. Spend Intervention when you or an ally takes damage to call on your deity, who intervenes with an appropriate manifestation (a sudden gust of wind, a lucky slip, a burst of light) and negates the damage. [2 Charges]
+When you **stand on holy ground**, once per day hold 2 Intervention. Spend Intervention when you or an ally takes damage to call on your deity, who intervenes with an appropriate manifestation (a sudden gust of wind, a lucky slip, a burst of light) and negates the damage. [2 Charges]
 
 ### Martyr
 *Replaces Penitent*  

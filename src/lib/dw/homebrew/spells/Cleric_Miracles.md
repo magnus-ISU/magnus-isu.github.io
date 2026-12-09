@@ -101,4 +101,4 @@ Hold the Prince's Invulnerability. Spend it at any time to make up to 6 creature
 ### Concentration
 While the spell is ongoing, take -1 ongoing to cast a spell. You can dismiss it just by stopping your focus on it.
 
-*By Magnus Anderson*
+*By Sage LaTorra, Adam Koebel, and Magnus Anderson*

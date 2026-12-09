@@ -192,4 +192,4 @@ You pull all loose boulders and stone in the area into a gigantic stone golem, w
 ### Concentration
 While the spell is ongoing, take -1 ongoing to cast a spell. You can dismiss it just by stopping your focus on it.
 
-*By Magnus Anderson*
+*By Sage LaTorra, Adam Koebel, and Magnus Anderson*
