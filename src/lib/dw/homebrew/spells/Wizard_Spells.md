@@ -97,7 +97,9 @@ A protective shell of stone forms around your body. The next time something phys
 ### Embrace of the Lost Star <span style="float:right" >Conjuration 4</span>
 You raise your hand and with a brilliant flash of light, you teleport a creature or object you touch to another location on the ground which you can see. It teleports instantly upon contact, leaving you unharmed in melee.
 ### Withering Aura  <span style="float:right" >Necromancy 4</span>
-All life around you is drained; plants wither to dust, living creatures take 1d6 damage (ignore armor) when they come nearby and again while they linger. *Concentration*
+All life around you is drained; plants wither to dust, living creatures take 1d6 damage (ignore armor) when they come into *reach* and when you take damage. *Concentration*
+### Fire Shield
+Flames spring from your body, harmless to you and your allies. You cannot be harmed by fire or cold. Whenever you take damage, you may deal 1d6 damage to something within *Reach*.
 
 ## Level 5
 ### Cage  <span style="float:right" >Abjuration 5</span>
@@ -182,8 +184,8 @@ Speak someone's True Name. They die.
 You take a star from the sky and bring it low. It roughly strikes your target and roughly obliterates anything smaller than a small castle. Hopefully you've researched what might have come with it.
 ### Simulacrum <span style="float:right" >Illusion 9</span>
 A perfect illusory duplicate of yourself steps into being. Your Simulacrum is a separate person, identical to you at the point of casting, with 1 hit point. It cannot memorize more spells, and when it casts a spell, you roll for it. Otherwise it is controlled by the GM and may acquire different goals over time (in addition to goals you might already have, such as staying alive). If you die nearby, your Simulacrum steals your soul and becomes a real person.
-### Unmaking <span style="float:right" >Transmutation 9</span>
-Touch a nonliving object or structure. In an instant it reverts to its raw materials — a sword becomes ore and coal, a wall becomes clay and straw, a golem becomes mud and gemstones. Magical objects resist: you must overcome their enchantment, and the GM will tell you what lingers.
+### Stone Golem <span style="float:right" >Transmutation 9</span>
+You pull all loose boulders and stone in the area into a gigantic stone golem, which fights at your direction.
 
 ---
 

@@ -24,27 +24,21 @@ Choose one precept of your religion: (?)
 - Your religion has important sacrificial rites, add Petition: Offering
 - Your religion believes in trial by combat, add Petition: Personal Victory
 
-### Divine Guidance
-When you **petition your deity according to the precept of your religion**, you are granted some useful knowledge or boon related to your deity's domain. The GM will tell you what.
-
-### Hallowed Hold
-When you **stand on sanctified, holy ground** for a short time, hold 1 Miracle. You may spend one hour and Adventuring Gear to sanctify a small campsite until it is disturbed by evil.
-
-When you **stand in a place of holy worship or significance to your deity**, ask your god what you must do in order to channel power. They will respond with 1 of the following requests:
-- You must redeem someone before the holy site
-- You must dedicate something to your god here
-- You must repair something which infidels have defaced
-- You must learn something which time has hidden
-
-When you do, hold 3 Miracles. [3 Charges]
+### Vessel of Power
+When you **stand on sanctified or holy ground and request power**, even for a moment, whenever you and your deity wish:
+- Lose all your granted miracles.
+- Ask for WIS miracles which you have worked in the past that are your level or lower. Your deity grants them, and all your rotes.
+- Your deity chooses one more miracle to grant you based on what it believes you will need most coming up or what it wishes you to do.
+You may spend one hour and Adventuring Gear to sanctify a small campsite until it is disturbed by evil.
 
 ### Work Miracles
-You know all the Miracles of your level and below. When you *hold Miracle and pray for a saint's Miracle*, roll+WIS. On a 10+, it goes off. On a 7-9, choose 1:
-- Spend 1 Miracle as you lose some access to the divine.
-- -1 ongoing to Work Miracles until you prove yourself; listen to your god to learn how.
+When you **unleash a miracle or rote**, roll+WIS. On a 10+, it goes off. On a 7-9, choose 1:
+- The miracle slips away from you and your deity will have to grant it again to you.
+- Take -1 ongoing to Work Miracles until you prove yourself to your god.
 - The casting takes longer than expected; or you call attention to yourself; or are put in a spot; or your connection is off and the Miracle has unexpected/lesser effects.
 
-You can always work your rotes, and automatically succeed at them.
+### Divine Guidance
+When you **petition your deity according to the precept of your religion**, you are granted some useful knowledge or boon related to your deity's domain. The GM will tell you what.
 
 ### Turn Undead
 When you **hold your holy symbol aloft and call on your deity for protection**, roll+WIS. On a 7+, so long as you continue to pray and brandish your holy symbol, no undead may come within reach of you. On a 10+, you also momentarily daze intelligent undead and cause mindless undead to flee. Aggression breaks the effects and they are able to act as normal. Intelligent undead may still find ways to harry you from afar. They're clever like that.
@@ -55,22 +49,16 @@ When you **hold your holy symbol aloft and call on your deity for protection**, 
 You are one with stone. You know a special version of Words of the Unspeaking which only works on stone. It is a rote for you.
 
 ### Arcane Devotee
-Your faith is diverse. Choose one wizard spell or cantrip. You can Work that spell as if it were a Miracle. When you reach level 6, choose another.
+Your god is one of magic. They also grant you wizard spells as Miracles.
 
-### Hermit
-You lived in nature for years. Choose one druid binding or cantrip. You can Work that binding as if it were a Miracle. When you reach level 6, choose another.
-
-### Pilgrim
-You came to faith on the road, not in a temple. When you **arrive at a settlement and offer aid freely**, the GM will tell you what they need most and who here holds a secret grief.
+### Sworn to Nature
+Your god is one of natural things. They also grant you druid bindings as Miracles.
 
 ### Inquisitor
 Your order trained you to root out corruption. When you **study a person or place for signs of dark magic, possession, or unholy influence**, roll+WIS. On a 10+ the GM tells you what's wrong and how to fix it. On a 7-9, you know part of what's wrong but not the full picture.
 
 ### Templar
 You served alongside soldiers. You ignore the *clumsy* tag on armor you wear, and your deity's symbol is etched into your shield or weapon. When you **Defend the favored of your god**, you always hold at least one Vigilance.
-
-### Convert
-You once followed another path, so you know better than most how outsiders feel about your god and path. When you **Parley with someone by appealing to doubts or beliefs you once shared**, your sincerity is leverage enough.
 
 ## Gear
 You start with: (?*)

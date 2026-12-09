@@ -5,7 +5,7 @@ Mages tempt fate by playing with arcane forces beyond their control, and clerics
 ## Starting Moves
 
 ### Book of Brews
-You know these simple brews and 2*INT others from the Brews list. If your INT increases, learn two more.
+You know these simple brews and 1 other from the Brews list. When your Level increases, learn one more.
 - **Lesser Healing Potion**   *Boil fruit juice and correctly stir in mercury.*  
   When you drink it, heal 1d6 health.
 - **Black Powder**   *Grind saltpeter, charcoal, and sulfur, and pack it.*  

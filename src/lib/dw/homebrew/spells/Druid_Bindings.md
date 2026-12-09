@@ -46,6 +46,8 @@ Walk a wide circle as you cast this spell. Those who walk into the circle become
 Nearby grasses begin to grow very rapidly, a meter or two in a few seconds. You can give them a two word command, which they will try to follow for a few minutes. Examples: Bind them, Cushion ground, Extinguish fire, Show path, Hide sword. *Concentration*
 ### Rootbridge
 Roots and vines weave themselves into a bridge, ladder, raft, or other simple structure you describe. It holds until you dismiss it.
+### Fire Shield
+Flames spring from your body, harmless to you and your allies. You cannot be harmed by fire or cold. Whenever you take damage, you may deal 1d6 damage to something within *Reach*.
 
 ## Level 5
 ### Contagion

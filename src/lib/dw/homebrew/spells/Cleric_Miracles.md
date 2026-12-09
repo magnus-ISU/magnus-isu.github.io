@@ -8,10 +8,12 @@ Food or water you hold in your hands while you cast this spell is consecrated by
 The symbol of your deity appears before you and gestures towards the direction or course of action your deity would have you take then disappears. The message is through gesture only; your communication through this spell is severely limited.
 
 ## Level 1
-### Bless
-Your deity smiles upon a combatant of your choice. They take +1 ongoing so long as battle continues and they stand and fight. *Concentration*
 ### Cure Wounds
 At your touch wounds scab and bones cease to ache. Heal an ally you touch 1d8 + Level health.
+
+When you roll a 6- to cast this spell, it works, do not mark XP, and you cannot cast it again for 24 hours.
+### Bless
+Your deity smiles upon a combatant of your choice. They take +1 ongoing so long as battle continues and they stand and fight. *Concentration*
 ### Cause Fear
 Choose a target you can see and a nearby object. The target is afraid of the object so long as you maintain the spell. Their reaction is up to them: flee, panic, beg, fight. You cannot target entities with less than animal intelligence (magical constructs, undead, automatons, and the like). *Concentration*
 ### Holy Weapon
@@ -46,7 +48,7 @@ You invoke a hungry spirit to possess a recently-dead body and serve you. This c
 ### Shield of Faith
 You or an ally you touch becomes immune to fear, charm, and magical compulsion until you die or forget or recast this miracle.
 ### Protection from Energy
-When you are granted this Miracle, choose fire, ice, poison, acid, lightning, or shadow. This Miracle renders one person you can see completely immune to any harm from your chosen energy. *Concentration*
+Each time you prepare this Miracle, you or your deity choose fire, ice, poison, acid, lightning, or shadow. This Miracle renders one person you can see completely immune to any harm from your chosen energy. *Concentration*
 
 ## Level 5
 ### Warding Prayer
@@ -64,7 +66,7 @@ With a touch you speak to the spirits within things. The non-living object you t
 ### Trap the Soul
 You trap the soul of a dying creature within a gem. The trapped creature is aware of its imprisonment but can still be manipulated through spells, parley, and other effects. All moves against the trapped creature are at +1. You can free the soul at any time but it can never be recaptured once freed.
 ### Protection from Weapons
-When you are granted this Miracle, choose a type of weapon, such as swords, spears, arrows, claws, teeth, tails, or bombs. This Miracle renders one person you can see completely immune to any harm from your chosen weapon. *Concentration*
+Each time you prepare this Miracle, you or your deity chooses a type of weapon, such as swords, spears, arrows, claws, teeth, tails, or bombs. This Miracle renders one person you can see completely immune to any harm from your chosen weapon. *Concentration*
 
 ## Level 7
 ### Heal
@@ -79,6 +81,8 @@ Choose a word. The first time after casting this spell that you speak the chosen
 Choose a creature whose true name you know. This spell creates permanent runes on a target surface that will kill that creature, should they read them.
 ### Control Weather
 Pray for rain—or sun, wind, or snow. Within a day or so, your god will answer. The weather will change according to your will and last a handful of days.
+### Freedom of Movement
+The person you cast this spell on is unable to be bound, held, slowed, caged, or petrified. Their movements flow with divine grace. *Concentration*
 
 ## Level 9
 ### Storm of Vengeance
@@ -90,7 +94,7 @@ Name a city, town, encampment, or other place where people live. As long as this
 ### Consume Unlife
 The mindless undead creatures you can see are destroyed and you steal their death energy to heal yourself or your nearby allies. The amount of damage healed is equal to the HP that the creatures had remaining before you destroyed them.
 ### Prince's Invulnerability
-Hold 1 Prince's Invulnerability. Spend it at any time to make up to 6 creatures you choose immune to damage for 6 seconds.
+Hold the Prince's Invulnerability. Spend it at any time to make up to 6 creatures you choose immune to harm and death for 6 seconds.
 
 ---
 
