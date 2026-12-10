@@ -10,30 +10,36 @@ Live fast, die young, and make sure you're not the one who's gotta pick up all t
 
 ## Starting Moves
 
-### Firebrand
-When you **conjure a weapon of pure flame**, roll+CON. It always begins with the *fiery*, *hand*, *precise*, and *dangerous* tags, and lasts for as long as you need it. On a 10+, choose two of the following tags. On a 7-9, choose one. On a miss, choose no additional tags, and the GM will introduce a complication caused by your reckless behaviour.
+### Firebending
+You can **conjure a weapon or jet of pure flame**; it has the *fiery*, *hand*, and *dangerous* tags. You Hack & Slash and Volley with CON when using your flames. Choose one additional tag if you are grounded when you conjure it, and one additional tag if you use both hands.
 - *Close*
-- *Thrown & Near*
+- *Thrown and Near*
+- +1 Armor, remove *Dangerous*
 - +1 Damage
-- Remove the *Dangerous* tag
 
 ### Fuel for the Pyre
-When you **take damage while unarmoured**, the flames within you come to your aid. Hold +1 fuel. At any time, you may spend 1 fuel to:
-- Heal 1d4 HP
-- Take +1 forward to conjure or wield fire
-- Take +1d4 forward to your next damage roll
-You must spend all your fuel when you receive healing from any other source.
+When you **take damage**, if you lose more health than you have armor, the flames within you come to your aid. Hold +1 fuel.
 
-### Give Me Fuel, Give Me Fire
-When you **gaze intensely into someone's eyes**, you may ask their player: "What fuels the flames of your desire?" They'll answer with the truth, even if the character does not know or would otherwise keep this hidden.
+Bonuses forward from this move stack. You must spend all your fuel when you receive healing from any other source. At any time, you may spend 1 fuel to:
+- Heal 2 HP
+- Take +1d4 damage forward
+- Take +1 forward to wield or attack with fire
 
 ### Zuko Style
-When you **bend an existing flame to your will**, roll+WIS. On a 10+ it does as you command, taking the shape and movement that you desire for as long as it has fuel on which to burn. On a 7-9, the effect is short-lived, lasting only for a moment. On a miss, it rages out of control with a mind of its own.
+When you **bend or redirect an existing flame to your will**, roll+WIS. On a 10+ choose 2; on a 7-9 choose 1.
+- It needs no fuel to travel or burn continuously
+- You can grow the flames, and can easily handle flames the size of a building
+- It moves where you desire (for this moment) and holds any shape you put it in
+- It is not dangerous to any people or objects you choose, around you, or on you
+- You absorb it, gaining 1 Fuel
+
+### Give Me Fuel, Give Me Fire
+When you **gaze intensely into someone's eyes**, you may ask them: "What fuels the flames of your desire?" They'll answer with the truth, even if they would otherwise keep this hidden.
 
 ## Background (?)
 
 ### Touched by Flame
-You may be elf, dwarf, halfling, or human, but your soul has been suffused by fire. Tell the GM what you sacrificed to the flames; in return, magical and mundane heat and fire no longer harm you.
+You may be elf, dwarf, halfling, or human, but your soul has been suffused by fire. Tell the GM what you sacrificed to the flames or what was taken from you; in return, magical and mundane heat and fire no longer harm you.
 
 ### Brand of the Pact
 Name what branded you — a demon, an elemental lord, a dying star. When you **call upon your patron through the flames**, they answer, but they always want something in return.
@@ -42,7 +48,7 @@ Name what branded you — a demon, an elemental lord, a dying star. When you **c
 You walked into a fire and walked out the other side, into a place you shouldn't have been. When you **stare into a fire**, you can see the Burning Planes flickering behind it. You know things about the other side that no one should; tell the GM about it.
 
 ## Gear
-You carry no weapons and need no armour but the flames that burn within you.
+You carry no weapons but the flames that burn within you.
 You start with: (?*)
 [0 Weight] A Keepsake of Your Sacrifices Past, describe it
 [1 Weight] Adventuring Gear [3 uses]
@@ -50,6 +56,7 @@ You start with: (?*)
 Choose two: (?2)
 [1 Weight] Dungeon Rations [5 rations]
 [1 Weight] Healing Potion [1 use]
+[1 Weight] [1 Armor] Leather Armour
 [10 Coin]
 
 ## Stats
@@ -83,44 +90,76 @@ I once cast something into the fire for \_\_\_\_\_, and I will collect my due.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 
+### Dragon of the West
+When you **roll a 12+ to use Zuko Style**, choose 3.
+
+### This Killing Fire
+If you have one free hand, choose one additional tag for your **firebending** (for a total of 2 with both free hands).
+
+Add the following options: (?*>Firebending)
+- *+2 Piercing*
+- *Reach*
+- *Continous and Near*
+- *Forceful and Propels You Away*
+
+### Jetfire
+When you **blast yourself through the air on a gout of flame**, spend 1 fuel. You leap to anywhere *near*, over anything in the way. If you strike as you land, your next attack has *forceful*.
+
+### Flashpoint
+When you **make a fire you are bending explode**, spend 1 fuel. Deal Damage to everything near it, ignoring armour if it was a large fire.
+
 ### Burning Bridges
-You take +1 ongoing to Last Breath rolls. When you would **take your Last Breath**, you can offer to sacrifice something to Death which is inherent and valuable to you instead of your eternal soul. If Death accepts, he will return you to life. If not, roll your Last Breath.
+When you would **take your Last Breath**, you may instead erase one of your Bonds forever; the flames burn it away in place of your life. You live, with 1d6 HP. If you have no Bonds left, take your Last Breath as normal.
 
 ### Lore of Flame
 When you **seek answers from the flames**, roll+WIS. On a hit, the GM will tell you something new and interesting about the current situation. On a 10+, the GM will give you good detail. On a 7-9, the GM will give you an impression. If you already know all there is to know, the GM will tell you that.
 
 ### Firestarter
-When you **stoke the fiery passions of another**, roll+CHA. On a 10+, they shake off all their fears and doubts, and pursue their goals with fervor. On a 7-9, the effect is only fleeting. On a miss, ask the GM what destructive desire you've awoken inside of them.
-
-### Inextinguishable
-When you **conjure a weapon of pure flame** using Firebrand, choose one extra tag from the list, even if you roll a 6 or lower.
-
-### This Killing Fire
-When you **conjure a weapon of pure flame** using Firebrand, add the following tags to your options: *messy*, *forceful*, *reach*, *near*, *far*.
-
-### Reckless Fighter
-When you **Hack & Slash** and choose to expose yourself to your enemy on a 10+, you do +2d6 damage instead of +1d6.
+When you **stoke the fiery passions of another**, roll+CHA. On a 10+, they shake off all their fears and doubts, and pursue their goals with fervor. On a 7-9, the effect only lasts while you're around.
 
 ### Moth to the Flame
-When you **tempt a weak mind**, roll+CHA. On a 10+, their will is suppressed; they'll follow your commands as long as nothing startles or surprises them. On a 7-9, the effect is only strong enough to distract or confuse them for a few moments. On a miss, your temptations have the opposite effect; they become agitated, alert, and distrustful of you in particular.
+When you **gaze intensely into someone's eyes and tempt their weak mind**, roll+CHA. On a 10+, their will is suppressed; they'll follow your commands as long as nothing startles or surprises them. On a 7-9, the effect is only strong enough to distract or confuse them for a few moments.
+
+### Hand Crafted
+You can use your hands and fire in place of tools to shape metal: forge it, weld it, or melt it down.
 
 ### Ogdru Jahad
-When you **draw on a place of powerful heat or flame**, tell the GM what you wish to achieve. These effects are always possible, but the GM will tell you what you will have to sacrifice to gain the effect you desire, and also tell you one to four of the following:
-- It's going to take days/weeks/months
-- First you must \_\_\_\_\_
-- You'll need help from \_\_\_\_\_
-- It will require a lot of coin
-- The best you can do is a lesser version, unreliable and limited
+When you **stand before a place of powerful heat or flame**, tell the GM what you wish from it. Any boon or destruction is possible, but the GM will tell you the first item on this list and up to 3 others:
+- You must sacrifice \_\_\_\_\_
 - You and your allies will risk danger from \_\_\_\_\_
 - You'll have to disenchant \_\_\_\_\_ to do it
-
-### Twice as Bright, Half as Long
-When you **channel the flames of fate**, you may treat one of your missed rolls as a 7-9, or a 7-9 as a 10+. Tell the GM what you've lost to make this come to pass; an emotion, a memory, or some innate piece of your being. It's gone forever, right now. The flames will also make a request of you, big or small (the GM will say what). You may not use this ability again until you have fulfilled their wishes, and failing to do so may have dire consequences.
+- The best you can do is a lesser version, unreliable and limited
+- You must betray \_\_\_\_\_
+- Your soul will fuel the working, leaving you either a husk or a thrall of the flame you called upon
 
 ### Burn Down the House
-When you **carouse**, you roll+CHA instead of spending any coin. If there's already a gathering happening, you may Carouse without having returned triumphant.
+If there's already a gathering happening, you may join it and Carouse rolling +CHA.
 
 ## Mastery Moves (?[Level Up]>Starting Moves)
+
+### Wildfire
+*Requires Flashpoint*  
+When you use Zuko Style, you can always command a blaze the size of a city as easily as a candle flame.
+
+### Dragon Dance
+*requires This Killing Fire*  
+If you can breathe, choose one extra option for your **Firebending**.
+
+Add the following options: (?>Firebending)
+- *Far and Huge*
+- *Messy and Destructive*
+
+### From Hell's Heart
+When you **bring forth fire** with any of your moves, you may instead bring forth the black fires of hell itself. This hellfire gives off no heat and ignores all armour, scorching the soul itself. Those creatures without souls cannot be harmed by this type of flame.
+
+### Living Flame
+When you **become fire**, spend 1 fuel. For up to a few minutes your body is living flame: you can pass through any gap smoke could, and mundane weapons pass through you harmlessly, though you are vulnerable to being quenched. Anything you touch catches fire.
+
+### Wings of Fire
+When you **unfurl wings of flame**, spend 1 fuel. You fly until your fire falters. Your wings light up the sky for miles.
+
+### Watch the World Burn
+When you **open a channel to the burning planes** and call down a firestorm, tell the GM what you're sacrificing and roll+WIS. The sky opens up and fire pours like rain; everyone and everything in the area is bathed in flame. On a 10+ you can extinguish the storm with a little effort. On a 7-9 the fires rage out of your control, spreading and dusting where they are carried by wind and weather.
 
 ### Fanning the Flames
 When you **incite a mob into a frenzy**, roll+CHA. On a 10+, hold 3. On a 7-9, hold 1. Spend your hold, 1-for-1, to make the mob: [3 Charges]
@@ -129,31 +168,15 @@ When you **incite a mob into a frenzy**, roll+CHA. On a 10+, hold 3. On a 7-9, h
 - Become consumed by a uniform emotion or desire of your choice; fear, lust, anger, regret, or something else.
 - Go quietly back to their lives.
 
-On a miss, the mob turns on you.
-
-### From Hell's Heart
-When you **bring forth fire** with any of your moves, you may instead bring forth the black fires of hell itself. This hellfire gives off no heat and ignores all armour, scorching the soul itself. Those creatures without souls cannot be harmed by this type of flame.
-
-### Fighting Fire with Fire
-When you spend fuel, use 1d6 instead of 1d4, or +2 instead of +1.
+### Phoenix
+*Replaces Burning Bridges*  
+When you **die**, you rise again from the ashes of a great fire (tell everyone which one). Each time, the flames take something from you forever: tell the GM what you lost. Each time after your third rebirth, if the GM is not satisfied then your will is sacrificed and you become an NPC.
 
 ### Salamander
-When you **Make Camp** next to a large, open fire, you may choose to either regain all of your HP or remove a debility of your choice.
-
-### Relentless Fighter
-*Replaces Reckless Fighter*
-When you **Hack & Slash** and choose to expose yourself to your enemy on a 10+, you do +2d6 damage (instead of 1d6) and your aggression catches them off guard; tell the GM how and why.
-
-### Watch the World Burn
-When you **open a channel to the burning planes** and call down a firestorm, tell the GM what you're sacrificing and roll+WIS. The sky opens up and fire pours like rain within an area proportionate to your sacrifice; everyone and everything in the area takes damage as appropriate. On a 10+ you can extinguish the storm with a little effort. On a 7-9 the fires rage out of your control, spreading and dusting where they are carried by wind and weather. On a miss, something cruel, intelligent, and hungry comes with the storm.
-
-### Party Fiend
-*Requires Burn Down the House*
-When you **carouse**, choose one extra option from the list, even if you roll a 6 or lower. In addition, add the following option to the list:
-- Someone important now owes you a favour.
+When you **Make Camp** next to a large, open fire, you may regain all of your HP and remove a debility of your choice.
 
 ### See the Heart
-When you **stare into a source of fire**, looking for the truth about someone you know, roll+WIS. On a 10+, ask 3. On a 7-9, ask 1:
+When you **stare into a source of fire**, looking for the truth about someone you know, roll+CHA. On a 10+, ask 3. On a 7-9, ask 1:
 - How are they doing? What's up with them?
 - Who do they know, like, and/or trust the most?
 - When should I expect to see them next?
