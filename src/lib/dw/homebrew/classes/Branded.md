@@ -57,7 +57,7 @@ Choose two: (?2)
 [1 Weight] Dungeon Rations [5 rations]
 [1 Weight] Healing Potion [1 use]
 [1 Weight] [1 Armor] Leather Armour
-[10 Coin]
+[1 Weight] Adventuring Gear [3 uses] and [10 Coin]
 
 ## Stats
 Damage: d8, HP: 13+Constitution, Load: 9+STR
@@ -136,10 +136,6 @@ When you **stand before a place of powerful heat or flame**, tell the GM what yo
 If there's already a gathering happening, you may join it and Carouse rolling +CHA without spending any money.
 
 ## Mastery Moves (?[Level Up]>Starting Moves)
-
-### London is Burning!
-*Requires Flashpoint*  
-When you use Zuko Style, you can always command a blaze the size of a city as easily as a candle flame. You still don't get to grow flames without choosing that option from the list.
 
 ### Dragon Dance
 *requires This Killing Fire*  
