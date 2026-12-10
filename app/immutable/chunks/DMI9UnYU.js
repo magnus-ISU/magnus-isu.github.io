@@ -54,10 +54,10 @@ You start with: (?*)
 [1 Weight] Adventuring Gear [3 uses]
 [1 Weight] Healing Potion [1 use]
 Choose two: (?2)
-[1 Weight] Dungeon Rations [5 rations]
+[1 Weight] Dungeon Rations [5 rations] and [1 Weight] Bandages [3 uses]
 [1 Weight] Healing Potion [1 use]
 [1 Weight] [1 Armor] Leather Armour
-[10 Coin]
+[1 Weight] Adventuring Gear [3 uses] and [10 Coin]
 
 ## Stats
 Damage: d8, HP: 13+Constitution, Load: 9+STR
@@ -79,14 +79,20 @@ Damage: d8, HP: 13+Constitution, Load: 9+STR
 Evil: Sacrifice an innocent victim to the flames.
 Chaotic: Spread a dangerous new idea.
 Neutral: Throw caution to the wind for your own personal gain.
-Lawful: Exchange a sacrifice, freely given, for a service rendered.
+Lawful: Uphold your honor when it would be easier not to.
 Good: Make a sacrifice or take a risk to help someone in need.
 
 ### Bonds
-\\_\\_\\_\\_\\_ has felt the hellish touch of my fire; now they know my strength.
 I will teach \\_\\_\\_\\_\\_ the true meaning of sacrifice. They don't understand.
 I once cast something into the fire for \\_\\_\\_\\_\\_, and I will collect my due.
+I've burned \\_\\_\\_\\_\\_ by accident or mistake. I can't let it happen again.
+\\_\\_\\_\\_\\_ has felt the hellish touch of my fire; now they know my strength.
+\\_\\_\\_\\_\\_ isn't afraid of my fire. I'm not sure what to make of that.
+\\_\\_\\_\\_\\_ thinks they can put me out. Let them try.
+\\_\\_\\_\\_\\_ is the closest thing to family that I have left.
+\\_\\_\\_\\_\\_ burns with a desire they won't admit.
 \\_\\_\\_\\_\\_ is such a stick in the mud; it's up to me to show them how to have fun.
+\\_\\_\\_\\_\\_ makes me want to be warm rather than dangerous.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 
@@ -136,10 +142,6 @@ When you **stand before a place of powerful heat or flame**, tell the GM what yo
 If there's already a gathering happening, you may join it and Carouse rolling +CHA without spending any money.
 
 ## Mastery Moves (?[Level Up]>Starting Moves)
-
-### London is Burning!
-*Requires Flashpoint*  
-When you use Zuko Style, you can always command a blaze the size of a city as easily as a candle flame. You still don't get to grow flames without choosing that option from the list.
 
 ### Dragon Dance
 *requires This Killing Fire*  
