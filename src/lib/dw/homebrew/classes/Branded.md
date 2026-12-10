@@ -54,7 +54,7 @@ You start with: (?*)
 [1 Weight] Adventuring Gear [3 uses]
 [1 Weight] Healing Potion [1 use]
 Choose two: (?2)
-[1 Weight] Dungeon Rations [5 rations]
+[1 Weight] Dungeon Rations [5 rations] and [1 Weight] Bandages [3 uses]
 [1 Weight] Healing Potion [1 use]
 [1 Weight] [1 Armor] Leather Armour
 [1 Weight] Adventuring Gear [3 uses] and [10 Coin]
