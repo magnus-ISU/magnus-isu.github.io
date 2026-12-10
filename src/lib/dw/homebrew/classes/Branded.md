@@ -18,20 +18,20 @@ You can **conjure a weapon or jet of pure flame**; it has the *fiery*, *hand*, a
 - +1 Damage
 
 ### Fuel for the Pyre
-When you **take damage**, if you lose more health than you have armor, the flames within you come to your aid. Hold +1 fuel.
+When you **take damage**, if you lose more health than you have armor, the flames within you come to your aid. Hold +1 Fuel.
 
-Bonuses forward from this move stack. You must spend all your fuel when you receive healing from any other source. At any time, you may spend 1 fuel to:
+Bonuses forward from this move stack. When you **Make Camp**, hold 1 Fuel, losing any more you had or other bonuses from this move. At any time, you may spend 1 Fuel to:
 - Heal 2 HP
 - Take +1d4 damage forward
 - Take +1 forward to wield or attack with fire
 
 ### Zuko Style
-When you **bend or redirect an existing flame to your will**, roll+WIS. On a 10+ choose 2; on a 7-9 choose 1.
-- It needs no fuel to travel or burn continuously
+When you **bend or redirect an existing flame to your will** (something burning up natural fuel, or another's magical fire), roll+WIS. On a 10+ choose 2; on a 7-9 choose 1.
 - You can grow the flames, and can easily handle flames the size of a building
 - It moves where you desire (for this moment) and holds any shape you put it in
+- It needs no fuel to travel or burn continuously
 - It is not dangerous to any people or objects you choose, around you, or on you
-- You absorb it, gaining 1 Fuel
+- You absorb it, hold +1 Fuel
 
 ### Give Me Fuel, Give Me Fire
 When you **gaze intensely into someone's eyes**, you may ask them: "What fuels the flames of your desire?" They'll answer with the truth, even if they would otherwise keep this hidden.
@@ -94,25 +94,25 @@ I once cast something into the fire for \_\_\_\_\_, and I will collect my due.
 When you **roll a 12+ to use Zuko Style**, choose 3.
 
 ### This Killing Fire
-If you have one free hand, choose one additional tag for your **firebending** (for a total of 2 with both free hands).
+Your empty hands each grant your **Firebending** one additional tag (instead of both hands together granting one).
 
 Add the following options: (?*>Firebending)
-- *+2 Piercing*
+- *2 piercing*
 - *Reach*
-- *Continous and Near*
+- *Continuous and Near*
 - *Forceful and Propels You Away*
 
 ### Jetfire
-When you **blast yourself through the air on a gout of flame**, spend 1 fuel. You leap to anywhere *near*, over anything in the way. If you strike as you land, your next attack has *forceful*.
+When you **blast yourself through the air on a gout of flame**, spend 1 Fuel. You leap to anywhere *near*, over anything in the way. If you strike as you land, your next attack has *forceful*.
 
 ### Flashpoint
-When you **make a fire you are bending explode**, spend 1 fuel. Deal Damage to everything near it, ignoring armour if it was a large fire.
+When you **make a fire you are bending explode**, spend 1 Fuel. Deal Damage to everything near it, ignoring armour if it was a Large fire.
 
 ### Burning Bridges
-When you would **take your Last Breath**, you may instead erase one of your Bonds forever; the flames burn it away in place of your life. You live, with 1d6 HP. If you have no Bonds left, take your Last Breath as normal.
+When you would **take your Last Breath**, you may instead erase one of your Bonds forever; the flames burn it away in place of your life. You live, with 1 HP. If you have no Bonds left, take your Last Breath as normal.
 
 ### Lore of Flame
-When you **seek answers from the flames**, roll+WIS. On a hit, the GM will tell you something new and interesting about the current situation. On a 10+, the GM will give you good detail. On a 7-9, the GM will give you an impression. If you already know all there is to know, the GM will tell you that.
+When you **seek answers from the flames**, if there's anything you don't know about your question, the GM will have you roll+WIS. On a hit, the GM will tell you something new and interesting about the current situation. On a 10+, the GM will give you good detail. On a 7-9, the GM will give you an impression.
 
 ### Firestarter
 When you **stoke the fiery passions of another**, roll+CHA. On a 10+, they shake off all their fears and doubts, and pursue their goals with fervor. On a 7-9, the effect only lasts while you're around.
@@ -133,19 +133,17 @@ When you **stand before a place of powerful heat or flame**, tell the GM what yo
 - Your soul will fuel the working, leaving you either a husk or a thrall of the flame you called upon
 
 ### Burn Down the House
-If there's already a gathering happening, you may join it and Carouse rolling +CHA.
+If there's already a gathering happening, you may join it and Carouse rolling +CHA without spending any money.
 
 ## Mastery Moves (?[Level Up]>Starting Moves)
 
-### Wildfire
+### London is Burning!
 *Requires Flashpoint*  
-When you use Zuko Style, you can always command a blaze the size of a city as easily as a candle flame.
+When you use Zuko Style, you can always command a blaze the size of a city as easily as a candle flame. You still don't get to grow flames without choosing that option from the list.
 
 ### Dragon Dance
 *requires This Killing Fire*  
-If you can breathe, choose one extra option for your **Firebending**.
-
-Add the following options: (?>Firebending)
+Add the following options to your **Firebending**: (?*>Firebending)
 - *Far and Huge*
 - *Messy and Destructive*
 
@@ -153,10 +151,10 @@ Add the following options: (?>Firebending)
 When you **bring forth fire** with any of your moves, you may instead bring forth the black fires of hell itself. This hellfire gives off no heat and ignores all armour, scorching the soul itself. Those creatures without souls cannot be harmed by this type of flame.
 
 ### Living Flame
-When you **become fire**, spend 1 fuel. For up to a few minutes your body is living flame: you can pass through any gap smoke could, and mundane weapons pass through you harmlessly, though you are vulnerable to being quenched. Anything you touch catches fire.
+When you **become fire**, spend 1 Fuel. For up to a few minutes your body is living flame: you can pass through any gap smoke could, and mundane weapons pass through you harmlessly, though you are vulnerable to being quenched. Anything you touch catches fire.
 
 ### Wings of Fire
-When you **unfurl wings of flame**, spend 1 fuel. You fly until your fire falters. Your wings light up the sky for miles.
+When you **unfurl wings of flame**, spend 1 Fuel. You fly until your fire falters. Your wings are *Huge, Dangerous* and light up the sky for miles.
 
 ### Watch the World Burn
 When you **open a channel to the burning planes** and call down a firestorm, tell the GM what you're sacrificing and roll+WIS. The sky opens up and fire pours like rain; everyone and everything in the area is bathed in flame. On a 10+ you can extinguish the storm with a little effort. On a 7-9 the fires rage out of your control, spreading and dusting where they are carried by wind and weather.
