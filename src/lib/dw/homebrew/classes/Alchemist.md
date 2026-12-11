@@ -83,15 +83,14 @@ You start with: (?*)
 [0 Weight] Your Book of Brews
 Choose four: (?4)
 [0 Weight] Dagger *hand*
-[3 Weight] Crossbow *near, reload, +1 damage* and [1 Weight] Quiver of Arrows [1 ammo]
+[2 Weight] Fine Crossbow *near, reload, +1 damage* and [1 Weight] Quiver of Arrows [1 ammo]
 [1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask *airtight*
 [2 Weight] 2 Health Potions [2 uses]
 [1 Weight] Potion of Invulnerability, which you stole to research
 [1 Weight] Potion of Beauty, which you are sworn to deliver
-[1 Weight] Potion of Flame, the last thing your imprisoned friend gave you
 [1 Weight] Potion of Forgetfulness, which you have forgotten why you have
-[1 Weight] Sovereign Glue, say what you last used it for
-[2 Weight] Portable Alembic and Burner; you can brew without a laboratory
+[1 Weight] Potion of Flame *dangerous*. It was the last thing your imprisoned friend gave you
+[3 Weight] Portable Alembic and Burner; you can brew without a laboratory
 [10 Weight Stored] Bombard *far, slow, inaccurate, messy, +15 damage* drawn by a loyal horse
 
 ## Stats
