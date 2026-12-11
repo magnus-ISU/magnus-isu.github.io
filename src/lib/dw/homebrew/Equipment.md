@@ -94,7 +94,7 @@ When you open a keg of dwarven stout and **let everyone drink freely**, take +1 
 [150 Coin] [2 Weight] **Bag of Books** [3 uses]  
 When your bag of books **contains just the right book** for the subject you're about to spout lore about, tell everyone the book's name, expend a use, and take +1 to your roll.
 
-[15 Coin] [2 Weight] **Some books, rented for a year** [3 uses]
+[15 Coin] [2 Weight] **Books, rented for a year** [3 uses]  
 If you're trusted by a library or noble, they might let you have the books you need without purchasing them outright. Do try not to ruin them.
 
 ### Variant Rations
