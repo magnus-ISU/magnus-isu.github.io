@@ -204,6 +204,6 @@ Get one move from another class. Treat your level as 2 lower.
 ## Miracles :: Cleric Miracles
 
 ## Spell Options (?>Miracles) :: Cleric Miracles
-You begin with the rotes and four level 1 miracles you have worked previously. If you are an Arcane Devotee or Sworn to Nature, you can also choose from the other spell lists. You can choose cantrips from those classes, but you don't get them automatically like rotes.
+You begin with the rotes and three level 1 miracles you have worked previously. If you are an Arcane Devotee or Sworn to Nature, you can also choose from the other spell lists. You can choose cantrips from those classes, but you don't get them automatically like rotes.
 
 *A playbook by Sage LaTorra, Adam Koebel, and Magnus Anderson*
