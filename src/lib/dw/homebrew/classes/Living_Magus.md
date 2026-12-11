@@ -37,6 +37,7 @@ When you **draw on a place of power to create a magical effect**, tell the GM wh
 
 ### Acolyte
 Add a Cleric Miracle to your spellbook. When you reach level 6, add another.
+(?*>) ## Cleric Miracles (?>Spells) :: Cleric Miracles ::
 
 ### Elf
 Detect Magic is a cantrip for you.
@@ -176,5 +177,10 @@ When you have time and safety with a magic item in a place of power you can empo
 
 ### Warrior of the Mind
 When you **already know another's fighting style**, then you can **Hack & Slash** them rolling INT. If you don't know someone's style, you can use a **Discern Realities** question to find out.
+
+## Spells :: Wizard Spells
+
+## Spell Options (?>Spells) :: Wizard Spells ::
+You start out with the cantrips, two level 1 spells, and two higher level spells. Talk with the GM about how you can learn new spells, such as by finding spell scrolls or studying other mages' spellbooks.
 
 *A playbook by Sage LaTorra, Adam Koebel, and Magnus Anderson*

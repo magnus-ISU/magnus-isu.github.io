@@ -1,4 +1,4 @@
-import { findInlineChoices, parseChoices } from './choices.js';
+import { APPEND_RE, findInlineChoices, parseChoices } from './choices.js';
 import { headingBreaks, parseHeading, splitChoiceMarker } from './headings.js';
 import { WEIGHT_RE, counterRe, currentWeight, isSpent, weighedItem } from './items.js';
 import { collapseTooltips } from './tooltips.js';
@@ -389,6 +389,12 @@ export function renderMarkdown(src, opts = {}) {
 			continue;
 		}
 
+		// "(?*>) …": added to the end of the sheet once free (see autoResolve);
+		// not for reading.
+		if (APPEND_RE.test(line)) {
+			continue;
+		}
+
 		const hd = parseHeading(line);
 		if (hd) {
 			flushPara();
@@ -442,7 +448,13 @@ export function renderMarkdown(src, opts = {}) {
 				}
 				html += '<div class="move-block">';
 				inMoveBlock = true;
-				html += headingHtml([], hd.glow ? ' data-glow' : '');
+				// An h3 that isn't an option can be clicked to glow (a prepared
+				// spell…); data-hl is its line, for the sheet to find it.
+				const glowable = choiceScope && !role?.option;
+				html += headingHtml(
+					[],
+					`${hd.glow ? ' data-glow' : ''}${glowable ? ` data-cs="${choiceScope}" data-hl="${lineIdx}"` : ''}`,
+				);
 			} else {
 				html += headingHtml();
 			}

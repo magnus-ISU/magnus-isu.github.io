@@ -48,8 +48,10 @@ Rest your hand on a wooden, glass, or stone object for a long moment, as you foc
 ## Level 2
 ### Vanastalem <span style="float:right" >Conjuration 2</span>
 Summon rich, expensive clothes tailored just for you to wear, onto your body. Fashionable, by the standards of 150 years ago.
+### Melf's Acid Arrow <span style="float:right" >Conjuration 2</span>
+Deal 1d4 damage (ignores armor), and an ally get +1d6 damage forward against your target.
 ### Inksplit <span style="float:right" >Necromancy 2</span>
-Point your hand. A thin wall of liquid darkness leaves your hand and divides your Left and Right. It can be passed, but the viscous shadow makes it difficult.
+Point your hand. A thin wall of liquid darkness leaves your hand and divides your Left and Right. Try not to fall through into the planes of shadow.
 
 ## Level 3
 ### Dispel Magic <span style="float:right">Abjuration 3</span>

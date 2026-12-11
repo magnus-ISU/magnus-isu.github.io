@@ -16,6 +16,8 @@ import { commitHp as commitHpFn } from '$lib/dw/hpCommit.js';
 import { COUNTER_KINDS, carriedLoad, counterRe } from '$lib/dw/items.js';
 import { allMonsters } from '$lib/dw/monsters.js';
 import { collapseTooltips, renderMarkdown, splitMarkdownChunks } from '$lib/dw/renderMarkdown.js';
+import { getSpellPage } from '$lib/dw/spellPages.js';
+import { expandSpellSources } from '$lib/dw/spellSources.js';
 import { userMonsters } from '$lib/dw/userMonsters.svelte.js';
 
 const STAT_NAMES = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'];
@@ -742,11 +744,16 @@ const damageEntries = $derived.by(() => {
 // choices.js) so a click can be traced back to the chunk and from there to a
 // line of the body. Identical chunks get distinct scopes (the key counts
 // occurrences), otherwise a click in the second would edit the first.
+// "## Spell Options :: Wizard Spells" sections are stored as just their
+// heading and intro; the spells are filled in from the page to be shown.
+const shownBody = $derived(
+	expandSpellSources(parsed.body.split('\n'), getSpellPage).lines.join('\n'),
+);
 let chunkCache = new Map();
 let chunkScopeSeq = 0;
 let chunkStartLines = new Map(); // scope -> first line of the chunk in the body
 const bodyChunks = $derived.by(() => {
-	const chunks = splitMarkdownChunks(parsed.body);
+	const chunks = splitMarkdownChunks(shownBody);
 	const next = new Map();
 	const starts = new Map();
 	const seen = new Map();
@@ -791,18 +798,55 @@ function pickOption(el) {
 	const all = cs.value.split('\n');
 	const header = all.slice(0, hc);
 	// Same line numbering as the renderer: multi-line tooltips are one line.
-	const body = collapseTooltips(all.slice(hc).join('\n')).split('\n');
-	const picked = pickChoice(body, id, +el.dataset.co, {
+	// …and with the spell options filled in, as shown.
+	const shown = expandSpellSources(
+		collapseTooltips(all.slice(hc).join('\n')).split('\n'),
+		getSpellPage,
+	);
+	const picked = pickChoice(shown.lines, id, +el.dataset.co, {
 		setName: hc === 4 ? (name) => (header[0] = header[0].replace(/^[^,]*/, () => name)) : null,
 		// "Name, Class 3" → "Name, Class 4"
 		levelUp:
-			hc === 4 ? () => (header[0] = header[0].replace(/(,.*\s)(\d+)\s*$/, (_, a, n) => a + (+n + 1))) : null,
+			hc === 4
+				? () => (header[0] = header[0].replace(/(,.*\s)(\d+)\s*$/, (_, a, n) => a + (+n + 1)))
+				: null,
 	});
 	if (!picked) return;
 	pushUndo();
 	// A pick can free a "*" choice that was inside it: that one takes itself.
 	// eslint-disable-next-line no-control-regex
-	cs.value = [...header, ...autoResolve(picked)].join('\n').replace(/\x01/g, '\n');
+	cs.value = [...header, ...autoResolve(shown.compact(picked))].join('\n').replace(/\x01/g, '\n');
+}
+// A click on an h3 that isn't an option (a background once chosen, an advanced
+// move once taken, a spell) marks it glowing ("### Name ###"), or unmarks it:
+// a wizard's prepared spells, say. Fading out comes first, then the text.
+function toggleH3Glow(el) {
+	const start = chunkStartLines.get(el.dataset.cs);
+	if (start === undefined) return;
+	const hc = headerLineCount(cs.value);
+	const all = cs.value.split('\n');
+	// Same numbering as the shown body, then back past the filled-in spell
+	// options to the line as stored.
+	const stored = collapseTooltips(all.slice(hc).join('\n')).split('\n');
+	const { generated } = expandSpellSources(stored, getSpellPage);
+	const shownLine = start + +el.dataset.hl;
+	if (generated.has(shownLine)) return;
+	let i = shownLine;
+	for (const g of generated) if (g < shownLine) i--;
+	const h = parseHeading(stored[i] ?? '');
+	if (h?.level !== 3) return;
+	const commit = () => {
+		pushUndo();
+		stored[i] = formatHeading({ ...h, glow: !h.glow });
+		// eslint-disable-next-line no-control-regex
+		cs.value = [...all.slice(0, hc), ...stored].join('\n').replace(/\x01/g, '\n');
+	};
+	if (h.glow) {
+		el.classList.remove('glow');
+		setTimeout(commit, 200);
+	} else {
+		commit();
+	}
 }
 const hasBody = $derived(bodyChunks.some((c) => c));
 
@@ -1465,6 +1509,11 @@ function expandSection(sectionName) {
 						return;
 					}
 					if (e.target.closest('.battle-block')) return;
+					const glowH3 = e.target.closest('h3[data-hl]');
+					if (glowH3) {
+						toggleH3Glow(glowH3);
+						return;
+					}
 					const h2 = e.target.closest('h2');
 					if (h2) {
 						const h2Text = h2.textContent.trim();

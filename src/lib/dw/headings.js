@@ -9,6 +9,8 @@
 //          keeps the option out of the leftovers a ">Rest" choice passes on
 //   "  "   two or more trailing spaces — break mode: every newline in the
 //          section renders as a line break
+//   :: Src options from the page Src (h2 only, before the collapsed marker):
+//          "## Spell Options :: Wizard Spells ::" — see spellSources.js
 //   ::     collapsed (h2 only)
 //   ###    glowing (h3 only)
 //
@@ -84,6 +86,14 @@ export function parseHeading(line) {
 		rest = rest.replace(/###\s*$/, '');
 	}
 	if (/ {2,}$/.test(rest)) breaks = true;
+	// "## Spell Options :: Wizard Spells": the section's options come from
+	// that page (see spellSources.js).
+	let source = null;
+	const src = level === 2 && rest.match(/^(.*?)\s+::\s+(\S.*?)\s*$/);
+	if (src) {
+		source = src[2];
+		rest = src[1];
+	}
 	let { text, choice } = splitChoiceMarker(rest.trim());
 	let moveTo = null;
 	const mt = !choice && text.match(MOVE_TO_RE);
@@ -91,13 +101,14 @@ export function parseHeading(line) {
 		moveTo = mt[1];
 		text = text.slice(0, mt.index).trimEnd();
 	}
-	return { level, text, choice, moveTo, breaks, collapsed, glow };
+	return { level, text, choice, moveTo, breaks, collapsed, glow, source };
 }
 
 export function formatHeading(h) {
 	let out = `${'#'.repeat(h.level)} ${h.text}`;
 	if (h.choice) out += ` ${formatChoiceMarker(h.choice)}`;
 	else if (h.moveTo != null) out += ` (>${h.moveTo})`;
+	if (h.source && h.level === 2) out += ` :: ${h.source}`;
 	if (h.breaks) out += '  ';
 	const pad = h.breaks ? '' : ' ';
 	if (h.collapsed && h.level === 2) out += `${pad}::`;

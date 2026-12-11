@@ -2,14 +2,38 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { parseChoices, pickChoice } from '../src/lib/dw/choices.js';
+import { autoResolve, parseChoices, pickChoice } from '../src/lib/dw/choices.js';
 import { parseHeading } from '../src/lib/dw/headings.js';
+import { renderMarkdown } from '../src/lib/dw/renderMarkdown.js';
 import { buildCharacterSheet } from '../src/lib/dw/sheetBuilder.js';
+import { expandSpellSources, sourceFile } from '../src/lib/dw/spellSources.js';
 
 const read = (path) => readFileSync(new URL(`../src/lib/dw/${path}`, import.meta.url), 'utf8');
+const getPage = (source) => read(`homebrew/${sourceFile(source)}.md`);
+// A stored sheet's body as shown: "## … :: Page" sections filled in.
+const expand = (body) => expandSpellSources(body, getPage);
+const shown = (text) => {
+	const lines = text.split('\n');
+	return [...lines.slice(0, 4), ...expand(lines.slice(4)).lines].join('\n');
+};
+// Pick option `index` of the choice going to `dest`, as the sheet does: on the
+// shown body, then compacted back to stored text.
+function pickInto(text, dest, index) {
+	const lines = text.split('\n');
+	const ex = expand(lines.slice(4));
+	const group = [...parseChoices(ex.lines).groups.values()].find(
+		(g) =>
+			g.choice.dest === dest &&
+			(typeof index === 'number' || g.options.some((o) => index(ex.lines[o.start]))),
+	);
+	const i =
+		typeof index === 'number' ? index : group.options.findIndex((o) => index(ex.lines[o.start]));
+	return [...lines.slice(0, 4), ...ex.compact(pickChoice(ex.lines, group.id, i))].join('\n');
+}
 const sheet = (cls, spells, { spells: spellOpts, ...opts } = {}) =>
 	buildCharacterSheet(read(cls), '/art.jpg', {
 		spells: spells ? { raw: read(spells), ...spellOpts } : null,
+		getPage,
 		...opts,
 	});
 
@@ -69,11 +93,14 @@ test('a class without spells gets no spell sections', () => {
 });
 
 test('the wizard starts with cantrips, the other spells as options, and a 2d4 damage button', () => {
-	const text = sheet('homebrew/classes/Living_Magus.md', 'homebrew/spells/Wizard_Spells.md', {
-		extraDamage: '2d4',
-	});
+	const text = sheet('homebrew/classes/Living_Magus.md', null, { extraDamage: '2d4' });
 	assert.match(text.split('\n')[1], /Damage d4;2d4,/);
-	const s = sections(text);
+	// Stored: just the heading and the class's own intro, no spells.
+	const stored = sections(text).get('Spell Options');
+	assert.equal(stored[0], '## Spell Options (?>Spells) :: Wizard Spells ::');
+	assert.match(stored[1], /^You start out with the cantrips/);
+	assert.deepEqual(spellNames(stored), []);
+	const s = sections(shown(text));
 	assert.deepEqual(
 		[...s.keys()],
 		[
@@ -82,9 +109,9 @@ test('the wizard starts with cantrips, the other spells as options, and a 2d4 da
 			'Starting Moves',
 			'Background',
 			'Stats',
-			'Spells',
 			'Advanced Moves',
 			'Mastery Moves',
+			'Spells',
 			'Spell Options',
 		],
 	);
@@ -94,7 +121,7 @@ test('the wizard starts with cantrips, the other spells as options, and a 2d4 da
 		'Light',
 		'Magic Missiles',
 	]);
-	assert.equal(s.get('Spell Options')[0], '## Spell Options (?>Spells) ::');
+	assert.equal(s.get('Spell Options')[0], '## Spell Options (?>Spells) :: Wizard Spells ::');
 	const options = spellNames(s.get('Spell Options'));
 	assert.ok(options.includes('Fireball') && options.includes('Alarm'));
 	assert.ok(!options.includes('Light'));
@@ -108,79 +135,177 @@ test('the wizard starts with cantrips, the other spells as options, and a 2d4 da
 });
 
 test('picking a spell option moves it into Spells', () => {
-	const text = sheet('homebrew/classes/Living_Magus.md', 'homebrew/spells/Wizard_Spells.md');
-	const body = text.split('\n').slice(4);
-	const { groups } = parseChoices(body);
-	const group = [...groups.values()].find((g) => g.choice.dest === 'Spells');
-	const fireball = group.options.findIndex((o) => body[o.start].startsWith('### Fireball'));
-	const after = pickChoice(body, group.id, fireball);
-	const s = sections(['', '', '', '', ...after].join('\n'));
-	assert.equal(spellNames(s.get('Spells')).at(-1), 'Fireball');
+	const text = sheet('homebrew/classes/Living_Magus.md');
+	const after = pickInto(text, 'Spells', (l) => l.startsWith('### Fireball'));
+	// Stored: Fireball in Spells, Spell Options back to its heading and intro.
+	const stored = sections(after);
+	assert.equal(spellNames(stored.get('Spells')).at(-1), 'Fireball');
+	assert.deepEqual(stored.get('Spell Options'), sections(text).get('Spell Options'));
+	// Shown: no longer offered.
+	const s = sections(shown(after));
 	assert.ok(!spellNames(s.get('Spell Options')).includes('Fireball'));
-	assert.equal(s.get('Spell Options')[0], '## Spell Options (?>Spells) ::');
+	assert.equal(s.get('Spell Options')[0], '## Spell Options (?>Spells) :: Wizard Spells ::');
 });
 
 test('the cleric has Miracles: rotes to start with, tagged with where they came from', () => {
-	const text = sheet('homebrew/classes/Cleric.md', 'homebrew/spells/Cleric_Miracles.md', {
-		spells: { heading: 'Miracles' },
-	});
-	const cleric = sections(text);
+	const text = sheet('homebrew/classes/Cleric.md');
+	const cleric = sections(shown(text));
 	assert.ok(!cleric.has('Spells'));
 	assert.deepEqual(spellNames(cleric.get('Miracles')), ['Light', 'Sanctify', 'Guidance']);
 	assert.ok(cleric.get('Miracles').includes('### Light <span style="float:right">Rote</span>'));
 	const options = cleric.get('Spell Options');
-	assert.equal(options[0], '## Spell Options (?>Miracles) ::');
+	// Not collapsed: the cleric picks four from it right away.
+	assert.equal(options[0], '## Spell Options (?>Miracles) :: Cleric Miracles');
+	assert.ok(!spellNames(options).includes('Light'));
 	assert.ok(options.includes('### Bless <span style="float:right">Level 1</span>'));
 	assert.ok(options.includes('### Heal <span style="float:right">Level 7</span>'));
 });
 
-test('the druid has Bindings: none to start with, whispers among the options', () => {
-	const note = 'Take the advanced move **God Amidst The Wastes** to cast Bindings.';
-	const text = sheet('homebrew/classes/Druidess.md', 'homebrew/spells/Druid_Bindings.md', {
-		spells: { heading: 'Bindings', emptyNote: note, collapsed: true },
-	});
-	const druid = sections(text);
-	assert.deepEqual(
-		druid.get('Bindings').filter((l) => l.trim()),
-		['## Bindings ::', note],
-	);
+test('the druid has an empty, collapsed Bindings; the whispers are options', () => {
+	const text = sheet('homebrew/classes/Druidess.md');
+	const druid = sections(shown(text));
+	assert.deepEqual(spellNames(druid.get('Bindings')), []);
+	assert.equal(druid.get('Bindings')[0], '## Bindings ::');
 	const options = druid.get('Spell Options');
-	assert.equal(options[0], '## Spell Options (?>Bindings) ::');
-	assert.deepEqual(spellNames(options).slice(0, 4), [
-		'Calming Aura',
-		'Magnetize',
-		'Wildwords',
-		'Cure Wounds',
-	]);
-	assert.ok(options.includes('### Wildwords <span style="float:right">Whisper</span>'));
+	assert.equal(options[0], '## Spell Options (?>Bindings) :: Druid Bindings ::');
+	assert.equal(spellNames(options)[0], 'Calming Aura');
+	assert.ok(spellNames(options).includes('Cure Wounds'));
 	// The move it points at exists.
 	assert.ok(druid.get('Advanced Moves').includes('### God Amidst The Wastes'));
 
-	// Picking one puts it under the note.
-	const body = text.split('\n').slice(4);
-	const group = [...parseChoices(body).groups.values()].find((g) => g.choice.dest === 'Bindings');
-	const after = sections(['', '', '', '', ...pickChoice(body, group.id, 1)].join('\n'));
-	assert.deepEqual(
-		after
-			.get('Bindings')
-			.filter((l) => l.trim())
-			.slice(0, 3),
-		['## Bindings ::', note, '### Magnetize <span style="float:right">Whisper</span>'],
+	// Picking one puts it in Bindings.
+	const after = sections(pickInto(text, 'Bindings', 0));
+	assert.deepEqual(spellNames(after.get('Bindings')), ['Calming Aura']);
+});
+
+test("a class's page shows one list of spell options, cantrips and all", () => {
+	const lines = read('homebrew/classes/Living_Magus.md').split('\n');
+	const page = expandSpellSources(lines, getPage, { pick: false, collapsed: true, known: false });
+	const s = sections(['', '', '', '', ...page.lines].join('\n'));
+	assert.ok(!s.has('Spells'));
+	assert.equal(spellNames(s.get('Spell Options'))[0], 'Unseen Servant');
+	assert.doesNotMatch(renderMarkdown(page.lines.join('\n')), /\(\?\*&gt;\)|\(\?\*>\)/);
+});
+
+test('picking a background can add a list of spell options to the end', () => {
+	const cases = [
+		[
+			'homebrew/classes/Cleric.md',
+			'Arcane Devotee',
+			'## Wizard Spells (?>Miracles) :: Wizard Spells ::',
+		],
+		[
+			'homebrew/classes/Cleric.md',
+			'Sworn to Nature',
+			'## Druid Bindings (?>Miracles) :: Druid Bindings ::',
+		],
+		[
+			'homebrew/classes/Living_Magus.md',
+			'Acolyte',
+			'## Cleric Miracles (?>Spells) :: Cleric Miracles ::',
+		],
+	];
+	for (const [cls, bg, heading] of cases) {
+		const text = sheet(cls);
+		assert.ok(!text.split('\n').includes(heading));
+		const body = text.split('\n').slice(4);
+		const g = [...parseChoices(body).groups.values()].find((x) =>
+			/^background$/i.test(parseHeading(body[x.prompt])?.text ?? ''),
+		);
+		const at = g.options.findIndex((o) => body[o.start] === `### ${bg}`);
+		const picked = autoResolve(pickChoice(body, g.id, at));
+		assert.equal(picked.filter((l) => l.trim()).at(-1), heading, bg);
+		assert.ok(!picked.some((l) => l.startsWith('(?*>)')));
+	}
+});
+
+test('a picked spell of a new level gets a rule before it, one of the same level does not', () => {
+	let text = sheet('homebrew/classes/Living_Magus.md');
+	text = pickInto(text, 'Spells', (l) => l.startsWith('### Alarm'));
+	text = pickInto(text, 'Spells', (l) => l.startsWith('### Charm Person'));
+	text = pickInto(text, 'Spells', (l) => l.startsWith('### Fireball'));
+	const spells = sections(text).get('Spells');
+	const order = spells
+		.filter((l) => l === '---' || l.startsWith('### '))
+		.map((l) => (l === '---' ? '---' : parseHeading(l).text.replace(/\s*<span.*$/, '')));
+	assert.deepEqual(order.slice(-6), [
+		'Magic Missiles',
+		'---',
+		'Alarm',
+		'Charm Person',
+		'---',
+		'Fireball',
+	]);
+});
+
+const spellOrder = (lines) =>
+	lines
+		.filter((l) => l === '---' || l.startsWith('### '))
+		.map((l) => (l === '---' ? '---' : parseHeading(l).text.replace(/\s*<span.*$/, '')));
+
+test('a pick of a lower level goes in among its level, not at the end', () => {
+	let text = sheet('homebrew/classes/Living_Magus.md');
+	for (const name of ['Splinter', 'Contact Spirit', 'Weightlessness', 'Detect Magic'])
+		text = pickInto(text, 'Spells', (l) => l.startsWith(`### ${name}`));
+	const order = spellOrder(sections(text).get('Spells'));
+	assert.deepEqual(order.slice(order.indexOf('Splinter') - 1), [
+		'---',
+		'Splinter',
+		'Contact Spirit',
+		'Detect Magic',
+		'---',
+		'Weightlessness',
+	]);
+});
+
+test("a cleric's rotes stay together when a wizard spell is picked", () => {
+	let text = sheet('homebrew/classes/Cleric.md');
+	text = text.replace(
+		'## Spell Options (?>Miracles)',
+		'## Wizard Spell Options (?>Miracles) :: Wizard Spells\n\n## Spell Options (?>Miracles)',
 	);
+	text = pickInto(text, 'Miracles', (l) => l.startsWith('### Alarm'));
+	const order = spellOrder(sections(text).get('Miracles'));
+	assert.equal(order.indexOf('---'), order.indexOf('Alarm') - 1);
+	assert.equal(order.filter((l) => l === '---').length, 1);
+});
+
+test("a cleric's cantrips and whispers go between the rotes and level 1, each its own group", () => {
+	let text = sheet('homebrew/classes/Cleric.md');
+	text = text.replace(
+		'## Spell Options (?>Miracles)',
+		'## Wizard Spells (?>Miracles) :: Wizard Spells\n\n## Druid Bindings (?>Miracles) :: Druid Bindings\n\n## Spell Options (?>Miracles)',
+	);
+	text = pickInto(text, 'Miracles', (l) => l.startsWith('### Alarm'));
+	text = pickInto(text, 'Miracles', (l) => l.startsWith('### Calming Aura'));
+	text = pickInto(text, 'Miracles', (l) => l.startsWith('### Unseen Servant'));
+	const order = spellOrder(sections(text).get('Miracles'));
+	const tail = order.slice(order.indexOf('Unseen Servant') - 1);
+	assert.deepEqual(tail, ['---', 'Unseen Servant', '---', 'Calming Aura', '---', 'Alarm']);
+});
+
+test('a spell heading that is not an option can glow; options cannot', () => {
+	const html = renderMarkdown(
+		shown(sheet('homebrew/classes/Living_Magus.md')).split('\n').slice(4).join('\n'),
+		{
+			choiceScope: 'c0',
+		},
+	);
+	assert.match(html, /<h3[^>]*data-hl="\d+"[^>]*>Light/);
+	assert.doesNotMatch(html, /<h3[^>]*choice-opt[^>]*data-hl=/);
+	assert.doesNotMatch(html, /<h3[^>]*data-hl=[^>]*choice-opt/);
 });
 
 test('the paladin has a collapsed, empty list of Miracles', () => {
 	const note = 'Take the advanced move **Divine Favor** to work Miracles.';
-	const text = sheet('homebrew/classes/Paladin.md', 'homebrew/spells/Cleric_Miracles.md', {
-		spells: { heading: 'Miracles', emptyNote: note, collapsed: true },
-	});
-	const paladin = sections(text);
+	const text = sheet('homebrew/classes/Paladin.md');
+	const paladin = sections(shown(text));
 	assert.deepEqual(
 		paladin.get('Miracles').filter((l) => l.trim()),
 		['## Miracles ::', note],
 	);
 	const options = paladin.get('Spell Options');
-	assert.equal(options[0], '## Spell Options (?>Miracles) ::');
+	assert.equal(options[0], '## Spell Options (?>Miracles) :: Cleric Miracles ::');
 	assert.deepEqual(spellNames(options).slice(0, 4), [
 		'Light',
 		'Sanctify',
@@ -189,9 +314,7 @@ test('the paladin has a collapsed, empty list of Miracles', () => {
 	]);
 	assert.ok(paladin.get('Advanced Moves').includes('### Divine Favor'));
 	// A pick still finds the collapsed section.
-	const body = text.split('\n').slice(4);
-	const group = [...parseChoices(body).groups.values()].find((g) => g.choice.dest === 'Miracles');
-	const after = sections(['', '', '', '', ...pickChoice(body, group.id, 0)].join('\n'));
+	const after = sections(pickInto(text, 'Miracles', 0));
 	assert.deepEqual(spellNames(after.get('Miracles')), ['Light']);
 	assert.equal(after.get('Miracles')[0], '## Miracles ::');
 });
@@ -223,8 +346,8 @@ test('the arcane duelist learns techniques into Student of the Blade', () => {
 });
 
 test('spell options are set out level by level', () => {
-	const text = sheet('homebrew/classes/Living_Magus.md', 'homebrew/spells/Wizard_Spells.md');
-	const options = sections(text).get('Spell Options');
+	const text = sheet('homebrew/classes/Living_Magus.md');
+	const options = sections(shown(text)).get('Spell Options');
 	const levels = [[]];
 	for (const l of options.slice(1)) {
 		if (l === '---') levels.push([]);

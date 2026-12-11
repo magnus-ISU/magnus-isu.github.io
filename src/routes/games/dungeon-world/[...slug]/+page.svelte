@@ -8,14 +8,29 @@ import { globalExpand } from '$lib/dw/descExpanded.svelte.js';
 import { parseHeading } from '$lib/dw/headings.js';
 import { contentIndex } from '$lib/dw/navigation.js';
 import { renderMarkdown } from '$lib/dw/renderMarkdown.js';
+import { getSpellPage } from '$lib/dw/spellPages.js';
+import { expandSpellSources, takeCredit } from '$lib/dw/spellSources.js';
 import { toggleSource } from '$lib/dw/sourcePreference.svelte.js';
 
 let { data } = $props();
 // SRD text is hard-wrapped, so its Gear and Bonds sections can't break on
 // every newline the way the homebrew ones do.
-const contentHtml = $derived(
-	data.rawSource ? renderMarkdown(data.rawSource, { autoBreak: !data.hardWrapped }) : null,
-);
+// A "## Spell Options :: Wizard Spells" section shows that page's whole list,
+// collapsed, to read rather than pick from.
+// The closing credit ("*A playbook by …*") is rendered on its own, after the
+// sections, so it isn't hidden inside the last one when that's collapsed.
+const contentHtml = $derived.by(() => {
+	if (!data.rawSource) return null;
+	const lines = data.rawSource.split('\n');
+	const credit = takeCredit(lines);
+	const opts = { autoBreak: !data.hardWrapped };
+	const body = expandSpellSources(lines, getSpellPage, {
+		pick: false,
+		collapsed: true,
+		known: false,
+	});
+	return renderMarkdown(body.lines.join('\n'), opts) + (credit ? renderMarkdown(credit, opts) : '');
+});
 let longPressTimer;
 let isLongPress = false;
 let imgLoaded = $state(false);
@@ -164,6 +179,17 @@ function onArticleClick(e) {
 	}
 	const heading = e.target.closest('h1, h2, h3, h4, h5, h6');
 	if (!heading) return;
+	// A section that starts collapsed ("## … ::") opens and closes on a click
+	// rather than copying.
+	if (heading.tagName === 'H2' && heading.matches('.collapsed-heading, .toggle-heading')) {
+		const section = heading.nextElementSibling;
+		const collapsing = !heading.classList.contains('collapsed-heading');
+		heading.classList.add('toggle-heading');
+		heading.classList.toggle('collapsed-heading', collapsing);
+		section?.classList.toggle('collapsed', collapsing);
+		section?.classList.toggle('hide', collapsing);
+		return;
+	}
 	if (heading.tagName === 'H1' && characterSheet.isEmpty) {
 		const entry = contentIndex[data.slug];
 		if (entry?.file) {
@@ -347,20 +373,19 @@ function onArticleClick(e) {
 		display: none;
 	}
 
-	:global(.dw-article h2.collapsed-heading) {
-		text-decoration: none;
-		margin-bottom: 0;
-		font-size: 0.85em;
-		border: 1px solid rgba(255, 255, 255, 0.25);
-		border-radius: 999px;
-		padding: 0.15em 0.7em;
-		background: transparent;
+	/* A section that opens on a click: a normal h2, grayed out while closed. */
+	:global(.dw-article h2.collapsed-heading),
+	:global(.dw-article h2.toggle-heading) {
 		cursor: pointer;
 	}
 
-	:global(.dw-article h2.collapsed-inline) {
-		display: inline-block;
-		margin: 0.25rem 0.35rem 0.25rem 0;
+	:global(.dw-article h2.collapsed-heading) {
+		opacity: 0.55;
+		font-style: italic;
+	}
+
+	:global(.dw-article h2.collapsed-heading:hover) {
+		opacity: 0.8;
 	}
 
 	:global(.dw-article .h2-columns) {

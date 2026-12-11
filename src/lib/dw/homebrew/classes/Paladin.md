@@ -97,6 +97,9 @@ Good: Endanger yourself to protect someone weaker than you.
 I respect the beliefs of \_\_\_\_\_ but hope they will someday see the true way.
 \_\_\_\_\_ is a brave soul, I have much to learn from them.
 
+## Miracles ::
+Take the advanced move **Divine Favor** to work Miracles.
+
 ## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Divine Favor
@@ -168,5 +171,7 @@ When you suffer a debility (even through Bloody Aegis) take +1 forward against w
 
 ### Perfect Knight
 When you quest you choose three boons instead of two.
+
+## Spell Options (?>Miracles) :: Cleric Miracles ::
 
 *A playbook by Sage LaTorra and Adam Koebel*

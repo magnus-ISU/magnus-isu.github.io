@@ -181,4 +181,9 @@ You no longer age or sleep except to restore bindings. When you **fall to 0 hit 
 ### Chimera
 When you **Shapechange**, you may combine elements of several different things you could normally shift into. You might be a bear with the wings of an eagle and the head of a ram, as long as you could normally shift into a bear, eagle, and ram individually.
 
+## Bindings :: Druid Bindings ::
+
+## Spell Options (?>Bindings) :: Druid Bindings ::
+Take the advanced move **God Amidst The Wastes** to cast Bindings.
+
 *A playbook by Magnus Anderson*

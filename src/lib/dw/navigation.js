@@ -190,14 +190,9 @@ export const navigation = [
 				homebrew: true,
 				srdSlug: 'wizard-srd',
 				// A character sheet made from this class starts with the
-				// `stats` above (every class has them), and also gets the
-				// spell list from that page and a second damage button (the
-				// Magic Missiles cantrip).
-				spells: {
-					page: 'wizard-spells',
-					optionsIntro:
-						"You start out with the cantrips, 2 level 1 spells, and one higher level spell. Talk with the GM about how you can learn new spells, such as by finding spell scrolls or studying other mages' spellbooks.",
-				},
+				// `stats` above (every class has them), and also gets a second
+				// damage button (the Magic Missiles cantrip). Its spells come
+				// from the class's own "## … :: Wizard Spells" sections.
 				extraDamage: '2d4',
 			},
 			{
@@ -218,12 +213,6 @@ export const navigation = [
 				stats: 'STR 1, DEX -1, CON 1, INT 0, WIS 2, CHA 0',
 				homebrew: true,
 				srdSlug: 'cleric-srd',
-				spells: {
-					page: 'cleric-miracles',
-					heading: 'Miracles',
-					optionsIntro:
-						'You begin with four level 1 miracles you have worked previously. If you are an Arcane Devotee or Sworn to Nature, you can also choose from the other spell lists.',
-				},
 			},
 			{
 				title: 'The Cleric',
@@ -261,14 +250,6 @@ export const navigation = [
 				stats: 'STR 2, DEX 0, CON 1, INT -1, WIS 0, CHA 1',
 				homebrew: true,
 				srdSlug: 'paladin-srd',
-				// Like the Druid, no Miracles until the move for them is taken;
-				// the empty list is kept out of the way until then.
-				spells: {
-					page: 'cleric-miracles',
-					heading: 'Miracles',
-					emptyNote: 'Take the advanced move **Divine Favor** to work Miracles.',
-					collapsed: true,
-				},
 			},
 			{
 				title: 'The Paladin',
@@ -305,14 +286,6 @@ export const navigation = [
 				stats: 'STR 1, DEX 0, CON 2, INT -1, WIS 1, CHA 0',
 				homebrew: true,
 				srdSlug: 'druid-srd',
-				// The Druid casts nothing until they take the move for it: the
-				// Whispers are there already, but kept out of the way until then.
-				spells: {
-					page: 'druid-bindings',
-					heading: 'Bindings',
-					note: 'Take the advanced move **God Amidst The Wastes** to cast Bindings.',
-					collapsed: true,
-				},
 			},
 			{
 				title: 'The Druid',

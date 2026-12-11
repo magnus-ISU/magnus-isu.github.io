@@ -549,6 +549,14 @@ export function pickChoice(lines, id, optIndex, header) {
 	return out;
 }
 
+// "(?*>) text": a line, hidden, that adds its text to the end of the document
+// once it's no longer inside an option waiting to be picked — under a
+// background, say, picking the background adds it:
+//
+//   ### Arcane Devotee
+//   (?*>) ## Wizard Spells (?>Miracles) :: Wizard Spells ::
+export const APPEND_RE = /^\(\?\*>\)\s+/;
+
 // Take every option of each "*" choice ("You start with: (?*)", "(?*>Book of
 // Brews)") that stands on its own: one inside an option not yet picked waits
 // until that option is taken. Returns the new lines (the same array if there
@@ -560,6 +568,17 @@ export function autoResolve(lines) {
 		for (const g of parsed.groups.values()) {
 			if (g.kind === 'inline') continue;
 			for (const o of g.options) for (let j = o.start; j < o.end; j++) inOption.add(j);
+		}
+		// "(?*>) ## Wizard Spells …": once free, its text goes to the end.
+		const free = lines.findIndex(
+			(l, i) => APPEND_RE.test(l) && !inOption.has(i) && parsed.kind[i] !== 'skip',
+		);
+		if (free !== -1) {
+			const add = lines[free].replace(APPEND_RE, '');
+			const rest = lines.filter((_, i) => i !== free);
+			while (rest.length && isBlank(rest.at(-1))) rest.pop();
+			lines = [...rest, '', add, ''];
+			continue;
 		}
 		let next = null;
 		for (const g of parsed.groups.values()) {

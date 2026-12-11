@@ -2,6 +2,7 @@
 // sheet is made of is in sheetBuilder.js.
 import { contentIndex } from './navigation.js';
 import { buildCharacterSheet } from './sheetBuilder.js';
+import { getSpellPage } from './spellPages.js';
 
 const srdRaw = import.meta.glob('/src/lib/dw/srd/*.md', { query: '?raw', import: 'default' });
 const homebrewRaw = import.meta.glob('/src/lib/dw/homebrew/**/*.md', {
@@ -35,6 +36,8 @@ export async function loadClassSheet(entry, artUrl) {
 	return buildCharacterSheet(raw, artUrl, {
 		hardWrapped: entry.source === 'srd',
 		spells: spellsEntry ? { ...spells, raw: await loadClassRaw(spellsEntry) } : null,
+		// The class's own "## … :: Wizard Spells" sections (spellSources.js).
+		getPage: getSpellPage,
 		extraDamage: entry.extraDamage,
 		stats: entry.stats,
 	});
