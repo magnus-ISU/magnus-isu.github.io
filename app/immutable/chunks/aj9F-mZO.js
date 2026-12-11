@@ -40,7 +40,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 
 ### Armor List
 [10 Coin] [1 Weight] [1 Armor] **Leather** *worn*  
-[80 Coin] [2 Weight] [1 Armor] **Chainmail and Gambeson** *worn, +1 armor vs cuts*
+[80 Coin] [2 Weight] [1 Armor] **Chainmail and Gambeson** *worn, +1 armor vs cuts*  
 [150 Coin] [3 Weight] [2 Armor] **Scale Mail** *clumsy, worn*  
 [400 Coin] [4 Weight] [3 Armor] **Plate** *clumsy, worn*  
 [15 Coin] [2 Weight] [+1 Armor] **Shield**  
