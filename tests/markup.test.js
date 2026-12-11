@@ -306,11 +306,11 @@ test('a fighter can be built by clicking alone', () => {
 		'(?[Level Up]>Starting Moves)',
 	]);
 	assert.match(text, /^Range: Hand$/m);
-	assert.match(text, /^Range: Hand\nmessy\nforceful\nIt keeps you alive: /m);
+	assert.match(text, /^Range: Hand\nmessy\nforceful\nWhen it kills a mortal foe, heal 1d4 health$/m);
 	assert.doesNotMatch(text, /<div/);
 	assert.match(text, /^## Background\n\n### Human\n/m);
 	assert.doesNotMatch(text, /### Elf/);
-	assert.match(text, /^\[1 Weight\] \[1 Armor\] Chainmail and /m);
+	assert.match(text, /^\[2 Weight\] \[1 Armor\] Chainmail and /m);
 	assert.doesNotMatch(text, /Scale Armor/);
 	assert.match(
 		text,
@@ -321,7 +321,7 @@ test('a fighter can be built by clicking alone', () => {
 	assert.doesNotMatch(text, /You start with/);
 	assert.match(
 		text,
-		/^## Gear\n\[0 Weight\] Your Signature Weapon\n\[1 Weight\] Dungeon Rations \[5 rations\]\n\[1 Weight\] \[1 Armor\] Chainmail/m,
+		/^## Gear\n\[0 Weight\] Your Signature Weapon\n\[1 Weight\] Dungeon Rations \[5 rations\]\n\[2 Weight\] \[1 Armor\] Chainmail/m,
 	);
 });
 
