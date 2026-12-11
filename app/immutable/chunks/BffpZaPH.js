@@ -51,7 +51,7 @@ Summon rich, expensive clothes tailored just for you to wear, onto your body. Fa
 ### Melf's Acid Arrow <span style="float:right" >Conjuration 2</span>
 Deal 1d4 damage (ignores armor), and an ally get +1d6 damage forward against your target.
 ### Inksplit <span style="float:right" >Necromancy 2</span>
-Point your hand. A thin wall of liquid darkness leaves your hand and divides your Left and Right. Try not to fall through into the planes of shadow.
+Point your hand. A thin wall of liquid darkness leaves your hand and divides what's on the left from the right. Try not to fall through into the planes of shadow.
 
 ## Level 3
 ### Dispel Magic <span style="float:right">Abjuration 3</span>

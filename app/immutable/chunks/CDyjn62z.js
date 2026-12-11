@@ -48,15 +48,17 @@ When you **hold your holy symbol aloft and call on your deity for protection**, 
 ## Background (?)
 
 ### Dwarf
-You are one with stone. You know a special version of Words of the Unspeaking which only works on stone. It is a rote for you.
+You are one with stone. You know Words of Stone, a special version of Words of the Unspeaking which only works on stone. It is a rote for you.
+(?*>Miracles) ### Words of Stone <span style="float:right">Rote</span>
+(?*>Miracles) With a touch you speak to the spirits within the stone. The stone you touch answers three questions you pose, as best it can.
 
 ### Arcane Devotee
 Your god is one of magic. They also grant you wizard spells as Miracles. Once granted once, you can request them like Miracles.
-(?*>) ## Wizard Spells (?>Miracles) :: Wizard Spells ::
+(?*>$) ## Wizard Spells (?>Miracles) :: Wizard Spells ::
 
 ### Sworn to Nature
 Your god is one of natural things. They also grant you druid bindings as Miracles. Once granted once, you can request them like Miracles.
-(?*>) ## Druid Bindings (?>Miracles) :: Druid Bindings ::
+(?*>$) ## Druid Bindings (?>Miracles) :: Druid Bindings ::
 
 ### Inquisitor
 Your order trained you to root out corruption. When you **study a person or place for signs of dark magic, possession, or unholy influence**, roll+WIS. On a 10+ the GM tells you what's wrong and how to fix it. On a 7-9, you know part of what's wrong but not the full picture.
@@ -204,7 +206,7 @@ Get one move from another class. Treat your level as 2 lower.
 ## Miracles :: Cleric Miracles
 
 ## Spell Options (?>Miracles) :: Cleric Miracles
-You begin with the rotes and four level 1 miracles you have worked previously. If you are an Arcane Devotee or Sworn to Nature, you can also choose from the other spell lists. You can choose cantrips from those classes, but you don't get them automatically like rotes.
+You begin with the rotes and three level 1 miracles you have worked previously. If you are an Arcane Devotee or Sworn to Nature, you can also choose from the other spell lists. You can choose cantrips from those classes, but you don't get them automatically like rotes.
 
 *A playbook by Sage LaTorra, Adam Koebel, and Magnus Anderson*
 `;export{e as default};
