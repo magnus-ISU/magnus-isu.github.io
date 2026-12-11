@@ -60,13 +60,13 @@ Choose one for your defenses: (?)
 [1 Weight] [1 Armor] Hide Armor
 [1 Weight] [+1 Armor] Wooden Shield
 Choose your armament: (?)
-[2 Weight] Shillelagh *close*
+[2 Weight] Shillelagh *close, +1 damage*
 [1 Weight] Staff *close, two-handed*
 [1 Weight] Spear *close, thrown, near*
-[0 Weight] Sling *near* and [3 Weight] Bag of Bullets [1 ammo]
+[0 Weight] Sling *near* and [2 Weight] Bag of Bullets [1 ammo]
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses]
-[1 Weight] Bandages [3 uses] and [1 Weight] Poultices and Herbs [2 uses]
+[1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
 [0 Weight] Halfling Pipeleaf [3 uses]
 [1 Weight] Antitoxin [3 uses]
 

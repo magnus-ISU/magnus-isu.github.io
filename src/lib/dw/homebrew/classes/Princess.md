@@ -69,7 +69,7 @@ Choose one for your defenses: (?)
 [0 Weight] A Loaf of Bread from Your Kingdom [3 rations] and [1 Weight] Healing Potion [1 use]
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses]
-[1 Weight] Bandages [3 uses] and Silk Robes
+[1 Weight] Bandages *slow* [3 uses] and Silk Robes
 [0 Weight] Ornate Jewelry *valuable*
 [0 Weight] Looking Glass
 

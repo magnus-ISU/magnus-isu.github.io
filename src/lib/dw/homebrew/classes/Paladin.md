@@ -72,8 +72,8 @@ Choose your weapon: (?)
 [2 Weight] Halberd *reach, +1 damage, two-handed*
 [1 Weight] Long Sword *close, +1 damage* and [2 Weight] [+1 Armor] Shield
 Choose one: (?)
-[1 Weight] Adventuring Gear [3 uses]
-[1 Weight] Dungeon Rations [5 rations] and [1 Weight] Healing Potion [1 use]
+[1 Weight] Adventuring Gear [3 uses] and [1 Weight] Dungeon Rations [5 rations]
+[1 Weight] Healing Potion [1 use]
 
 ## Stats
 Damage: d10, HP: 19+Constitution, Load: 12+STR

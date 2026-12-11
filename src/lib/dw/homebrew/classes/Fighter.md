@@ -80,11 +80,11 @@ Choose one for your defenses: (?)
 [1 Weight] [1 Armor] Chainmail and [1 Weight] Adventuring Gear [3 uses]
 [3 Weight] [2 Armor] Scale Armor
 Choose three: (?3)
-[22 Coin]
+[72 Coin]
 [1 Weight] 1 Healing Potion [1 use]
 [1 Weight] 1 Healing Potion [1 use]
 [2 Weight] [+1 Armor] Shield
-[1 Weight] Antitoxin [1 use] and [1 Weight] Bandages [3 uses] and [1 Weight] Poultices and Herbs [2 uses]
+[1 Weight] Antitoxin [1 use] and [1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
 
 ## Stats
 Damage: d10, HP: 19+Constitution, Load: 12+STR

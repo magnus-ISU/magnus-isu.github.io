@@ -6,7 +6,7 @@ Mages tempt fate by playing with arcane forces beyond their control, and clerics
 
 ### Book of Brews
 You know these simple brews and 1 other from the Brews list. When your Level increases, learn one more.
-- **Lesser Healing Potion**   *Boil fruit juice and correctly stir in mercury.*  
+- **Lesser Healing Potion**   *Boil blood and correctly stir in mercury.*  
   When you drink it, heal 1d6 health.
 - **Black Powder**   *Grind saltpeter, charcoal, and sulfur, and pack it.*  
   When you light and throw it (*near*), it explodes for 1d8 damage in a Large area.
@@ -83,13 +83,14 @@ You start with: (?*)
 [0 Weight] Your Book of Brews
 Choose four: (?4)
 [0 Weight] Dagger *hand*
-[0 Weight] Sling *near* and [3 Weight] Bag of Bullets [1 ammo]
+[3 Weight] Crossbow *near, +1 damage, reload* and [1 Weight] Bundle of Arrows [1 ammo]
 [1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask *airtight*
 [2 Weight] 2 Health Potions [2 uses]
-[1 Weight] Potion of Invulnerability
-[1 Weight] Potion of Flame
-[1 Weight] Potion of Forgetfulness
-[1 Weight] Sovereign Glue
+[1 Weight] Potion of Invulnerability, which you stole to research
+[1 Weight] Potion of Beauty, which you are sworn to deliver
+[1 Weight] Potion of Flame, the last thing your imprisoned friend gave you
+[1 Weight] Potion of Forgetfulness, which you have forgotten why you have
+[1 Weight] Sovereign Glue, say what you last used it for
 [2 Weight] Portable Alembic and Burner; you can brew without a laboratory
 [10 Weight Stored] Bombard *slow, innaccurate, far, messy, +15 damage* drawn by a loyal horse
 

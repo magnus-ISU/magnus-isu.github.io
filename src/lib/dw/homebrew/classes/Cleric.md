@@ -75,8 +75,8 @@ Choose one for your defenses: (?)
 Choose one armament: (?)
 [1 Weight] Warhammer *close*
 [1 Weight] Mace *close*
-[1 Weight] Staff *close, two-handed* and [1 Weight] Bandages [3 uses]
-[0 Weight] Sling *near* and [3 Weight] Bag of Bullets [1 ammo]
+[1 Weight] Staff *close, two-handed* and [1 Weight] Bandages *slow* [3 uses]
+[0 Weight] Sling *near* and [2 Weight] Bag of Bullets [1 ammo]
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses] and [1 Weight] Dungeon Rations [5 rations]
 [1 Weight] Healing Potion [1 use]

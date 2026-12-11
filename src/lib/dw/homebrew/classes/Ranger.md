@@ -50,7 +50,7 @@ When you **Undertake a Perilous Journey through wilderness**, roll+WIS. Choose 4
 - You aren't followed or seen, and you get the drop on whatever lies ahead.
 
 ### Human
-You are tough and adaptable, and know better than most how to survive a grim situation. Bandages heal 6 HP when you apply them, which you can do alone; and you don't need to eat a ration to benefit from them.
+You are tough and adaptable, and know better than most how to survive a grim situation. When you **Bandage** someone or yourself, they heal 2 more health and it only takes you a few seconds.
 
 ### Civilized
 You’ve traveled among the wilds and the civilized lands, speaking to everyone about both. When you **spout lore about villages, dungeons, ruins, or their peoples**, take +1. In a settlement, you and your animal companion don't need to consume rations as long as someone is interested in your stories.
@@ -67,7 +67,7 @@ You can mimic any sound that you've heard a wild animal make, and communicate wi
 ## Gear
 You start with: (?*)
 [1 Weight] [1 Armor] Leather Armor
-[1 Weight] Hunter's Bow *near, far*
+[0 Weight] Hunter's Bow *near, far*
 [1 Weight] Bundle of Arrows [1 ammo]
 [1 Weight] Adventuring Gear [3 uses]
 [1 Weight] Dungeon Rations [5 rations]
@@ -75,7 +75,7 @@ Choose your melee weapon: (?)
 [1 Weight] Short Sword *close*
 [1 Weight] Spear *reach*
 Choose one: (?)
-[1 Weight] Bandages [3 uses]
+[1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
 [1 Weight] Bundle of Arrows [1 ammo]
 
 ## Stats

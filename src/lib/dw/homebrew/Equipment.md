@@ -12,12 +12,14 @@ The stats below are for typical items. There are, of course, variations. A dull 
 
 ### Ranged Weapons
 [10 Coin] [1 Weight] **3 Throwing Daggers** *thrown, near* [3 uses]  
-[15 Coin] [2 Weight] **Ragged Bow** *near*  
-[60 Coin] [2 Weight] **Fine Bow** *near, far*  
-[100 Coin] [1 Weight] **Hunter's Bow** *near, far*  
+[15 Coin] [1 Weight] **Shortbow** *near*  
+[60 Coin] [1 Weight] **Longbow** *near, far*  
+[100 Coin] [0 Weight] **Composite Longbow** *near, far, +1 damage*  
 [35 Coin] [3 Weight] **Crossbow** *near, +1 damage, reload*  
+[2 Coin] [0 Weight] **Sling** *near*  
 [1 Coin] [1 Weight] **Bundle of Arrows** [1 ammo]  
 [20 Coin] [0 Weight] **Elven Arrows** *worn* [1 ammo]  
+[1 Coin] [2 Weight] **[Bag of Bullets](A pouch of egg-sized stones, smooth and heavy enough to fly true. You can scrounge up a volley's worth of stones in many places, like a riverbed or rocky ground, without carrying a bag at all.)** [1 ammo]  
 
 ### Melee Weapons
 [2 Coin] [0 Weight] **Dagger, Shiv, Knife** *hand*  
@@ -69,8 +71,8 @@ Not tasty, but not bad either.
 [5 Coin] [1 Weight] **Bandages** *slow* [3 uses]  
 Heals 4 health. See the Bandage recovery move.
 
-[25 Coin] [1 Weight] **Poultices and Herbs** *slow* [2 uses]  
-Heals 4 more health. See the Bandage recovery move.
+[25 Coin] [1 Weight] **Poultices and Herbs** *slow, soothing* [2 uses]  
+Heals 4 health. See the Bandage recovery move.
 
 [50 Coin] [1 Weight] **Healing Potion** [1 use]  
 When you **drink an entire healing potion**, heal 10 health. If you healed less than 10 health, remove one debility.
@@ -131,7 +133,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 ### Services
 
-[3-C Coin] **A week's stay at a peasant inn**
+[3 Coin] **A week's stay at a peasant inn**
 
 [15 Coin] **A week's stay at a civilized inn**
 
@@ -143,9 +145,9 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 [50+ Coin] **A custom item from a blacksmith** base item cost + 50
 
-[5-C Coin] **A night's "companionship"**
+[5 Coin] **A night's "companionship"**
 
-[5-C Coin] **An evening of song and dance**
+[5 Coin] **An evening of song and dance**
 
 [20 Coin] **Escort for a day along a bandit-infested road**
 
@@ -213,7 +215,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 [5 Coin] **A spilled secret**
 
-[15-C Coin] **A peasant dowry**
+[15 Coin] **A peasant dowry**
 
 [100 Coin] **"Protection" for a small business**
 
@@ -268,7 +270,7 @@ they eat or drink.
 
 _Awkward_: It's unwieldy and tough to use.
 
-[n Coin] _n coins_: How much it costs to buy, normally. If the cost includes "-C" a little negotiation subtracts the haggler's CHA from the price.
+[n Coin] _n coins_: How much it costs to buy, normally.
 
 _Dangerous_: It's easy to get in trouble with it. If you interact with it without proper precautions the GM may freely invoke the consequences of your foolish actions.
 

@@ -40,10 +40,10 @@ Choose your attire: (?)
 [1 Weight] [1 Armor] Duelist's Leathers *worn*
 Choose your weapon: (?)
 [2 Weight] Bastard Sword *+1 damage, two-handed, close*
-[2 Weight] Rapier *precise, close*
+[1 Weight] Rapier *close, precise*
 [0 Weight] Dagger *hand* and [1 Weight] [+1 Armor] Parrying Dagger *hand*
 Choose one: (?)
-[1 Weight] Adventuring Gear [3 uses] and [1 Weight] Dungeon Rations [5 rations]
+[1 Weight] Adventuring Gear [3 uses] and [1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
 [1 Weight] Healing Potion [1 use]
 
 ## Stats

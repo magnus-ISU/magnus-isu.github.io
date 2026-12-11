@@ -88,7 +88,7 @@ When you **settle in to rest and consume a ration**, when you wake up from at le
 If you’re somewhere dangerous decide the watch order as well. If you have enough XP you may Level Up.
 
 ### Bandage
-When you **spend a few minutes bandaging someone else's wounds as they eat to restore strength**, consume a ration and a bandage. They heal 4 health, or 8 health if you also use Poultices and Herbs. They cannot benefit from this move again until they take damage again.
+When you **spend time tending to someone else's wounds**, they use a ration. You use bandages or poultices and herbs. For each that you use, heal them for 4 health. They cannot benefit from this move again until they take damage.
 
 ### Recover
 When you **do nothing but rest in comfort and safety** after a day of rest you recover all your HP. After two days of rest you remove one debility of your choice.
