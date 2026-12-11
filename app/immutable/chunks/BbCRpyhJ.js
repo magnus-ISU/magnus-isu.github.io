@@ -2,12 +2,11 @@ import{Ct as e,I as t,P as n}from"./CxxoAy4t.js";import"./D-lUqesG.js";import"./
 [1 Weight] Dungeon Rations [5 rations][3 Weight] Reagents [3 uses], which you may have already brewed into any brew you know
 [0 Weight] Your Book of Brews
 Choose four: (?4)
-[0 Weight] Dagger</em>hand<em>[3 Weight] Crossbow</em>near, reload, +1 damage<em>and [1 Weight] Quiver of Arrows [1 ammo][1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask</em>airtight<em>[2 Weight] 2 Health Potions [2 uses][1 Weight] Potion of Invulnerability, which you stole to research
+[0 Weight] Dagger</em>hand<em>[2 Weight] Fine Crossbow</em>near, reload, +1 damage<em>and [1 Weight] Quiver of Arrows [1 ammo][1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask</em>airtight<em>[2 Weight] 2 Health Potions [2 uses][1 Weight] Potion of Invulnerability, which you stole to research
 [1 Weight] Potion of Beauty, which you are sworn to deliver
-[1 Weight] Potion of Flame, the last thing your imprisoned friend gave you
 [1 Weight] Potion of Forgetfulness, which you have forgotten why you have
-[1 Weight] Sovereign Glue, say what you last used it for
-[2 Weight] Portable Alembic and Burner; you can brew without a laboratory
+[1 Weight] Potion of Flame</em>dangerous<em>. It was the last thing your imprisoned friend gave you
+[3 Weight] Portable Alembic and Burner; you can brew without a laboratory
 [10 Weight Stored] Bombard</em>far, slow, inaccurate, messy, +15 damage* drawn by a loyal horse</p> <h2 id="stats"><a aria-hidden="true" tabindex="-1" href="#stats"><span class="icon icon-link"></span></a>Stats</h2> <p>Damage: d4, HP: 16+Constitution, Load: 12+STR</p> <h3 id="look"><a aria-hidden="true" tabindex="-1" href="#look"><span class="icon icon-link"></span></a>Look</h3> <p><a href="?">Singed Eyebrows | Goggled Eyes | Squinting Eyes | Mismatched Eyes</a><br/> <a href="?">Stained Fingers | Burn-Scarred Hands | Gloved Hands | Missing a Finger</a><br/> <a href="?">Scholar’s Robes | Patched Traveling Clothes | Stained Smock | Lab Coat</a><br/> <a href="?">Wild Hair | Bald and Shiny | Neat Bun | Green Hair</a></p> <h3 id="names"><a aria-hidden="true" tabindex="-1" href="#names"><span class="icon icon-link"></span></a>Names</h3> <p><a href="?">Paracel | Hermia | Flamel | Zosima | Geber | Maria | Basil | Ostanes | Nicolette | Rhazes</a></p> <h3 id="alignment-"><a aria-hidden="true" tabindex="-1" href="#alignment-"><span class="icon icon-link"></span></a>Alignment (?)</h3> <p>Good: Share your research for the good of all.
 Lawful: Organize others in order to further your research.
 Neutral: Prove another wrong about the impossible.
