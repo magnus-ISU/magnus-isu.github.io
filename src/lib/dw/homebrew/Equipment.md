@@ -139,13 +139,13 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 ### Services
 
-[3 Coin] **A week's stay at a peasant inn**
+[2 Coin] **A week's stay at a peasant inn**
 
-[15 Coin] **A week's stay at a civilized inn**
+[10 Coin] **A week's stay at a civilized inn**
 
 [30 Coin] **A week's stay at the fanciest inn in town**
 
-[15 Coin] **A month's unskilled mundane labor**
+[10 Coin] **A month's unskilled mundane labor**
 
 [30 Coin] **A month's pay for enlistment in an army**
 
@@ -163,7 +163,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 [5 Coin] **Healing from a chirurgeon**
 
-[1 Coin] **A month's prayers for the departed**
+[4 Coin] **A month's prayers for the departed**
 
 **Repairs to a mundane item** 25% of the item's cost
 
@@ -173,7 +173,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 [1 Coin] **A poor meal for a family**
 
-[15 Coin] **A feast** per person
+[5 Coin] **A feast** per person
 
 ### Transport
 
@@ -203,9 +203,11 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 [20 Coin] **A hovel**
 
-[500 Coin] **A cottage**
+[100 Coin] **A cottage**
 
-[2500 Coin] **A house**
+[900 Coin] **A craftsman's house**
+
+[2500 Coin] **A merchant's house**
 
 [50k Coin] **A mansion**
 
