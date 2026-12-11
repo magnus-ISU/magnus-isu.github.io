@@ -67,8 +67,9 @@ Your god smiles upon your many travels. Any road between cities counts as holy g
 
 ## Gear
 You start with: (?*)
-[1 Weight] Dungeon Rations [5 rations]
 [0 Weight] Some Symbol of the Divine, describe it
+[1 Weight] Dungeon Rations [5 rations]
+[1 Weight] Adventuring Gear [3 uses]
 Choose one for your defenses: (?)
 [2 Weight] [1 Armor] Chainmail and Gambeson *worn, +1 armor vs cuts*
 [2 Weight] [+1 Armor] Shield
