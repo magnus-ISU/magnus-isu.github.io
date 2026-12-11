@@ -94,7 +94,7 @@ When you **spend time tending to someone else's wounds**, they use a ration. You
 When you **do nothing but rest in comfort and safety** after a day of rest you recover all your HP. After two days of rest you remove one debility of your choice.
 
 ### Last Breath
-When **you're dying** you catch a glimpse of what lies beyond the Black Gates of Death's Kingdom (the GM will describe it). Then roll. On a 10+ you've cheated death — you're in a bad spot but still alive. On a 7-9 Death will offer you a bargain. Take it and return or refuse and pass beyond the Black Gates into whatever fate awaits you. On a miss, your fate is sealed. You're marked as Death's own and you'll cross the threshold soon or be permanently marked and changed according to Death's whim.
+When **you're dying** you catch a glimpse of what lies beyond the Black Gates of Death's Kingdom (the GM will describe it). Then roll 2d6. On a 10+ you've cheated death — you're in a bad spot but still alive. On a 7-9 Death will offer you a bargain. Take it and return or refuse and pass beyond the Black Gates into whatever fate awaits you. On a miss, your fate is sealed. You're marked as Death's own and you'll cross the threshold soon or be permanently marked and changed according to Death's whim.
 
 ## Travel Moves
 
