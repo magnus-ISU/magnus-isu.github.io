@@ -34,7 +34,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 
 ### Reach Weapons
 [5 Coin] [1 Weight] **Spear** *reach, thrown*  
-[9 Coin] [2 Weight] **Halberd** *reach, two-handed, +1 damage*  
+[10 Coin] [2 Weight] **Halberd** *reach, two-handed, +1 damage*  
 
 ## Armor
 
