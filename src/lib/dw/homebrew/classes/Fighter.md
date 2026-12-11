@@ -77,7 +77,7 @@ You start with: (?*)
 [0 Weight] Your Signature Weapon
 [1 Weight] Dungeon Rations [5 rations]
 Choose one for your defenses: (?)
-[1 Weight] [1 Armor] Chainmail and [1 Weight] Adventuring Gear [3 uses]
+[2 Weight] [1 Armor] Chainmail and Gambeson *worn, +1 armor vs cuts* and [1 Weight] Adventuring Gear [3 uses]
 [3 Weight] [2 Armor] Scale Armor
 Choose three: (?3)
 [72 Coin]

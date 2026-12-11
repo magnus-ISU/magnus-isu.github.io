@@ -84,8 +84,8 @@ Choose your clothing: (?)
 Choose one for your armaments: (?)
 [0 Weight] A slender short sword *close, precise* and [0 Weight] An easily concealed dagger *hand, thrown* [1 use]
 [1 Weight] Your axe-guitar, with a sharp steel edge *close, musical*
-[2 Weight] An elaborately crafted longsword *close, +1 damage, precious*
-[1 Weight] Worn bow *near*, [1 Weight] Bundle of arrows [1 ammo], and [1 Weight] Short sword *close*
+[2 Weight] An elaborately crafted longsword *close, precious, +1 damage*
+[1 Weight] Worn bow *near*, [1 Weight] Quiver of Arrows [1 ammo], and [1 Weight] Short sword *close*
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses]
 [1 Weight] Bandages *slow* [3 uses]

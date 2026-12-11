@@ -69,7 +69,7 @@ You start with: (?*)
 [3 Weight] [2 Armor] Scale Armor
 [0 Weight] Mark of Faith, describe it
 Choose your weapon: (?)
-[2 Weight] Halberd *reach, +1 damage, two-handed*
+[2 Weight] Halberd *reach, two-handed, +1 damage*
 [1 Weight] Long Sword *close, +1 damage* and [2 Weight] [+1 Armor] Shield
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses] and [1 Weight] Dungeon Rations [5 rations]

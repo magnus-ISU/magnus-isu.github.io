@@ -15,7 +15,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 [15 Coin] [1 Weight] **Shortbow** *near*  
 [60 Coin] [1 Weight] **Longbow** *near, far*  
 [100 Coin] [0 Weight] **Composite Longbow** *near, far, +1 damage*  
-[35 Coin] [3 Weight] **Crossbow** *near, +1 damage, reload*  
+[35 Coin] [3 Weight] **Crossbow** *near, reload, +1 damage*  
 [3 Coin] [1 Weight] **Quiver of Arrows** [1 ammo]  
 [50 Coin] [1 Weight] **Elven Arrows** [3 ammo]  
 [2 Coin] [0 Weight] **Sling** *near*  
@@ -39,11 +39,12 @@ The stats below are for typical items. There are, of course, variations. A dull 
 ## Armor
 
 ### Armor List
-[10 Coin] [1 Weight] [1 Armor] **Leather, Chainmail** *worn*  
-[50 Coin] [3 Weight] [2 Armor] **Scale Mail** *clumsy, worn*  
-[350 Coin] [4 Weight] [3 Armor] **Plate** *clumsy, worn*  
+[10 Coin] [1 Weight] [1 Armor] **Leather** *worn*  
+[80 Coin] [2 Weight] [1 Armor] **Chainmail and Gambeson** *worn, +1 armor vs cuts*
+[150 Coin] [3 Weight] [2 Armor] **Scale Mail** *clumsy, worn*  
+[400 Coin] [4 Weight] [3 Armor] **Plate** *clumsy, worn*  
 [15 Coin] [2 Weight] [+1 Armor] **Shield**  
-[150 Coin] [4 Weight] [+1 Armor] **Tower Shield** *clumsy, cover*  
+[90 Coin] [3 Weight] [+1 Armor] **Tower Shield of Proof** *clumsy, cover*  
 
 Armor is heavy, difficult to wear and is damned uncomfortable. Some classes are better trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
 
@@ -57,6 +58,8 @@ _Clumsy_: It's tough to move around with. -1 ongoing while using it. This penalt
 _Worn_: To use it, you have to be wearing it.
 
 _Cover_: Simply standing behind it provides partial cover to you ([+1 armor])
+
+_+1 armor vs cuts_: Chainmail's riveted rings are particularly strong against swords, axes, and other slashing edges. You can even wear it under heavier armor.
 
 ## Dungeon Gear
 
@@ -75,21 +78,24 @@ Heals 4 health. See the Bandage recovery move.
 Heals 4 health. See the Bandage recovery move.
 
 [50 Coin] [1 Weight] **Healing Potion** [1 use]  
-When you **drink an entire healing potion**, heal 10 health. If you healed less than 10 health, remove one debility.
+When you **drink an entire healing potion**, heal 10 health. If you reach max health, remove one debility.
 
 [30 Coin] [1 Weight] **Antitoxin** [3 uses]  
 When you **sip a use of antitoxin**, you're cured of one poison affecting you.
 
 ### Bonus-Granting Items
 
-[10 Coin] [2 Weight] **Bag of Books** [3 uses]  
-When your bag of books **contains just the right book** for the subject you're about to spout lore about, consult the book, expend a use, and take +1 to your roll.
-
 [25 Coin] [0 Weight] **Halfling Pipeleaf** [3 uses]  
 When you **share halfling pipeleaf with someone**, expend a use and take +1 forward to parley with them.
 
 [30 Coin] [4 Weight] **Keg of Dwarven Stout**  
 When you open a keg of dwarven stout and **let everyone drink freely**, take +1 to your Carouse roll. If you drink a whole keg yourself, you are very, very drunk.
+
+[150 Coin] [2 Weight] **Bag of Books** [3 uses]  
+When your bag of books **contains just the right book** for the subject you're about to spout lore about, tell everyone the book's name, expend a use, and take +1 to your roll.
+
+[15 Coin] [2 Weight] **Some books, rented for a year** [3 uses]
+If you're trusted by a library or noble, they might let you have the books you need without purchasing them outright. Do try not to ruin them.
 
 ### Variant Rations
 

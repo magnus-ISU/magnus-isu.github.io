@@ -39,7 +39,7 @@ Choose your attire: (?)
 [0 Weight] Noble's Silks and [10 Coin]
 [1 Weight] [1 Armor] Duelist's Leathers *worn*
 Choose your weapon: (?)
-[2 Weight] Bastard Sword *+1 damage, two-handed, close*
+[2 Weight] Bastard Sword *close, two-handed, +1 damage*
 [1 Weight] Rapier *close, precise*
 [0 Weight] Dagger *hand* and [1 Weight] [+1 Armor] Parrying Dagger *hand*
 Choose one: (?)

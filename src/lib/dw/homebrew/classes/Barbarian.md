@@ -69,7 +69,7 @@ Choose your weapon: (?)
 [0 Weight] Sling *near* and [2 Weight] Bag of Bullets [1 ammo]
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses] and [1 Weight] Dungeon Rations [5 rations]
-[1 Weight] [1 Armor] Chainmail
+[2 Weight] [1 Armor] Chainmail and Gambeson *worn, +1 armor vs cuts*
 
 ## Stats
 Damage: d10, HP: 17+Constitution, Load: 8+STR

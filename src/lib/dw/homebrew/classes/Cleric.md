@@ -70,7 +70,7 @@ You start with: (?*)
 [1 Weight] Dungeon Rations [5 rations]
 [0 Weight] Some Symbol of the Divine, describe it
 Choose one for your defenses: (?)
-[1 Weight] [1 Armor] Chainmail
+[2 Weight] [1 Armor] Chainmail and Gambeson *worn, +1 armor vs cuts*
 [2 Weight] [+1 Armor] Shield
 Choose one armament: (?)
 [1 Weight] Warhammer *close*

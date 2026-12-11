@@ -58,8 +58,8 @@ You start with: (?*)
 [0 Weight] Your Spellbook
 [0 Weight] Elven Bread [6 rations]
 Choose one for your defenses: (?)
-[1 Weight] [1 Armor] Leather Armor
-[2 Weight] Bag of Books [3 uses] and [3 Weight] 3 Healing Potions [3 uses]
+[0 Weight] [1 Armor] Enchanted Robes and [1 Weight] Antitoxin [3 uses]
+[3 Weight] 3 Healing Potions [3 uses]
 Choose one for your weapon: (?)
 [0 Weight] Dagger *hand*
 [1 Weight] Staff *close, two-handed*
@@ -67,7 +67,7 @@ Choose one for your weapon: (?)
 [1 Weight] Orb of Magical Focus
 Choose one: (?)
 [1 Weight] Healing Potion [1 use]
-[1 Weight] Antitoxin [3 uses]
+[2 Weight] Bag of Books [3 uses]
 
 ## Stats
 Damage: d4, HP: 13+Constitution, Load: 7+STR
