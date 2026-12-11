@@ -26,7 +26,9 @@ test('an item that has run out weighs nothing', () => {
 	assert.equal(load('[1 Weight] Bundle of Arrows [3 ammo]').weight, 1);
 	assert.equal(load('[1 Weight] Bundle of Arrows [1/3 ammo]').weight, 1);
 	assert.equal(load('[1 Weight] Bundle of Arrows [0/3 ammo]').weight, 0);
-	assert.equal(load('[1 Weight] 3 Throwing Daggers [0/3 charges]').weight, 0);
+	assert.equal(load('[1 Weight] 3 Throwing Daggers [0/3 uses]').weight, 0);
+	// Charges are a power the item holds, not stock: it weighs the same empty.
+	assert.equal(load('[1 Weight] Wand [0/3 charges]').weight, 1);
 	assert.equal(load('[1 Weight] Bandages [0/3 uses]').weight, 0);
 	assert.equal(load('[1 Weight] Dungeon Rations [0/5 rations]').weight, 0);
 	// Two counters: empty only when both are.
@@ -106,6 +108,7 @@ test('the weight of an item that has run out is drawn faded', () => {
 	assert.equal(spent('[1 Weight] Bundle of Arrows [3 ammo]'), 0);
 	assert.equal(spent('[1 Weight] Bundle of Arrows [0/3 ammo]'), 1);
 	assert.equal(spent('[2 Weight] Bow and [1 Weight] Arrows [0/3 ammo]'), 1);
-	assert.equal(spent('- [1 Weight] Daggers [0/3 charges]'), 1);
+	assert.equal(spent('- [1 Weight] Daggers [0/3 uses]'), 1);
+	assert.equal(spent('- [1 Weight] Wand [0/3 charges]'), 0);
 	assert.equal(spent('[1 Weight] Sword'), 0);
 });

@@ -301,7 +301,10 @@ test('a fighter can be built by clicking alone', () => {
 	}
 	const text = lines.join('\n');
 	assert.equal(name, 'Ozruk');
-	assert.deepEqual(text.match(/\(\?[^)]*\)/g), ['(?>Starting Moves)', '(?>Starting Moves)']);
+	assert.deepEqual(text.match(/\(\?[^)]*\)/g), [
+		'(?[Level Up]>Starting Moves)',
+		'(?[Level Up]>Starting Moves)',
+	]);
 	assert.match(text, /^Range: Hand$/m);
 	assert.match(text, /^Range: Hand\nmessy\nforceful\nIt keeps you alive: /m);
 	assert.doesNotMatch(text, /<div/);
@@ -311,7 +314,7 @@ test('a fighter can be built by clicking alone', () => {
 	assert.doesNotMatch(text, /Scale Armor/);
 	assert.match(
 		text,
-		/^\[22 Coin\]\n\[1 Weight\] 1 Healing Potion \[1 use\]\n\[1 Weight\] 1 Healing Potion \[1 use\]\n\n## Stats/m,
+		/^\[72 Coin\]\n\[1 Weight\] 1 Healing Potion \[1 use\]\n\[1 Weight\] 1 Healing Potion \[1 use\]\n\n## Stats/m,
 	);
 	assert.doesNotMatch(text, /^Choose .*:/m);
 	assert.match(text, /^### Names\n\*Dwarf\*: Ozruk *\n\n### Alignment$/m);

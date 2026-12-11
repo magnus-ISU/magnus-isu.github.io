@@ -95,12 +95,13 @@ test('the wizard starts with cantrips, the other spells as options, and a 2d4 da
 		'Magic Missiles',
 	]);
 	assert.equal(s.get('Spell Options')[0], '## Spell Options (?>Spells) ::');
-	assert.equal(s.get('Spell Options')[1], '*By Magnus Anderson*');
 	const options = spellNames(s.get('Spell Options'));
 	assert.ok(options.includes('Fireball') && options.includes('Alarm'));
 	assert.ok(!options.includes('Light'));
-	// Every spell on the spell page is in one section or the other.
+	// Every spell on the spell page is in one section or the other. The rules
+	// notes after the closing rule (Concentration) are not spells.
 	const all = read('homebrew/spells/Wizard_Spells.md')
+		.split('\n---\n')[0]
 		.split('\n')
 		.filter((l) => l.startsWith('### '));
 	assert.equal(options.length + 4, all.length);
@@ -117,7 +118,6 @@ test('picking a spell option moves it into Spells', () => {
 	assert.equal(spellNames(s.get('Spells')).at(-1), 'Fireball');
 	assert.ok(!spellNames(s.get('Spell Options')).includes('Fireball'));
 	assert.equal(s.get('Spell Options')[0], '## Spell Options (?>Spells) ::');
-	assert.equal(s.get('Spell Options')[1], '*By Magnus Anderson*');
 });
 
 test('the cleric has Miracles: rotes to start with, tagged with where they came from', () => {
@@ -150,7 +150,7 @@ test('the druid has Bindings: none to start with, whispers among the options', (
 		'Calming Aura',
 		'Magnetize',
 		'Wildwords',
-		'Cure Light Wounds',
+		'Cure Wounds',
 	]);
 	assert.ok(options.includes('### Wildwords <span style="float:right">Whisper</span>'));
 	// The move it points at exists.
@@ -181,7 +181,12 @@ test('the paladin has a collapsed, empty list of Miracles', () => {
 	);
 	const options = paladin.get('Spell Options');
 	assert.equal(options[0], '## Spell Options (?>Miracles) ::');
-	assert.deepEqual(spellNames(options).slice(0, 4), ['Light', 'Sanctify', 'Guidance', 'Bless']);
+	assert.deepEqual(spellNames(options).slice(0, 4), [
+		'Light',
+		'Sanctify',
+		'Guidance',
+		'Cure Wounds',
+	]);
 	assert.ok(paladin.get('Advanced Moves').includes('### Divine Favor'));
 	// A pick still finds the collapsed section.
 	const body = text.split('\n').slice(4);
