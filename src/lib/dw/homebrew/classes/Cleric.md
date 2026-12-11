@@ -52,11 +52,11 @@ You are one with stone. You know a special version of Words of the Unspeaking wh
 
 ### Arcane Devotee
 Your god is one of magic. They also grant you wizard spells as Miracles. Once granted once, you can request them like Miracles.
-(?*>) ## Wizard Spells (?>Miracles) :: Wizard Spells ::
+(?*>$) ## Wizard Spells (?>Miracles) :: Wizard Spells ::
 
 ### Sworn to Nature
 Your god is one of natural things. They also grant you druid bindings as Miracles. Once granted once, you can request them like Miracles.
-(?*>) ## Druid Bindings (?>Miracles) :: Druid Bindings ::
+(?*>$) ## Druid Bindings (?>Miracles) :: Druid Bindings ::
 
 ### Inquisitor
 Your order trained you to root out corruption. When you **study a person or place for signs of dark magic, possession, or unholy influence**, roll+WIS. On a 10+ the GM tells you what's wrong and how to fix it. On a 7-9, you know part of what's wrong but not the full picture.

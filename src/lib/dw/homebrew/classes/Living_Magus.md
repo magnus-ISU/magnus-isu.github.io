@@ -37,10 +37,12 @@ When you **draw on a place of power to create a magical effect**, tell the GM wh
 
 ### Acolyte
 Add a Level 1 Cleric Miracle to your spellbook. When you reach level 6, add another of any level.
-(?*>) ## Cleric Miracles (?>Spells) :: Cleric Miracles ::
+(?*>$) ## Cleric Miracles (?>Spells) :: Cleric Miracles ::
 
 ### Elf
 Detect Magic is a cantrip for you.
+(?*>Spells) ### Detect Magic <span style="float:right" >Divination 0</span>
+(?*>Spells) One of your senses is briefly attuned to magic. The GM will tell you what here is magical, and what it appears to do.
 
 ### Wild Mage
 When you roll a 6- to **Cast a Spell**, it always succeeds to cast as expected, in addition to whatever the GM says.

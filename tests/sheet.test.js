@@ -215,7 +215,7 @@ test('picking a background can add a list of spell options to the end', () => {
 		const at = g.options.findIndex((o) => body[o.start] === `### ${bg}`);
 		const picked = autoResolve(pickChoice(body, g.id, at));
 		assert.equal(picked.filter((l) => l.trim()).at(-1), heading, bg);
-		assert.ok(!picked.some((l) => l.startsWith('(?*>)')));
+		assert.ok(!picked.some((l) => /^\(\?\*>/.test(l)));
 	}
 });
 
@@ -460,4 +460,29 @@ test('a brew and its indented effect line are picked together', () => {
 	const i = body.findIndex((l) => l.startsWith('- **Stink Bomb**'));
 	assert.match(body[i + 1], /^ {2}When you break it open/);
 	assert.equal(body.filter((l) => l.includes('break it open')).length, 1);
+});
+
+test("an elf wizard's Detect Magic joins the cantrips, even after a level 1 pick", () => {
+	let text = pickInto(sheet('homebrew/classes/Living_Magus.md'), 'Spells', (l) =>
+		l.startsWith('### Alarm'),
+	);
+	const lines = text.split('\n');
+	const body = lines.slice(4);
+	const g = [...parseChoices(body).groups.values()].find((x) =>
+		/^background$/i.test(parseHeading(body[x.prompt])?.text ?? ''),
+	);
+	const at = g.options.findIndex((o) => body[o.start] === '### Elf');
+	text = [...lines.slice(0, 4), ...autoResolve(pickChoice(body, g.id, at))].join('\n');
+	const spells = sections(text).get('Spells');
+	const order = spellOrder(spells);
+	assert.deepEqual(order.slice(order.indexOf('Detect Magic') - 1), [
+		'Magic Missiles',
+		'Detect Magic',
+		'---',
+		'Alarm',
+	]);
+	assert.ok(spells.some((l) => l.startsWith('One of your senses is briefly attuned')));
+	assert.ok(!text.includes('(?*>'));
+	// No longer on offer as a level 1 spell.
+	assert.ok(!spellNames(sections(shown(text)).get('Spell Options')).includes('Detect Magic'));
 });

@@ -38,6 +38,7 @@ import {
 	parseHeading,
 	splitChoiceMarker,
 } from './headings.js';
+import { placePick } from './spellSources.js';
 
 const INLINE_RE = new RegExp(
 	String.raw`(?<!\\)\[((?:[^\[\]\\]|\\.|\[[^\[\]]*\])*)\]${CHOICE_MARKER_SRC}`,
@@ -549,13 +550,20 @@ export function pickChoice(lines, id, optIndex, header) {
 	return out;
 }
 
-// "(?*>) text": a line, hidden, that adds its text to the end of the document
-// once it's no longer inside an option waiting to be picked — under a
-// background, say, picking the background adds it:
+// "(?*>Dest) text": a choice with no body of its own, its one option the
+// rest of the line. Like any "*" choice it takes itself once it's no longer
+// inside an option waiting to be picked (picking a background, say), and
+// the text goes to the end of Dest; "$" is the end of the document. Lines in a
+// row going to the same place go together. Never shown.
 //
-//   ### Arcane Devotee
-//   (?*>) ## Wizard Spells (?>Miracles) :: Wizard Spells ::
-export const APPEND_RE = /^\(\?\*>\)\s+/;
+//   ### Elf
+//   Detect Magic is a cantrip for you.
+//   (?*>Spells) ### Detect Magic <span style="float:right">Divination 0</span>
+//   (?*>Spells) One of your senses is briefly attuned to magic. …
+//
+//   ### Acolyte
+//   (?*>$) ## Cleric Miracles (?>Spells) :: Cleric Miracles ::
+export const APPEND_RE = /^\(\?\*>([^)]*)\)\s+/;
 
 // Take every option of each "*" choice ("You start with: (?*)", "(?*>Book of
 // Brews)") that stands on its own: one inside an option not yet picked waits
@@ -569,15 +577,21 @@ export function autoResolve(lines) {
 			if (g.kind === 'inline') continue;
 			for (const o of g.options) for (let j = o.start; j < o.end; j++) inOption.add(j);
 		}
-		// "(?*>) ## Wizard Spells …": once free, its text goes to the end.
 		const free = lines.findIndex(
 			(l, i) => APPEND_RE.test(l) && !inOption.has(i) && parsed.kind[i] !== 'skip',
 		);
 		if (free !== -1) {
-			const add = lines[free].replace(APPEND_RE, '');
-			const rest = lines.filter((_, i) => i !== free);
-			while (rest.length && isBlank(rest.at(-1))) rest.pop();
-			lines = [...rest, '', add, ''];
+			const dest = lines[free].match(APPEND_RE)[1].trim();
+			let end = free;
+			while (end < lines.length && lines[end].match(APPEND_RE)?.[1].trim() === dest) end++;
+			const block = lines.slice(free, end).map((l) => l.replace(APPEND_RE, ''));
+			const rest = [...lines.slice(0, free), ...lines.slice(end)];
+			if (dest === '$' || !dest) {
+				while (rest.length && isBlank(rest.at(-1))) rest.pop();
+				lines = [...rest, '', ...block, ''];
+			} else {
+				lines = placePick(insertIntoSection(rest, dest, block, null), rest);
+			}
 			continue;
 		}
 		let next = null;

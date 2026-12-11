@@ -249,7 +249,7 @@ function blockEnd(lines, from) {
 // level (after the last of its level or lower), with a rule between it and
 // a neighbouring spell of another level. Spells are told apart by position,
 // so two of the same name don't get in each other's way.
-function placePick(lines, before) {
+export function placePick(lines, before) {
 	let p = 0;
 	while (p < lines.length && p < before.length && lines[p] === before[p]) p++;
 	let s = 0;
