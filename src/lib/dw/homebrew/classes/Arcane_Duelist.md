@@ -165,7 +165,7 @@ On a 10+, you can choose to gain the Stunned (INT) debility. When you gain the S
 
 - **Burning**  Your attack deals an extra 1d4 damage and lights anything flammable.
 - **Burst**  Your attack deals an additional 1d4 damage and gains the *forceful* tag.
-- **Quicksilver**  Your blade cuts faster than the eye can see, preventing your opponent from mounting a proper defense. Gain 4 piercing on your attack.
+- **Quicksilver**  Your blade cuts faster than the eye can see, preventing your opponent from mounting a proper defense. Gain +4 piercing on your attack.
 - **Void-Edged**  The edge of your weapon hums with an unearthly light. You may slice through inanimate objects with ease and add the *messy* tag to your attack.
 - **Freezing**  Your attack freezes and shatters a portion of your opponent's armor. After you deal your damage, reduce their armor by 1 until they repair it.
 - **Soul-Siphoning**  Your attack heals you for 1d4 if it deals damage. Heal 1d8 instead if this attack kills your target.

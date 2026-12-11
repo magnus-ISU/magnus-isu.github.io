@@ -679,7 +679,7 @@ function onLoreTipOut(e) {
 	}
 
 	:global(.dw-article .lore-tip) {
-		color: #8b1a1a;
+		color: #e8b4bc;
 		font-weight: bold;
 		cursor: default;
 		text-shadow: 0 0 4px rgba(255, 255, 255, 0.1);

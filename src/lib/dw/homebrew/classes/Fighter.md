@@ -28,9 +28,9 @@ Choose two other ranges or enhancements: (?2)
 - +1 armor
 </div> </div>
 Choose its unique power: (?)
-- It keeps you alive: when it kills a mortal foe, recover 1d4hp
+- When it kills a mortal foe, heal 1d4 health
 - It always returns to your hand when you will it
-- It cuts through wood like clay, stone like wood, metal like stone
+- It cuts through wood like clay, stone and metal like wood
 - It binds and weakens spirits
 - It is wreathed in flames, burning and shining
 - It emanates biting cold, numbing and freezing

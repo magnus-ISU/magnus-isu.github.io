@@ -23,7 +23,7 @@ None know from whence this spear of twisted white coral comes. Those who bear it
 ### [2 Weight] Violation Glaive _reach, +1 damage_
 A legendary blade said to have been thrust backwards in time from some grim future, the violation glaive is crafted of strange green iron. The blade strikes at the mind of those it wounds, as well as the body. When you Hack & Slash on a 10+ you can deal your normal damage, let them counterattack you, and instill the overwhelming emotion of your choice (maybe fear, reverence, or trust).
 
-### [2 Weight] Vorpal Sword _close, messy, +2 damage, 3 piercing_
+### [2 Weight] Vorpal Sword _close, messy, +2 damage, +3 piercing_
 Sharp as anything, this simple-seeming sword means to separate one thing from another—the limb from the body or folk from their lives. When you deal damage with the Vorpal Sword, your enemy must choose something (an item, an advantage, a limb) and lose it, permanently.
 
 ### [3 Weight] Argo-Thaan, Holy Avenger _close_
@@ -47,7 +47,7 @@ A living quarterstaff of pale ashwood that never quite stops growing. When you *
 - The brush thickens into cover or parts into a clear path, your choice
 - You draw forth water, fruit, or fresh herbs enough for your company
 
-### [1 Weight] The Coward's Friend _hand, precise, 1 piercing_
+### [1 Weight] The Coward's Friend _hand, precise, +1 piercing_
 A slender dagger with a mother-of-pearl grip. When you **attack a creature that is unaware, helpless, or who trusts you**, deal +1d6 damage and ignore their armor.
 
 ### [1 Weight] Sword of Life Stealing _close, messy_
@@ -258,7 +258,7 @@ Once used, the Burning Wheel ignites and burns with brilliant light. It does not
 Potions typically last an hour or so.
 
 ### [1 Weight] Healing Potion
-When you **drink an entire healing potion**, heal 10 health. If you healed less than 10 health, remove one debility.
+When you **drink an entire healing potion**, heal 10 health. If you reach max health, remove one debility.
 
 ### [1 Weight] Potion of Resistance To \_\_\_\_
 You take a maximum of 1 damage from whatever is on the label.

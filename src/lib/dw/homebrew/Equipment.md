@@ -11,30 +11,30 @@ Weapons don't kill monsters, people do. That's why weapons in Dungeon World don'
 The stats below are for typical items. There are, of course, variations. A dull long sword might be -1 damage instead while a masterwork dagger could be +1 damage. Consider the following to be stats for typical weapons of their type—a specific weapon could have different tags to represent its features. See a list of weapon tags at the bottom of this page.
 
 ### Ranged Weapons
-[10 Coin] [1 Weight] **3 Throwing Daggers** *thrown, near* [3 uses]  
+[5 Coin] [1 Weight] **3 Throwing Daggers** *thrown* [3 uses]  
 [15 Coin] [1 Weight] **Shortbow** *near*  
 [60 Coin] [1 Weight] **Longbow** *near, far*  
 [100 Coin] [0 Weight] **Composite Longbow** *near, far, +1 damage*  
 [35 Coin] [3 Weight] **Crossbow** *near, +1 damage, reload*  
+[3 Coin] [1 Weight] **Quiver of Arrows** [1 ammo]  
+[50 Coin] [1 Weight] **Elven Arrows** [3 ammo]  
 [2 Coin] [0 Weight] **Sling** *near*  
-[1 Coin] [1 Weight] **Bundle of Arrows** [1 ammo]  
-[20 Coin] [0 Weight] **Elven Arrows** *worn* [1 ammo]  
-[1 Coin] [2 Weight] **[Bag of Bullets](A pouch of egg-sized stones, smooth and heavy enough to fly true. You can scrounge up a volley's worth of stones in many places, like a riverbed or rocky ground, without carrying a bag at all.)** [1 ammo]  
+[1 Coin] [2 Weight] **[Bag of Bullets](Bullets are smooth and heavy stones, about egg-sized and perfect for slings. You can find these in many places without too much trouble, so carrying around all this weight might not be worth it.)** [1 ammo]  
 
 ### Melee Weapons
 [2 Coin] [0 Weight] **Dagger, Shiv, Knife** *hand*  
-[1 Coin] [2 Weight] **Club, Shillelagh** *close*  
+[1 Coin] [2 Weight] **Club** *close*  
 [1 Coin] [1 Weight] **Staff** *close, two-handed*  
 [8 Coin] [1 Weight] **Short Sword, Axe, Warhammer, Mace** *close*  
 [15 Coin] [2 Weight] **Long Sword, Battle Axe, Flail** *close, +1 damage*  
 
 ### Precise Weapons
 [25 Coin] [1 Weight] **Rapier** *close, precise*  
-[50 Coin] [2 Weight] **Dueling Rapier** *close, 1 piercing, precise*  
+[50 Coin] [2 Weight] **Dueling Rapier** *close, precise, +1 piercing*  
 
 ### Reach Weapons
-[5 Coin] [1 Weight] **Spear** *reach, thrown, near*  
-[9 Coin] [2 Weight] **Halberd** *reach, +1 damage, two-handed*  
+[5 Coin] [1 Weight] **Spear** *reach, thrown*  
+[9 Coin] [2 Weight] **Halberd** *reach, two-handed, +1 damage*  
 
 ## Armor
 
@@ -290,24 +290,26 @@ _Forceful_: It can knock someone back a pace, maybe even off their feet.
 
 _Messy_: It does damage in a particularly destructive way, ripping people and things apart.
 
-_Thrown_: Throw it at someone to hurt them. If you volley with this weapon, you can't choose to mark off ammo on a 7–9; once you throw it, it's gone until you can recover it.
+_Thrown_: Designed to be thrown at someone (about *near* range) to hurt them. If you volley with this weapon, you can't choose to mark off ammo. Once you throw it, you can recover it. If you throw a weapon without this, you're likely defying danger with WIS (the danger being you misjudged the throw and it harmlessly bounces off them) before you even get to Volley.
 
 _Ammo_: It counts as ammunition for appropriate ranged weapons. **Volley** allows you to expend a full quiver/container of ammo rather than suffer worse consequences.
 
 _+n Damage_: It is particularly harmful to your enemies. When you deal damage, you add _n_ to it.
 
-_Ignores Armor_: Don't subtract armor from the damage taken.
-
-_n Piercing_: It goes right through armor. When you deal damage with _n_
+_+n Piercing_: It goes right through armor. When you deal damage with _n_
 piercing, you subtract _n_ from the enemy's armor for that attack.
+
+_Ignores Armor_: Don't subtract armor from the damage taken.
 
 _Reload_: After you attack with it, it takes more than a moment to reset for another attack.
 
 _Precise_: It rewards careful strikes. You use DEX to hack and slash with this weapon, not STR.
 
-_Stun_: When you attack with it, it does nonlethal damage instead of normal damage.
+### Weapon Ranges
 
-Weapons have tags to indicate the range at which they are useful. Dungeon World doesn't inflict penalties or grant bonuses for "optimal range" or the like, but if your weapon says Hand and an enemy is ten yards away, a player would have a hard time justifying using that weapon against him.
+Weapons have tags to indicate the range at which they are useful. Dungeon World doesn't inflict penalties or grant bonuses for "optimal range" or the like, but
+- if your weapon is *Hand* and an enemy with a *Close* weapon is ten yards away, you'll have to justify how your opponent isn't getting a free attack on you before you manage to close the distance.
+- if your weapon is *Reach* and an enemy has a *Hand* weapon, you likely get a free attack on them, but hope you can keep them at range.
 
 _Hand_: It's useful for attacking something within your reach, no further.
 
@@ -315,6 +317,6 @@ _Close_: It's useful for attacking something at arm's reach plus a foot or two.
 
 _Reach_: It's useful for attacking something that's several feet away—maybe as far as ten.
 
-_Near_: It's useful for attacking if you can see the whites of their eyes.
+_Near, Thrown_: It's useful for attacking if you can see the whites of their eyes.
 
 _Far_: It's useful for attacking something in shouting distance.

@@ -88,7 +88,7 @@ When you **unleash a psychic scream**, roll+INT. On a 10+, everyone nearby takes
 When you **touch someone's mind while they sleep, are helpless, or trust you**, ask the GM two questions about their thoughts and memories. They will not remember.
 
 ### Tentacle Graft
-Your host's face has begun to change. You gain an unarmed attack (hand, messy, 1 piercing). When you **feed on a brain you've slain**, heal 1d8 HP.
+Your host's face has begun to change. You gain an unarmed attack (hand, messy, +1 piercing). When you **feed on a brain you've slain**, heal 1d8 HP.
 
 ### Iron Leash
 When you **Hold the Leash**, on a 12+ you also learn one thing the host has been hiding from you.

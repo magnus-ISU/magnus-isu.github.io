@@ -13,7 +13,7 @@ Live fast, die young, and make sure you're not the one who's gotta pick up all t
 ### Firebending
 You can **conjure a weapon or jet of pure flame**; it has the *fiery*, *hand*, and *dangerous* tags. You Hack & Slash and Volley with CON when using your flames. Choose one additional tag if you are grounded when you conjure it, and one additional tag if you use both hands.
 - *Close*
-- *Thrown and Near*
+- *Thrown*
 - +1 Armor, remove *Dangerous*
 - +1 Damage
 
@@ -103,7 +103,7 @@ When you **roll a 12+ to use Zuko Style**, choose 3.
 Your empty hands each grant your **Firebending** one additional tag (instead of both hands together granting one).
 
 Add the following options: (?*>Firebending)
-- *2 piercing*
+- *+2 piercing*
 - *Reach*
 - *Continuous and Near*
 - *Forceful and Propels You Away*

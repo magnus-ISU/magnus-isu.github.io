@@ -62,7 +62,7 @@ Choose one for your defenses: (?)
 Choose your armament: (?)
 [2 Weight] Shillelagh *close, +1 damage*
 [1 Weight] Staff *close, two-handed*
-[1 Weight] Spear *close, thrown, near*
+[1 Weight] Spear *close, thrown*
 [0 Weight] Sling *near* and [2 Weight] Bag of Bullets [1 ammo]
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses]
