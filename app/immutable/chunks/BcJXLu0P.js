@@ -34,7 +34,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 
 ### Reach Weapons
 [5 Coin] [1 Weight] **Spear** *reach, thrown*  
-[9 Coin] [2 Weight] **Halberd** *reach, two-handed, +1 damage*  
+[10 Coin] [2 Weight] **Halberd** *reach, two-handed, +1 damage*  
 
 ## Armor
 
@@ -42,7 +42,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 [10 Coin] [1 Weight] [1 Armor] **Leather** *worn*  
 [80 Coin] [2 Weight] [1 Armor] **Chainmail and Gambeson** *worn, +1 armor vs cuts*  
 [150 Coin] [3 Weight] [2 Armor] **Scale Mail** *clumsy, worn*  
-[400 Coin] [4 Weight] [3 Armor] **Plate** *clumsy, worn*  
+[400 Coin] [4 Weight] [3 Armor] **Full Plate** *clumsy, worn*  
 [15 Coin] [2 Weight] [+1 Armor] **Shield**  
 [90 Coin] [3 Weight] [+1 Armor] **Tower Shield of Proof** *clumsy, cover*  
 
