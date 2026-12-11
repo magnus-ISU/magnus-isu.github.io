@@ -56,13 +56,14 @@ When you **use adventurer's gear**, you can produce something strange & magical.
 ## Gear
 You start with: (?*)
 [0 Weight] Some Token of Your Land, describe it
+[1 Weight] Dungeon Rations [5 uses]
 Choose one for your defenses: (?)
 [1 Weight] [1 Armor] Hide Armor
 [1 Weight] [+1 Armor] Wooden Shield
 Choose your armament: (?)
 [2 Weight] Shillelagh *close, +1 damage*
 [1 Weight] Staff *close, two-handed*
-[1 Weight] Spear *close, thrown*
+[1 Weight] Spear *reach, thrown*
 [0 Weight] Sling *near* and [2 Weight] Bag of Bullets [1 ammo]
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses]
@@ -71,7 +72,7 @@ Choose one: (?)
 [1 Weight] Antitoxin [3 uses]
 
 ## Stats
-Damage: d6, HP: 15+Constitution, Load: 6+STR
+Damage: d6, HP: 15+Constitution, Load: 7+STR
 
 ### Look
 [Wise Eyes | Wild Eyes | Haunting Eyes](?)  
