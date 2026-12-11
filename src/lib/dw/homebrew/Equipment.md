@@ -106,7 +106,7 @@ Ostentatious to say the least.
 Dwarves say it tastes like home. Everyone else says it tastes like home, if
 home is a hog farm, and on fire.
 
-[100 Coin] [0 Weight] **Elven Bread** [15 rations]  
+[100 Coin] [0 Weight] **Elven Bread** [7 rations]  
 Only the greatest of elf-friends are treated to this rare delicacy.
 
 ### Poisons

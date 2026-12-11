@@ -56,7 +56,7 @@ You do not use a spellbook to prepare spells. They are a part of your blood.
 ## Gear
 You start with: (?*)
 [0 Weight] Your Spellbook
-[0 Weight] Elven Bread [6 rations]
+[0 Weight] Elven Bread [7 rations]
 Choose one for your defenses: (?)
 [0 Weight] [1 Armor] Enchanted Robes and [1 Weight] Antitoxin [3 uses]
 [3 Weight] 3 Healing Potions [3 uses]
