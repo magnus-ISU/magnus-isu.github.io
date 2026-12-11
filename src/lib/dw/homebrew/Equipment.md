@@ -103,11 +103,11 @@ If you're trusted by a library or noble, they might let you have the books you n
 Ostentatious to say the least.
 
 [1 Coin] [1 Weight] **Dwarven Hardtack** *requires Dwarf* [7 rations]  
-Dwarves say it tastes like home. Everyone else says it tastes like home, if
+Dwarves say it tastes like home. Everyone else agrees, if
 home is a hog farm, and on fire.
 
 [100 Coin] [0 Weight] **Elven Bread** [7 rations]  
-Only the greatest of elf-friends are treated to this rare delicacy.
+Only the greatest friends of elves and smugglers are treated to this rare delicacy.
 
 ### Poisons
 
