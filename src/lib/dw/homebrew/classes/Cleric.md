@@ -48,7 +48,9 @@ When you **hold your holy symbol aloft and call on your deity for protection**, 
 ## Background (?)
 
 ### Dwarf
-You are one with stone. You know a special version of Words of the Unspeaking which only works on stone. It is a rote for you.
+You are one with stone. You know Words of Stone, a special version of Words of the Unspeaking which only works on stone. It is a rote for you.
+(?*>Miracles) ### Words of Stone <span style="float:right">Rote</span>
+(?*>Miracles) With a touch you speak to the spirits within the stone. The stone you touch answers three questions you pose, as best it can.
 
 ### Arcane Devotee
 Your god is one of magic. They also grant you wizard spells as Miracles. Once granted once, you can request them like Miracles.

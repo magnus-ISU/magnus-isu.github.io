@@ -486,3 +486,16 @@ test("an elf wizard's Detect Magic joins the cantrips, even after a level 1 pick
 	// No longer on offer as a level 1 spell.
 	assert.ok(!spellNames(sections(shown(text)).get('Spell Options')).includes('Detect Magic'));
 });
+
+test("a dwarf cleric's Words of Stone joins the rotes", () => {
+	const lines = sheet('homebrew/classes/Cleric.md').split('\n');
+	const body = lines.slice(4);
+	const g = [...parseChoices(body).groups.values()].find((x) =>
+		/^background$/i.test(parseHeading(body[x.prompt])?.text ?? ''),
+	);
+	const at = g.options.findIndex((o) => body[o.start] === '### Dwarf');
+	const text = [...lines.slice(0, 4), ...autoResolve(pickChoice(body, g.id, at))].join('\n');
+	const order = spellOrder(sections(text).get('Miracles'));
+	assert.equal(order.at(-1), 'Words of Stone');
+	assert.ok(!order.includes('---'));
+});
