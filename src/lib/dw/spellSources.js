@@ -221,16 +221,20 @@ export function expandSpellSources(lines, getPage, { pick = true, collapsed, kno
 	return { lines: out, generated, compact };
 }
 
-// A spell's level, from the tag its heading carries: "Rote" → 0, then
-// cantrips ("Cantrip", "Illusion 0") and whispers, each a group of its own
-// between rotes and level 1; "Level 3" → 3. Null for a heading without one.
+// A spell's level, from the tag its heading carries: "Level 3" → 3; rotes,
+// cantrips ("Cantrip", "Illusion 0") and whispers → 0. Null for a heading
+// without one.
 function rankOf(line) {
 	const tag = line.match(/<span[^>]*>([^<]*)</)?.[1];
 	if (tag == null) return null;
-	if (/whisper/i.test(tag)) return 0.6;
-	const n = tag.match(/\d+/)?.[0];
-	if (/cantrip/i.test(tag) || n === '0') return 0.5;
-	return Number(n ?? 0);
+	return /whisper|cantrip|rote/i.test(tag) ? 0 : Number(tag.match(/\d+/)?.[0] ?? 0);
+}
+
+// Its group: the level, or for level 0 which kind it is, since rotes,
+// cantrips and whispers each go in a group of their own.
+function groupKey(line) {
+	const tag = line.match(/<span[^>]*>([^<]*)</)?.[1] ?? '';
+	return /whisper/i.test(tag) ? 'whisper' : /rote/i.test(tag) ? 'rote' : String(rankOf(line));
 }
 
 // Where `l` ends: the next heading or rule, less trailing blanks.
@@ -269,7 +273,12 @@ function placePick(lines, before) {
 		if (/^###\s/.test(rest[i]) && rankOf(rest[i]) != null) spells.push(i);
 	if (!spells.length) return lines;
 
-	const lower = spells.filter((i) => rankOf(rest[i]) <= rank).at(-1);
+	// After the last of its group; a level-0 kind not there yet goes after the
+	// other level-0 groups, in the order they were added.
+	const key = groupKey(block[0]);
+	const lower =
+		spells.filter((i) => groupKey(rest[i]) === key).at(-1) ??
+		spells.filter((i) => rankOf(rest[i]) <= rank).at(-1);
 	const next = spells.find((i) => i > (lower ?? -1));
 	const at = lower != null ? blockEnd(rest, lower) : next;
 	// A rule between the pick and a spell beside it, unless one's there.
@@ -277,10 +286,10 @@ function placePick(lines, before) {
 	const ins = [];
 	if (lower != null) {
 		ins.push('');
-		if (rankOf(rest[lower]) !== rank) ins.push('---', '');
+		if (groupKey(rest[lower]) !== key) ins.push('---', '');
 	}
 	ins.push(...block);
-	if (next != null && !ruled(at, next) && rankOf(rest[next]) !== rank) ins.push('', '---');
+	if (next != null && !ruled(at, next) && groupKey(rest[next]) !== key) ins.push('', '---');
 	if (lower == null) ins.push('');
 	return [...rest.slice(0, at), ...ins, ...rest.slice(at)];
 }

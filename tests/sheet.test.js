@@ -270,7 +270,7 @@ test("a cleric's rotes stay together when a wizard spell is picked", () => {
 	assert.equal(order.filter((l) => l === '---').length, 1);
 });
 
-test("a cleric's cantrips and whispers go between the rotes and level 1, each its own group", () => {
+test("a cleric's cantrips and whispers go before level 1, each its own group, in the order added", () => {
 	let text = sheet('homebrew/classes/Cleric.md');
 	text = text.replace(
 		'## Spell Options (?>Miracles)',
@@ -280,8 +280,8 @@ test("a cleric's cantrips and whispers go between the rotes and level 1, each it
 	text = pickInto(text, 'Miracles', (l) => l.startsWith('### Calming Aura'));
 	text = pickInto(text, 'Miracles', (l) => l.startsWith('### Unseen Servant'));
 	const order = spellOrder(sections(text).get('Miracles'));
-	const tail = order.slice(order.indexOf('Unseen Servant') - 1);
-	assert.deepEqual(tail, ['---', 'Unseen Servant', '---', 'Calming Aura', '---', 'Alarm']);
+	const tail = order.slice(order.indexOf('Calming Aura') - 1);
+	assert.deepEqual(tail, ['---', 'Calming Aura', '---', 'Unseen Servant', '---', 'Alarm']);
 });
 
 test('a spell heading that is not an option can glow; options cannot', () => {
