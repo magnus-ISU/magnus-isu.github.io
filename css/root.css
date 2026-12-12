@@ -1,5 +1,11 @@
+/* No rubber-band bounce past the top or bottom of a page. */
+html {
+	overscroll-behavior: none;
+}
+
 body {
 	all: unset;
+	overscroll-behavior: none;
 	background-color: #1e1e1e;
 	color: white;
 }

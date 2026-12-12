@@ -1,0 +1,1 @@
+import{G as e,ft as t,lt as n,pt as r}from"./gBKmaqT9.js";var i=r(`hb`),a=r(n({}));function o(t){return e(a)[t]??e(i)}function s(n,r,o){o?t(a,{...e(a),[n]:r},!0):(t(i,r,!0),t(a,{},!0))}export{s as n,o as t};
