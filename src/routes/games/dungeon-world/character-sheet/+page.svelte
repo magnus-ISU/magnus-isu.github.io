@@ -6,7 +6,9 @@ import BattleBlock from '$lib/components/BattleBlock.svelte';
 import DraggableCounter from '$lib/components/DraggableCounter.svelte';
 import TextBox from '$lib/components/TextBox.svelte';
 import { characterSheet } from '$lib/dw/characterSheet.svelte.js';
-import { autoResolve, pickChoice } from '$lib/dw/choices.js';
+import { autoResolve, parseChoices, pickChoice } from '$lib/dw/choices.js';
+import LevelUpModal from '$lib/components/LevelUpModal.svelte';
+import { insertAfterMove, levelUpHeader } from '$lib/dw/levelUp.js';
 import { diceHistory } from '$lib/dw/diceHistory.svelte.js';
 import {
 	extractBattleBlocks,
@@ -839,28 +841,72 @@ function pickOption(el) {
 	if (start === undefined) return;
 	const [lineStr, nth] = el.dataset.cg.split(':');
 	const id = nth === undefined ? `${+lineStr + start}` : `${+lineStr + start}:${nth}`;
+	const opt = +el.dataset.co;
+	// An advanced move ("(?[Level Up]…)") on a character sheet goes through the
+	// level up modal, which picks it once everything else is chosen too.
+	if (headerLineCount(cs.value) === 4 && parsed.level) {
+		const shown = expandedBody();
+		const g = parseChoices(shown.lines).groups.get(id);
+		const o = g?.options[opt];
+		if (o && g.kind !== 'inline' && /^level up$/i.test(g.choice.effect ?? '')) {
+			// eslint-disable-next-line no-control-regex
+			const lines = shown.lines.slice(o.start, o.end).join('\n').replace(/\x01/g, '\n').split('\n');
+			while (lines.length && !lines.at(-1).trim()) lines.pop();
+			levelUp = { id, opt, name: parseHeading(lines[0])?.text ?? '', lines, key: Date.now() };
+			return;
+		}
+	}
+	commitPick(id, opt);
+}
+
+// The body as shown, numbered like the renderer: multi-line tooltips are one
+// line, and the spell options are filled in.
+function expandedBody() {
 	const hc = headerLineCount(cs.value);
-	const all = cs.value.split('\n');
-	const header = all.slice(0, hc);
-	// Same line numbering as the renderer: multi-line tooltips are one line.
-	// …and with the spell options filled in, as shown.
-	const shown = expandSpellSources(
-		collapseTooltips(all.slice(hc).join('\n')).split('\n'),
+	return expandSpellSources(
+		collapseTooltips(cs.value.split('\n').slice(hc).join('\n')).split('\n'),
 		getSpellPage,
 	);
-	const picked = pickChoice(shown.lines, id, +el.dataset.co, {
+}
+
+// Pick option `opt` of choice `id`, with `levelUp` (see levelUp.js) for a
+// move taken through the level up modal: every change in one edit, one undo.
+function commitPick(id, opt, levelUpChoice = null) {
+	const hc = headerLineCount(cs.value);
+	let header = cs.value.split('\n').slice(0, hc);
+	const shown = expandedBody();
+	const picked = pickChoice(shown.lines, id, opt, {
 		setName: hc === 4 ? (name) => (header[0] = header[0].replace(/^[^,]*/, () => name)) : null,
-		// "Name, Class 3" → "Name, Class 4"
+		// "Name, Class 3" → "Name, Class 4", unless the modal does it.
 		levelUp:
-			hc === 4
+			hc === 4 && !levelUpChoice
 				? () => (header[0] = header[0].replace(/(,.*\s)(\d+)\s*$/, (_, a, n) => a + (+n + 1)))
 				: null,
 	});
 	if (!picked) return;
-	pushUndo();
 	// A pick can free a "*" choice that was inside it: that one takes itself.
+	let body = autoResolve(shown.compact(picked));
+	if (levelUpChoice) {
+		// "noLevel": the move alone, no level, EXP or stat change.
+		if (!levelUpChoice.noLevel) header = levelUpHeader(header, levelUpChoice);
+		// A multiclass move's pick goes right after it, and may bring its own
+		// "(?*>…)" lines (a spell list, say).
+		if (levelUpChoice.extra) {
+			body = autoResolve(insertAfterMove(body, levelUpChoice.moveName, levelUpChoice.extra));
+		}
+	}
+	pushUndo();
 	// eslint-disable-next-line no-control-regex
-	cs.value = [...header, ...autoResolve(shown.compact(picked))].join('\n').replace(/\x01/g, '\n');
+	cs.value = [...header, ...body].join('\n').replace(/\x01/g, '\n');
+}
+
+// The advanced move being taken through the level up modal: { id, opt, name, lines }.
+let levelUp = $state(null);
+
+function acceptLevelUp(choice) {
+	const lu = levelUp;
+	levelUp = null;
+	commitPick(lu.id, lu.opt, { ...choice, moveName: lu.name });
 }
 // A click on an h3 that isn't an option (a background once chosen, an advanced
 // move once taken, a spell) marks it glowing ("### Name ###"), or unmarks it:
@@ -1362,6 +1408,20 @@ function expandSection(sectionName) {
 <svelte:head>
 	<title>Character Sheet - Dungeon World</title>
 </svelte:head>
+
+{#if levelUp}
+	{#key levelUp.key}
+		<LevelUpModal
+			move={levelUp}
+			level={+parsed.level}
+			exp={parsed.exp}
+			stats={parsed.stats}
+			clazz={parsed.clazz}
+			onaccept={acceptLevelUp}
+			oncancel={() => (levelUp = null)}
+		/>
+	{/key}
+{/if}
 
 {#if pendingDeleteIdx !== null}
 	<div class="modal-backdrop" onclick={cancelDelete} role="presentation">

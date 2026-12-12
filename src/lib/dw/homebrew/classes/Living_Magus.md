@@ -36,7 +36,7 @@ When you **draw on a place of power to create a magical effect**, tell the GM wh
 ## Background (?)
 
 ### Acolyte
-Add a Level 1 Cleric Miracle to your spellbook. When you reach level 6, add another of any level.
+Add a Level 1 Cleric Miracle to your spellbook. You can scribe cleric Miracles to your spellbook the same way you do normal spells.
 (?*>$) ## Cleric Miracles (?>Spells) :: Cleric Miracles ::
 
 ### Elf

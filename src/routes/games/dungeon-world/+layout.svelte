@@ -129,11 +129,27 @@ function resolveClassItem(item) {
 	return item;
 }
 
-// Start the (empty) open character sheet from a class in the sidebar.
+// "Gwen, Fighter 3" → "fighter"
+const classOf = (text) =>
+	(text.split('\n')[0].match(/,\s*(.+?)\s+\d+\s*$/)?.[1] ?? '').trim().toLowerCase();
+
+// A class in the sidebar, long pressed or shift+clicked: your first character
+// of that class, or else a new one (in the open sheet if that is still empty),
+// and shown.
 async function startSheet(item) {
 	const resolved = resolveClassItem(item);
 	const sheet = await loadClassSheet(resolved, getArtUrl(resolved.slug || item.slug));
-	if (sheet && characterSheet.isEmpty) characterSheet.value = sheet;
+	if (!sheet) return;
+	const cls = classOf(sheet);
+	const have = Array.from({ length: characterSheet.slotCount }, (_, i) => i).find(
+		(i) => cls && classOf(characterSheet.slotText(i)) === cls,
+	);
+	if (have !== undefined) characterSheet.switchTo(have);
+	else {
+		if (!characterSheet.isEmpty) characterSheet.addSlot();
+		characterSheet.value = sheet;
+	}
+	if (currentSlug !== 'character-sheet') await goto('/games/dungeon-world/character-sheet');
 }
 
 function onPointerDown(e, item, category, toggleTarget) {
@@ -141,9 +157,7 @@ function onPointerDown(e, item, category, toggleTarget) {
 		e.preventDefault();
 		if (
 			category === 'Classes' &&
-			item?.file &&
-			currentSlug === 'character-sheet' &&
-			characterSheet.isEmpty
+			item?.file
 		) {
 			startSheet(item);
 		}
@@ -163,9 +177,7 @@ function onPointerDown(e, item, category, toggleTarget) {
 			goto(`/games/dungeon-world/${slug}`);
 		} else if (
 			category === 'Classes' &&
-			item?.file &&
-			currentSlug === 'character-sheet' &&
-			characterSheet.isEmpty
+			item?.file
 		) {
 			await startSheet(item);
 			sidebarOpen = false;
@@ -189,9 +201,7 @@ async function handleNavClick(e, item, category) {
 		e.stopPropagation();
 		if (
 			category === 'Classes' &&
-			item.file &&
-			currentSlug === 'character-sheet' &&
-			characterSheet.isEmpty
+			item.file
 		) {
 			await startSheet(item);
 		}

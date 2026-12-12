@@ -65,6 +65,11 @@ export const characterSheet = {
 		return characterName(sheets()[i]?.text ?? '');
 	},
 
+	/** A slot's whole text */
+	slotText(i) {
+		return sheets()[i]?.text ?? '';
+	},
+
 	/** The slot is one half of a sync conflict: its label, or '' */
 	slotConflict(i) {
 		return sheets()[i]?.conflict || '';
