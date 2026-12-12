@@ -69,62 +69,64 @@ function stripCollapsed(full) {
 			continue;
 		}
 		const h = parseH2(lines[i]);
-		if (h) {
-			skipping = h.collapsed;
-			out.push(lines[i]);
-			continue;
-		}
+		if (h) skipping = h.collapsed;
+		// A collapsed section, heading and all, is not in the editor.
 		if (!skipping) out.push(lines[i]);
 	}
 	return out.join('\n');
 }
 
+// The collapsed sections, each with where it goes back: before the n-th
+// occurrence of the next shown h2 line (`anchor`), or at the end (null).
 function getCollapsedSections(full) {
 	const lines = full.split('\n');
 	const sections = [];
-	let heading = null;
-	let content = [];
+	const seen = new Map();
+	let cur = null;
+	let pending = [];
 	for (let i = headerLineCount(full); i < lines.length; i++) {
 		const h = parseH2(lines[i]);
 		if (h) {
-			if (heading) sections.push({ heading, lines: content });
+			if (cur) pending.push(cur);
+			cur = null;
 			if (h.collapsed) {
-				heading = lines[i];
-				content = [];
-			} else {
-				heading = null;
+				cur = [lines[i]];
+				continue;
 			}
+			const n = seen.get(lines[i]) ?? 0;
+			seen.set(lines[i], n + 1);
+			for (const s of pending) sections.push({ anchor: lines[i], n, lines: s });
+			pending = [];
 			continue;
 		}
-		if (heading) content.push(lines[i]);
+		if (cur) cur.push(lines[i]);
 	}
-	if (heading) sections.push({ heading, lines: content });
+	if (cur) pending.push(cur);
+	for (const s of pending) sections.push({ anchor: null, n: 0, lines: s });
 	return sections;
 }
 
 function reconstruct(displayText, sections) {
 	const lines = displayText.split('\n');
-	const queue = new Map();
-	for (const s of sections) {
-		if (!queue.has(s.heading)) queue.set(s.heading, []);
-		queue.get(s.heading).push(s.lines);
-	}
+	const before = (anchor, n) => sections.filter((s) => s.anchor === anchor && s.n === n);
+	const placed = new Set();
+	const seen = new Map();
 	const out = [];
-	for (const line of lines) {
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i];
+		if (i >= headerLineCount(displayText) && parseH2(line)) {
+			const n = seen.get(line) ?? 0;
+			seen.set(line, n + 1);
+			for (const s of before(line, n)) {
+				out.push(...s.lines);
+				placed.add(s);
+			}
+		}
 		out.push(line);
-		if (parseH2(line)?.collapsed) {
-			const q = queue.get(line);
-			if (q?.length) out.push(...q.shift());
-		}
 	}
-	// Append any orphaned collapsed sections expanded at the bottom
-	for (const [heading, remaining] of queue) {
-		for (const lines of remaining) {
-			if (!lines.length) continue;
-			out.push(formatHeading({ ...parseH2(heading), collapsed: false }));
-			out.push(...lines);
-		}
-	}
+	// The rest go at the end: those that were there, and any whose next heading
+	// was edited away.
+	for (const s of sections) if (!placed.has(s)) out.push(...s.lines);
 	return out.join('\n');
 }
 

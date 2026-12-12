@@ -29,7 +29,7 @@ You create object(s) no bigger than a person out of ice, materializing in a near
 ### Removal <span style="float:right" >Conjuration 1</span>
 Grasp an item calmly for a few seconds. It is teleported away, hidden somewhere from you within a few kilometers.
 ### Prepare to Die <span style="float:right" >Divination 1</span>
-Receive a brief vision of your own death, overwhelming your senses, answering "What is most likely to kill me here?"
+Receive a brief vision of your own death, answering "What is most likely to kill me here?"
 ### Visibility <span style="float:right" >Divination 1</span>
 Touch an object. While you Concentrate on this spell, you can see the object, no matter where it is. A thin layer of lead blocks this.
 ### Calm Emotions <span style="float:right" >Enchantment 1</span>
