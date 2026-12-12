@@ -51,7 +51,7 @@ A living quarterstaff of pale ashwood that never quite stops growing. When you *
 A slender dagger with a mother-of-pearl grip. When you **attack a creature that is unaware, helpless, or who trusts you**, deal +1d6 damage and ignore their armor.
 
 ### [1 Weight] Sword of Life Stealing _close, messy_
-This ornate blade is red like the blood it drinks. When you **Hack and Slash the living and roll 12+**, deal +1d6 damage and heal equal to the total damage you dealt.
+This ornate blade is red like the blood it drinks. When you **Hack & Slash the living and roll 12+**, deal +1d6 damage and heal equal to the total damage you dealt.
 
 ### [3 Weight] Stormcleaver _reach, far, two-handed, +1 damage_
 A great two-handed sword of blued steel, its edge crackling faintly in dry air. When you **hurl a bolt of lightning down the blade** at a distant foe, roll+CON. On a 10+, deal 1d10+1 damage. On a 7–9, the lightning also strikes yourself or others around you, your choice.

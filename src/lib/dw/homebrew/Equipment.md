@@ -27,6 +27,9 @@ The stats below are for typical items. There are, of course, variations. A dull 
 [1 Coin] [1 Weight] **Staff** *close, two-handed*  
 [8 Coin] [1 Weight] **Shortsword, Axe, Warhammer, Mace** *close*  
 [15 Coin] [2 Weight] **Longsword, Battleaxe, Flail** *close, +1 damage*  
+[30 Coin] [3 Weight] **Maul** *close, forceful, two-handed, +1 damage*  
+[30 Coin] [3 Weight] **Headsman's Axe** *close, messy, two-handed, +1 damage*  
+[30 Coin] [3 Weight] **Greatsword** *close, reach, two-handed, +1 damage*  
 
 ### Precise Weapons
 [25 Coin] [1 Weight] **Rapier** *close, precise*  

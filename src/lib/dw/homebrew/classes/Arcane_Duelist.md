@@ -39,9 +39,9 @@ Choose your attire: (?)
 [0 Weight] Noble's Silks and [10 Coin]
 [1 Weight] [1 Armor] Duelist's Leathers
 Choose your weapon: (?)
-[2 Weight] Bastard Sword *close, two-handed, +1 damage*
-[1 Weight] Rapier *close, precise*
 [0 Weight] Dagger *hand* and [1 Weight] [+1 Armor] Parrying Dagger *hand*
+[1 Weight] Rapier *close, precise*
+[2 Weight] Bastard Sword *close, +1 damage*
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses] and [1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
 [1 Weight] Healing Potion [1 use]
@@ -128,7 +128,7 @@ Learn INT techniques; you know a total of Level + 3 \* INT techniques.
 You have +1 armor. Against any opponent that you have challenged to a duel (whether they declined or accepted) you have +2 armor instead.
 
 ### Master's Bladework
-When you **strike with magic and steel** during your **Hack and Slash**, on a 7-9 apply 1 technique.
+When you **strike with magic and steel** during your **Hack & Slash**, on a 7-9 apply 1 technique.
 
 ### Hurricane Slash
 *Replaces Wind Slash*  
