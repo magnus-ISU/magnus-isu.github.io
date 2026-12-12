@@ -258,7 +258,7 @@ export function renderMarkdown(src, opts = {}) {
 							.replace(/</g, '&lt;')
 							.replace(/>/g, '&gt;')
 							.replace(/"/g, '&quot;');
-						rendered = `<span class="copy-line" data-copy="${esc}" data-src="${srcEsc}" onclick="if(event.target.closest('.consumable-group, .spent-item'))return;navigator.clipboard.writeText(this.dataset.copy);this.classList.add('copied');clearTimeout(this._t);this._t=setTimeout(()=>this.classList.remove('copied'),1200)">${rendered}</span>`;
+						rendered = `<span class="copy-line" data-copy="${esc}" data-src="${srcEsc}">${rendered}</span>`;
 					}
 				}
 
@@ -487,7 +487,7 @@ export function renderMarkdown(src, opts = {}) {
 				.replace(/</g, '&lt;')
 				.replace(/>/g, '&gt;')
 				.replace(/"/g, '&quot;');
-			html += `<pre class="code-block" onclick="navigator.clipboard.writeText(this.dataset.copy);this.classList.add('copied');clearTimeout(this._t);this._t=setTimeout(()=>this.classList.remove('copied'),1200)" data-copy="${escaped}">${escaped}</pre>`;
+			html += `<pre class="code-block" data-copy="${escaped}">${escaped}</pre>`;
 			continue;
 		}
 

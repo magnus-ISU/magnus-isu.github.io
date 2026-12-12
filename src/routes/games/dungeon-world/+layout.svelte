@@ -133,17 +133,20 @@ function resolveClassItem(item) {
 const classOf = (text) =>
 	(text.split('\n')[0].match(/,\s*(.+?)\s+\d+\s*$/)?.[1] ?? '').trim().toLowerCase();
 
-// A class in the sidebar, long pressed or shift+clicked: your first character
-// of that class, or else a new one (in the open sheet if that is still empty),
-// and shown.
+// A class in the sidebar, long pressed or shift+clicked: with a blank sheet
+// open on the character sheet page, a new character in it (a second Fighter
+// too); otherwise your first character of that class, or else a new one.
 async function startSheet(item) {
 	const resolved = resolveClassItem(item);
 	const sheet = await loadClassSheet(resolved, getArtUrl(resolved.slug || item.slug));
 	if (!sheet) return;
 	const cls = classOf(sheet);
-	const have = Array.from({ length: characterSheet.slotCount }, (_, i) => i).find(
-		(i) => cls && classOf(characterSheet.slotText(i)) === cls,
-	);
+	const have =
+		currentSlug === 'character-sheet' && characterSheet.isEmpty
+			? undefined
+			: Array.from({ length: characterSheet.slotCount }, (_, i) => i).find(
+					(i) => cls && classOf(characterSheet.slotText(i)) === cls,
+				);
 	if (have !== undefined) characterSheet.switchTo(have);
 	else {
 		if (!characterSheet.isEmpty) characterSheet.addSlot();
@@ -211,6 +214,73 @@ async function handleNavClick(e, item, category) {
 	sidebarOpen = false;
 }
 
+// Gestures are click and long press; shift+click is a long press. Long pressing
+// a heading or an item copies its text, instead of whatever a click does there.
+const COPYABLE = 'h1, h2, h3, h4, .copy-line, .code-block';
+let copyTimer = null;
+let copyStart = null;
+let copyFired = false;
+
+const copyTarget = (e) => {
+	if (e.target.closest?.('button, input, textarea, select, a')) return null;
+	return e.target.closest?.(COPYABLE) ?? null;
+};
+
+function copyFrom(el) {
+	const text = el.dataset.copy ?? el.innerText.trim();
+	navigator.clipboard?.writeText(text);
+	el.classList.add('copied', 'lp-copied');
+	clearTimeout(el._t);
+	el._t = setTimeout(() => el.classList.remove('copied', 'lp-copied'), 1200);
+}
+
+function onCopyPointerDown(e) {
+	copyFired = false;
+	if (e.button !== 0) return;
+	const el = copyTarget(e);
+	if (!el) return;
+	copyStart = { x: e.clientX, y: e.clientY };
+	clearTimeout(copyTimer);
+	copyTimer = setTimeout(() => {
+		copyFired = true;
+		copyFrom(el);
+	}, 500);
+}
+
+function onCopyPointerMove(e) {
+	if (!copyStart) return;
+	const dx = e.clientX - copyStart.x;
+	const dy = e.clientY - copyStart.y;
+	if (dx * dx + dy * dy > 100) endCopyPress();
+}
+
+function endCopyPress() {
+	clearTimeout(copyTimer);
+	copyStart = null;
+}
+
+// The click that ends a long press, or a shift+click, copies and stops there.
+function onCopyClickCapture(e) {
+	if (copyFired) {
+		copyFired = false;
+		e.stopPropagation();
+		e.preventDefault();
+		return;
+	}
+	if (!e.shiftKey) return;
+	const el = copyTarget(e);
+	if (!el) return;
+	e.stopPropagation();
+	e.preventDefault();
+	copyFrom(el);
+}
+
+// No right-click actions anywhere; but a long press on a touch screen fires
+// this too, and its menu would cover what the long press does.
+function onContextMenu(e) {
+	if (e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents) e.preventDefault();
+}
+
 let loreTipEl = null;
 
 function onLoreTipOver(e) {
@@ -252,7 +322,8 @@ function onLoreTipOut(e) {
 
 <svelte:window onscroll={() => { scrolled = window.scrollY > 0; }} onkeydown={onSidebarKeydown} onclick={(e) => { if (!sidebarEl?.contains(e.target)) sidebarHasFocus = false; }} onpointerover={onLoreTipOver} onpointerout={onLoreTipOut} />
 
-<div class="dw-layout">
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div class="dw-layout" oncontextmenu={onContextMenu}>
 	<button
 		class="sidebar-toggle"
 		class:hide={sidebarOpen}
@@ -280,7 +351,6 @@ function onLoreTipOut(e) {
 								onpointerdown={(e) => onPointerDown(e, item, category.category)}
 								onpointerup={onPointerUp}
 								onpointercancel={onPointerUp}
-								oncontextmenu={(e) => e.preventDefault()}
 							>
 								{item.title}
 							</a>
@@ -329,7 +399,7 @@ function onLoreTipOut(e) {
 		<div class="sidebar-spacer"></div>
 	</nav>
 
-	<main class="dw-content">
+	<main class="dw-content" onpointerdown={onCopyPointerDown} onpointermove={onCopyPointerMove} onpointerup={endCopyPress} onpointercancel={endCopyPress} onclickcapture={onCopyClickCapture}>
 		{@render children?.()}
 		<div class="content-spacer"></div>
 	</main>
@@ -342,6 +412,15 @@ function onLoreTipOut(e) {
 {/if}
 
 <style>
+	/* Long pressed (or shift+clicked) and copied. */
+	/* Green over everything inside, the pink of a [name](description) too. */
+	.dw-content :global(.lp-copied),
+	.dw-content :global(.lp-copied *) {
+		color: #8f8 !important;
+		border-color: #8f8;
+		transition: color 0.15s;
+	}
+
 	.dw-layout, .dw-layout :global(*) {
 		-webkit-tap-highlight-color: transparent;
 	}

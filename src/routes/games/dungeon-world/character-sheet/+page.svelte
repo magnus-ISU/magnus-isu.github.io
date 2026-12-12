@@ -231,11 +231,25 @@ function doDelete(i) {
 	if (removed) undoStack.push({ type: 'delete', removed });
 }
 
+// A tab: click switches to it; long press (or shift+click) asks to delete it,
+// and the click that ends the long press does nothing else.
+let tabLongPressed = false;
 function onTabPointerDown(e, i) {
 	clearTimeout(longPressTimer);
+	tabLongPressed = false;
 	longPressTimer = setTimeout(() => {
+		tabLongPressed = true;
 		requestDelete(i);
 	}, 500);
+}
+
+function onTabClick(e, i) {
+	if (tabLongPressed) {
+		tabLongPressed = false;
+		return;
+	}
+	if (e.shiftKey) requestDelete(i);
+	else pickTab(i);
 }
 
 function onTabPointerUp() {
@@ -1206,7 +1220,8 @@ function onArticleClick(e) {
 		)
 	)
 		return;
-	if (target.closest('.char-body') && target.closest('h2, h3[data-hl]')) return;
+	// An h2 opens the dice like anywhere else; a glowing h3 toggles instead.
+	if (target.closest('.char-body') && target.closest('h3[data-hl]')) return;
 	e.preventDefault();
 	if (radialMenu && !radialMenu.closing) {
 		closeRadialMenu();
@@ -1452,8 +1467,7 @@ function expandSection(sectionName) {
 				title={characterSheet.slotConflict(i)
 					? `Kept from a sync ${characterSheet.slotConflict(i)}. Compare it with the other sheet of the same name, keep what you want, then delete one.`
 					: undefined}
-				onclick={(e) => { if (e.shiftKey) { requestDelete(i); } else { pickTab(i); } }}
-				ondblclick={() => requestDelete(i)}
+				onclick={(e) => onTabClick(e, i)}
 				onpointerdown={(e) => onTabPointerDown(e, i)}
 				onpointerup={onTabPointerUp}
 				onpointercancel={onTabPointerUp}
@@ -1485,7 +1499,7 @@ function expandSection(sectionName) {
 			<div class="sheet-top" class:stats-inline={statsInline} bind:this={sheetTopEl}>
 			<div class="sheet-header">
 				<div class="header-info" bind:this={headerInfoEl}>
-					<h2 class="char-name" onclick={(e) => { navigator.clipboard.writeText(cs.value); const el = e.currentTarget; el.classList.add('copied'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('copied'), 1200); }}>{parsed.name}</h2>
+					<h2 class="char-name" data-copy={cs.value} title="Long press to copy the whole sheet">{parsed.name}</h2>
 					{#if parsed.clazz || parsed.level}
 						<p class="char-subtitle">
 							{#if parsed.clazz}<span class="char-class">{parsed.clazz}</span>{/if}
@@ -1639,17 +1653,6 @@ function expandSection(sectionName) {
 						toggleH3Glow(glowH3);
 						return;
 					}
-					const h2 = e.target.closest('h2');
-					if (h2) {
-						const h2Text = h2.textContent.trim();
-						const collapsing = !h2.classList.contains('collapsed-heading');
-						if (collapsing) {
-							collapseSection(h2Text);
-						} else {
-							expandSection(h2Text);
-						}
-						return;
-					}
 				}}>
 					{#each bodyChunks as chunk}{@html chunk}{/each}
 				</div>
@@ -1675,24 +1678,11 @@ function expandSection(sectionName) {
 						class="sidebar-section-btn"
 						class:sidebar-section-collapsed={section.collapsed}
 						onclick={(e) => {
+							// Shift+click is a long press.
 							if (e.shiftKey) { section.collapsed ? expandAllAndScrollTo(section.name) : collapseSection(section.name); return; }
 							const el = e.currentTarget;
 							if (el._suppressClick) { el._suppressClick = false; return; }
-							const now = Date.now();
-							if (now - (el._lastClick || 0) < 400) {
-								el._lastClick = 0;
-								section.collapsed ? expandAllAndScrollTo(section.name) : collapseSection(section.name);
-								return;
-							}
-							el._lastClick = now;
 							section.collapsed ? expandSection(section.name) : scrollToSection(section.name);
-						}}
-						oncontextmenu={(e) => {
-							e.preventDefault();
-							const el = e.currentTarget;
-							clearTimeout(el._lpt);
-							el._suppressClick = true;
-							section.collapsed ? expandAllAndScrollTo(section.name) : collapseSection(section.name);
 						}}
 						onpointerdown={(e) => {
 							const el = e.currentTarget;

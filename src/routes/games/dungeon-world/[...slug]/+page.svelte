@@ -129,54 +129,19 @@ function extractSection(headingText) {
 	return lines.slice(startIdx, endIdx).join('\n').trimEnd();
 }
 
-let longPressHeading = null;
-let longPressTimeout;
-
-function doCopy(section, heading, append) {
-	if (append) {
-		navigator.clipboard
-			.readText()
-			.then((existing) => {
-				const sep = existing ? '\n\n' : '';
-				navigator.clipboard.writeText(existing + sep + section);
-			})
-			.catch(() => navigator.clipboard.writeText(section));
-	} else {
-		navigator.clipboard.writeText(section);
-	}
-	heading.classList.add('copied');
-	setTimeout(() => heading.classList.remove('copied'), 1000);
-}
-
+// A long press on a heading copies it (see the layout): here, the whole
+// section's markdown, which it finds in the heading's data-copy.
 function onArticlePointerDown(e) {
 	if (e.target.closest('.dungeon-block')) return;
 	const heading = e.target.closest('h1, h2, h3, h4, h5, h6');
 	if (!heading || !data.rawSource) return;
-	longPressHeading = null;
-	longPressTimeout = setTimeout(() => {
-		const text = heading.textContent.trim();
-		const section = extractSection(text);
-		if (!section) return;
-		longPressHeading = heading;
-		doCopy(section, heading, true);
-	}, 500);
-}
-
-function onArticlePointerUp() {
-	clearTimeout(longPressTimeout);
-}
-
-function onArticleContextMenu(e) {
-	if (e.target.closest('h1, h2, h3, h4, h5, h6')) e.preventDefault();
+	const section = extractSection(heading.textContent.trim());
+	if (section) heading.dataset.copy = section;
 }
 
 function onArticleClick(e) {
 	if (!data.rawSource) return;
 	if (e.target.closest('.dungeon-block')) return;
-	if (longPressHeading) {
-		longPressHeading = null;
-		return;
-	}
 	const heading = e.target.closest('h1, h2, h3, h4, h5, h6');
 	if (!heading) return;
 	// A section that starts collapsed ("## … ::") opens and closes on a click
@@ -199,12 +164,7 @@ function onArticleClick(e) {
 		}
 		heading.classList.add('copied');
 		setTimeout(() => heading.classList.remove('copied'), 1000);
-		return;
 	}
-	const text = heading.textContent.trim();
-	const section = extractSection(text);
-	if (!section) return;
-	doCopy(section, heading, e.shiftKey);
 }
 </script>
 
@@ -241,7 +201,7 @@ function onArticleClick(e) {
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<article class="dw-article" class:is-homebrew={data.isHomebrew && !hasPair} onclick={onArticleClick} onpointerdown={onArticlePointerDown} onpointerup={onArticlePointerUp} onpointercancel={onArticlePointerUp} oncontextmenu={onArticleContextMenu}>
+<article class="dw-article" class:is-homebrew={data.isHomebrew && !hasPair} onclick={onArticleClick} onpointerdown={onArticlePointerDown}>
 	{#if data.render === 'monsters'}
 		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<h1 onclick={() => globalExpand.toggle()} onkeydown={(e) => { if (e.key === 'Enter') globalExpand.toggle(); }} style="cursor: pointer">{data.title}</h1>
