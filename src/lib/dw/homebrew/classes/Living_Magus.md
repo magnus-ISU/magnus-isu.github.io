@@ -49,9 +49,11 @@ When you roll a 6- to **Cast a Spell**, it always succeeds to cast as expected, 
 
 ### Bonded
 Take the advanced move **Familiar**. The ritual to revive them will never be very taxing.
+(?+) Familiar
 
 ### Swordmage
 Take the mastery move **Warrior of the Mind**.
+(?+) Warrior of the Mind
 
 ### Sorcerer
 You do not use a spellbook to prepare spells. They are a part of your blood.

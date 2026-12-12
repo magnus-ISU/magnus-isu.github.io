@@ -1,4 +1,4 @@
-import { APPEND_RE, findInlineChoices, parseChoices } from './choices.js';
+import { APPEND_RE, TAKE_RE, findInlineChoices, parseChoices } from './choices.js';
 import { headingBreaks, parseHeading, splitChoiceMarker } from './headings.js';
 import { WEIGHT_RE, counterRe, currentWeight, isSpent, weighedItem } from './items.js';
 import { collapseTooltips } from './tooltips.js';
@@ -397,7 +397,7 @@ export function renderMarkdown(src, opts = {}) {
 
 		// "(?*>) …": added to the end of the sheet once free (see autoResolve);
 		// not for reading.
-		if (APPEND_RE.test(line)) {
+		if (APPEND_RE.test(line) || TAKE_RE.test(line)) {
 			continue;
 		}
 

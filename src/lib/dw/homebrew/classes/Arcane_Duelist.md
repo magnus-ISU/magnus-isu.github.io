@@ -136,14 +136,10 @@ When you **attack at near range with blades of cutting air**, roll+INT. On a 10+
 - You have to move to get a clear shot, placing you in danger.
 - You lose control of the wind, one way or another.
 
-### Dance With the Sky
-*Replaces Floating Step*  
-You move with inhuman grace and are capable of leaping distances that would be impossible for mere mortals. In addition, when you get a 10+ on **Hack & Slash**, take +1 ongoing to any Defy Danger rolls to navigate the battlefield until the battle ends.
-
 ### Steel Tells No Lies
 *Replaces Know Your Enemy*  
 When you **re-encounter somebody that has wronged you**, roll+INT. On a 10+, choose 2. On a 7-9, choose 1:
-- Gain a flash of insight as to what your rival is thinking at this very moment.
+- Gain a flash of insight as to what your rival is thinking at this very moment and taunt them into revealing more.
 - Take +1 forward against your rival and you realize a way to isolate them and yourself from anyone who would interfere with your duel.
 - The nature of their fighting style is laid bare before you; hold 1 Imitation to perform a move from it that you have seen. [1 Charge]
 

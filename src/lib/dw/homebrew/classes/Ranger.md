@@ -48,12 +48,15 @@ When you **Undertake a Perilous Journey through wilderness**, roll+WIS. Choose 4
 - The way back is safe and secure, at least for now.
 - The journey won't require the expenditure of any supplies or resources.
 - You aren't followed or seen, and you get the drop on whatever lies ahead.
+(?-) Half-Elven (Elf)
 
 ### Human
 You are tough and adaptable, and know better than most how to survive a grim situation. When you **Bandage** someone or yourself, they heal 2 more health and it only takes you a few seconds.
+(?-) Half-Elven (Human)
 
 ### Trapper
 You start with the **Trapper** advanced move.
+(?+) Trapper
 
 ### Civilized
 You’ve traveled among the wilds and the civilized lands, speaking to everyone about both. When you **spout lore about villages, dungeons, ruins, or their peoples**, take +1. In a settlement, you and your animal companion don't need to consume rations as long as someone is interested in your stories.
@@ -104,8 +107,15 @@ ______ does not understand life in the wild, so I will teach them.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 
-### Half-Elven
-Somewhere in your lineage lies mixed blood and it begins to show its presence. You gain the elf or human starting move.
+### Half-Elven (Elf)
+Somewhere in your lineage lies elven blood and it begins to show its presence. When you **Undertake a Perilous Journey through wilderness**, roll+WIS. Choose 4/3/2:
+- The journey takes only as long as if there was a well-maintained road along your route.
+- The way back is safe and secure, at least for now.
+- The journey won't require the expenditure of any supplies or resources.
+- You aren't followed or seen, and you get the drop on whatever lies ahead.
+
+### Half-Elven (Human)
+Somewhere in your lineage lies human blood and it begins to show its presence. You are tough and adaptable, and know better than most how to survive a grim situation. When you **Bandage** someone or yourself, they heal 2 more health and it only takes you a few seconds.
 
 ### God Amidst the Wastes
 Take the Druid move **God Amidst the Wastes**.

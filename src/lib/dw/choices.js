@@ -565,6 +565,61 @@ export function pickChoice(lines, id, optIndex, header) {
 //   (?*>$) ## Cleric Miracles (?>Spells) :: Cleric Miracles ::
 export const APPEND_RE = /^\(\?\*>([^)]*)\)\s+/;
 
+// "(?+) Name": once free (like "(?*>Dest)"), take the option headed Name from
+// whatever choice offers it, as if clicked but without the choice's effect: a
+// background that grants an advanced move doesn't level you up. The line
+// itself goes away, done or not. Never shown.
+// "(?-) Name" is the same, but drops the option instead: something you already
+// have, so it is no longer on offer. A move headed Name that you already have
+// goes too.
+//
+//   ### Swordmage
+//   Take the mastery move **Warrior of the Mind**.
+//   (?+) Warrior of the Mind
+//
+//   ### Human
+//   …
+//   (?-) Half-Elven (Human)
+export const TAKE_RE = /^\(\?([+-])\)\s+(.*?)\s*$/;
+
+// "*Replaces Duelist's Parry*", on a mastery move: once taken, the move it
+// replaces leaves the sheet, or the list of advanced moves (see autoResolve).
+const REPLACES_RE = /^\s*\*+Replaces\s+(.+?)\*+\s*$/i;
+
+function takeByName(lines, name, remove) {
+	const norm = (s) => s.trim().replace(/[’‘]/g, "'").toLowerCase();
+	const want = norm(name);
+	for (;;) {
+		const parsed = parseChoices(lines);
+		const inOption = new Set();
+		let found = null;
+		for (const g of parsed.groups.values()) {
+			if (g.kind === 'inline') continue;
+			for (const o of g.options) for (let j = o.start; j < o.end; j++) inOption.add(j);
+			if (found || g.kind !== 'blocks') continue;
+			const k = g.options.findIndex((o) => norm(parsed.heads[o.start]?.text ?? '') === want);
+			if (k !== -1) found = { g, k };
+		}
+		if (found && !remove) return applyGroup(lines, found.g, found.k, parsed) ?? lines;
+		if (found) {
+			const o = found.g.options[found.k];
+			lines = [...lines.slice(0, o.start), ...lines.slice(o.end)];
+			continue;
+		}
+		if (!remove) return lines;
+		// "(?-)" also drops a move you already have: a mastery move that
+		// "Replaces" it. The section runs to the next heading as deep or deeper.
+		const at = lines.findIndex(
+			(l, i) => !inOption.has(i) && parsed.kind[i] === 'heading' && parsed.heads[i].level >= 3 && norm(parsed.heads[i].text) === want,
+		);
+		if (at === -1) return lines;
+		const lvl = parsed.heads[at].level;
+		let end = at + 1;
+		while (end < lines.length && !(parsed.kind[end] === 'heading' && parsed.heads[end].level <= lvl)) end++;
+		lines = [...lines.slice(0, at), ...lines.slice(end)];
+	}
+}
+
 // Take every option of each "*" choice ("You start with: (?*)", "(?*>Book of
 // Brews)") that stands on its own: one inside an option not yet picked waits
 // until that option is taken. Returns the new lines (the same array if there
@@ -576,6 +631,27 @@ export function autoResolve(lines) {
 		for (const g of parsed.groups.values()) {
 			if (g.kind === 'inline') continue;
 			for (const o of g.options) for (let j = o.start; j < o.end; j++) inOption.add(j);
+		}
+		const take = lines.findIndex(
+			(l, i) => TAKE_RE.test(l) && !inOption.has(i) && parsed.kind[i] !== 'skip',
+		);
+		if (take !== -1) {
+			const [, sign, name] = lines[take].match(TAKE_RE);
+			lines = takeByName([...lines.slice(0, take), ...lines.slice(take + 1)], name, sign === '-');
+			continue;
+		}
+		// "*Replaces Name*" works like "(?-) Name", but stays to be read, so it
+		// only counts while Name is still on the sheet.
+		let replaced = null;
+		for (let i = 0; i < lines.length && !replaced; i++) {
+			const m = !inOption.has(i) && parsed.kind[i] === 'text' && lines[i].match(REPLACES_RE);
+			if (!m) continue;
+			const next = takeByName(lines, m[1], true);
+			if (next.length !== lines.length) replaced = next;
+		}
+		if (replaced) {
+			lines = replaced;
+			continue;
 		}
 		const free = lines.findIndex(
 			(l, i) => APPEND_RE.test(l) && !inOption.has(i) && parsed.kind[i] !== 'skip',
