@@ -1422,7 +1422,7 @@ function expandSection(sectionName) {
 		e.preventDefault();
 		undo();
 	}
-}} onresize={sizeEditor} />
+}} />
 
 <svelte:head>
 	<title>Character Sheet - Dungeon World</title>
