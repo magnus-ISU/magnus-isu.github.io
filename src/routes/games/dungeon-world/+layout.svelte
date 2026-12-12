@@ -413,6 +413,18 @@ function onLoreTipOut(e) {
 
 <style>
 	/* Long pressed (or shift+clicked) and copied. */
+	/* On a touch screen, holding still on text starts the system's selection
+	   (and on iOS a link's callout), which cancels the press before it counts
+	   as long. So what a long press does something with isn't selectable by
+	   touch; with a mouse it still is. */
+	@media (pointer: coarse) {
+		.dw-layout :global(:is(h1, h2, h3, h4, .copy-line, .code-block, button, a)) {
+			-webkit-user-select: none;
+			user-select: none;
+			-webkit-touch-callout: none;
+		}
+	}
+
 	/* Green over everything inside, the pink of a [name](description) too. */
 	.dw-content :global(.lp-copied),
 	.dw-content :global(.lp-copied *) {

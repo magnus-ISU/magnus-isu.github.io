@@ -1763,12 +1763,17 @@ function expandSection(sectionName) {
 						onpointerdown={(e) => {
 							const el = e.currentTarget;
 							el._suppressClick = false;
+							el._lpStart = { x: e.clientX, y: e.clientY };
 							el._lpt = setTimeout(() => {
 								el._suppressClick = true;
 								section.collapsed ? expandAllAndScrollTo(section.name) : collapseSection(section.name);
 							}, 500);
 						}}
-						onpointermove={(e) => { clearTimeout(e.currentTarget._lpt); }}
+						onpointermove={(e) => {
+							// A finger wobbles: only a real move (a swipe of the row) cancels.
+							const s = e.currentTarget._lpStart;
+							if (s && (e.clientX - s.x) ** 2 + (e.clientY - s.y) ** 2 > 100) clearTimeout(e.currentTarget._lpt);
+						}}
 						onpointerup={(e) => { clearTimeout(e.currentTarget._lpt); }}
 						onpointercancel={(e) => { clearTimeout(e.currentTarget._lpt); }}
 					>{section.name}</button>
