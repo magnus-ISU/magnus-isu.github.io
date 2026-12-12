@@ -155,25 +155,39 @@ function switchTab(i) {
 // The URL names the open character: ?name=gwenivere opens the first one called
 // that (any capitalization), and opening one puts its name there. A query
 // rather than a path, so the page stays one prerendered file.
+// Characters sharing a name are told apart by "&n=2", "&n=3"… for the second
+// and later ones; an n past the last of them is the first.
 const nameSlug = (name) => name.trim().toLowerCase().replace(/\s+/g, '-');
 let urlChecked = false;
+
+// The tabs whose character's name is `slug`, in order.
+const slotsNamed = (slug) =>
+	Array.from({ length: characterSheet.slotCount }, (_, i) => i).filter(
+		(i) => nameSlug(characterSheet.slotName(i)) === slug,
+	);
 
 $effect(() => {
 	if (!urlChecked) {
 		urlChecked = true;
-		const param = new URL(window.location.href).searchParams.get('name');
-		const want = param && nameSlug(param);
-		const at = want
-			? Array.from({ length: characterSheet.slotCount }, (_, i) => i).find(
-					(i) => nameSlug(characterSheet.slotName(i)) === want,
-				)
-			: undefined;
+		const params = new URL(window.location.href).searchParams;
+		const want = params.get('name') && nameSlug(params.get('name'));
+		const same = want ? slotsNamed(want) : [];
+		const n = Math.max(1, Math.round(+params.get('n')) || 1);
+		const at = same[n - 1] ?? same[0];
 		if (at !== undefined) untrack(() => switchTab(at));
 	}
 	const name = characterSheet.slotName(activeTab);
 	const url = new URL(window.location.href);
-	if (name) url.searchParams.set('name', nameSlug(name));
-	else url.searchParams.delete('name');
+	if (name) {
+		const slug = nameSlug(name);
+		const n = slotsNamed(slug).indexOf(activeTab) + 1;
+		url.searchParams.set('name', slug);
+		if (n > 1) url.searchParams.set('n', String(n));
+		else url.searchParams.delete('n');
+	} else {
+		url.searchParams.delete('name');
+		url.searchParams.delete('n');
+	}
 	if (url.href !== window.location.href) untrack(() => replaceState(url, page.state));
 });
 
