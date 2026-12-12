@@ -991,6 +991,17 @@ let charBodyEl = $state();
 let sheetTopEl = $state();
 let sheetTopHeight = $state(0);
 
+// The phone layout (no left sidebar): the section buttons are part of the
+// header there, so they stay with it; elsewhere they are beside the sheet.
+let isPhone = $state(false);
+$effect(() => {
+	const mq = window.matchMedia('(max-width: 768px)');
+	const update = () => (isPhone = mq.matches);
+	update();
+	mq.addEventListener('change', update);
+	return () => mq.removeEventListener('change', update);
+});
+
 // On a phone the section buttons are one row of pills: touch scrolls it as
 // it is; a mouse drags it, and the arrows page through it.
 let sectionsEl = $state();
@@ -1045,12 +1056,13 @@ function onSectionsClickCapture(e) {
 // until asked for, so the sheet itself is what you see first.
 let editorOpen = $state(false);
 
-async function toggleEditor(e) {
+// Open, the editor is all there is: the sheet goes, and the editor fills the
+// screen under the button back and the character tabs. Closed again, the
+// sheet comes back with you at its bottom, where the button was.
+async function toggleEditor() {
 	editorOpen = !editorOpen;
-	if (!editorOpen) return;
-	const drawer = e.currentTarget.closest('.sheet-drawer');
 	await tick();
-	drawer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	window.scrollTo({ top: editorOpen ? 0 : document.documentElement.scrollHeight, behavior: 'instant' });
 }
 
 // The stat pills sit in the header row, between the character's name and the
@@ -1516,7 +1528,7 @@ function expandSection(sectionName) {
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<article class="dw-article cs-article" class:radial-cursor={radialCursorOk} onclick={onArticleClick} onpointerdown={onArticlePointerDown} onmousemove={onArticleMouseMove}>
+<article class="dw-article cs-article" class:radial-cursor={radialCursorOk} class:editor-mode={editorOpen && !!parsed.name} onclick={onArticleClick} onpointerdown={onArticlePointerDown} onmousemove={onArticleMouseMove}>
 	{#if mounted && !parsed.name}
 		<h1>Character Sheet</h1>
 	{/if}
@@ -1551,6 +1563,55 @@ function expandSection(sectionName) {
 		}} />
 	</div>
 {/snippet}
+			{#snippet sectionBar()}
+			<!-- Beside the sheet, or on a phone a row of pills in the header:
+			     scrolled by dragging or with the arrows. -->
+			<div class="section-bar">
+			<button class="bar-scroll" aria-label="Scroll sections left" onclick={() => scrollSections(-1)}>‹</button>
+			<!-- svelte-ignore a11y_no_static_element_interactions -->
+			<div
+				class="collapsed-sidebar"
+				bind:this={sectionsEl}
+				onpointerdown={onSectionsPointerDown}
+				onpointermove={onSectionsPointerMove}
+				onpointerup={onSectionsPointerUp}
+				onpointercancel={onSectionsPointerUp}
+				onlostpointercapture={onSectionsPointerUp}
+				onclickcapture={onSectionsClickCapture}
+			>
+				{#each allSections as section}
+					<button
+						class="sidebar-section-btn"
+						class:sidebar-section-collapsed={section.collapsed}
+						onclick={(e) => {
+							// Shift+click is a long press.
+							if (e.shiftKey) { section.collapsed ? expandAllAndScrollTo(section.name) : collapseSection(section.name); return; }
+							const el = e.currentTarget;
+							if (el._suppressClick) { el._suppressClick = false; return; }
+							section.collapsed ? expandSection(section.name) : scrollToSection(section.name);
+						}}
+						onpointerdown={(e) => {
+							const el = e.currentTarget;
+							el._suppressClick = false;
+							el._lpStart = { x: e.clientX, y: e.clientY };
+							el._lpt = setTimeout(() => {
+								el._suppressClick = true;
+								section.collapsed ? expandAllAndScrollTo(section.name) : collapseSection(section.name);
+							}, 500);
+						}}
+						onpointermove={(e) => {
+							// A finger wobbles: only a real move (a swipe of the row) cancels.
+							const s = e.currentTarget._lpStart;
+							if (s && (e.clientX - s.x) ** 2 + (e.clientY - s.y) ** 2 > 100) clearTimeout(e.currentTarget._lpt);
+						}}
+						onpointerup={(e) => { clearTimeout(e.currentTarget._lpt); }}
+						onpointercancel={(e) => { clearTimeout(e.currentTarget._lpt); }}
+					>{section.name}</button>
+				{/each}
+			</div>
+			<button class="bar-scroll" aria-label="Scroll sections right" onclick={() => scrollSections(1)}>›</button>
+			</div>
+			{/snippet}
 
 	<!-- With no character yet, the editor is all there is to use. -->
 	{#if mounted && !parsed.name}
@@ -1666,6 +1727,8 @@ function expandSection(sectionName) {
 				</div>
 			{/if}
 
+			{#if isPhone}{@render sectionBar()}{/if}
+
 			{#if dragStat && parsed.stats[dragStat] !== undefined}
 				<div class="stat-drag-ghost" style="left: {dragCurX}px; top: {dragCurY}px">
 					<span class="stat-label">{dragStat}</span>
@@ -1734,53 +1797,7 @@ function expandSection(sectionName) {
 					{@render editorDrawer()}
 				{/if}
 			</div>
-			<!-- Beside the sheet, or on a phone a row of pills under the header:
-			     scrolled by dragging or with the arrows. -->
-			<div class="section-bar">
-			<button class="bar-scroll" aria-label="Scroll sections left" onclick={() => scrollSections(-1)}>‹</button>
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			<div
-				class="collapsed-sidebar"
-				bind:this={sectionsEl}
-				onpointerdown={onSectionsPointerDown}
-				onpointermove={onSectionsPointerMove}
-				onpointerup={onSectionsPointerUp}
-				onpointercancel={onSectionsPointerUp}
-				onlostpointercapture={onSectionsPointerUp}
-				onclickcapture={onSectionsClickCapture}
-			>
-				{#each allSections as section}
-					<button
-						class="sidebar-section-btn"
-						class:sidebar-section-collapsed={section.collapsed}
-						onclick={(e) => {
-							// Shift+click is a long press.
-							if (e.shiftKey) { section.collapsed ? expandAllAndScrollTo(section.name) : collapseSection(section.name); return; }
-							const el = e.currentTarget;
-							if (el._suppressClick) { el._suppressClick = false; return; }
-							section.collapsed ? expandSection(section.name) : scrollToSection(section.name);
-						}}
-						onpointerdown={(e) => {
-							const el = e.currentTarget;
-							el._suppressClick = false;
-							el._lpStart = { x: e.clientX, y: e.clientY };
-							el._lpt = setTimeout(() => {
-								el._suppressClick = true;
-								section.collapsed ? expandAllAndScrollTo(section.name) : collapseSection(section.name);
-							}, 500);
-						}}
-						onpointermove={(e) => {
-							// A finger wobbles: only a real move (a swipe of the row) cancels.
-							const s = e.currentTarget._lpStart;
-							if (s && (e.clientX - s.x) ** 2 + (e.clientY - s.y) ** 2 > 100) clearTimeout(e.currentTarget._lpt);
-						}}
-						onpointerup={(e) => { clearTimeout(e.currentTarget._lpt); }}
-						onpointercancel={(e) => { clearTimeout(e.currentTarget._lpt); }}
-					>{section.name}</button>
-				{/each}
-			</div>
-			<button class="bar-scroll" aria-label="Scroll sections right" onclick={() => scrollSections(1)}>›</button>
-			</div>
+			{#if !isPhone}{@render sectionBar()}{/if}
 		</div>
 	</div>
 {/if}
@@ -1953,6 +1970,64 @@ function expandSection(sectionName) {
 		min-width: 0;
 		margin-top: 1rem;
 		cursor: auto;
+	}
+
+	/* The editor open: only the drawer, one screen tall — the button back on
+	   top, then the tabs, and the editor in all the rest. */
+	.cs-article.editor-mode :is(.sheet-top, .char-body, .section-bar) {
+		display: none;
+	}
+
+	.cs-article.editor-mode .body-with-sidebar {
+		display: block;
+	}
+
+	:global(.dw-content:has(> .cs-article.editor-mode)) {
+		padding-bottom: 0;
+	}
+
+	.cs-article.editor-mode .sheet-drawer {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+		height: 100dvh;
+		margin: 0;
+	}
+
+	.cs-article.editor-mode .drawer-toggle {
+		flex: none;
+		height: 3rem;
+		border-top: none;
+		border-bottom: 1px solid #2a2a2a;
+	}
+
+	.cs-article.editor-mode .char-tabs {
+		flex: none;
+		width: 100%;
+		margin-top: 0.5rem;
+	}
+
+	.cs-article.editor-mode .sheet-editor {
+		flex: 1;
+		min-height: 0;
+		width: 100%;
+		margin: -8px auto 0.75rem;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.cs-article.editor-mode .sheet-editor :global(.textbox-wrap) {
+		flex: 1;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.cs-article.editor-mode .sheet-editor :global(textarea) {
+		flex: 1;
+		height: auto;
+		min-height: 0;
+		resize: none;
 	}
 
 	.drawer-toggle {
@@ -2613,20 +2688,16 @@ function expandSection(sectionName) {
 
 		.char-body {
 			grid-column: 1;
-			grid-row: 2;
+			grid-row: 1;
 		}
 
 		.sheet-drawer {
 			grid-column: 1;
-			grid-row: 3;
+			grid-row: 2;
 		}
 
+		/* In the header, under the stats: it scrolls with nothing but itself. */
 		.section-bar {
-			grid-column: 1;
-			grid-row: 1;
-			position: sticky;
-			top: var(--sheet-top-h, 0px);
-			z-index: 8;
 			display: flex;
 			align-items: center;
 			gap: 0.2rem;
