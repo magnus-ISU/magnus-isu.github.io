@@ -56,6 +56,7 @@ When you **Spout Lore about someone or something's fighting style** and roll 7+,
 
 ### A King's Court
 Your reputation precedes you. Take the **Reputation** advanced move.
+(?+) Reputation
 
 ### A Port in the Storm
 When you **return to a civilized settlement you’ve visited before**, tell the GM when you were last here. They’ll tell you how it’s changed since then.
