@@ -65,7 +65,7 @@ Your oaths sustain and revitalize you. When you **spend a night in prayer and me
 
 ## Gear
 You start with: (?*)
-[3 Weight] [2 Armor] Scale Armor *clumsy, worn*
+[3 Weight] [2 Armor] Scale Armor *clumsy*
 [0 Weight] Mark of Faith, describe it
 Choose your weapon: (?)
 [2 Weight] Halberd *reach, two-handed, +1 damage*

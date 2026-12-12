@@ -39,10 +39,10 @@ The stats below are for typical items. There are, of course, variations. A dull 
 ## Armor
 
 ### Armor List
-[10 Coin] [1 Weight] [1 Armor] **Leather Cuirass** *worn*  
-[80 Coin] [2 Weight] [1 Armor] **Chainmail and Gambeson** *worn, +1 armor vs cuts*  
-[150 Coin] [3 Weight] [2 Armor] **Scale Armor** *clumsy, worn*  
-[400 Coin] [4 Weight] [3 Armor] **Full Plate** *clumsy, worn*  
+[10 Coin] [1 Weight] [1 Armor] **Leather Cuirass**  
+[80 Coin] [2 Weight] [1 Armor] **Chainmail and Gambeson** *+1 armor vs cuts*  
+[150 Coin] [3 Weight] [2 Armor] **Scale Armor** *clumsy*  
+[400 Coin] [4 Weight] [3 Armor] **Full Plate** *clumsy*  
 [15 Coin] [2 Weight] [+1 Armor] **Shield**  
 [90 Coin] [3 Weight] [+1 Armor] **Tower Shield of Proof** *clumsy, cover*  
 
@@ -54,8 +54,6 @@ _n Armor_: It protects you from harm. When you take damage, subtract your armor 
 _+n Armor_: It protects you and stacks with other armor. Add its value to your total armor.
 
 _Clumsy_: It's tough to move around with. -1 ongoing while using it. This penalty is cumulative.
-
-_Worn_: To use it, you have to be wearing it.
 
 _Cover_: Simply standing behind it provides partial cover to you ([+1 armor])
 

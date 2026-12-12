@@ -65,11 +65,11 @@ You start with: (?*)
 [0 Weight] Some token of where you've traveled or where you're from
 Choose your weapon: (?)
 [1 Weight] Axe *close*
-[2 Weight] Two-Handed Sword *close, +1 damage*
+[2 Weight] Two-Handed Sword *close, two-handed, +1 damage*
 [0 Weight] Sling *near* and [2 Weight] Bag of Bullets [1 ammo]
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses] and [1 Weight] Dungeon Rations [5 rations]
-[2 Weight] [1 Armor] Chainmail and Gambeson *worn, +1 armor vs cuts*
+[2 Weight] [1 Armor] Chainmail and Gambeson *+1 armor vs cuts*
 
 ## Stats
 Damage: d10, HP: 17+Constitution, Load: 8+STR

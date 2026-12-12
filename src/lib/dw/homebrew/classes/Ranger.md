@@ -66,7 +66,7 @@ You can mimic any sound that you've heard a wild animal make, and communicate wi
 
 ## Gear
 You start with: (?*)
-[1 Weight] [1 Armor] Leather Cuirass *worn*
+[1 Weight] [1 Armor] Leather Cuirass
 [0 Weight] Hunter's Bow *near, far*
 [1 Weight] Quiver of Arrows [1 ammo]
 [1 Weight] Adventuring Gear [3 uses]

@@ -78,7 +78,7 @@ Choose your instrument or make up your own: (?)
 [0 Weight] A songbook in a forgotten tongue
 [40 Weight Stored] A grand piano, on your estate grounds
 Choose your clothing: (?)
-[1 Weight] [1 Armor] Leather Doublet *worn*
+[1 Weight] [1 Armor] Leather Doublet
 [0 Weight] A thick, worn cloak and [1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
 [0 Weight] Ostentatious clothes
 Choose one for your armaments: (?)

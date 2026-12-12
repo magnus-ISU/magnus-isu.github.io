@@ -75,7 +75,7 @@ You start with: (?*)
 [1 Weight] Dungeon Rations [5 rations]
 [1 Weight] Adventuring Gear [3 uses]
 Choose one for your defenses: (?)
-[2 Weight] [1 Armor] Chainmail and Gambeson *worn, +1 armor vs cuts*
+[2 Weight] [1 Armor] Chainmail and Gambeson *+1 armor vs cuts*
 [2 Weight] [+1 Armor] Shield
 Choose one armament: (?)
 [1 Weight] Warhammer *close*

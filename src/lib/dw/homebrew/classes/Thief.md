@@ -62,7 +62,7 @@ You always land on your feet. When you fall from any height, if you're conscious
 ## Gear
 You start with: (?*)
 [1 Weight] Dungeon Rations [5 rations]
-[1 Weight] [1 Armor] Dark Leathers *worn*
+[1 Weight] [1 Armor] Dark Leathers
 [0 Weight] Your chosen poison [3 charges]
 [10 Coin]
 Choose one for your arms: (?)

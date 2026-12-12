@@ -56,7 +56,7 @@ This ornate blade is red like the blood it drinks. When you **Hack and Slash the
 ### [3 Weight] Stormcleaver _reach, far, two-handed, +1 damage_
 A great two-handed sword of blued steel, its edge crackling faintly in dry air. When you **hurl a bolt of lightning down the blade** at a distant foe, roll+CON. On a 10+, deal 1d10+1 damage. On a 7–9, the lightning also strikes yourself or others around you, your choice.
 
-### [2 Weight] [+1 Armor] Staff of the Bulwark _close_
+### [2 Weight] [+1 Armor] Staff of the Bulwark *close*
 This staff is one of two used by a lone warrior to drive off an army. When you successfully **Defend** with it, you hold one more Vigilance, and you can go on the offensive without losing your hold.
 
 ### [2 Weight] Sun-Caller's Maul _close, two-handed, +1 damage_
