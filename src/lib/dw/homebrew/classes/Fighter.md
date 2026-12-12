@@ -51,7 +51,7 @@ When you **use pure strength to destroy an inanimate obstacle**, roll+STR. On a 
 ### Armored
 You ignore the *clumsy* tag on armor you wear.
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Human
 Once per battle you may reroll a single damage roll (yours or someone else's) and choose either result.
@@ -110,7 +110,7 @@ I have sworn to protect ______.
 I worry about the ability of ______ to survive in the dungeon.
 ______ is soft, but I will make them hard like me.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Merciless
 When you deal damage, deal +1d4 damage.
@@ -155,7 +155,7 @@ You know the lore of the ancients. When you **examine how armies move**, you can
 ### Multiclass Dabbler
 Get one move from another class. Treat your level as 2 lower.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Bloodthirsty
 *Replaces Merciless*  

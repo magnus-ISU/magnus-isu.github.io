@@ -302,13 +302,16 @@ test('a fighter can be built by clicking alone', () => {
 	const text = lines.join('\n');
 	assert.equal(name, 'Ozruk');
 	assert.deepEqual(text.match(/\(\?[^)]*\)/g), [
-		'(?[Level Up]>Starting Moves)',
-		'(?[Level Up]>Starting Moves)',
+		'(?[Level Up]>Moves)',
+		'(?[Level Up]>Moves)',
 	]);
 	assert.match(text, /^Range: Hand$/m);
 	assert.match(text, /^Range: Hand\nmessy\nforceful\nWhen it kills a mortal foe, heal 1d4 health$/m);
 	assert.doesNotMatch(text, /<div/);
-	assert.match(text, /^## Background\n\n### Human\n/m);
+	// Straight from the class file, which has no Moves (only a sheet renames
+	// Starting Moves): the background makes one where it was.
+	assert.match(text, /^## Moves\n+### Human\n/m);
+	assert.doesNotMatch(text, /^## Background/m);
 	assert.doesNotMatch(text, /### Elf/);
 	assert.match(text, /^\[2 Weight\] \[1 Armor\] Chainmail and /m);
 	assert.doesNotMatch(text, /Scale Armor/);
@@ -477,7 +480,7 @@ test('the dog takes two starting choices; the others become advanced moves', asy
 	const { buildCharacterSheet } = await import('../src/lib/dw/sheetBuilder.js');
 	let body = buildCharacterSheet(readClass('Dog.md'), '').split('\n').slice(4);
 	const headings = () => body.filter((l) => l.startsWith('## ')).map((l) => parseHeading(l).text);
-	assert.equal(headings().filter((t) => t === 'Starting Moves').length, 1);
+	assert.equal(headings().filter((t) => t === 'Moves').length, 1);
 	const names = (section) => {
 		const from = body.findIndex(
 			(l) => parseHeading(l)?.level === 2 && parseHeading(l).text === section,
@@ -499,7 +502,7 @@ test('the dog takes two starting choices; the others become advanced moves', asy
 	};
 	take('Dig');
 	take('Underdog');
-	assert.deepEqual(names('Starting Moves'), ["A Dog's Life", 'Canine Senses', 'Dig', 'Underdog']);
+	assert.deepEqual(names('Moves'), ["A Dog's Life", 'Canine Senses', 'Dig', 'Underdog']);
 	assert.ok(!headings().includes('Starting Choices'));
 	assert.ok(!body.some((l) => l.includes('You can later choose these moves')));
 	assert.deepEqual(names('Advanced Moves'), [
@@ -519,7 +522,7 @@ test('the dog takes two starting choices; the others become advanced moves', asy
 		adv.id,
 		adv.options.findIndex((o) => body[o.start] === '### Skittish'),
 	);
-	assert.equal(names('Starting Moves').at(-1), 'Skittish');
+	assert.equal(names('Moves').at(-1), 'Skittish');
 });
 
 // --- "---" among an h2's moves: a new set of columns ---

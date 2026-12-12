@@ -36,7 +36,7 @@ When you **bend or redirect an existing flame to your will** (something burning 
 ### Give Me Fuel, Give Me Fire
 When you **gaze intensely into someone's eyes**, you may ask them: "What fuels the flames of your desire?" They'll answer with the truth, even if they would otherwise keep this hidden.
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Touched by Flame
 You may be elf, dwarf, halfling, or human, but your soul has been suffused by fire. Tell the GM what you sacrificed to the flames or what was taken from you; in return, magical and mundane heat and fire no longer harm you.
@@ -93,7 +93,7 @@ ______ burns with a desire they won't admit.
 ______ is such a stick in the mud; it's up to me to show them how to have fun.
 ______ makes me want to be warm rather than dangerous.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Dragon of the West
 When you **roll a 12+ to use Zuko Style**, choose 3.
@@ -140,7 +140,7 @@ When you **stand before a place of powerful heat or flame**, tell the GM what yo
 ### Burn Down the House
 If there's already a gathering happening, you may join it and Carouse rolling +CHA without spending any money.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Dragon Dance
 *requires This Killing Fire*  

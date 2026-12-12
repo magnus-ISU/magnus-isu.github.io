@@ -36,7 +36,7 @@ When you **cry out a challenge to your enemies**, roll+CON. On a 10+ they treat 
 ### Outsider
 You may be elf, dwarf, halfling, or human, but you and your people are not from around here. At the beginning of each session, the tell the GM something about your homeland, why you left, or what you left behind. The GM may ask you a question as well.
 
-## Starting Moves (?)
+## Defense Style (?1>Moves)
 
 ### Full Plate and Packing Steel
 You ignore the *clumsy* tag on armor you wear.
@@ -44,7 +44,7 @@ You ignore the *clumsy* tag on armor you wear.
 ### Unencumbered, Unharmed
 So long as you are below your Load and neither wear armor nor carry a shield, take +2 armor.
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Frozen North
 You hail from merciless icy wastes. You are unaffected by mundane cold and can always find enough food to survive in frozen or barren lands. When you defy danger from cold, exhaustion, or harsh weather, take +1.
@@ -95,7 +95,7 @@ ______'s ways are strange and confusing.
 ______ is always getting into trouble — I must protect them from themselves.
 ______ shares my hunger for glory; the earth will tremble at our passing!
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Still Hungry
 Choose an additional appetite.
@@ -136,7 +136,7 @@ As long as you have 4 or less health take +1 ongoing.
 ### Appetite for Destruction
 Take a non-multiclass move from the fighter, bard or thief class list.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### War Cry
 When you **enter battle with a show of force** (a shout, a rallying cry, a battle dance) roll+CHA. On a 10+ both, on a 7-9 one or the other.

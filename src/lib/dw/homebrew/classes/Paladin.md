@@ -49,7 +49,7 @@ The GM will then tell you what vow or vows is required of you to maintain your b
 - Truth (forbidden: lies)
 - Hospitality (required: comfort to those in need, no matter who they are)
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Ward of the Temple
 You were raised from childhood within a sacred temple, trained in discipline and divine service. When you **seek guidance from the temple's archives or senior clergy,** roll+WIS. On a 10+, you gain clear insight and +1 forward on acting on that knowledge. On a 7-9, the answer is cryptic or requires a favor in return.
@@ -96,7 +96,7 @@ ______ has stood by me in battle and can be trusted completely.
 I respect the beliefs of ______ but hope they will someday see the true way.
 ______ is a brave soul, I have much to learn from them.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Divine Favor
 Gain the **Vessel of Power** and **Work Miracles** moves from the Cleric. Treat your level as one lower.
@@ -131,7 +131,7 @@ Take +1 to order hirelings.
 ### Hospitaller
 When you heal an ally, you heal +1d8 damage.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Evidence of Faith
 *Requires Divine Favor*  

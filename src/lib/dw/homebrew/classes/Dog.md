@@ -21,9 +21,9 @@ When you **take time to sniff around, or perk your ears up to listen carefully**
 - What can I smell that nobody else does?
 - Are or were there other dogs nearby?
 
-## Starting Choices (?2>Starting Moves>Advanced Moves)
+## Starting Choices (?2>Moves>Advanced Moves)
 
-You can later choose these moves as Advanced Moves.
+Choose 2 to begin with. You can later choose these moves as Advanced Moves.
 
 ### Tough Pelt
 When you **are in the heat of battle**, your thick and loose hide provides natural armor, granting you additional protection against harm. You gain +2 armor.
@@ -49,7 +49,7 @@ When you **dig through earth, sand, snow, or loose rubble**, roll+STR. On a 10+,
 - You make a mess someone is going to notice
 - You cause something unstable to give way
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Domesticated
 When you **try to communicate with people**, you take +1, and even on a miss they probably understand. When you **meet other domesticated animals**, even those not of your species, you can speak and Parley with them freely.
@@ -97,7 +97,7 @@ Which of you knew my previous owner? ______
 Which of you had a dog like me when you were young? ______
 Which of you truly understands me? ______
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### The Dog Did It
 When an **ally untruthfully blames you for something and you look guilty and play along**, roll+CHA. On a 10+ the lie is believed, and you suffer the blame instead. On a 7-9 the lie is believed, but you take the blame to heart and suffer a debility.
@@ -132,7 +132,7 @@ When you **bury an object outdoors**, no one else can find it without your help,
 ### Comfort
 When you **stay with an ally while they Make Camp**, curling up against them through the night, they may ignore one of their debilities, fears, or despairs for as long as you stay close to them. If you leave their side, the effect returns.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Phantom Finder
 *Requires Ruh-Roh!*  

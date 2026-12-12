@@ -33,7 +33,7 @@ When you **draw on a place of power to create a magical effect**, tell the GM wh
 - You and your allies will risk danger from ______
 - You'll have to disenchant ______ to do it
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Acolyte
 Add a Level 1 Cleric Miracle to your spellbook. You can scribe cleric Miracles to your spellbook the same way you do normal spells.
@@ -100,7 +100,7 @@ ______ must help me unlock my full magical power.
 ______ has seen the terrible power of magic, but I want to show them a better way.
 ______ wants me to use magic I'm not willing to.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Spellblade
 When you **Cast a Spell**, you get +d4 forward to damage from **Hack & Slash**. When you **Hack & Slash** someone, you get +1 forward to **Cast a Spell** targeting them.
@@ -155,7 +155,7 @@ When **another player's character comes to you for advice and you tell them what
 ### Missile Barrage
 When you **cast Magic Missiles**, on a hit, you may immediately recast it with improved Alacrity. Each time you do so, take -1 ongoing to cast it again until you stop. Do not mark experience for these additional rolls.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Self-Powered
 When you have time, expensive arcane materials, and a safe space, you can create your own place of power. Describe to the GM what kind of power it is and how you're binding it to this place, the GM will tell you someone or something that will have an interest in your workings.

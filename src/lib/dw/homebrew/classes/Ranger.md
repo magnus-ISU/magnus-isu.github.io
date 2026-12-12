@@ -40,7 +40,7 @@ When you work with your animal companion on something it's trained in...
 - …and you **take damage**, add its Armor to your armor
 - …and you **Discern Realities, Parley, or track**, add its Cunning to your roll
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Elf
 When you **Undertake a Perilous Journey through wilderness**, roll+WIS. Choose 4/3/2:
@@ -105,7 +105,7 @@ ______ is a friend of nature, so I will be their friend as well.
 ______ has no respect for nature, so I have no respect for them.
 ______ does not understand life in the wild, so I will teach them.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Half-Elven (Elf)
 Somewhere in your lineage lies elven blood and it begins to show its presence. When you **Undertake a Perilous Journey through wilderness**, roll+WIS. Choose 4/3/2:
@@ -177,7 +177,7 @@ Whether through your craftsmanship, its own resilience, or special training, you
 ### A Safe Place
 When you **set the watch for the night**, everyone takes +1 to take watch.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Trap Mastery
 *Requires Trapper*  

@@ -45,7 +45,7 @@ When you **unleash a miracle or rote**, roll+WIS. On a 10+, it goes off. On a 7-
 ### Turn Undead
 When you **hold your holy symbol aloft and call on your deity for protection**, roll+WIS. On a 7+, so long as you continue to pray and brandish your holy symbol, no undead may come within reach of you. On a 10+, you also momentarily daze intelligent undead and cause mindless undead to flee. Aggression breaks the effects and they are able to act as normal. Intelligent undead may still find ways to harry you from afar. They're clever like that.
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Dwarf
 You are one with stone. You know Words of Stone, a special version of Words of the Unspeaking which only works on stone. It is a rote for you.
@@ -111,7 +111,7 @@ ______ is a good and faithful person; I trust them implicitly.
 ______ is in constant danger, I will keep them safe.
 I am working on converting ______ to my faith.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Divine Intervention
 When you **are granted a spell by your deity**, hold 1 Intervention. Spend Intervention when you or an ally takes damage to call on your deity, who intervenes with an appropriate manifestation (a sudden gust of wind, a lucky slip, a burst of light) and negates the damage. [1 Charge]
@@ -160,7 +160,7 @@ When you declare someone an enemy of your faith before witnesses, word spreads. 
 ### Keeper of the Order
 Get one non-multiclass move from the Paladin or Princess.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Apotheosis
 The first time you **spend time in prayer as appropriate to your god** after taking this move, choose a feature associated with your deity (rending claws, wings of sapphire feathers, an all-seeing third eye, etc.). When you emerge from prayer, you permanently gain that physical feature.

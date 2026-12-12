@@ -24,7 +24,7 @@ When you **cross swords with a humanoid opponent**, gain +1 forward to discern r
 - What emotion drives this person?
 - What is this person trying to hide?
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Elf
 You descend from an ancient martial tradition. Take +1 to Spout Lore on anything related to warfare.
@@ -71,7 +71,7 @@ ______ and I are regular training partners.
 I may have killed a relative of ______ at some point in the past.
 ______ seems like they would fold at the first sign of trouble. I don't trust them.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Armored
 Ignore the *clumsy* tag on any armor you wear.
@@ -121,7 +121,7 @@ Take the Wizard's **Prepare Spells** and **Cast a Spell** moves. Treat your leve
 ### Multiclass Dabbler
 Get one move from another class. Treat your level as 2 lower.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Blade Savant
 Learn INT techniques; you know a total of Level + 3 \* INT techniques.

@@ -36,7 +36,7 @@ When you **declare you know someone who can help you**, describe that person and
 ### Collegium Scholar
 When you roll a 7+ to Spout Lore, you can ask the GM a follow-up question of your choice about the topic; they’ll answer truthfully.
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Fey Tutelage
 You learned from one or more denizens of the faerie realm. Were you abducted as a child? Was it part of an exchange? Lost in the woods? Maybe you overheard a dryad or nymph singing. Regardless, your music is magical indeed. When you use **Magical Music with a specific person in mind**, on a 7+ you can choose one person in the audience to be affected by your unearthly and beautiful music. The GM chooses which of the 3 options they are afflicted by.
@@ -149,7 +149,7 @@ ______ plays an important role in my performances.
 - Which of you has long travelled with me?
 - Which of you is also an outcast?
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Words of Fire
 When you **speak to enflame the passions of a group**, roll+CHA. On a 10+, choose two. On a 7-9, choose one:
@@ -213,7 +213,7 @@ Get one move from another class. Treat your level as 2 lower.
 ### Multiclass Initiate
 Get one move from another class. Treat your level as 2 lower.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Silver Tongued
 When you **use words to avoid suspicion or trouble**, roll+CHA: on a 10+, hold 2 Nerve; on a 7-9, hold 1 Nerve. You may spend Nerve, 1-for-1, to: [2 Charges]

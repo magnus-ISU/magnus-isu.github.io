@@ -145,11 +145,20 @@ function transformClassForSheet(
 	if (top === -1) top = lines.length;
 	if (gear.length) lines = insertBlock(lines, top, gear);
 
+	// On a sheet "Starting Moves" is just "Moves". The classes send what you
+	// take there themselves ("## Background (?1>Moves)"); an SRD class's
+	// ">Starting Moves" is pointed at it too.
+	const toMoves = (s) => (s && /^starting\s+moves$/i.test(s.trim()) ? 'Moves' : s);
 	for (let i = 0; i < lines.length; i++) {
-		const h = h2At(lines, i);
-		if (h && /^(?:Advanced|Mastery)\s+Moves$/i.test(h.text)) {
-			lines[i] = formatHeading({ ...h, collapsed: true });
+		let h = h2At(lines, i);
+		if (!h) continue;
+		if (/^starting\s+moves$/i.test(h.text)) h = { ...h, text: 'Moves' };
+		if (h.choice?.dest || h.choice?.rest) {
+			h = { ...h, choice: { ...h.choice, dest: toMoves(h.choice.dest), rest: toMoves(h.choice.rest) } };
+			if (!h.choice.rest) delete h.choice.rest;
 		}
+		if (/^(?:Advanced|Mastery)\s+Moves$/i.test(h.text)) h = { ...h, collapsed: true };
+		lines[i] = formatHeading(h);
 	}
 
 	const spells = spellList?.raw ? spellSections(spellList) : null;

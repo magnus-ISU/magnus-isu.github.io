@@ -94,10 +94,11 @@ test('a background that grants a mastery move takes it without levelling up', ()
 	let levelled = false;
 	body = autoResolve(pickChoice(body, g.id, k, { levelUp: () => (levelled = true) }));
 	assert.equal(levelled, false);
-	const starting = body.indexOf(body.find((l) => l.startsWith('## Starting Moves')));
-	const background = body.findIndex((l) => l.startsWith('## Background'));
+	const starting = body.indexOf(body.find((l) => l.startsWith('## Moves')));
+	assert.ok(!body.some((l) => l.startsWith('## Background')), 'no Background section left');
 	const at = body.indexOf('### Warrior of the Mind');
-	assert.ok(at > starting && at < background, 'in Starting Moves');
+	const after = body.findIndex((l, i) => i > starting && l.startsWith('## '));
+	assert.ok(at > starting && at < after, 'in Moves');
 	assert.equal(body.filter((l) => l === '### Warrior of the Mind').length, 1);
 });
 

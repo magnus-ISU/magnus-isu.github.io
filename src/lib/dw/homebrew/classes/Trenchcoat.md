@@ -3,7 +3,7 @@ Look at you. A perfectly normal, very tall adventurer in a long coat and a low h
 
 You play both of you. The one on the bottom is the brawn; the one on top is the brains and the magic. Together, you are one whole, slightly wobbly hero. Nobody can ever find out.
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Goblins in a Coat
 You were run out of the warren together and have stuck together since. When you **sneak, scrounge, or steal**, take +1 forward if you split up to do it.
@@ -77,7 +77,7 @@ On a 7-9, choose one:
 ### Hey, I've Got One
 When you **produce something inconceivable from the folds of your trenchcoat**, the specific details of when you got it or from what you conjured it will become clearer over time.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Spellcaster
 Gain the Wizard's Cast a Spell and Prepare Spells moves. You can prepare half your level + 1 spells.
@@ -100,7 +100,7 @@ When you **split apart and act separately**, each half can act independently usi
 ### Deep Pockets
 When you **reach into the trenchcoat for a mundane item**, you have it, as long as it could fit. Once per session.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Three in a Trenchcoat
 A third friend has joined the stack. Gain one starting move from any other class; they're the one doing it.

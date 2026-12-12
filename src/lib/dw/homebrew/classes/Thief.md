@@ -37,7 +37,7 @@ Choose your poison: (?)
 - Goldenroot (applied): The target treats the next creature they see as a trusted ally, until proved otherwise
 - Arsenic Bloom (applied): After an hour, the target begins vomiting; a few hours later they die unless treated with antitoxin.
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Human
 You are a professional. When you spout lore or discern realities about criminal activities, take +1.
@@ -99,7 +99,7 @@ ______ has my back when things go wrong.
 ______ knows incriminating details about me.
 ______ and I have a con running.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Hide In Shadows
 When you keep still in shadows or darkness, enemies never spot you until you make a movement.
@@ -148,7 +148,7 @@ When you **tell someone something they're inclined to be skeptical of**, roll+CH
 - They'll want some additional proof before they allow you to do anything that could get them in trouble.
 - They'll decide within a few minutes that they were right to be skeptical of you.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Walk Through Shadows
 *Requires Hide In Shadows*  

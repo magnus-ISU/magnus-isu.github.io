@@ -41,7 +41,7 @@ Your voice is particularly arresting. You have no trouble speaking over chatter,
 Your princess has a nemesis. A villain who pursues her and would kill for something she has. What is that thing? A Birthright? A Destiny? An item of power? A power within herself? A love? A slight committed? Choose two tags to describe your nemesis. The GM will choose one additional tag.
 *Cold, Witch, Queen, Dark, Bright, Beautiful, Relative, Ugly, Old, Young, Royal, Wrathful, Chancellor, Faery*
 
-## Background (?)
+## Background (?1>Moves)
 
 ### A Poor Kingdom
 When you **prove your worth to a group of naysayers**, many will become your most ardent supporters.
@@ -98,7 +98,7 @@ I have seen ______ in my nightmares.
 ______ is my trusted confidant.
 ______ trusts my word completely.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Unicorn
 You have a UNICORN. Tell the GM their name, temperament, build, and color.
@@ -140,7 +140,7 @@ Take one non-multiclass move from the Fighter. Your damage die increases.
 ### Rebellious Princess
 Take one non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as 2 lower.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Princess's Promise
 When you **meet somebody new** and they express a need for something immaterial, give them reason to believe that you can help them attain it and they will follow your word as long as they have reason to believe you.

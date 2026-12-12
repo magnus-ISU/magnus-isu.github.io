@@ -29,7 +29,7 @@ On any result, you leave a trace; they know something touched their mind.
 ### Hive Whispers
 When you **listen in the quiet for the voice of the Elder Brain**, ask the GM one question about a nearby mind, psychic power, or aberration. The GM will answer honestly, but the Brain always asks something of you in return.
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Servant of the Deep
 You are loyal to the Brain above all, and your host is only the latest of many. When you **leave your host's skull to devour another mind**, you take control of the new body and its STR, DEX, and CON. You get hazy flashbacks from their mind; take +1 forward to Spout Lore based on their memories. While you are outside a host, any damage kills you.
@@ -76,7 +76,7 @@ ______ knows exactly what I am.
 ______ would make a fine host.
 ______ keeps my host's memory alive, and I don't know why I let them.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Thrall
 When you **Psionic Lash and choose to stun**, you may instead give them one simple command, which they obey before they realize what happened.
@@ -105,7 +105,7 @@ When you **study someone for a few minutes**, you can mimic their voice, manneri
 ### Brood Sense
 You can always tell when another illithid or tadpole is near, and they can't hide from you.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Ceremorphosis
 *Requires Tentacle Graft*  

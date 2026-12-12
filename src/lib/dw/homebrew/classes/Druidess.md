@@ -34,7 +34,7 @@ While in your borrowed form, you have its innate armor, qualities, tags, and abi
 When you **perform a little ritual and make an offering of something they'd like (whisky, incense, blood, etc.)**, the spirits of a place manifest before you—not always friendly, but at least curious and willing to hear you out.
 When you commune with the spirit of a beast and ask to borrow its form, it will ask something of you. Meet its request, and henceforth you can shapechange into that beast, as though it were native to your homeland.
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Initiate of the First Circle
 You belong to a far-flung sect devoted to balance and the natural order. When you **use adventurer's gear to mark an area with sacred symbols**, the area is warded against one of the following so long as the symbols remain:
@@ -105,7 +105,7 @@ Which of you has shared in my adventures?
 Which of you is often the butt of my jokes?
 Which of you most enjoys my tales?
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### God Amidst The Wastes
 You can cast bindings; it's up to you whether you serve one God or many or none, and if the powers you serve have been forgotten or how they are practiced by others.  
@@ -154,7 +154,7 @@ Additionally, when you Parley, those who look on nature with awe and without kno
 ### Flesh of my Flesh
 When you **borrow a form**, you may spend a minute to grant the form to your companions as well. They may change back at will but after each time they roll (except damage) they take -1 ongoing while shapechanged until they revert to their natural form.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Doppelganger's Dance
 When you **Shapechange**, you can take -1 to the roll in order to take on the form of a specific individual or creature you have seen. Even if you succeed, take -1 ongoing until you release the form.

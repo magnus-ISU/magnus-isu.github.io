@@ -226,9 +226,13 @@ function cancelDelete() {
 	pendingDeleteIdx = null;
 }
 
-function doDelete(i) {
+// Like switching tabs: stay at the bottom, by the tabs, as the sheet changes.
+async function doDelete(i) {
 	const removed = characterSheet.deleteSlot(i);
-	if (removed) undoStack.push({ type: 'delete', removed });
+	if (!removed) return;
+	undoStack.push({ type: 'delete', removed });
+	await tick();
+	window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
 }
 
 // A tab: click switches to it; long press (or shift+click) asks to delete it,
@@ -2309,8 +2313,11 @@ function expandSection(sectionName) {
 		display: none;
 	}
 
+	/* A click on an h3 toggles its glow (or picks it, as an option), not the
+	   dice: a pointer, not the dice cursor. */
 	.char-body :global(h3) {
 		margin-top: 0;
+		cursor: pointer;
 	}
 
 	.char-body :global(h3.glow) {

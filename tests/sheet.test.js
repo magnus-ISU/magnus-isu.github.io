@@ -66,7 +66,7 @@ test('the class title is a collapsible h2 and the credit is left off', () => {
 		[
 			'The Fighter',
 			'Gear',
-			'Starting Moves',
+			'Moves',
 			'Background',
 			'Stats',
 			'Advanced Moves',
@@ -97,7 +97,7 @@ test('the wizard starts with cantrips, the other spells as options, and a 2d4 da
 		[
 			'The Wizard',
 			'Gear',
-			'Starting Moves',
+			'Moves',
 			'Background',
 			'Stats',
 			'Advanced Moves',
@@ -291,7 +291,7 @@ test('the paladin gets a collapsed, empty list of Miracles with Divine Favor', (
 	const before = sheet('homebrew/classes/Paladin.md');
 	assert.ok(!sections(before).has('Miracles'));
 	assert.ok(!sections(before).has('Spell Options'));
-	const taken = pickInto(before, 'Starting Moves', (l) => l === '### Divine Favor').split('\n');
+	const taken = pickInto(before, 'Moves', (l) => l === '### Divine Favor').split('\n');
 	const text = [...taken.slice(0, 4), ...autoResolve(taken.slice(4))].join('\n');
 	const paladin = sections(shown(text));
 	assert.deepEqual(
@@ -306,7 +306,7 @@ test('the paladin gets a collapsed, empty list of Miracles with Divine Favor', (
 		'Guidance',
 		'Cure Wounds',
 	]);
-	assert.ok(paladin.get('Starting Moves').includes('### Divine Favor'));
+	assert.ok(paladin.get('Moves').includes('### Divine Favor'));
 	assert.ok(!/playbook by/i.test(text));
 	// A pick still finds the collapsed section.
 	const after = sections(pickInto(text, 'Miracles', 0));

@@ -31,7 +31,7 @@ There is always a chandelier, rope, window, cart, easily-spooked herd of livesto
 ### A Lover in Every Port
 When you **enter a town that you've been to before** (your call), roll+CHA. On a 10+, there's an old flame of yours who is willing to assist you somehow. On a 7-9, they're willing to help you, for a price. On a miss, your romantic misadventures make life more complicated for the party.
 
-## Background (?)
+## Background (?1>Moves)
 
 ### Human
 You are especially resourceful. When you **use Plan of Action**, take +1 to any roll made to make use of hazards created by the move.
@@ -78,7 +78,7 @@ ______ is someone I can rely on to make me look good.
 ______ needs to work on their appearance.
 ______ needs education on this heroing business, and I will provide it whether they want it or not.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Anything You Can Do...
 You are a quick student, and a bit of a showboat. When you **Make Camp**, choose one move another player knows and hold Showoff equal to the number of bonds you have with that player. You can spend 1 Showoff to use that move. When you **Make Camp**, lose any remaining Showoff. [3 Charges]
@@ -118,7 +118,7 @@ Gain one move from another class. Treat your level as 2 lower.
 ### The Best Defense
 When you **hold your blade and see a projectile** loosed at you, you can parry it, causing it to miss you. Explosives, boulders, or magical attacks might still harm you.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### A Knight in Shining Armor Appears
 When you **dramatically appear in the middle of a tense situation**, deliver a quick speech and roll+CHA. On a 10+, all three. On a 7-9, choose two:

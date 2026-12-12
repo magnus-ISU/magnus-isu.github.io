@@ -43,7 +43,7 @@ When you **meet with another alchemist and tell them secrets you've learned**, a
 ### Taste Test
 When you **taste, sniff, or handle an unknown substance, residue, or wound** if it is dangerous, roll+CON. If it is safe or on a 10+, the GM tells you how it got there, what it does and is, and how it was made. On a 7–9, the GM tells you two of those, or all three if you suffer a mild dose of its effects.
 
-## Background (?>>Advanced Moves)
+## Background (?1>Moves>Advanced Moves)
 
 You can later choose these as advanced moves, except Construct.
 
@@ -120,7 +120,7 @@ ______ needs something I can make.
 ______ has drunk one of my brews, and it went poorly.
 ______ is the perfect subject for my next experiment.
 
-## Advanced Moves (?[Level Up]>Starting Moves)
+## Advanced Moves (?[Level Up]>Moves)
 
 ### Tinkerer
 When you **alter or inspect a magical device**, roll+INT. On a 7+, you know how it works. On a 10+, choose 2; on a 7–9, choose 1:
@@ -181,7 +181,7 @@ Add the Sovereign Glue to your Book of Brews. (?*>Book of Brews)
 - **Sovereign Glue**   *Heat wood vinegar and magical collagen to just under boiling.*  
   When it touches anything except glass, after a minute it won't come off, ever.
 
-## Mastery Moves (?[Level Up]>Starting Moves)
+## Mastery Moves (?[Level Up]>Moves)
 
 ### Philosopher's Stone
 *Requires Equivalent Exchange and Elixir of Life*  
