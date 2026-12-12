@@ -1071,8 +1071,23 @@ function checkRadialBounds(x, y) {
 	return true;
 }
 
+// Radius + button radius: how far the ring's center must sit from an edge.
+const RADIAL_MARGIN = 92;
+
+// Clicks this close to a window edge never open the ring.
+const RADIAL_EDGE_DEAD = 48;
+
+function radialClickOk(x, y) {
+	const d = RADIAL_EDGE_DEAD;
+	return (
+		window.innerWidth >= 2 * RADIAL_MARGIN &&
+		window.innerHeight >= 2 * RADIAL_MARGIN &&
+		x >= d && y >= d && x <= window.innerWidth - d && y <= window.innerHeight - d
+	);
+}
+
 function onArticleMouseMove(e) {
-	radialCursorOk = checkRadialBounds(e.clientX, e.clientY);
+	radialCursorOk = radialClickOk(e.clientX, e.clientY);
 }
 
 function onArticlePointerDown(e) {
@@ -1113,8 +1128,11 @@ function onArticleClick(e) {
 		closeRadialMenu();
 		return;
 	}
-	const rx = e.clientX,
-		ry = e.clientY;
+	if (!radialClickOk(e.clientX, e.clientY)) return;
+	// Near an edge (the sticky header, say), nudge the ring inward to fit.
+	const m = RADIAL_MARGIN;
+	const rx = Math.min(Math.max(e.clientX, m), window.innerWidth - m),
+		ry = Math.min(Math.max(e.clientY, m), window.innerHeight - m);
 	if (!checkRadialBounds(rx, ry)) return;
 	clearRadialTimer();
 	radialMenu = {
