@@ -69,12 +69,12 @@ Chaotic: Indulge a desire that belongs to you, not the Brain.
 Evil: Infect a new mind with an illithid tadpole.
 
 ### Bonds
-\_\_\_\_\_ knew my host before. They don't know my host is gone.
-\_\_\_\_\_ despises the illithid and all they stand for.
-\_\_\_\_\_ has sought psychic power, and I could give it to them.
-\_\_\_\_\_ knows exactly what I am.
-\_\_\_\_\_ would make a fine host.
-\_\_\_\_\_ keeps my host's memory alive, and I don't know why I let them.
+______ knew my host before. They don't know my host is gone.
+______ despises the illithid and all they stand for.
+______ has sought psychic power, and I could give it to them.
+______ knows exactly what I am.
+______ would make a fine host.
+______ keeps my host's memory alive, and I don't know why I let them.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

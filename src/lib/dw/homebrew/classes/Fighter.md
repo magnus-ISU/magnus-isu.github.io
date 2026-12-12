@@ -107,10 +107,10 @@ Neutral: Defeat a worthy opponent.
 Evil: Kill a defenseless or surrendered enemy.
 
 ### Bonds
-\_\_\_\_\_ owes me their life, whether they admit it or not.
-I have sworn to protect \_\_\_\_\_.
-I worry about the ability of \_\_\_\_\_ to survive in the dungeon.
-\_\_\_\_\_ is soft, but I will make them hard like me.
+______ owes me their life, whether they admit it or not.
+I have sworn to protect ______.
+I worry about the ability of ______ to survive in the dungeon.
+______ is soft, but I will make them hard like me.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

@@ -29,13 +29,13 @@ When you **pray for guidance, even for a moment, and ask, "What here is evil?"**
 
 ### Quest
 When you **dedicate yourself to a mission through prayer and ritual cleansing**, state what you set out to do:
-- Slay \_\_\_\_\_, a great blight on the land
-- Defend \_\_\_\_\_ from the iniquities that beset them
-- Discover the truth of \_\_\_\_\_
+- Slay ______, a great blight on the land
+- Defend ______ from the iniquities that beset them
+- Discover the truth of ______
 
 Then choose up to two boons:
-- An unwavering sense of direction to \_\_\_\_\_
-- Invulnerability to \_\_\_\_\_ (e.g., swords, weapons, fire, enchantment, etc.)
+- An unwavering sense of direction to ______
+- Invulnerability to ______ (e.g., swords, weapons, fire, enchantment, etc.)
 - A mark of divine authority
 - Senses that pierce lies
 - A voice that transcends language
@@ -92,10 +92,10 @@ Lawful: Deny mercy to a criminal or unbeliever.
 Good: Endanger yourself to protect someone weaker than you.
 
 ### Bonds
-\_\_\_\_\_'s misguided behavior endangers their very soul!
-\_\_\_\_\_ has stood by me in battle and can be trusted completely.
-I respect the beliefs of \_\_\_\_\_ but hope they will someday see the true way.
-\_\_\_\_\_ is a brave soul, I have much to learn from them.
+______'s misguided behavior endangers their very soul!
+______ has stood by me in battle and can be trusted completely.
+I respect the beliefs of ______ but hope they will someday see the true way.
+______ is a brave soul, I have much to learn from them.
 
 ## Miracles ::
 Take the advanced move **Divine Favor** to work Miracles.

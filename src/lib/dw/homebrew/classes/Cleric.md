@@ -106,10 +106,10 @@ Lawful: Endanger yourself following the precepts of your church or god.
 Evil: Harm another to prove the superiority of your church or god.
 
 ### Bonds
-\_\_\_\_\_ has insulted my deity; I do not trust them.
-\_\_\_\_\_ is a good and faithful person; I trust them implicitly.
-\_\_\_\_\_ is in constant danger, I will keep them safe.
-I am working on converting \_\_\_\_\_ to my faith.
+______ has insulted my deity; I do not trust them.
+______ is a good and faithful person; I trust them implicitly.
+______ is in constant danger, I will keep them safe.
+I am working on converting ______ to my faith.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

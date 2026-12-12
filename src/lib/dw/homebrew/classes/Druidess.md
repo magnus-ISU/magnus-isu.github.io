@@ -85,10 +85,10 @@ Neutral: Eliminate an unnatural menace.
 Chaotic: Destroy a symbol of civilization.
 
 ### Bonds
-\_ smells more like prey than a hunter.
-The spirits told me of a great danger following \_
-I have shown \_ a secret rite of the Land
-\_ has tasted my blood and I theirs. We are bound by it.
+______ smells more like prey than a hunter.
+The spirits told me of a great danger following ______
+I have shown ______ a secret rite of the Land
+______ has tasted my blood and I theirs. We are bound by it.
 Which of you also reveres the old gods?
 Which of you dismisses me as a primitive?
 Which of you disregards the natural order?
@@ -99,7 +99,7 @@ Which of you is being watched by my sect?
 Which of you has reason to distrust my sect?
 About which of you do the spirits whisper?
 Which of you is followed by a dark presence?
-Which of you thinks thinks me a mummer?
+Which of you thinks me a mummer?
 Which of you has also seen the spirit realm?
 Which of you has shared in my adventures?
 Which of you is often the butt of my jokes?

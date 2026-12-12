@@ -297,6 +297,12 @@ export function renderMarkdown(src, opts = {}) {
 			escapes.push(ch);
 			return `\x00ESC${escapes.length - 1}\x00`;
 		});
+		// "______" standing alone (a blank to fill in, as in bonds) is not
+		// emphasis: a run of underscores with no word character on either side.
+		t = t.replace(/(?<!\w)_{2,}(?!\w)/g, (run) => {
+			escapes.push(run);
+			return `\x00ESC${escapes.length - 1}\x00`;
+		});
 
 		// Preserve inline HTML tags through escaping
 		const htmlTags = [];

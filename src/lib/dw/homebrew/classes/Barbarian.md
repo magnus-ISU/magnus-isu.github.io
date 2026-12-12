@@ -90,10 +90,10 @@ Chaotic: Eschew a convention of the civilized world.
 Neutral: Teach someone the ways of your people.
 
 ### Bonds
-\_\_\_\_\_ is puny and foolish, but amusing to me.
-\_\_\_\_\_'s ways are strange and confusing.
-\_\_\_\_\_ is always getting into trouble — I must protect them from themselves.
-\_\_\_\_\_ shares my hunger for glory; the earth will tremble at our passing!
+______ is puny and foolish, but amusing to me.
+______'s ways are strange and confusing.
+______ is always getting into trouble — I must protect them from themselves.
+______ shares my hunger for glory; the earth will tremble at our passing!
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

@@ -94,10 +94,10 @@ Neutral: Avoid detection or infiltrate a location.
 Evil: Shift danger or blame from yourself to someone else.
 
 ### Bonds
-I stole something from \_\_\_\_\_.
-\_\_\_\_\_ has my back when things go wrong.
-\_\_\_\_\_ knows incriminating details about me.
-\_\_\_\_\_ and I have a con running.
+I stole something from ______.
+______ has my back when things go wrong.
+______ knows incriminating details about me.
+______ and I have a con running.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

@@ -66,10 +66,10 @@ Neutral: Defeat a worthy opponent in a fair duel.
 Evil: Kill a defenseless or surrendered enemy to prove your superiority.
 
 ### Bonds
-\_\_\_\_\_ broke up a fight I was involved in. I was probably going to lose, but they don't need to know that part.
-\_\_\_\_\_ and I are regular training partners.
-I may have killed a relative of \_\_\_\_\_ at some point in the past.
-\_\_\_\_\_ seems like they would fold at the first sign of trouble. I don't trust them.
+______ broke up a fight I was involved in. I was probably going to lose, but they don't need to know that part.
+______ and I are regular training partners.
+I may have killed a relative of ______ at some point in the past.
+______ seems like they would fold at the first sign of trouble. I don't trust them.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

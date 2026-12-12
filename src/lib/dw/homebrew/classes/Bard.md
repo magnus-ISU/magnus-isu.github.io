@@ -114,19 +114,19 @@ Chaotic, Fame: Ensure that others will spread your name, even if you weren't inv
 Evil, Drama: Provoke conflict in order to write a story about it.
 
 ### Bonds
-This is not my first adventure with \_\_\_\_\_\_\_\_.
-I sang stories of \_\_\_\_\_\_\_\_ long before I ever met them in person.
-\_\_\_\_\_\_\_\_ is often the butt of my jokes.
-I am writing a ballad about the adventures of \_\_\_\_\_\_\_\_.
-\_\_\_\_\_\_\_\_ trusted me with a secret.
-\_\_\_\_\_\_\_\_ does not trust me, and for good reason.
+This is not my first adventure with ______.
+I sang stories of ______ long before I ever met them in person.
+______ is often the butt of my jokes.
+I am writing a ballad about the adventures of ______.
+______ trusted me with a secret.
+______ does not trust me, and for good reason.
 
-\_\_\_\_\_\_\_\_\_\_\_ and I are searching for a legendary artifact or place.
-I am recording the exploits of \_\_\_\_\_\_\_\_\_\_\_\_.
-\_\_\_\_\_\_\_\_\_\_\_\_ and I have traveled together for a long time.
-There’s something about \_\_\_\_\_\_\_\_\_\_\_\_ that they aren’t telling me; I have to figure it out!
-\_\_\_\_\_\_\_\_\_\_\_\_ and I used to be lovers.
-\_\_\_\_\_\_\_\_\_\_\_\_ plays an important role in my performances.
+______ and I are searching for a legendary artifact or place.
+I am recording the exploits of ______.
+______ and I have traveled together for a long time.
+There’s something about ______ that they aren’t telling me; I have to figure it out!
+______ and I used to be lovers.
+______ plays an important role in my performances.
 
 - Which of you is in the collegium’s employ?
 - Which of you thinks I’m a liability?
@@ -176,7 +176,7 @@ When you Parley, on a 10+, you may also ask them any question, which they must a
 When you **speak frankly with someone**, you can ask their player a question from the list below. They must answer it truthfully, then they may ask you a question from the list (which you must answer truthfully).
 - Whom do you serve?
 - What do you wish I would do?
-- How can I get you to ________?
+- How can I get you to ______?
 - What are you really feeling right now?
 - What do you most desire?
 

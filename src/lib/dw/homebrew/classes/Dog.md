@@ -65,7 +65,7 @@ Choose one: (?)
 A tattered scarf with a familiar scent
 A collar with your name on it from a previous owner
 A raggedy toy from your puppyhood
-A tiny friend that follows you everywhere, what is it? \_\_\_\_\_
+A tiny friend that follows you everywhere, what is it? ______
 A sack with 2 coins, tied to your neck
 
 ## Stats
@@ -90,12 +90,12 @@ Evil, Appetite: Seek out food at any cost.
 
 
 ### Bonds
-Which of you is not a dog person? \_\_\_\_\_
-Which of you gives the best treats? \_\_\_\_\_
-Which of you gives the best head scratches? \_\_\_\_\_
-Which of you knew my previous owner? \_\_\_\_\_
-Which of you had a dog like me when you were young? \_\_\_\_\_
-Which of you truly understands me? \_\_\_\_\_
+Which of you is not a dog person? ______
+Which of you gives the best treats? ______
+Which of you gives the best head scratches? ______
+Which of you knew my previous owner? ______
+Which of you had a dog like me when you were young? ______
+Which of you truly understands me? ______
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

@@ -91,12 +91,12 @@ Lawful, Finding Your Way Home: Help somebody to find their place.
 Chaotic, Banished Heir: Pass up a chance to redeem yourself or to go home.
 
 ### Bonds
-\_\_\_\_\_ is a former subject of my kingdom.
-\_\_\_\_\_ does not believe in themself. I hope to change that.
-I have seen \_\_\_\_\_ in my dreams.
-I have seen \_\_\_\_\_ in my nightmares.
-\_\_\_\_\_ is my trusted confidant.
-\_\_\_\_\_ trusts my word completely.
+______ is a former subject of my kingdom.
+______ does not believe in themself. I hope to change that.
+I have seen ______ in my dreams.
+I have seen ______ in my nightmares.
+______ is my trusted confidant.
+______ trusts my word completely.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

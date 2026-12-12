@@ -83,16 +83,16 @@ Lawful: Uphold your honor when it would be easier not to.
 Good: Make a sacrifice or take a risk to help someone in need.
 
 ### Bonds
-I will teach \_\_\_\_\_ the true meaning of sacrifice. They don't understand.
-I once cast something into the fire for \_\_\_\_\_, and I will collect my due.
-I've burned \_\_\_\_\_ by accident or mistake. I can't let it happen again.
-\_\_\_\_\_ has felt the hellish touch of my fire; now they know my strength.
-\_\_\_\_\_ isn't afraid of my fire. I'm not sure what to make of that.
-\_\_\_\_\_ thinks they can put me out. Let them try.
-\_\_\_\_\_ is the closest thing to family that I have left.
-\_\_\_\_\_ burns with a desire they won't admit.
-\_\_\_\_\_ is such a stick in the mud; it's up to me to show them how to have fun.
-\_\_\_\_\_ makes me want to be warm rather than dangerous.
+I will teach ______ the true meaning of sacrifice. They don't understand.
+I once cast something into the fire for ______, and I will collect my due.
+I've burned ______ by accident or mistake. I can't let it happen again.
+______ has felt the hellish touch of my fire; now they know my strength.
+______ isn't afraid of my fire. I'm not sure what to make of that.
+______ thinks they can put me out. Let them try.
+______ is the closest thing to family that I have left.
+______ burns with a desire they won't admit.
+______ is such a stick in the mud; it's up to me to show them how to have fun.
+______ makes me want to be warm rather than dangerous.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 
@@ -131,11 +131,11 @@ You can use your hands and fire in place of tools to shape metal: forge it, weld
 
 ### Ogdru Jahad
 When you **stand before a place of powerful heat or flame**, tell the GM what you wish from it. Any boon or destruction is possible, but the GM will tell you the first item on this list and up to 3 others:
-- You must sacrifice \_\_\_\_\_
-- You and your allies will risk danger from \_\_\_\_\_
-- You'll have to disenchant \_\_\_\_\_ to do it
+- You must sacrifice ______
+- You and your allies will risk danger from ______
+- You'll have to disenchant ______ to do it
 - The best you can do is a lesser version, unreliable and limited
-- You must betray \_\_\_\_\_
+- You must betray ______
 - Your soul will fuel the working, leaving you either a husk or a thrall of the flame you called upon
 
 ### Burn Down the House

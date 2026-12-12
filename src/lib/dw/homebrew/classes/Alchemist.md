@@ -113,12 +113,12 @@ Chaotic: Conduct a dangerous experiment.
 Evil: Stretch science beyond what the Gods allow.
 
 ### Bonds
-\_\_\_\_\_ does not realize the true potential of my power.
-\_\_\_\_\_ helped me discover an important truth.
-\_\_\_\_\_ won't tell me a secret I must learn.
-\_\_\_\_\_ needs something I can make.
-\_\_\_\_\_ has drunk one of my brews, and it went poorly.
-\_\_\_\_\_ is the perfect subject for my next experiment.
+______ does not realize the true potential of my power.
+______ helped me discover an important truth.
+______ won't tell me a secret I must learn.
+______ needs something I can make.
+______ has drunk one of my brews, and it went poorly.
+______ is the perfect subject for my next experiment.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

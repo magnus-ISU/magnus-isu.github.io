@@ -97,10 +97,10 @@ Good: Endanger yourself to combat an unnatural threat.
 Neutral: Help an animal or spirit of the wild.
 
 ### Bonds
-I have guided \_\_\_\_\_ before and they owe me for it.
-\_\_\_\_\_ is a friend of nature, so I will be their friend as well.
-\_\_\_\_\_ has no respect for nature, so I have no respect for them.
-\_\_\_\_\_ does not understand life in the wild, so I will teach them.
+I have guided ______ before and they owe me for it.
+______ is a friend of nature, so I will be their friend as well.
+______ has no respect for nature, so I have no respect for them.
+______ does not understand life in the wild, so I will teach them.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

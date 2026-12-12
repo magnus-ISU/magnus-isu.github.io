@@ -73,10 +73,10 @@ Neutral: Go out of your way to show off your skills.
 Chaotic: Dethrone or destabilize a person in power.
 
 ### Bonds
-\_\_\_\_\_ realizes just how great I am.
-\_\_\_\_\_ is someone I can rely on to make me look good.
-\_\_\_\_\_ needs to work on their appearance.
-\_\_\_\_\_ needs education on this heroing business, and I will provide it whether they want it or not.
+______ realizes just how great I am.
+______ is someone I can rely on to make me look good.
+______ needs to work on their appearance.
+______ needs education on this heroing business, and I will provide it whether they want it or not.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 

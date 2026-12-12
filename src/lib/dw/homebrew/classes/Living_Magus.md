@@ -26,12 +26,12 @@ When you **cast a memorized spell**, roll+INT. On a 7-9, choose one:
 ### Ritual
 When you **draw on a place of power to create a magical effect**, tell the GM what you're trying to achieve. Ritual effects are always possible, but the GM will give you one to four of the following conditions:
 - It's going to take minutes/hours/days/weeks/months
-- First you must \_
-- You'll need help from \_
+- First you must ______
+- You'll need help from ______
 - It will require a lot of money
 - The best you can do is a lesser version, unreliable and limited
-- You and your allies will risk danger from \_
-- You'll have to disenchant \_ to do it
+- You and your allies will risk danger from ______
+- You'll have to disenchant ______ to do it
 
 ## Background (?)
 
@@ -91,12 +91,12 @@ Neutral: Discover something about a magical mystery.
 Evil: Use magic to cause fear and terror.
 
 ### Bonds
-\_ will play an important role in the events to come. I have foreseen it!
-\_ is keeping an important secret from me.
-\_ is woefully misinformed about the world; I will teach them all that I can.
-\_ must help me unlock my full magical power.
-\_ has seen the terrible power of magic, but I want to show them a better way.
-\_ wants me to use magic I'm not willing to.
+______ will play an important role in the events to come. I have foreseen it!
+______ is keeping an important secret from me.
+______ is woefully misinformed about the world; I will teach them all that I can.
+______ must help me unlock my full magical power.
+______ has seen the terrible power of magic, but I want to show them a better way.
+______ wants me to use magic I'm not willing to.
 
 ## Advanced Moves (?[Level Up]>Starting Moves)
 
@@ -109,7 +109,7 @@ When you **spend one minute in contemplation of your spellbook**, you memorize o
 ### Quick Study
 When you **see a spell being cast**, you can ask the GM what it's name is and its effects. Take +1 forward acting on the answers.
 
-Even knowing a spell's name is enough for you to begin researching how to learn it. You can always ask the GM, "what is the next step I must take to learn \_?"
+Even knowing a spell's name is enough for you to begin researching how to learn it. You can always ask the GM, "what is the next step I must take to learn ______?"
 
 ### Spell Augmentation
 When you **deal damage to a creature** you can shunt a spell's energy into them — end an ongoing spell or forget the spell which deals damage to deal an additional d4+1 damage.
