@@ -26,7 +26,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 [1 Coin] [2 Weight] **Club** *close*  
 [1 Coin] [1 Weight] **Staff** *close, two-handed*  
 [8 Coin] [1 Weight] **Shortsword, Axe, Warhammer, Mace** *close*  
-[15 Coin] [2 Weight] **Longsword, Battle Axe, Flail** *close, +1 damage*  
+[15 Coin] [2 Weight] **Longsword, Battleaxe, Flail** *close, +1 damage*  
 
 ### Precise Weapons
 [25 Coin] [1 Weight] **Rapier** *close, precise*  
@@ -34,7 +34,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 
 ### Reach Weapons
 [5 Coin] [1 Weight] **Spear** *reach, thrown*  
-[10 Coin] [2 Weight] **Halberd** *reach, two-handed, +1 damage*  
+[10 Coin] [2 Weight] **Halberd, Glaive** *reach, two-handed, +1 damage*  
 
 ## Armor
 
