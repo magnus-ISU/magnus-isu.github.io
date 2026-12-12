@@ -114,7 +114,7 @@ Which of you most enjoys my tales?
 
 ### God Amidst The Wastes
 You can cast bindings; it's up to you whether you serve one God or many or none, and if the powers you serve have been forgotten or how they are practiced by others.  
-When you **awake from a deep slumber**, at least a couple hours, then attune to your whispers and any one binding from the Druid Bindings list. If you have the same number of attuned bindings as your level, lose one of them. The binding must be lower level than you.
+When you take this move or **awake from a deep slumber of at least a couple hours**, attune to your whispers and any one binding from the Druid Bindings list. If you have the same number of attuned bindings as your level, choose one to give up. The binding must be lower level than you.
 
 When you are in your natural form and channel a whisper or binding you have attuned, roll+WIS. On a 10+, cast the spell; on a 7-9, choose 1:
 - Release the binding; you can choose it again when you sleep.
