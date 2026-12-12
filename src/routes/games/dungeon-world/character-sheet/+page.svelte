@@ -689,6 +689,20 @@ let didStartDrag = false;
 let statDragDelta = $state(0);
 let statDragMode = $state(null); // 'swap' or 'adjust'
 
+let statLongTimer = null;
+let statLongPressed = false;
+
+// A click on a stat rolls it, with its debility; shift+click is a long press.
+function onStatClick(e, ab, mod) {
+	if (statLongPressed) {
+		statLongPressed = false;
+		return;
+	}
+	if (didStartDrag) return;
+	if (e.shiftKey) toggleDebility(ab);
+	else rollStat(ab, mod - (debilities[ab] ? 1 : 0), e);
+}
+
 function onStatPointerDown(e, ab) {
 	dragStartX = e.clientX;
 	dragStartY = e.clientY;
@@ -696,11 +710,19 @@ function onStatPointerDown(e, ab) {
 	statDragDelta = 0;
 	statDragMode = null;
 	const startAb = ab;
+	// Held still: give or take away the stat's debility (and don't roll).
+	statLongPressed = false;
+	clearTimeout(statLongTimer);
+	statLongTimer = setTimeout(() => {
+		statLongPressed = true;
+		toggleDebility(startAb);
+	}, 500);
 
 	function onMove(ev) {
 		const dx = ev.clientX - dragStartX;
 		const dy = ev.clientY - dragStartY;
 		if (!didStartDrag && Math.abs(dx) + Math.abs(dy) > 8) {
+			clearTimeout(statLongTimer);
 			didStartDrag = true;
 			dragStat = startAb;
 			// Lock to swap or adjust based on initial direction
@@ -725,6 +747,7 @@ function onStatPointerDown(e, ab) {
 	}
 
 	function onUp() {
+		clearTimeout(statLongTimer);
 		window.removeEventListener('pointermove', onMove);
 		window.removeEventListener('pointerup', onUp);
 		window.removeEventListener('pointercancel', onUp);
@@ -750,45 +773,66 @@ function onStatPointerDown(e, ab) {
 function adjustStat(ab, delta) {
 	pushUndo();
 	const lines = cs.value.split('\n');
-	const parts = lines[2].split(',').map((s) => s.trim());
-	const vals = {};
-	for (const p of parts) {
-		const m = p.match(/^([A-Za-z]+)\s*([+-]?\d+)$/);
-		if (m) vals[m[1].toUpperCase()] = +m[2];
-	}
-	vals[ab] = (vals[ab] ?? 0) + delta;
-	lines[2] = parts
-		.map((p) => {
-			const m = p.match(/^([A-Za-z]+)\s*/);
-			if (m) return `${m[1]} ${vals[m[1].toUpperCase()] ?? 0}`;
-			return p;
-		})
-		.join(', ');
+	lines[2] = rewriteStats(lines[2], (s) => (s.ab === ab ? { ...s, mod: s.mod + delta } : s));
 	cs.value = lines.join('\n');
 }
 
+// Swapping moves the values; a debility stays with its stat (Weak is STR's).
 function swapStats(a, b) {
 	pushUndo();
 	const lines = cs.value.split('\n');
-	const statsLine = lines[2];
-	const parts = statsLine.split(',').map((s) => s.trim());
-	const vals = {};
-	for (const p of parts) {
-		const m = p.match(/^([A-Za-z]+)\s*([+-]?\d+)$/);
-		if (m) vals[m[1].toUpperCase()] = m[2];
-	}
-	const tmp = vals[a];
-	vals[a] = vals[b];
-	vals[b] = tmp;
-	lines[2] = parts
-		.map((p) => {
-			const m = p.match(/^([A-Za-z]+)\s*/);
-			if (m) return `${m[1]} ${vals[m[1].toUpperCase()] ?? 0}`;
-			return p;
-		})
-		.join(', ');
+	const mods = Object.fromEntries(parseStatParts(lines[2]).map((s) => [s.ab, s.mod]));
+	lines[2] = rewriteStats(lines[2], (s) =>
+		s.ab === a ? { ...s, mod: mods[b] ?? 0 } : s.ab === b ? { ...s, mod: mods[a] ?? 0 } : s,
+	);
 	cs.value = lines.join('\n');
 }
+
+// --- Debilities ---
+// Each stat's debility, written after its value: "STR 2 Weak, DEX 1, …". It
+// takes 1 off the modifier for rolls (not for max HP or Load).
+const DEBILITIES = { STR: 'Weak', DEX: 'Shaky', CON: 'Sick', INT: 'Stunned', WIS: 'Confused', CHA: 'Scarred' };
+
+// "STR 2 Weak" → { ab: 'STR', mod: 2, debility: 'Weak' }, for each stat.
+function parseStatParts(line) {
+	return (line ?? '')
+		.split(',')
+		.map((p) => p.trim().match(/^([A-Za-z]+)\s*([+-]?\d+)(?:\s+([A-Za-z]+))?$/))
+		.filter(Boolean)
+		.map((m) => ({ ab: m[1].toUpperCase(), mod: +m[2], debility: m[3] ?? null }));
+}
+
+// The stats line with `change` applied to each stat, keeping every other part
+// (and its name as written) as it was.
+function rewriteStats(line, change) {
+	return line
+		.split(',')
+		.map((p) => {
+			const m = p.trim().match(/^([A-Za-z]+)\s*([+-]?\d+)(?:\s+([A-Za-z]+))?$/);
+			if (!m) return p.trim();
+			const s = change({ ab: m[1].toUpperCase(), mod: +m[2], debility: m[3] ?? null });
+			return `${m[1]} ${s.mod}${s.debility ? ` ${s.debility}` : ''}`;
+		})
+		.join(', ');
+}
+
+function toggleDebility(ab) {
+	if (headerLineCount(cs.value) !== 4) return;
+	pushUndo();
+	const lines = cs.value.split('\n');
+	lines[2] = rewriteStats(lines[2], (s) =>
+		s.ab === ab ? { ...s, debility: s.debility ? null : (DEBILITIES[ab] ?? 'Debilitated') } : s,
+	);
+	cs.value = lines.join('\n');
+}
+
+const debilities = $derived(
+	Object.fromEntries(
+		parseStatParts(cs.value.split('\n')[2])
+			.filter((s) => s.debility)
+			.map((s) => [s.ab, s.debility]),
+	),
+);
 
 // Parse damage field into rollable entries (split on semicolons)
 const damageEntries = $derived.by(() => {
@@ -1712,17 +1756,23 @@ function expandSection(sectionName) {
 			{#if Object.keys(parsed.stats).length > 0}
 				<div class="char-stats" bind:this={statsEl} style:transform={statsShift ? `translateX(${statsShift}px)` : null}>
 					{#each Object.entries(parsed.stats) as [ab, mod]}
-						<button
-							class="stat-pill"
-							class:drag-over={dropTarget === ab}
-							class:dragging={dragStat === ab}
-							data-stat={ab}
-							onclick={(e) => { if (!didStartDrag) rollStat(ab, mod, e); }}
-							onpointerdown={(e) => onStatPointerDown(e, ab)}
-						>
-							<span class="stat-label">{ab}</span>
-							<span class="stat-value">{fmtMod(mod)}</span>
-						</button>
+						<!-- A debilitated stat counts one lower: shown in red, named below. -->
+						<div class="stat-slot">
+							<button
+								class="stat-pill"
+								class:drag-over={dropTarget === ab}
+								class:dragging={dragStat === ab}
+								class:debilitated={!!debilities[ab]}
+								data-stat={ab}
+								title={debilities[ab] ? `${debilities[ab]}: -1. Long press to remove` : 'Long press for a debility'}
+								onclick={(e) => onStatClick(e, ab, mod)}
+								onpointerdown={(e) => onStatPointerDown(e, ab)}
+							>
+								<span class="stat-label">{ab}</span>
+								<span class="stat-value">{fmtMod(mod - (debilities[ab] ? 1 : 0))}</span>
+							</button>
+							{#if debilities[ab]}<span class="stat-debility">{debilities[ab]}</span>{/if}
+						</div>
 					{/each}
 				</div>
 			{/if}
@@ -2241,6 +2291,7 @@ function expandSection(sectionName) {
 	.char-stats {
 		display: flex;
 		flex-wrap: nowrap;
+		align-items: flex-start;
 		justify-content: center;
 		gap: clamp(0.2rem, 1.3vw, 0.5rem);
 		padding: 0.75rem clamp(0.3rem, 2.5vw, 1rem);
@@ -2302,6 +2353,33 @@ function expandSection(sectionName) {
 		box-shadow: 0 0 8px #aabbff44;
 	}
 
+	/* A pill, and its debility's name under it if it has one. */
+	.stat-slot {
+		position: relative;
+		display: flex;
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+
+	.stat-pill.debilitated .stat-value {
+		color: #e05555;
+	}
+
+	/* Hangs below the pill without taking room: nothing else moves. */
+	.stat-debility {
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		transform: translateX(-50%);
+		margin-top: calc(0.1rem - 4px);
+		pointer-events: none;
+		font-size: clamp(0.58rem, 2.6vw, 0.7rem);
+		font-style: italic;
+		line-height: 1.1;
+		color: #e05555;
+		white-space: nowrap;
+	}
+
 	.stat-label {
 		/* Relative to the pill, so it shrinks with it. */
 		font-size: 0.82em;
@@ -2314,6 +2392,21 @@ function expandSection(sectionName) {
 	.stat-value {
 		color: #ddd;
 		font-weight: bold;
+	}
+
+	/* Every pill the same width, whatever its stat or number: just room for
+	   the widest of each ("CON"/"CHA", "+3"), in step with the pill's size. */
+	.stat-pill .stat-label {
+		display: inline-block;
+		width: 2.45em;
+		text-align: center;
+	}
+
+	.stat-pill .stat-value {
+		display: inline-block;
+		width: 1.1em;
+		text-align: center;
+		font-variant-numeric: tabular-nums;
 	}
 
 	/* --- Body + sidebar layout --- */
