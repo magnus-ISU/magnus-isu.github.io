@@ -9,7 +9,8 @@ When you cast this spell name your recipient, and a small animal, such as a squi
 
 ## Level 1
 ### Cure Wounds
-At your touch wounds scab and bones cease to ache. Heal someone you touch 1d8 + Level health.
+At your touch wounds scab and bones cease to ache. Heal an ally you touch 1d8 + Level health.  
+When you roll a 6- to cast this spell, it works, do not mark XP, and you cannot cast it again for 24 hours.
 ### Shillelagh
 The wooden weapon you hold while casting does +1d4 damage until you let go of it. *Concentration*
 ### Breath
@@ -84,10 +85,10 @@ You give a piercing shout, and your cry is heard. Every animal within earshot lo
 Touch an artifact. You learn its full nature, and begin to disperse its magic into the earth. Unless interrupted, you will slowly drain away its power. Take -1 ongoing to everything while you channel this energy (ending only if you stop it or fall unconscious), and -1 forward when you end the spell, regardless of whether you succeeded or not.
 ### Just Like Old Times
 You look back through the ages, and see the history of this place. You can describe what you want to see, but it is up to the land itself what it considers most important to reveal to you.
-
-## Level 9
 ### True Seeing
 You see all things as they truly are, including the effects of magic. This effect persists until you tell a lie or dismiss the spell. *Concentration*
+
+## Level 9
 ### Flesh to Stone
 You begin the process of returning to nature one who has defied it. Shout your accusation at another; if accepted by the spirits, first your target increases in density; then they become incredibly drowsy; finally, their arms, chest, and head turn to stone. You cannot cast any other spells while you focus on this process, and your target must remain nearby the entire duration.
 Alternatively, reverse this and turn Stone to Flesh.

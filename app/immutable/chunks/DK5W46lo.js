@@ -9,8 +9,7 @@ The symbol of your deity appears before you and gestures towards the direction o
 
 ## Level 1
 ### Cure Wounds
-At your touch wounds scab and bones cease to ache. Heal an ally you touch 1d8 + Level health.
-
+At your touch wounds scab and bones cease to ache. Heal an ally you touch 1d8 + Level health.  
 When you roll a 6- to cast this spell, it works, do not mark XP, and you cannot cast it again for 24 hours.
 ### Bless
 Your deity smiles upon a combatant of your choice. They take +1 ongoing so long as battle continues and they stand and fight. *Concentration*

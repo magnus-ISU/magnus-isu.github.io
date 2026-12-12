@@ -113,12 +113,13 @@ Which of you most enjoys my tales?
 ## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### God Amidst The Wastes
-You can cast Bindings; it's up to you whether you serve one God or many or none, and if the powers you serve have been forgotten or how they are practiced by others.
-When you **awake from a deep and undisturbed slumber**, lose all your spells, then attune to your whispers and a number of leveled spells less than your level. The spells must be lower than your level.
+You can cast bindings; it's up to you whether you serve one God or many or none, and if the powers you serve have been forgotten or how they are practiced by others.  
+When you **awake from a deep slumber**, at least a couple hours, then attune to your whispers and any one binding from the Druid Bindings list. If you have the same number of attuned bindings as your level, lose one of them. The binding must be lower level than you.
 
-When you are in your natural form and channel a whisper or binding you have attuned, roll+WIS. On a 10+, cast the spell and lose it until you sleep; on a 7-9, do so, but choose 1:
-- The spell comes out dangerously or unpredictably; or you anger one or more spirits; or draw attention to yourself; or put yourself in a spot.
-- The primal become distant; take -1 ongoing to cast a spell until you sleep
+When you are in your natural form and channel a whisper or binding you have attuned, roll+WIS. On a 10+, cast the spell; on a 7-9, choose 1:
+- Release the binding; you can choose it again when you sleep.
+- The primal become distant; take -1 ongoing to cast a binding until you sleep.
+- The binding comes out dangerously or unpredictably; or you anger one or more spirits; or draw attention to yourself; or put yourself in a spot.
 
 ### Keeper of the Old Faith
 Take +1 to Spout Lore about the natural world or things civilization has forgot.
@@ -176,7 +177,7 @@ You can Channel a Spell from any form, not just your natural one.
 
 ### In Nature Reborn
 *Requires By Nature Sustained*  
-You no longer age or sleep except to restore bindings. When you **fall to 0 hit points**, do not roll your Last Breath. A seed (like an acorn?) somewhere on your corpse will grow in a few days back into yourself, so long as it is not destroyed.
+You no longer age or sleep except to restore bindings. When you **fall to 0 hit points**, do not roll your Last Breath. A seed (like an acorn?) somewhere on your corpse will grow in a few days back into yourself, so long as it is not destroyed (if it is, roll your Last Breath).
 
 ### Chimera
 When you **Shapechange**, you may combine elements of several different things you could normally shift into. You might be a bear with the wings of an eagle and the head of a ram, as long as you could normally shift into a bear, eagle, and ram individually.
