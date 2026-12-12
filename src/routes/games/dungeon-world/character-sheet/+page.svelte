@@ -1107,7 +1107,7 @@ function onArticleClick(e) {
 		)
 	)
 		return;
-	if (target.closest('.char-body') && target.closest('h2')) return;
+	if (target.closest('.char-body') && target.closest('h2, h3[data-hl]')) return;
 	e.preventDefault();
 	if (radialMenu && !radialMenu.closing) {
 		closeRadialMenu();
