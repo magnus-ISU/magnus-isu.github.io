@@ -1,5 +1,7 @@
 <script>
 import { mount, tick, unmount, untrack } from 'svelte';
+import { replaceState } from '$app/navigation';
+import { page } from '$app/state';
 import BattleBlock from '$lib/components/BattleBlock.svelte';
 import DraggableCounter from '$lib/components/DraggableCounter.svelte';
 import TextBox from '$lib/components/TextBox.svelte';
@@ -144,6 +146,47 @@ function switchTab(i) {
 	if (i === activeTab) return;
 	characterSheet.switchTo(i);
 	undoStack = undoStack.filter((item) => item.type === 'delete');
+}
+
+// The URL names the open character: ?name=gwenivere opens the first one called
+// that (any capitalization), and opening one puts its name there. A query
+// rather than a path, so the page stays one prerendered file.
+const nameSlug = (name) => name.trim().toLowerCase().replace(/\s+/g, '-');
+let urlChecked = false;
+
+$effect(() => {
+	if (!urlChecked) {
+		urlChecked = true;
+		const param = new URL(window.location.href).searchParams.get('name');
+		const want = param && nameSlug(param);
+		const at = want
+			? Array.from({ length: characterSheet.slotCount }, (_, i) => i).find(
+					(i) => nameSlug(characterSheet.slotName(i)) === want,
+				)
+			: undefined;
+		if (at !== undefined) untrack(() => switchTab(at));
+	}
+	const name = characterSheet.slotName(activeTab);
+	const url = new URL(window.location.href);
+	if (name) url.searchParams.set('name', nameSlug(name));
+	else url.searchParams.delete('name');
+	if (url.href !== window.location.href) untrack(() => replaceState(url, page.state));
+});
+
+// The page is prerendered without any characters (they live in this browser),
+// so until it runs here, show nothing rather than an empty editor.
+let mounted = $state(false);
+$effect(() => {
+	mounted = true;
+});
+
+// The tabs sit at the bottom, under the sheet: after switching, stay at the
+// bottom, so the tabs don't jump as the sheet above changes length.
+async function pickTab(i) {
+	if (i === activeTab) return;
+	switchTab(i);
+	await tick();
+	window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
 }
 
 function addCharacter() {
@@ -879,27 +922,20 @@ const allSections = $derived(
 );
 
 let charBodyEl = $state();
-let editorEl = $state();
 let sheetTopEl = $state();
 let sheetTopHeight = $state(0);
 
-function sizeEditor() {
-	if (!editorEl || !sheetTopEl) return;
-	const textarea = editorEl.querySelector('textarea');
-	if (!textarea) return;
-	const editorTop = editorEl.getBoundingClientRect().top + window.scrollY;
-	const sheetTopH = sheetTopEl.offsetHeight;
-	const gap = parseFloat(getComputedStyle(editorEl).marginBottom) || 0;
-	const h = window.innerHeight - editorTop - gap - sheetTopH;
-	textarea.style.height = `${Math.max(100, h)}px`;
-}
+// The text editor and character tabs live in a drawer below the sheet, closed
+// until asked for, so the sheet itself is what you see first.
+let editorOpen = $state(false);
 
-$effect(() => {
-	void activeTab;
-	void displayValue;
-	if (!editorEl || !sheetTopEl) return;
-	requestAnimationFrame(sizeEditor);
-});
+async function toggleEditor(e) {
+	editorOpen = !editorOpen;
+	if (!editorOpen) return;
+	const drawer = e.currentTarget.closest('.sheet-drawer');
+	await tick();
+	drawer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 // The stat pills sit in the header row, between the character's name and the
 // circles, whenever that gap is wide enough for them; otherwise they get a row
@@ -1096,7 +1132,7 @@ function onArticlePointerDown(e) {
 	if (target.closest('.radial-btn')) return;
 	if (
 		target.closest(
-			'.circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .choice-opt, button, input, textarea, a, .sheet-editor, .char-tabs, .char-name, .dungeon-map, .battle-block',
+			'.circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .choice-opt, button, input, textarea, a, .sheet-editor, .sheet-drawer, .char-tabs, .char-name, .dungeon-map, .battle-block',
 		)
 	) {
 		suppressRadialClick = true;
@@ -1118,7 +1154,7 @@ function onArticleClick(e) {
 	const target = e.target;
 	if (
 		target.closest(
-			'button, input, textarea, a, select, .circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .choice-opt, .sheet-editor, .char-tabs, .code-block, .copy-line, .char-name, .dungeon-map, .battle-block',
+			'button, input, textarea, a, select, .circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .choice-opt, .sheet-editor, .sheet-drawer, .char-tabs, .code-block, .copy-line, .char-name, .dungeon-map, .battle-block',
 		)
 	)
 		return;
@@ -1340,8 +1376,11 @@ function expandSection(sectionName) {
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <article class="dw-article cs-article" class:radial-cursor={radialCursorOk} onclick={onArticleClick} onpointerdown={onArticlePointerDown} onmousemove={onArticleMouseMove}>
-	<h1>Character Sheet</h1>
+	{#if mounted && !parsed.name}
+		<h1>Character Sheet</h1>
+	{/if}
 
+{#snippet editorDrawer()}
 	<div class="char-tabs">
 		{#each { length: characterSheet.slotCount } as _slot, i}
 			<button
@@ -1351,7 +1390,7 @@ function expandSection(sectionName) {
 				title={characterSheet.slotConflict(i)
 					? `Kept from a sync ${characterSheet.slotConflict(i)}. Compare it with the other sheet of the same name, keep what you want, then delete one.`
 					: undefined}
-				onclick={(e) => { if (e.shiftKey) { requestDelete(i); } else { switchTab(i); } }}
+				onclick={(e) => { if (e.shiftKey) { requestDelete(i); } else { pickTab(i); } }}
 				ondblclick={() => requestDelete(i)}
 				onpointerdown={(e) => onTabPointerDown(e, i)}
 				onpointerup={onTabPointerUp}
@@ -1363,7 +1402,7 @@ function expandSection(sectionName) {
 		{/if}
 	</div>
 
-	<div class="sheet-editor" bind:this={editorEl}>
+	<div class="sheet-editor">
 		<TextBox bind:value={displayValue} {placeholders} rows={12} oninput={onDisplayInput} onkeydown={(e) => {
 			if (e.key === 'ArrowRight' && !cs.value.trim()) {
 				e.preventDefault();
@@ -1371,6 +1410,12 @@ function expandSection(sectionName) {
 			}
 		}} />
 	</div>
+{/snippet}
+
+	<!-- With no character yet, the editor is all there is to use. -->
+	{#if mounted && !parsed.name}
+		{@render editorDrawer()}
+	{/if}
 
 	{#if parsed.name}
 		<div class="sheet-preview">
@@ -1547,6 +1592,21 @@ function expandSection(sectionName) {
 					{#each bodyChunks as chunk}{@html chunk}{/each}
 				</div>
 			{/if}
+			<!-- The raw text and the other characters, tucked away below the sheet:
+			     inside this grid, so the sticky header and sidebar stay put beside it. -->
+			<div class="sheet-drawer" class:open={editorOpen}>
+				<button
+					class="drawer-toggle"
+					aria-expanded={editorOpen}
+					title={editorOpen ? 'Hide the text editor' : 'Edit the text, or pick another character'}
+					onclick={toggleEditor}
+				>
+					<svg class="drawer-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+				</button>
+				{#if editorOpen}
+					{@render editorDrawer()}
+				{/if}
+			</div>
 			<div class="collapsed-sidebar">
 				{#each allSections as section}
 					<button
@@ -1662,6 +1722,11 @@ function expandSection(sectionName) {
 		--sheet-max: 2000px;
 	}
 
+	/* With a character open, its header sits flush at the top of the page. */
+	:global(.dw-content:has(> .cs-article .sheet-top)) {
+		padding-top: 0;
+	}
+
 	:global(.dw-content:has(> .cs-article) .content-spacer) {
 		display: none;
 	}
@@ -1747,7 +1812,49 @@ function expandSection(sectionName) {
 		border-radius: 6px;
 	}
 	.sheet-editor :global(textarea) {
-		height: 200px;
+		height: 60vh;
+	}
+
+	.sheet-drawer {
+		grid-column: 2;
+		grid-row: 2;
+		min-width: 0;
+		margin-top: 1rem;
+		cursor: auto;
+	}
+
+	.drawer-toggle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100px;
+		background: none;
+		border: none;
+		border-top: 1px solid #2a2a2a;
+		color: #555;
+		cursor: pointer;
+		transition: color 0.15s;
+	}
+
+	.drawer-toggle:hover,
+	.drawer-toggle:focus-visible {
+		color: #aaa;
+	}
+
+	.drawer-arrow {
+		width: 24px;
+		height: 24px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: transform 0.2s;
+	}
+
+	.sheet-drawer.open .drawer-arrow {
+		transform: rotate(180deg);
 	}
 
 	.sheet-top {
@@ -2022,6 +2129,7 @@ function expandSection(sectionName) {
 	/* --- Body --- */
 	.char-body {
 		grid-column: 2;
+		grid-row: 1;
 		min-width: 0;
 		padding: 0.75rem 1.25rem;
 		white-space: normal;
@@ -2030,6 +2138,7 @@ function expandSection(sectionName) {
 
 	.collapsed-sidebar {
 		grid-column: 3;
+		grid-row: 1 / span 2;
 		justify-self: end;
 		box-sizing: border-box;
 		width: var(--sidebar-w);

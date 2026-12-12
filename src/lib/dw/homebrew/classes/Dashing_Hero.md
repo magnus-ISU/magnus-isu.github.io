@@ -8,9 +8,6 @@ After all, what's the point of saving the world if you can't look good doing it?
 
 ## Starting Moves
 
-### A Lover in Every Port
-When you **enter a town that you've been to before** (your call), roll+CHA. On a 10+, there's an old flame of yours who is willing to assist you somehow. On a 7-9, they're willing to help you, for a price. On a miss, your romantic misadventures make life more complicated for the party.
-
 ### Daring Devil
 When you **laugh confidently before performing a crazy acrobatic feat**, describe it and roll+DEX. On a 10+, choose three. On a 7-9, choose two:
 - You end up exactly where you want to be
@@ -25,11 +22,14 @@ When you **test an opponent's defenses with blade and footwork**, roll+DEX. On a
 - You create an opening for a devastating strike — take +1d6 damage forward
 - You learn something about their fighting style — ask the GM one Discern Realities question about them
 
+### True Love and High Adventure
+When you **attempt to enact a daring plan or defend the honor of a friend or lover**, hold 3 Daring. You can spend 1 Daring to take +1 to any You Seem a Decent Fellow, Defy Danger, or Daring Devil roll made to advance your daring plan or defend their honor. You lose all Daring after successfully defending their honor or finishing your plan. [3 Charges]
+
 ### Plan of Action
 There is always a chandelier, rope, window, cart, easily-spooked herd of livestock, or similar unusual environmental hazard handy in any situation in which it would be convenient for you and remotely plausible.
 
-### True Love and High Adventure
-When you **attempt to enact a daring plan or defend the honor of a friend or lover**, hold 3 Daring. You can spend 1 Daring to take +1 to any You Seem a Decent Fellow, Defy Danger, or Daring Devil roll made to advance your daring plan or defend their honor. You lose all Daring after successfully defending their honor or finishing your plan. [3 Charges]
+### A Lover in Every Port
+When you **enter a town that you've been to before** (your call), roll+CHA. On a 10+, there's an old flame of yours who is willing to assist you somehow. On a 7-9, they're willing to help you, for a price. On a miss, your romantic misadventures make life more complicated for the party.
 
 ## Background (?)
 

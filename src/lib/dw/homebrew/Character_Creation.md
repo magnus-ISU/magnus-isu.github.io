@@ -2,6 +2,10 @@
 
 ## Using This Website
 
+Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. Usually you can do so in the main character sheet view, but you may want to scroll down to edit your character's raw markdown as well.
+
+When you level up, clicking an advanced move will guide you through the full level up process. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. Spellcasters will get their spell lists as options.
+
 Open the Character Sheet panel and long-press the class name you want to play in the sidebar. Then go through the sheet and click what you take: wherever the class gives you a choice — background, gear, look, name, alignment — the options are marked with a circle or a dashed underline. Clicking one keeps it and removes the ones you didn't take. Ctrl+Z undoes a click.
 
 When you level up, open Advanced Moves and click a move's name to add it to your Starting Moves. The Wizard, Cleric, Druid and Paladin also get their spell list: the ones they start with are under Spells (Miracles for the Cleric and Paladin, Bindings for the Druid; the Druid and Paladin start with none), and clicking a spell's name under Spell Options adds it there.
