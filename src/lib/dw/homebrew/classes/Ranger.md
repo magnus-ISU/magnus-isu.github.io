@@ -118,7 +118,15 @@ Somewhere in your lineage lies elven blood and it begins to show its presence. W
 Somewhere in your lineage lies human blood and it begins to show its presence. You are tough and adaptable, and know better than most how to survive a grim situation. When you **Bandage** someone or yourself, they heal 2 more health and it only takes you a few seconds.
 
 ### God Amidst the Wastes
-Take the Druid move **God Amidst the Wastes**.
+You can cast bindings; it's up to you whether you serve one God or many or none, and if the powers you serve have been forgotten or how they are practiced by others.  
+When you take this move or **awake from a deep slumber of at least a couple hours**, attune to your whispers and any one binding from the Druid Bindings list. If you have the same number of attuned bindings as your level, choose one to give up. The binding must be lower level than you.
+
+When you are in your natural form and channel a whisper or binding you have attuned, roll+WIS. On a 10+, cast the spell; on a 7-9, choose 1:
+- Release the binding; you can choose it again when you sleep.
+- The primal become distant; take -1 ongoing to cast a binding until you sleep.
+- The binding comes out dangerously or unpredictably; or you anger one or more spirits; or draw attention to yourself; or put yourself in a spot.
+(?*>$) ## Bindings :: Druid Bindings ::
+(?*>$) ## Spell Options (?>Bindings) :: Druid Bindings ::
 
 ### Brother Bear
 When you **focus for a few seconds and borrow the form of a natural beast, kin of your companion**, roll+CON+Cunning:

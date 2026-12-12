@@ -96,13 +96,12 @@ ______ has stood by me in battle and can be trusted completely.
 I respect the beliefs of ______ but hope they will someday see the true way.
 ______ is a brave soul, I have much to learn from them.
 
-## Miracles ::
-Take the advanced move **Divine Favor** to work Miracles.
-
 ## Advanced Moves (?[Level Up]>Starting Moves)
 
 ### Divine Favor
 Gain the **Vessel of Power** and **Work Miracles** moves from the Cleric. Treat your level as one lower.
+(?*>$) ## Miracles ::
+(?*>$) ## Spell Options (?>Miracles) :: Cleric Miracles ::
 
 ### Bloody Aegis
 When you take damage you can grit your teeth and accept the blow. If you do you take no damage but instead suffer a debility of your choice. If you already have all six debilities you can't use this move.
@@ -170,7 +169,5 @@ When you suffer a debility (even through Bloody Aegis) take +1 forward against w
 
 ### Perfect Knight
 When you quest you choose three boons instead of two.
-
-## Spell Options (?>Miracles) :: Cleric Miracles ::
 
 *A playbook by Sage LaTorra and Adam Koebel*

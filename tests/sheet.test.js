@@ -54,7 +54,7 @@ const spellNames = (lines) =>
 		.filter((l) => l.startsWith('### '))
 		.map((l) => parseHeading(l).text.replace(/\s*<span.*$/, ''));
 
-test('the class title is a collapsible h2 and the credit sits under the description', () => {
+test('the class title is a collapsible h2 and the credit is left off', () => {
 	const text = sheet('homebrew/classes/Fighter.md');
 	const lines = text.split('\n');
 	assert.equal(lines[0], 'The Fighter, Fighter 1');
@@ -73,18 +73,9 @@ test('the class title is a collapsible h2 and the credit sits under the descript
 			'Mastery Moves',
 		],
 	);
-	const credit =
-		'*A playbook by Sage LaTorra, Adam Koebel, Jeremy Strandberg, and Magnus Anderson*';
-	assert.equal(
-		s
-			.get('The Fighter')
-			.filter((l) => l.trim())
-			.at(-1),
-		credit,
-	);
-	// …so it no longer travels with the last mastery move when that is picked.
-	assert.ok(!s.get('Mastery Moves').includes(credit));
-	assert.equal(text.split(credit).length, 2);
+	// The credit is for the class page: on a sheet it would travel with the
+	// last mastery move when that is picked.
+	assert.ok(!/playbook by/i.test(text));
 });
 
 test('a class without spells gets no spell sections', () => {
@@ -296,13 +287,16 @@ test('a spell heading that is not an option can glow; options cannot', () => {
 	assert.doesNotMatch(html, /<h3[^>]*data-hl=[^>]*choice-opt/);
 });
 
-test('the paladin has a collapsed, empty list of Miracles', () => {
-	const note = 'Take the advanced move **Divine Favor** to work Miracles.';
-	const text = sheet('homebrew/classes/Paladin.md');
+test('the paladin gets a collapsed, empty list of Miracles with Divine Favor', () => {
+	const before = sheet('homebrew/classes/Paladin.md');
+	assert.ok(!sections(before).has('Miracles'));
+	assert.ok(!sections(before).has('Spell Options'));
+	const taken = pickInto(before, 'Starting Moves', (l) => l === '### Divine Favor').split('\n');
+	const text = [...taken.slice(0, 4), ...autoResolve(taken.slice(4))].join('\n');
 	const paladin = sections(shown(text));
 	assert.deepEqual(
 		paladin.get('Miracles').filter((l) => l.trim()),
-		['## Miracles ::', note],
+		['## Miracles ::'],
 	);
 	const options = paladin.get('Spell Options');
 	assert.equal(options[0], '## Spell Options (?>Miracles) :: Cleric Miracles ::');
@@ -312,7 +306,8 @@ test('the paladin has a collapsed, empty list of Miracles', () => {
 		'Guidance',
 		'Cure Wounds',
 	]);
-	assert.ok(paladin.get('Advanced Moves').includes('### Divine Favor'));
+	assert.ok(paladin.get('Starting Moves').includes('### Divine Favor'));
+	assert.ok(!/playbook by/i.test(text));
 	// A pick still finds the collapsed section.
 	const after = sections(pickInto(text, 'Miracles', 0));
 	assert.deepEqual(spellNames(after.get('Miracles')), ['Light']);

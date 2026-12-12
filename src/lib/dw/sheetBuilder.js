@@ -16,7 +16,7 @@ import { collapseTooltips } from './tooltips.js';
 const DEFAULT_STATS = 'STR 2, DEX 1, CON 1, INT 0, WIS 0, CHA -1';
 
 const isBlank = (l) => !l.trim();
-// takeCredit (spellSources.js) lifts a class's closing credit line: left at the
+// takeCredit (spellSources.js) drops a class's closing credit line: left at the
 // end it would be the tail of the last move, and travel with it when picked.
 
 // Join the hard-wrapped lines of each paragraph in sections that break on
@@ -120,7 +120,7 @@ function spellSections({ raw, heading = 'Spells', emptyNote = '', note = '', col
 // Reorder/adjust a class's markdown for use on the character sheet:
 // - the "# The Class" title becomes a collapsed h2: the description is there to
 //   read once, not to scroll past every session
-// - the closing credit moves up under the description
+// - the closing credit is dropped
 // - "## Gear" moves to the top, right after the description
 // - "Advanced Moves" / "Mastery Moves" start collapsed
 // - casters get "## Spells" after "## Stats" and, unless the class links its
@@ -132,7 +132,9 @@ function transformClassForSheet(
 ) {
 	let lines = raw.split('\n');
 	if (hardWrapped) lines = unwrapBreakSections(lines);
-	const credit = takeCredit(lines);
+	// The playbook's credit is for the class page, not a sheet: dropped, so that
+	// "(?*>$)" sections land at the true end.
+	takeCredit(lines);
 
 	const gearStart = lines.findIndex((_, i) => /^gear\b/i.test(h2At(lines, i)?.text ?? ''));
 	let gear = [];
@@ -141,8 +143,7 @@ function transformClassForSheet(
 	// The description runs up to the first h2.
 	let top = lines.findIndex((l) => /^##\s/.test(l));
 	if (top === -1) top = lines.length;
-	const moved = [...(credit ? [credit, ''] : []), ...gear];
-	if (moved.length) lines = insertBlock(lines, top, moved);
+	if (gear.length) lines = insertBlock(lines, top, gear);
 
 	for (let i = 0; i < lines.length; i++) {
 		const h = h2At(lines, i);

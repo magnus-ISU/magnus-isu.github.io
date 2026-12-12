@@ -114,6 +114,8 @@ When you **attempt to wow an audience with a display of your power**, roll+INT. 
 
 ### Spellblade
 Take the Wizard's **Prepare Spells** and **Cast a Spell** moves. Treat your level as one lower.
+(?*>$) ## Spells :: Wizard Spells
+(?*>$) ## Spell Options (?>Spells) :: Wizard Spells ::
 
 ### Multiclass Dabbler
 Get one move from another class. Treat your level as 2 lower.
