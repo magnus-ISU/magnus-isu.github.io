@@ -2,11 +2,8 @@
 import { goto } from '$app/navigation';
 import MonsterSearch from '$lib/components/MonsterSearch.svelte';
 import MonsterStatblock from '$lib/components/MonsterStatblock.svelte';
-import { characterSheet } from '$lib/dw/characterSheet.svelte.js';
-import { loadClassSheet } from '$lib/dw/classLoader.js';
 import { globalExpand } from '$lib/dw/descExpanded.svelte.js';
 import { parseHeading } from '$lib/dw/headings.js';
-import { contentIndex } from '$lib/dw/navigation.js';
 import { renderMarkdown } from '$lib/dw/renderMarkdown.js';
 import { getSpellPage } from '$lib/dw/spellPages.js';
 import { expandSpellSources, takeCredit } from '$lib/dw/spellSources.js';
@@ -142,28 +139,18 @@ function onArticlePointerDown(e) {
 function onArticleClick(e) {
 	if (!data.rawSource) return;
 	if (e.target.closest('.dungeon-block')) return;
-	const heading = e.target.closest('h1, h2, h3, h4, h5, h6');
+	const heading = e.target.closest('h2');
 	if (!heading) return;
-	// A section that starts collapsed ("## … ::") opens and closes on a click
-	// rather than copying.
-	if (heading.tagName === 'H2' && heading.matches('.collapsed-heading, .toggle-heading')) {
+	// Headings are plain text; only a section that starts collapsed ("## … ::")
+	// opens and closes on a click, unless the click ended a text selection.
+	if (String(window.getSelection?.() ?? '')) return;
+	if (heading.matches('.collapsed-heading, .toggle-heading')) {
 		const section = heading.nextElementSibling;
 		const collapsing = !heading.classList.contains('collapsed-heading');
 		heading.classList.add('toggle-heading');
 		heading.classList.toggle('collapsed-heading', collapsing);
 		section?.classList.toggle('collapsed', collapsing);
 		section?.classList.toggle('hide', collapsing);
-		return;
-	}
-	if (heading.tagName === 'H1' && characterSheet.isEmpty) {
-		const entry = contentIndex[data.slug];
-		if (entry?.file) {
-			loadClassSheet(entry, data.art).then((sheet) => {
-				if (sheet && characterSheet.isEmpty) characterSheet.value = sheet;
-			});
-		}
-		heading.classList.add('copied');
-		setTimeout(() => heading.classList.remove('copied'), 1000);
 	}
 }
 </script>
@@ -203,8 +190,7 @@ function onArticleClick(e) {
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <article class="dw-article" class:is-homebrew={data.isHomebrew && !hasPair} onclick={onArticleClick} onpointerdown={onArticlePointerDown}>
 	{#if data.render === 'monsters'}
-		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-		<h1 onclick={() => globalExpand.toggle()} onkeydown={(e) => { if (e.key === 'Enter') globalExpand.toggle(); }} style="cursor: pointer">{data.title}</h1>
+		<h1>{data.title}</h1>
 		{#if isAllMonsters}
 			<MonsterSearch showAll />
 		{:else}
@@ -290,19 +276,10 @@ function onArticleClick(e) {
 		transform: scaleX(-1);
 	}
 
+	/* Headings are text like any other: selectable, no pointer. A long press
+	   copies them (see the layout). */
 	:global(.dw-article h2, .dw-article h3, .dw-article h4, .dw-article h5, .dw-article h6) {
-		cursor: pointer;
 		position: relative;
-		user-select: none;
-		-webkit-user-select: none;
-
-	}
-
-	:global(.dw-article h1) {
-		cursor: pointer;
-		user-select: none;
-		-webkit-user-select: none;
-
 	}
 
 	:global(.dw-article h1.copied, .dw-article h2.copied, .dw-article h3.copied, .dw-article h4.copied) {
@@ -431,10 +408,6 @@ function onArticleClick(e) {
 		padding: 0.75rem 1rem;
 		font-size: 0.85rem;
 		white-space: pre-wrap;
-		cursor: pointer;
-		user-select: none;
-		-webkit-user-select: none;
-
 		transition: border-color 0.15s, color 0.15s;
 	}
 
@@ -444,10 +417,6 @@ function onArticleClick(e) {
 	}
 
 	:global(.dw-article .copy-line) {
-		cursor: pointer;
-		user-select: none;
-		-webkit-user-select: none;
-
 		transition: color 0.15s;
 	}
 

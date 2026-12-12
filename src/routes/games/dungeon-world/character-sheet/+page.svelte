@@ -2264,10 +2264,10 @@ function expandSection(sectionName) {
 	}
 
 	/* The space above an h2 is the one the class pages have (.dw-article h2). */
+	/* An h2 is text like the rest: selectable, and the dice cursor (a click
+	   opens the dice). */
 	.char-body :global(h2) {
-		cursor: n-resize;
-		user-select: none;
-		-webkit-user-select: none;
+		cursor: inherit;
 	}
 
 	/* Except above the first section showing, which sits under the header.
