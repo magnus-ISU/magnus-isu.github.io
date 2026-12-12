@@ -65,8 +65,6 @@ When you **share a drink with someone**, you may parley with them using CON inst
 ### Half-orc
 When you **parley by intimidating, threatening, or making a show of raw violence**, you may roll with STR instead of CHA.
 
-You can also use STR for **Interrogate** if you take that advanced move if you make a show of violence.
-
 ### Halfling
 You're weaker than the other races. -1 STR
 
