@@ -52,14 +52,14 @@ When you **Undertake a Perilous Journey through wilderness**, roll+WIS. Choose 4
 ### Human
 You are tough and adaptable, and know better than most how to survive a grim situation. When you **Bandage** someone or yourself, they heal 2 more health and it only takes you a few seconds.
 
-### Civilized
-You’ve traveled among the wilds and the civilized lands, speaking to everyone about both. When you **spout lore about villages, dungeons, ruins, or their peoples**, take +1. In a settlement, you and your animal companion don't need to consume rations as long as someone is interested in your stories.
-
 ### Trapper
 You start with the **Trapper** advanced move.
 
+### Civilized
+You’ve traveled among the wilds and the civilized lands, speaking to everyone about both. When you **spout lore about villages, dungeons, ruins, or their peoples**, take +1. In a settlement, you and your animal companion don't need to consume rations as long as someone is interested in your stories.
+
 ### Preferred Enemy
-Choose a creature type, such as dragons, giants, undead, constructs, or elves. Your animal companion is trained in *fighting and finding them*, and you get +1d4 damage against them.
+Choose a creature type, such as dragons, giants, undead, constructs, or elves. Your animal companion is trained in *finding and fighting them*, and you get +1d4 damage against them.
 
 ### Birdcaller
 You can mimic any sound that you've heard a wild animal make, and communicate with your animal companion from one kilometer away.

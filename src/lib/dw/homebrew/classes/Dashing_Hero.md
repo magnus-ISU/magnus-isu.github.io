@@ -50,7 +50,7 @@ Choose your backup weapon: (?)
 [1 Weight] [+1 Armor] Parrying Gauntlet *hand*
 Choose two: (?2)
 [1 Weight] Adventuring Gear [3 uses] and a map, describe it
-[1 Weight] Bandages *slow* [3 uses] and [9 Coin]
+[1 Weight] Bandages *slow* [3 uses] and [69 Coin]
 A noble steed, describe it
 
 ## Stats
