@@ -72,7 +72,7 @@ When you **act alongside one of your companions**, they roll with +1 but you are
 When you **hinder one of your companions**, they roll with Disadvantage but you also expose yourself to danger, retribution, or cost.
 
 ### Push Yourself
-When you **put all of your effort into one act**, you may once take a debility of your choice to reroll any roll you make (except your Last Breath or damage you take). The debility does not affect this roll.
+When you roll with one of your stats, don't like the result, but **put all of your effort into one act**, you may take a debility in that stat to reroll and choose either result. The debility does not affect this roll.
 
 ### Struggle As One
 
