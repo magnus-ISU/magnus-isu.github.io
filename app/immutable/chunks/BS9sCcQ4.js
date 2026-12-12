@@ -65,12 +65,11 @@ Your oaths sustain and revitalize you. When you **spend a night in prayer and me
 
 ## Gear
 You start with: (?*)
-[1 Weight] Dungeon Rations [5 rations]
-[3 Weight] [2 Armor] Scale Armor
+[3 Weight] [2 Armor] Scale Armor *clumsy, worn*
 [0 Weight] Mark of Faith, describe it
 Choose your weapon: (?)
 [2 Weight] Halberd *reach, two-handed, +1 damage*
-[1 Weight] Long Sword *close, +1 damage* and [2 Weight] [+1 Armor] Shield
+[2 Weight] Longsword *close, +1 damage* and [2 Weight] [+1 Armor] Shield
 Choose one: (?)
 [1 Weight] Adventuring Gear [3 uses] and [1 Weight] Dungeon Rations [5 rations]
 [1 Weight] Healing Potion [1 use]

@@ -2,7 +2,7 @@ import{Ct as e,I as t,P as n}from"./CxxoAy4t.js";import"./D-lUqesG.js";import"./
 [1 Weight] Dungeon Rations [5 rations][3 Weight] Reagents [3 uses], which you may have already brewed into any brew you know
 [0 Weight] Your Book of Brews
 Choose four: (?4)
-[0 Weight] Dagger</em>hand<em>[2 Weight] Fine Crossbow</em>near, reload, +1 damage<em>and [1 Weight] Quiver of Arrows [1 ammo][1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask</em>airtight<em>[2 Weight] 2 Health Potions [2 uses][1 Weight] Potion of Invulnerability, which you stole to research
+[0 Weight] Dagger</em>hand<em>[2 Weight] Fine Crossbow</em>near, reload, +1 damage<em>and [1 Weight] Quiver of Arrows [1 ammo][1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask</em>airtight<em>[2 Weight] 2 Healing Potions [2 uses][1 Weight] Potion of Invulnerability, which you stole to research
 [1 Weight] Potion of Beauty, which you are sworn to deliver
 [1 Weight] Potion of Forgetfulness, which you have forgotten why you have
 [1 Weight] Potion of Flame</em>dangerous<em>. It was the last thing your imprisoned friend gave you

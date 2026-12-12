@@ -51,7 +51,7 @@ When you **use adventurer's gear**, you can produce something strange & magical.
 ## Gear
 You start with: (?*)
 [0 Weight] Some Token of Your Land, describe it
-[1 Weight] Dungeon Rations [5 uses]
+[1 Weight] Dungeon Rations [5 rations]
 Choose one for your defenses: (?)
 [1 Weight] [1 Armor] Hide Armor
 [1 Weight] [+1 Armor] Wooden Shield

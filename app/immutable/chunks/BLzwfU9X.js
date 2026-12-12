@@ -78,13 +78,13 @@ You start with: (?*)
 [1 Weight] Dungeon Rations [5 rations]
 Choose one for your defenses: (?)
 [2 Weight] [1 Armor] Chainmail and Gambeson *worn, +1 armor vs cuts* and [1 Weight] Adventuring Gear [3 uses]
-[3 Weight] [2 Armor] Scale Armor
+[3 Weight] [2 Armor] Scale Armor *clumsy, worn*
 Choose three: (?3)
 [72 Coin]
 [1 Weight] 1 Healing Potion [1 use]
 [1 Weight] 1 Healing Potion [1 use]
 [2 Weight] [+1 Armor] Shield
-[1 Weight] Antitoxin [1 use] and [1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
+[1 Weight] Antitoxin [3 uses] and [1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
 
 ## Stats
 Damage: d10, HP: 19+Constitution, Load: 12+STR
