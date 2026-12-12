@@ -6,15 +6,7 @@ Making Dungeon World characters is quick and easy. Just long press the class you
 
 When you level up, clicking an advanced move will guide you through the full level up process. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. Spellcasters will get their spell lists as options.
 
-Open the Character Sheet panel and long-press the class name you want to play in the sidebar. Then go through the sheet and click what you take: wherever the class gives you a choice — background, gear, look, name, alignment — the options are marked with a circle or a dashed underline. Clicking one keeps it and removes the ones you didn't take. Ctrl+Z undoes a click.
-
-When you level up, open Advanced Moves and click a move's name to add it to your Starting Moves. The Wizard, Cleric, Druid and Paladin also get their spell list: the ones they start with are under Spells (Miracles for the Cleric and Paladin, Bindings for the Druid; the Druid and Paladin start with none), and clicking a spell's name under Spell Options adds it there.
-
-You can open a spell list and click on a heading (click cantrips) to copy everything under the heading to paste into your character sheet. Long click more to append to the clipboard.
-
-Modify your damage dice on the second line. Add more damage dice options by using semicolons: Damage d4;2d4;2d6
-
-This website will allow you to create any number of characters and store them in the browser. Press Sync with Google Drive at the bottom of the sidebar to also keep each character as a file in your Drive, shared between your devices. If the same character is changed on two devices at once, both versions are kept as separate sheets for you to sort out.
+You can create any number of characters on this website, stored in the browser or synced to your Google Drive account. Scroll down and click to open the markdown text editor at the bottom of the character sheet to change characters.
 
 ## Pen and Paper
 
