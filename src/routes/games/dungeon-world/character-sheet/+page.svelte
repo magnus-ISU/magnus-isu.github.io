@@ -991,6 +991,56 @@ let charBodyEl = $state();
 let sheetTopEl = $state();
 let sheetTopHeight = $state(0);
 
+// On a phone the section buttons are one row of pills: touch scrolls it as
+// it is; a mouse drags it, and the arrows page through it.
+let sectionsEl = $state();
+let sectionsDrag = null; // { x, left, moved }
+let sectionsDragged = false;
+
+function scrollSections(dir) {
+	sectionsEl?.scrollBy({ left: dir * sectionsEl.clientWidth * 0.7, behavior: 'smooth' });
+}
+
+function onSectionsPointerDown(e) {
+	sectionsDragged = false;
+	if (e.pointerType !== 'mouse' || e.button !== 0) return;
+	if (sectionsEl.scrollWidth <= sectionsEl.clientWidth) return;
+	sectionsDrag = { x: e.clientX, left: sectionsEl.scrollLeft, moved: false };
+}
+
+function onSectionsPointerMove(e) {
+	if (!sectionsDrag) return;
+	// The button came up somewhere we didn't hear about (outside the window).
+	if (!(e.buttons & 1)) {
+		onSectionsPointerUp(e);
+		return;
+	}
+	const dx = e.clientX - sectionsDrag.x;
+	if (!sectionsDrag.moved && Math.abs(dx) < 5) return;
+	if (!sectionsDrag.moved) {
+		sectionsDrag.moved = true;
+		// Keep hearing the pointer, and its release, wherever it goes.
+		sectionsEl.setPointerCapture?.(e.pointerId);
+	}
+	sectionsEl.scrollLeft = sectionsDrag.left - dx;
+}
+
+function onSectionsPointerUp(e) {
+	if (sectionsDrag?.moved) sectionsDragged = true;
+	sectionsDrag = null;
+	if (e?.pointerId !== undefined && sectionsEl?.hasPointerCapture?.(e.pointerId)) {
+		sectionsEl.releasePointerCapture(e.pointerId);
+	}
+}
+
+// The click that ends a drag doesn't press the pill it ends on.
+function onSectionsClickCapture(e) {
+	if (!sectionsDragged) return;
+	sectionsDragged = false;
+	e.stopPropagation();
+	e.preventDefault();
+}
+
 // The text editor and character tabs live in a drawer below the sheet, closed
 // until asked for, so the sheet itself is what you see first.
 let editorOpen = $state(false);
@@ -1676,7 +1726,21 @@ function expandSection(sectionName) {
 					{@render editorDrawer()}
 				{/if}
 			</div>
-			<div class="collapsed-sidebar">
+			<!-- Beside the sheet, or on a phone a row of pills under the header:
+			     scrolled by dragging or with the arrows. -->
+			<div class="section-bar">
+			<button class="bar-scroll" aria-label="Scroll sections left" onclick={() => scrollSections(-1)}>‹</button>
+			<!-- svelte-ignore a11y_no_static_element_interactions -->
+			<div
+				class="collapsed-sidebar"
+				bind:this={sectionsEl}
+				onpointerdown={onSectionsPointerDown}
+				onpointermove={onSectionsPointerMove}
+				onpointerup={onSectionsPointerUp}
+				onpointercancel={onSectionsPointerUp}
+				onlostpointercapture={onSectionsPointerUp}
+				onclickcapture={onSectionsClickCapture}
+			>
 				{#each allSections as section}
 					<button
 						class="sidebar-section-btn"
@@ -1701,6 +1765,8 @@ function expandSection(sectionName) {
 						onpointercancel={(e) => { clearTimeout(e.currentTarget._lpt); }}
 					>{section.name}</button>
 				{/each}
+			</div>
+			<button class="bar-scroll" aria-label="Scroll sections right" onclick={() => scrollSections(1)}>›</button>
 			</div>
 		</div>
 	</div>
@@ -2091,12 +2157,13 @@ function expandSection(sectionName) {
 	}
 
 	/* --- Stat pills (centered, clickable) --- */
+	/* Always one row: on a narrow screen the pills shrink rather than wrap. */
 	.char-stats {
 		display: flex;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		justify-content: center;
-		gap: 0.5rem;
-		padding: 0.75rem 1rem;
+		gap: clamp(0.2rem, 1.3vw, 0.5rem);
+		padding: 0.75rem clamp(0.3rem, 2.5vw, 1rem);
 		background: #1e1e1e;
 		border-bottom: 1px solid #2c2c2c;
 	}
@@ -2108,9 +2175,11 @@ function expandSection(sectionName) {
 		background: #2a2a2a;
 		border: 1px solid #3a3a3a;
 		border-radius: 999px;
-		padding: 0.2rem 0.6rem;
+		flex: 0 1 auto;
+		min-width: 0;
+		padding: 0.2rem clamp(0.3rem, 1.6vw, 0.6rem);
 		font: inherit;
-		font-size: 0.88rem;
+		font-size: clamp(0.66rem, 3.3vw, 0.88rem);
 		white-space: nowrap;
 		color: #ddd;
 		cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='3' fill='%23222' stroke='%23aaa' stroke-width='1.5'/%3E%3Ccircle cx='7' cy='7' r='2' fill='%23fff'/%3E%3Ccircle cx='17' cy='7' r='2' fill='%23fff'/%3E%3Ccircle cx='7' cy='17' r='2' fill='%23fff'/%3E%3Ccircle cx='17' cy='17' r='2' fill='%23fff'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23fff'/%3E%3C/svg%3E") 12 12, pointer;
@@ -2154,7 +2223,8 @@ function expandSection(sectionName) {
 	}
 
 	.stat-label {
-		font-size: 0.72rem;
+		/* Relative to the pill, so it shrinks with it. */
+		font-size: 0.82em;
 		font-weight: bold;
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
@@ -2208,6 +2278,15 @@ function expandSection(sectionName) {
 		overflow-y: auto;
 		scrollbar-width: thin;
 		scrollbar-color: #444 transparent;
+	}
+
+	/* Beside the sheet, the bar is just its column of buttons. */
+	.section-bar {
+		display: contents;
+	}
+
+	.bar-scroll {
+		display: none;
 	}
 
 	.sidebar-section-btn {
@@ -2519,6 +2598,93 @@ function expandSection(sectionName) {
 		.circle-xs {
 			width: 44px;
 			height: 44px;
+		}
+
+		/* One column, with the sections as a row of pills on top, under the
+		   header: one line at most, scrolled sideways. */
+		.body-with-sidebar {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.char-body {
+			grid-column: 1;
+			grid-row: 2;
+		}
+
+		.sheet-drawer {
+			grid-column: 1;
+			grid-row: 3;
+		}
+
+		.section-bar {
+			grid-column: 1;
+			grid-row: 1;
+			position: sticky;
+			top: var(--sheet-top-h, 0px);
+			z-index: 8;
+			display: flex;
+			align-items: center;
+			gap: 0.2rem;
+			padding: 0.3rem 0.25rem;
+			background: rgba(30, 30, 30, 0.95);
+			border-bottom: 1px solid #333;
+		}
+
+		.collapsed-sidebar {
+			position: static;
+			flex: 1;
+			min-width: 0;
+			width: auto;
+			height: auto;
+			padding: 0;
+			flex-direction: row;
+			gap: 0.3rem;
+			overflow-x: auto;
+			overflow-y: hidden;
+			overscroll-behavior-x: contain;
+			scrollbar-width: none;
+			touch-action: pan-x;
+		}
+
+		.collapsed-sidebar::-webkit-scrollbar {
+			display: none;
+		}
+
+		.sidebar-section-btn {
+			width: auto;
+			min-height: 0;
+			line-height: 1.6rem;
+			padding: 0 0.7rem;
+			font-size: 0.8rem;
+			background: #2a2a2a;
+			border-color: #3a3a3a;
+			color: #ddd;
+			overflow: visible;
+		}
+
+		.sidebar-section-btn.sidebar-section-collapsed {
+			border-color: #3a3a3a;
+		}
+
+		.bar-scroll {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			width: 1.8rem;
+			height: 1.8rem;
+			padding: 0;
+			background: none;
+			border: none;
+			color: #888;
+			font: inherit;
+			font-size: 1.4rem;
+			line-height: 1;
+			cursor: pointer;
+		}
+
+		.bar-scroll:hover {
+			color: #fff;
 		}
 	}
 
