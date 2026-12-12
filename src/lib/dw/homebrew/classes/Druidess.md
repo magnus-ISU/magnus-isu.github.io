@@ -37,19 +37,14 @@ When you commune with the spirit of a beast and ask to borrow its form, it will 
 ## Background (?)
 
 ### Initiate of the First Circle
-You belong to a far-flung sect devoted to balance and the natural order. When you **send word to your sect asking for aid**, roll+CHA:
-- on a 10+, they provide it with all due haste
-- on a 7-9, the aid will be delayed or come with strings attached.
-
-When you **use adventurer's gear and mark an area with sacred symbols**, the area is warded against one of the following so long as the symbols remain:
+You belong to a far-flung sect devoted to balance and the natural order. When you **use adventurer's gear to mark an area with sacred symbols**, the area is warded against one of the following so long as the symbols remain:
 - Unclean spirits and perversions of nature
 - Natural beasts and spirits of the wild
 
 ### Totem Spirit
 Choose a natural beast native to your homeland. When you **borrow the form of your totem**, don't roll to Shapechange; you automatically get a 10+. However, when **you act against to your totem's instincts during Shapechange**, you Defy Danger with a -1 penalty.
-When you **use adventurer's gear to craft an effigy of your totem**, set it to watch over a place or a person. It will alert you the next time danger approaches.
 
-### Trickster/Culture Hero
+### Trickster of the Woods
 When you **Defy Danger or Parley using flattery or deceit**, you take +1 forward.
 When you **use adventurer's gear**, you can produce something strange & magical. Say how you stole/ won it and how it's useful right now, but ask the GM how it's limited and problematic.
 
