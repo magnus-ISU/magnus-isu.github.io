@@ -42,7 +42,7 @@ Your blades dance around your enemies' defenses with ease. When you **deal +1d6 
 ## Gear
 You start with: (?*)
 [1 Weight] Dungeon Rations [5 rations]
-[1 Weight] Dueling Rapier *close, precise*
+[1 Weight] Rapier *close, precise*
 [1 Weight] [1 Armor] Shining Armor
 Choose your backup weapon: (?)
 [1 Weight] Hidden Stiletto *hand*, which is never found when you are searched

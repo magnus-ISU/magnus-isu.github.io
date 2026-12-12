@@ -25,8 +25,8 @@ The stats below are for typical items. There are, of course, variations. A dull 
 [2 Coin] [0 Weight] **Dagger, Shiv, Knife** *hand*  
 [1 Coin] [2 Weight] **Club** *close*  
 [1 Coin] [1 Weight] **Staff** *close, two-handed*  
-[8 Coin] [1 Weight] **Short Sword, Axe, Warhammer, Mace** *close*  
-[15 Coin] [2 Weight] **Long Sword, Battle Axe, Flail** *close, +1 damage*  
+[8 Coin] [1 Weight] **Shortsword, Axe, Warhammer, Mace** *close*  
+[15 Coin] [2 Weight] **Longsword, Battle Axe, Flail** *close, +1 damage*  
 
 ### Precise Weapons
 [25 Coin] [1 Weight] **Rapier** *close, precise*  
@@ -39,9 +39,9 @@ The stats below are for typical items. There are, of course, variations. A dull 
 ## Armor
 
 ### Armor List
-[10 Coin] [1 Weight] [1 Armor] **Leather** *worn*  
+[10 Coin] [1 Weight] [1 Armor] **Leather Cuirass** *worn*  
 [80 Coin] [2 Weight] [1 Armor] **Chainmail and Gambeson** *worn, +1 armor vs cuts*  
-[150 Coin] [3 Weight] [2 Armor] **Scale Mail** *clumsy, worn*  
+[150 Coin] [3 Weight] [2 Armor] **Scale Armor** *clumsy, worn*  
 [400 Coin] [4 Weight] [3 Armor] **Full Plate** *clumsy, worn*  
 [15 Coin] [2 Weight] [+1 Armor] **Shield**  
 [90 Coin] [3 Weight] [+1 Armor] **Tower Shield of Proof** *clumsy, cover*  

@@ -85,7 +85,7 @@ Choose four: (?4)
 [0 Weight] Dagger *hand*
 [2 Weight] Fine Crossbow *near, reload, +1 damage* and [1 Weight] Quiver of Arrows [1 ammo]
 [1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask *airtight*
-[2 Weight] 2 Health Potions [2 uses]
+[2 Weight] 2 Healing Potions [2 uses]
 [1 Weight] Potion of Invulnerability, which you stole to research
 [1 Weight] Potion of Beauty, which you are sworn to deliver
 [1 Weight] Potion of Forgetfulness, which you have forgotten why you have
