@@ -112,10 +112,11 @@ When you **attempt to wow an audience with a display of your power**, roll+INT. 
 - The crowd does not keep their attention on you and demand an encore after you're done.
 - The performance does not fatigue you, causing -1 ongoing to all rolls to use techniques until you have a chance to rest.
 
-### Spellblade
+### Wizard of the Spiral Tower
 Take the Wizard's **Prepare Spells** and **Cast a Spell** moves. Treat your level as one lower.
 (?*>$) ## Spells :: Wizard Spells
 (?*>$) ## Spell Options (?>Spells) :: Wizard Spells ::
+(?*>$) You start out with the cantrips, two level 1 spells, and two higher level spells. Talk with the GM about how you can learn new spells, such as by finding spell scrolls or studying other mages' spellbooks.
 
 ### Multiclass Dabbler
 Get one move from another class. Treat your level as 2 lower.

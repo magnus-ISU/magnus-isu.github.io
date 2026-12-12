@@ -102,6 +102,7 @@ ______ is a brave soul, I have much to learn from them.
 Gain the **Vessel of Power** and **Work Miracles** moves from the Cleric. Treat your level as one lower.
 (?*>$) ## Miracles ::
 (?*>$) ## Spell Options (?>Miracles) :: Cleric Miracles ::
+(?*>$) When you take **Divine Favor**, your God grants you WIS+1 Miracles immediately.
 
 ### Bloody Aegis
 When you take damage you can grit your teeth and accept the blow. If you do you take no damage but instead suffer a debility of your choice. If you already have all six debilities you can't use this move.

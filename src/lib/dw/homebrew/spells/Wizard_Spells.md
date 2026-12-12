@@ -49,7 +49,7 @@ Rest your hand on a wooden, glass, or stone object for a long moment, as you foc
 ### Vanastalem <span style="float:right" >Conjuration 2</span>
 Summon rich, expensive clothes tailored just for you to wear, onto your body. Fashionable, by the standards of 150 years ago.
 ### Melf's Acid Arrow <span style="float:right" >Conjuration 2</span>
-Deal 1d4 damage (ignores armor), and an ally get +1d6 damage forward against your target.
+Deal 1d4 damage (ignores armor), and the next attack the target suffers deals +1d6 damage.
 ### Inksplit <span style="float:right" >Necromancy 2</span>
 Point your hand. A thin wall of liquid darkness leaves your hand and divides what's on the left from the right. Try not to fall through into the planes of shadow.
 
