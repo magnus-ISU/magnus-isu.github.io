@@ -1,6 +1,6 @@
 <script>
 import { mount, tick, unmount, untrack } from 'svelte';
-import { replaceState } from '$app/navigation';
+import { afterNavigate, replaceState } from '$app/navigation';
 import { page } from '$app/state';
 import BattleBlock from '$lib/components/BattleBlock.svelte';
 import DraggableCounter from '$lib/components/DraggableCounter.svelte';
@@ -188,7 +188,14 @@ $effect(() => {
 		url.searchParams.delete('name');
 		url.searchParams.delete('n');
 	}
-	if (url.href !== window.location.href) untrack(() => replaceState(url, page.state));
+	// The URL can only change once the router is up (on a fresh load, just
+	// after this page first runs).
+	if (routerReady && url.href !== window.location.href) untrack(() => replaceState(url, page.state));
+});
+
+let routerReady = $state(false);
+afterNavigate(() => {
+	routerReady = true;
 });
 
 // The page is prerendered without any characters (they live in this browser),
