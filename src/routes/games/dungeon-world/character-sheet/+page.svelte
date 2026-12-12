@@ -1058,11 +1058,12 @@ async function toggleEditor(e) {
 // of their own underneath. The gap is the same in both layouts, so measuring
 // it cannot make the layout flip back and forth.
 //
-// Either way they are centred where the sheet's section headings are — the
-// middle of the body column — if there is room for them there: in the header
-// row, if that spot is clear of the name and the circles. Failing that they
-// stay in the middle of the gap, or of their own row. statsShift is how far
-// the first spot is from the second.
+// Either way they would be centred where the sheet's section headings are —
+// the middle of the body column. In the header row, where that spot is not
+// clear of the name and the circles, they go as near it as they fit: pushed
+// left by the circles, and only then right by the name. In their own row
+// they are centred across the header. statsShift is how far that is from
+// where the flex layout centres them.
 let statsInline = $state(false);
 let statsShift = $state(0);
 let headerInfoEl = $state();
@@ -1086,14 +1087,23 @@ function placeStats() {
 	];
 	// Leave some air on either side.
 	statsInline = right - left >= need + 64;
+	// In a row of their own they are simply centred in it.
+	if (!statsInline) {
+		statsShift = 0;
+		return;
+	}
 	// The space the pills are centred in as things stand, and where they
 	// would rather be.
-	const top = sheetTopEl.getBoundingClientRect();
-	const [from, to] = statsInline ? [left, right] : [top.left, top.right];
+	const [from, to] = [left, right];
+	const air = 24;
 	const column = (charBodyEl ?? sheetTopEl).getBoundingClientRect();
-	const shift = Math.round(column.left + column.width / 2 - (from + to) / 2);
-	const room = (to - from - need) / 2 - 24;
-	statsShift = Math.abs(shift) <= room ? shift : 0;
+	const want = column.left + column.width / 2;
+	// The nearest centre that keeps every pill clear: the right-hand limit
+	// first, then the left, which wins if they cross.
+	const lo = from + air + need / 2;
+	const hi = to - air - need / 2;
+	const centre = Math.max(lo, Math.min(hi, want));
+	statsShift = Math.round(centre - (from + to) / 2);
 }
 
 $effect(() => {
@@ -1555,10 +1565,8 @@ function expandSection(sectionName) {
 				<div class="header-info" bind:this={headerInfoEl}>
 					<h2 class="char-name" data-copy={cs.value} title="Long press to copy the whole sheet">{parsed.name}</h2>
 					{#if parsed.clazz || parsed.level}
-						<p class="char-subtitle">
-							{#if parsed.clazz}<span class="char-class">{parsed.clazz}</span>{/if}
-							{#if parsed.level}<span class="char-level">Level {parsed.level}</span>{/if}
-						</p>
+						<!-- "Level 1 Alchemist" -->
+						<p class="char-subtitle">{[parsed.level && `Level ${parsed.level}`, parsed.clazz].filter(Boolean).join(' ')}</p>
 					{/if}
 				</div>
 				{#if parsed.hp !== null || parsed.armor !== null || damageEntries.length > 0 || maxLoad !== null}
@@ -2043,15 +2051,7 @@ function expandSection(sectionName) {
 		margin: 0.2rem 0 0;
 		font-size: 0.9rem;
 		color: #aaa;
-	}
-
-	.char-class {
 		font-style: italic;
-	}
-
-	.char-level {
-		margin-left: 0.5rem;
-		color: #888;
 	}
 
 	.header-circles {
