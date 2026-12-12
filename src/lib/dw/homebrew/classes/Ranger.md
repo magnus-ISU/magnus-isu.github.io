@@ -108,12 +108,7 @@ I have guided \_\_\_\_\_ before and they owe me for it.
 Somewhere in your lineage lies mixed blood and it begins to show its presence. You gain the elf or human starting move.
 
 ### God Amidst the Wastes
-You can cast Bindings; it's up to you whether you serve one God or many or none, and if the powers you serve have been forgotten or how they are practiced by others.
-When you **awake from a deep and undisturbed slumber**, lose all your spells, then attune to your whispers and a number of leveled spells less than your level. The spells must be lower than your level.
-
-When you are in your natural form and channel a whisper or binding you have attuned, roll+WIS. On a 10+, cast the spell and lose it until you sleep; on a 7-9, do so, but choose 1:
-- The spell comes out dangerously or unpredictably; or you anger one or more spirits; or draw attention to yourself; or put yourself in a spot.
-- The primal become distant; take -1 ongoing to cast a spell until you sleep
+Take the Druid move **God Amidst the Wastes**.
 
 ### Brother Bear
 When you **focus for a few seconds and borrow the form of a natural beast, kin of your companion**, roll+CON+Cunning:
