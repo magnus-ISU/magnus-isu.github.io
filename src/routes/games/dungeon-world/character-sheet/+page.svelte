@@ -1731,9 +1731,6 @@ function expandSection(sectionName) {
 		display: none;
 	}
 
-	:global(body:has(.cs-article) footer) {
-		display: none;
-	}
 
 
 	.char-tabs {

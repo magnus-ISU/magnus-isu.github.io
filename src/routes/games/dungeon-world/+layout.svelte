@@ -257,7 +257,7 @@ function onLoreTipOut(e) {
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
 	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 	<nav class="dw-sidebar" class:open={sidebarOpen} bind:this={sidebarEl} onclick={() => { sidebarHasFocus = true; }}>
-		<h2><a href="/games/dungeon-world/">{scrolled && pageTitle ? pageTitle : 'Dungeon World'}</a></h2>
+		<h2><a href="/games/dungeon-world/">{isCharSheet ? 'Character Sheet' : scrolled && pageTitle ? pageTitle : 'Dungeon World'}</a></h2>
 		{#each mergedNavigation as category}
 			<details open>
 				<summary>{category.category}</summary>
@@ -355,6 +355,8 @@ function onLoreTipOut(e) {
 		padding: 0 0 1.5rem;
 		position: sticky;
 		top: 0;
+		/* Padding inside the 100vh, or the sidebar alone overflows the page. */
+		box-sizing: border-box;
 		height: 100vh;
 		overflow-y: auto;
 		scrollbar-width: thin;

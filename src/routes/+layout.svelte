@@ -57,7 +57,10 @@ onMount(() => {
 			{@render children?.()}
 		</main>
 	{/key}
-	<Footer />
+	<!-- Dungeon World pages are an app of their own: no site footer. -->
+	{#if !isDW(data.path)}
+		<Footer />
+	{/if}
 </div>
 
 <style>
