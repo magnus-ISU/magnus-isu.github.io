@@ -587,7 +587,7 @@ export const TAKE_RE = /^\(\?([+-])\)\s+(.*?)\s*$/;
 const REPLACES_RE = /^\s*\*+Replaces\s+(.+?)\*+\s*$/i;
 
 function takeByName(lines, name, remove) {
-	const norm = (s) => s.trim().replace(/[’‘]/g, "'").toLowerCase();
+	const norm = normName;
 	const want = norm(name);
 	for (;;) {
 		const parsed = parseChoices(lines);
@@ -607,17 +607,53 @@ function takeByName(lines, name, remove) {
 			continue;
 		}
 		if (!remove) return lines;
-		// "(?-)" also drops a move you already have: a mastery move that
-		// "Replaces" it. The section runs to the next heading as deep or deeper.
-		const at = lines.findIndex(
-			(l, i) => !inOption.has(i) && parsed.kind[i] === 'heading' && parsed.heads[i].level >= 3 && norm(parsed.heads[i].text) === want,
-		);
-		if (at === -1) return lines;
-		const lvl = parsed.heads[at].level;
-		let end = at + 1;
-		while (end < lines.length && !(parsed.kind[end] === 'heading' && parsed.heads[end].level <= lvl)) end++;
-		lines = [...lines.slice(0, at), ...lines.slice(end)];
+		// "(?-)" also drops a move you already have.
+		const own = ownedSection(lines, parsed, inOption, want);
+		if (!own) return lines;
+		lines = [...lines.slice(0, own.start), ...lines.slice(own.end)];
 	}
+}
+
+const normName = (s) => s.trim().replace(/[’‘]/g, "'").toLowerCase();
+
+// The section of a move you have (not one on offer) headed `want`, already
+// normalized: from its heading to the next heading as deep or deeper.
+function ownedSection(lines, parsed, inOption, want) {
+	const start = lines.findIndex(
+		(l, i) =>
+			!inOption.has(i) &&
+			parsed.kind[i] === 'heading' &&
+			parsed.heads[i].level >= 3 &&
+			normName(parsed.heads[i].text) === want,
+	);
+	return start === -1 ? null : { start, end: sectionAfter(parsed, start) };
+}
+
+function sectionAfter(parsed, start) {
+	const lvl = parsed.heads[start].level;
+	let end = start + 1;
+	while (end < parsed.kind.length && !(parsed.kind[end] === 'heading' && parsed.heads[end].level <= lvl)) end++;
+	return end;
+}
+
+// A move with "*Replaces Name*" on line `at` takes the place of Name, if you
+// have it: Name goes, and the move moves to where Name was.
+function replaceInPlace(lines, parsed, inOption, at, name) {
+	const old = ownedSection(lines, parsed, inOption, normName(name));
+	if (!old) return null;
+	let start = at;
+	while (start >= 0 && parsed.kind[start] !== 'heading') start--;
+	if (start < 0 || start === old.start) return null;
+	const end = sectionAfter(parsed, start);
+	const move = trimBlank(lines.slice(start, end));
+	// Keep the blank lines that followed Name, so the spacing stays as it was.
+	const oldBody = lines.slice(old.start, old.end);
+	let tail = oldBody.length;
+	while (tail > 0 && isBlank(oldBody[tail - 1])) tail--;
+	const at2 = (i) => (i < start ? i : i - (end - start));
+	const without = [...lines.slice(0, start), ...lines.slice(end)];
+	const s = at2(old.start);
+	return [...without.slice(0, s), ...move, ...oldBody.slice(tail), ...without.slice(s + (old.end - old.start))];
 }
 
 // Take every option of each "*" choice ("You start with: (?*)", "(?*>Book of
@@ -646,6 +682,11 @@ export function autoResolve(lines) {
 		for (let i = 0; i < lines.length && !replaced; i++) {
 			const m = !inOption.has(i) && parsed.kind[i] === 'text' && lines[i].match(REPLACES_RE);
 			if (!m) continue;
+			const swapped = replaceInPlace(lines, parsed, inOption, i, m[1]);
+			if (swapped) {
+				replaced = swapped;
+				break;
+			}
 			const next = takeByName(lines, m[1], true);
 			if (next.length !== lines.length) replaced = next;
 		}
