@@ -1,5 +1,6 @@
 <script>
 import { goto } from '$app/navigation';
+import DiceRing from '$lib/components/DiceRing.svelte';
 import MonsterSearch from '$lib/components/MonsterSearch.svelte';
 import MonsterStatblock from '$lib/components/MonsterStatblock.svelte';
 import { globalExpand } from '$lib/dw/descExpanded.svelte.js';
@@ -128,7 +129,13 @@ function extractSection(headingText) {
 
 // A long press on a heading copies it (see the layout): here, the whole
 // section's markdown, which it finds in the heading's data-copy.
+// The basic moves get the character sheet's dice ring.
+const hasDice = $derived(/^basic-moves/.test(data.slug));
+const DICE_SKIP = 'a, button, input, textarea, select, .dungeon-block, .collapsed-heading, .toggle-heading, .code-block, .copy-line';
+let diceRing = $state();
+
 function onArticlePointerDown(e) {
+	if (hasDice) diceRing?.pointerdown(e, DICE_SKIP);
 	if (e.target.closest('.dungeon-block')) return;
 	const heading = e.target.closest('h1, h2, h3, h4, h5, h6');
 	if (!heading || !data.rawSource) return;
@@ -137,6 +144,7 @@ function onArticlePointerDown(e) {
 }
 
 function onArticleClick(e) {
+	if (hasDice) diceRing?.click(e, DICE_SKIP);
 	if (!data.rawSource) return;
 	if (e.target.closest('.dungeon-block')) return;
 	const heading = e.target.closest('h2');
@@ -188,7 +196,7 @@ function onArticleClick(e) {
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<article class="dw-article" class:is-homebrew={data.isHomebrew && !hasPair} onclick={onArticleClick} onpointerdown={onArticlePointerDown}>
+<article class="dw-article" class:is-homebrew={data.isHomebrew && !hasPair} onclick={onArticleClick} onpointerdown={onArticlePointerDown} onmousemove={(e) => hasDice && diceRing?.move(e)}>
 	{#if data.render === 'monsters'}
 		<h1>{data.title}</h1>
 		{#if isAllMonsters}
@@ -208,6 +216,8 @@ function onArticleClick(e) {
 		<data.Content />
 	{/if}
 </article>
+
+{#if hasDice}<DiceRing bind:this={diceRing} />{/if}
 
 <style>
 	.source-bar {

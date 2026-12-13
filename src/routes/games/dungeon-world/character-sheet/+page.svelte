@@ -2,6 +2,7 @@
 import { mount, tick, unmount, untrack } from 'svelte';
 import { afterNavigate, replaceState } from '$app/navigation';
 import { page } from '$app/state';
+import DiceRing from '$lib/components/DiceRing.svelte';
 import BattleBlock from '$lib/components/BattleBlock.svelte';
 import DraggableCounter from '$lib/components/DraggableCounter.svelte';
 import TextBox from '$lib/components/TextBox.svelte';
@@ -1285,173 +1286,11 @@ $effect(() => {
 	}
 });
 
-// --- Radial dice menu ---
-let radialMenu = $state(null); // { x, y, timer, closing }
-let suppressRadialClick = false;
-let pointerDownPos = null;
-const RADIAL_DICE = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', '2d6', '1d6+1d8'];
-let radialCursorOk = $state(false);
-
-function checkRadialBounds(x, y) {
-	const radius = 70,
-		btnR = 22;
-	for (let i = 0; i < RADIAL_DICE.length; i++) {
-		const angle = (i / RADIAL_DICE.length) * 2 * Math.PI - Math.PI / 2;
-		const bx = x + Math.cos(angle) * radius;
-		const by = y + Math.sin(angle) * radius;
-		if (
-			bx - btnR < 0 ||
-			bx + btnR > window.innerWidth ||
-			by - btnR < 0 ||
-			by + btnR > window.innerHeight
-		)
-			return false;
-	}
-	return true;
-}
-
-// Radius + button radius: how far the ring's center must sit from an edge.
-const RADIAL_MARGIN = 92;
-
-// Clicks this close to a window edge never open the ring.
-const RADIAL_EDGE_DEAD = 48;
-
-function radialClickOk(x, y) {
-	const d = RADIAL_EDGE_DEAD;
-	return (
-		window.innerWidth >= 2 * RADIAL_MARGIN &&
-		window.innerHeight >= 2 * RADIAL_MARGIN &&
-		x >= d && y >= d && x <= window.innerWidth - d && y <= window.innerHeight - d
-	);
-}
-
-function onArticleMouseMove(e) {
-	radialCursorOk = radialClickOk(e.clientX, e.clientY);
-}
-
-function onArticlePointerDown(e) {
-	pointerDownPos = { x: e.clientX, y: e.clientY };
-	const target = e.target;
-	if (target.closest('.radial-btn')) return;
-	if (
-		target.closest(
-			'.circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .choice-opt, button, input, textarea, a, .sheet-editor, .sheet-drawer, .char-tabs, .char-name, .dungeon-map, .battle-block',
-		)
-	) {
-		suppressRadialClick = true;
-		if (radialMenu && !radialMenu.closing) closeRadialMenu();
-	}
-}
-
-function onArticleClick(e) {
-	if (suppressRadialClick) {
-		suppressRadialClick = false;
-		return;
-	}
-	// Must be same spot as pointerdown (not a drag/scroll)
-	if (pointerDownPos) {
-		const dx = e.clientX - pointerDownPos.x;
-		const dy = e.clientY - pointerDownPos.y;
-		if (dx * dx + dy * dy > 100) return;
-	}
-	const target = e.target;
-	if (
-		target.closest(
-			'button, input, textarea, a, select, .circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .choice-opt, .sheet-editor, .sheet-drawer, .char-tabs, .code-block, .copy-line, .char-name, .dungeon-map, .battle-block',
-		)
-	)
-		return;
-	// An h2 opens the dice like anywhere else; a glowing h3 toggles instead.
-	if (target.closest('.char-body') && target.closest('h3[data-hl]')) return;
-	e.preventDefault();
-	if (radialMenu && !radialMenu.closing) {
-		closeRadialMenu();
-		return;
-	}
-	if (!radialClickOk(e.clientX, e.clientY)) return;
-	// Near an edge (the sticky header, say), nudge the ring inward to fit.
-	const m = RADIAL_MARGIN;
-	const rx = Math.min(Math.max(e.clientX, m), window.innerWidth - m),
-		ry = Math.min(Math.max(e.clientY, m), window.innerHeight - m);
-	if (!checkRadialBounds(rx, ry)) return;
-	clearRadialTimer();
-	radialMenu = {
-		x: rx,
-		y: ry,
-		closing: false,
-		timer: setTimeout(() => closeRadialMenu(), 5000),
-	};
-}
-
-function clearRadialTimer() {
-	if (radialMenu?.timer) clearTimeout(radialMenu.timer);
-}
-
-function closeRadialMenu() {
-	clearRadialTimer();
-	if (!radialMenu) return;
-	radialMenu = { ...radialMenu, closing: true, timer: null };
-	setTimeout(() => {
-		radialMenu = null;
-	}, 200);
-}
-
-function rollRadialDie(formula, e) {
-	clearRadialTimer();
-	radialMenu = null;
-	const isMove = formula === '2d6' || formula === '1d6+1d8';
-
-	if (formula === '1d6+1d8') {
-		const d6val = rollDie(6);
-		const d8val = rollDie(8);
-		const total = d6val + d8val;
-		const { lx, ly } = launchDir(e?.clientX, e?.clientY);
-		rollKey++;
-		rollResult = {
-			ab: 'DMG',
-			mod: 0,
-			total,
-			mx: e.clientX,
-			my: e.clientY,
-			lx,
-			ly,
-			isDamage: false,
-			formula,
-			barbarian: true,
-			barbLabel: `${d6val}+${d8val}`,
-			barbD6Higher: d6val > d8val,
-		};
-		diceHistory.add({
-			formula,
-			breakdown: `${d6val}+${d8val}`,
-			total,
-			tier: rollTier(total, false),
-		});
-		return;
-	}
-
-	const result = parseDamageFormula(formula);
-	if (result === null) return;
-	const { lx, ly } = launchDir(e?.clientX, e?.clientY);
-	rollKey++;
-	rollResult = {
-		ab: 'DMG',
-		mod: 0,
-		total: result.total,
-		mx: e.clientX,
-		my: e.clientY,
-		lx,
-		ly,
-		isDamage: !isMove,
-		formula,
-	};
-	diceHistory.add({
-		formula,
-		breakdown: result.rolls.join('+'),
-		total: result.total,
-		tier: isMove ? rollTier(result.total, false) : 'damage',
-	});
-}
+// --- Radial dice menu (see DiceRing.svelte) ---
+// A glowing h3 toggles instead of opening the ring.
+const DICE_SKIP =
+	'button, input, textarea, a, select, .circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .choice-opt, .sheet-editor, .sheet-drawer, .char-tabs, .code-block, .copy-line, .char-name, .dungeon-map, .battle-block, .char-body h3[data-hl]';
+let diceRing = $state();
 
 function expandAllAndScrollTo(sectionName) {
 	const lines = cs.value.split('\n');
@@ -1593,7 +1432,7 @@ function expandSection(sectionName) {
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<article class="dw-article cs-article" class:radial-cursor={radialCursorOk} class:editor-mode={editorOpen && !!parsed.name} onclick={onArticleClick} onpointerdown={onArticlePointerDown} onmousemove={onArticleMouseMove}>
+<article class="dw-article cs-article" class:editor-mode={editorOpen && !!parsed.name} onclick={(e) => diceRing?.click(e, DICE_SKIP)} onpointerdown={(e) => diceRing?.pointerdown(e, DICE_SKIP)} onmousemove={(e) => diceRing?.move(e)}>
 	{#if mounted && !parsed.name}
 		<h1>Character Sheet</h1>
 	{/if}
@@ -1872,20 +1711,9 @@ function expandSection(sectionName) {
 		</div>
 	</div>
 {/if}
-	{#if radialMenu}
-		<div class="radial-menu" class:closing={radialMenu.closing} style="left: {radialMenu.x}px; top: {radialMenu.y}px">
-			{#each RADIAL_DICE as die, i}
-				{@const angle = (i / RADIAL_DICE.length) * 2 * Math.PI - Math.PI / 2}
-				{@const radius = 70}
-				<button
-					class="radial-btn"
-					style="transform: translate({Math.cos(angle) * radius}px, {Math.sin(angle) * radius}px)"
-					onclick={(e) => { e.stopPropagation(); rollRadialDie(die, e); }}
-				>{die}</button>
-			{/each}
-		</div>
-	{/if}
 </article>
+
+<DiceRing bind:this={diceRing} />
 
 <!-- Roll result -->
 {#key rollKey}
@@ -1910,10 +1738,6 @@ function expandSection(sectionName) {
 {/key}
 
 <style>
-	:global(.cs-article.radial-cursor) {
-		cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='3' fill='%23222' stroke='%23aaa' stroke-width='1.5'/%3E%3Ccircle cx='7' cy='7' r='2' fill='%23fff'/%3E%3Ccircle cx='17' cy='7' r='2' fill='%23fff'/%3E%3Ccircle cx='7' cy='17' r='2' fill='%23fff'/%3E%3Ccircle cx='17' cy='17' r='2' fill='%23fff'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23fff'/%3E%3C/svg%3E") 12 12, pointer;
-	}
-
 	/* Copy-lines (incl. inside dungeon descriptions) are click-to-copy, so show a
 	   pointer rather than inheriting the radial dice cursor. */
 	:global(.char-body .copy-line) {
@@ -2170,6 +1994,12 @@ function expandSection(sectionName) {
 		padding: 0;
 		background: none;
 		border-bottom: none;
+		/* Its box overlaps the circles beside it: only the pills take clicks. */
+		pointer-events: none;
+	}
+
+	.sheet-top.stats-inline .char-stats > * {
+		pointer-events: auto;
 	}
 
 	/* --- Header with circles --- */
@@ -2632,52 +2462,6 @@ function expandSection(sectionName) {
 	.char-body :global(.code-block.copied) {
 		border-color: #8f8;
 		color: #8f8;
-	}
-
-	/* --- Radial dice menu --- */
-	.radial-menu {
-		position: fixed;
-		z-index: 100;
-		pointer-events: none;
-	}
-
-	.radial-btn {
-		position: absolute;
-		pointer-events: auto;
-		width: 44px;
-		height: 44px;
-		border-radius: 50%;
-		border: 2px solid #d4a847;
-		background: #1a1a1a;
-		color: #d4a847;
-		font: bold 0.65rem/1 inherit;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		cursor: pointer;
-		margin-left: -22px;
-		margin-top: -22px;
-		transition: background 0.15s, color 0.15s;
-		animation: radial-pop 0.2s ease-out both;
-	}
-
-	.closing .radial-btn {
-		animation: radial-pop-out 0.2s ease-in both;
-	}
-
-	.radial-btn:hover {
-		background: #d4a847;
-		color: #1a1a1a;
-	}
-
-	@keyframes radial-pop {
-		from { scale: 0; opacity: 0; }
-		to   { scale: 1; opacity: 1; }
-	}
-
-	@keyframes radial-pop-out {
-		from { scale: 1; opacity: 1; }
-		to   { scale: 0; opacity: 0; }
 	}
 
 	/* --- Roll bubble (launches from mouse) --- */
