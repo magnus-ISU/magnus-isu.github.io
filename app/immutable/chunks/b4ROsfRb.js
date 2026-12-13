@@ -52,6 +52,8 @@ Summon rich, expensive clothes tailored just for you to wear, onto your body. Fa
 Deal 1d4 damage (ignores armor), and the next attack the target suffers deals +1d6 damage.
 ### Inksplit <span style="float:right" >Necromancy 2</span>
 Point your hand. A thin wall of liquid darkness leaves your hand and divides what's on the left from the right. Try not to fall through into the planes of shadow.
+### Aganazzar's Scorcher <span style="float:right" >Evocation 2</span>
+Hold out your hand. It starts pouring forth fire until you stop it. It's *hand, close, reach, ignores armor* and starts out *dangerous* only to your enemies until your hand starts to heat up. If you fight with it, you can use INT to **Hack & Slash**.
 
 ## Level 3
 ### Dispel Magic <span style="float:right">Abjuration 3</span>

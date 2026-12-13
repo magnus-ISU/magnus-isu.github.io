@@ -84,14 +84,13 @@ When the GM calls on you to Defy Danger as a group, they’ll describe the strug
 ## Rest and Recovery Moves
 
 ### Make Camp
-When you **settle in to rest and consume a ration**, when you wake up from at least a few hours of sleep heal half your max HP.
-If you’re somewhere dangerous decide the watch order as well. If you have enough XP you may Level Up.
+When you **settle in to rest and consume a ration**, when you wake up from at least a few hours of sleep heal half your max HP (rounded down). If you have enough XP you may Level Up.
 
 ### Bandage
 When you **spend time tending to someone else's wounds**, they use a ration. You use **bandages** and/or **poultices and herbs**. For each that you use, heal them for 4 health. They cannot benefit from this move again until they take damage.
 
 ### Recover
-When you **do nothing but rest in comfort and safety** after a day of rest you recover all your HP. After two days of rest you remove one debility of your choice.
+When you **do absolutely nothing but rest in comfort and safety under the care of a healer** for a day you remove one debility of your choice.
 
 ### Last Breath
 When **you're dying** you catch a glimpse of what lies beyond the Black Gates of Death's Kingdom (the GM will describe it). Then roll 2d6. On a 10+ you've cheated death — you're in a bad spot but still alive. On a 7-9 Death will offer you a bargain. Take it and return or refuse and pass beyond the Black Gates into whatever fate awaits you. On a miss, your fate is sealed. You're marked as Death's own and you'll cross the threshold soon or be permanently marked and changed according to Death's whim.
