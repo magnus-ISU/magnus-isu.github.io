@@ -38,7 +38,7 @@ Choose its unique power: (?)
 - It drips an acidic ooze, melting and warping
 - It hums with sonic power, booming when it strikes metal
 - It glows in the presence of a certain type of enemy
-- Just choose two more enhancements or ranges (including range *far*)
+- Just choose one more enhancement or range (including range *far*)
 - Your choice, ask your GM...
 
 ### Bend Bars, Lift Gates
@@ -119,7 +119,7 @@ When you deal damage, deal +1d4 damage.
 When you **make your armor take the brunt of damage dealt to you**, the damage is negated but you must reduce the armor value of your armor or shield (your choice) by 1. The value is reduced each time you make this choice. If the reduction leaves the item with 0 armor it is destroyed.
 
 ### Improved Weapon
-Choose one extra enhancement for your signature weapon.
+Choose two extra enhancements for your signature weapon.
 
 ### Seeing Red
 When you discern realities during combat, you take +1.
