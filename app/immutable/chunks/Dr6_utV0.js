@@ -40,7 +40,7 @@ Assign these scores to your stats: +2, +1, +1, +0, +0, -1
 
 Start by looking over the core moves and the starting moves for your class. Pick out the move that interests you the most: something you’ll be doing a lot, or something that you excel at. Put your 2 in the stat for that move. Look over the list again and pick out the next most important move to your character, maybe something that supports your first choice. Put a 1 in the stat for that move. Repeat this process for your remaining scores: 1, 0, 0, -1
 
-> It looks like I need Intelligence to cast spells, which are my thing, so my +2 goes there. The defy danger option for Dexterity looks like something I might be doing to dive out of the way of a spell, so that gets a +1. +1 Wisdom will help me notice important details (and maybe keep my sanity, based on the defy danger move). Charisma might be useful in dealing with summoned creatures so I’ll put a 0 there. Living is always nice, so I put my other 0 in Constitution to not lose HP. Strength gets the -1.
+> It looks like I need Intelligence to cast spells, which are my thing, so my +2 goes there. The defy danger option for Dexterity looks like something I might be doing to dive out of the way of a spell, so that gets a +1. +1 Wisdom will help me notice important details (and maybe keep my sanity, based on the defy danger move). Charisma might be useful in dealing with summoned creatures so I’ll put a 0 there. Living is always nice, so I put my other 0 in Constitution to not lose health. Strength gets the -1.
 
 ### 5. Set Maximum HP
 

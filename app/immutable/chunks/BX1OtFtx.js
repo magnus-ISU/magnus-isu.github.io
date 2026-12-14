@@ -21,12 +21,12 @@ The GM usually will decide what happens, but everyone in the conversation will h
 ### Stats and Rolling
 **Roll+STAT** means roll two six-sided dice and add that stat:
 - **10+**: you do it, well.
-- **7-9**: you do it, but there's a cost, a compromise, or a hard choice.
-- **6-**: things go wrong, and the GM says how. Mark XP: you learn from your mistakes.
+- **7-9**: you do it, but usually less well or there's a compromise or cost.
+- **6-**: things go wrong, and the GM says how. Mark XP and learn from your mistakes.
 Your stats are **STR, DEX, CON, INT, WIS,** and **CHA**, from -1 to +3. Everyone has the **Basic Moves**; your class gives you more.
 
 ### Health and Damage
-Your **health (HP)** represents how wounded you are, or how close your luck is to running out. When you take damage, that reduces your health, modified by your **armor**. When you hurt something, you'll roll your class's **damage die**. At 0 health, you're out of the fight, and probably **dying**; see the move **Last Breath**. When you bandage your wounds, sleep it off, or apply magical healing, you regain health.
+Your **health** represents how wounded you are, or how close your luck is to running out. When you take damage, that reduces your health, modified by your **armor**. When you hurt something, you'll roll your class's **damage die**. At 0 health, you're out of the fight, and probably **dying**; see the move **Last Breath**. When you bandage your wounds, sleep it off, or apply magical healing, you regain health.
 
 ### Progression
 You go into the dungeon and risk life and limb to become legendary heroes, achieve personal perfection, become ridiculously rich and throw crazy parties, learn the mysteries of the world, destroy evil, or save those in distress.

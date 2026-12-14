@@ -82,7 +82,7 @@ When the GM calls on you to Defy Danger as a group, they’ll describe the strug
 ## Rest and Recovery Moves
 
 ### Make Camp
-When you **settle in to rest and consume a ration**, when you wake up from at least a few hours of sleep heal half your max HP (rounded down). If you have enough XP you may Level Up.
+When you **settle in to rest and consume a ration**, when you wake up from at least a few hours of sleep heal half your max health (rounded down). If you have enough XP you may Level Up.
 
 ### Bandage
 When you **spend time tending to someone else's wounds**, they use a ration. You use **bandages** and/or **poultices and herbs**. For each that you use, heal them for 4 health. They cannot benefit from this move again until they take damage.
@@ -127,7 +127,7 @@ When you **carry more than your Load**, you're encumbered (_noisy, slow, hot, qu
 When you **have downtime and Level+7 XP**:
 - Spend Level+7 XP to increase your Level by 1.
 - Choose a new advanced move from your class.
-- At even levels, increase a stat modifier by 1; the stat caps at +2 at level 2, or +3 at higher levels. If it is CON then increase your current and maximum HP by 3. If it is STR, increase your Load by 1.
+- At even levels, increase a stat modifier by 1; the stat caps at +2 at level 2, or +3 at higher levels. If it is CON then increase your current and maximum health by 3. If it is STR, increase your Load by 1.
 
 ### End of Session
 When you **reach the end of a session**, mark XP for each of the following questions (if no one objects):
