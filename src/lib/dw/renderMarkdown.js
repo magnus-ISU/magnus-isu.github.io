@@ -348,8 +348,14 @@ export function renderMarkdown(src, opts = {}) {
 				return `<svg class="coin-icon" width="24" height="24" style="display:inline-block;vertical-align:middle;transform:translateY(-1px)" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="48" fill="url(#${gid})" stroke="#a07020" stroke-width="3"/><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0d060"/><stop offset="100%" stop-color="#c9952a"/></linearGradient></defs><text x="50" y="54" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="bold" fill="#3d2200" font-family="sans-serif">${val}</text></svg>`;
 			})
 			.replace(
-				/\[(\+?\d+) Armor\]/gi,
-				'<svg class="armor-icon" width="22" height="22" style="display:inline-block;vertical-align:middle;transform:translateY(-2px)" viewBox="0 0 512 559" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,47)"><path d="M256 16L48 96v160c0 138.5 89 229.3 208 240 119-10.7 208-101.5 208-240V96L256 16z" fill="#3a6faa" stroke="#2a4f7a" stroke-width="16"/><path d="M256 48L80 116v140c0 120 78 199 176 210 98-11 176-90 176-210V116L256 48z" fill="#5a8fd4"/></g><text x="256" y="305" text-anchor="middle" dominant-baseline="central" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">$1</text></svg>',
+				/\[(\+?\d+) Armor( Stored)?\]/gi,
+				// Stored, or on a stored item ("[4 Weight Stored]"): not worn, so
+				// dimmed (see carriedLoad).
+				(_, n, own, at, whole) => {
+					const item = whole.slice(0, at).split(' and ').at(-1) + whole.slice(at).split(' and ')[0];
+					const stored = own || /\[[^\]]*Weight Stored\]/i.test(item);
+					return '<svg class="armor-icon" width="22" height="22" style="display:inline-block;vertical-align:middle;transform:translateY(-2px)'+(stored ? ';opacity:0.4' : '')+'" viewBox="0 0 512 559" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,47)"><path d="M256 16L48 96v160c0 138.5 89 229.3 208 240 119-10.7 208-101.5 208-240V96L256 16z" fill="#3a6faa" stroke="#2a4f7a" stroke-width="16"/><path d="M256 48L80 116v140c0 120 78 199 176 210 98-11 176-90 176-210V116L256 48z" fill="#5a8fd4"/></g><text x="256" y="305" text-anchor="middle" dominant-baseline="central" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">'+n+'</text></svg>';
+				},
 			)
 			// The counters are still text here, so a weight can see whether the
 			// item it belongs to has run out.
@@ -608,7 +614,9 @@ export function renderMarkdown(src, opts = {}) {
 			// Past two newlines, each is an empty line at the end of the paragraph
 			// before (or of one of their own, after a list or a heading); the
 			// last two end it.
-			if (lineIdx > 0 && lines[lineIdx + 1] !== undefined && !lines[lineIdx + 1].trim()) {
+			// (Not the blank lines a document ends with.)
+			const more = lines.slice(lineIdx + 1).some((l) => l.trim());
+			if (lineIdx > 0 && more && lines[lineIdx + 1] !== undefined && !lines[lineIdx + 1].trim()) {
 				if (!paraLines.length) {
 					flushBlockquote();
 					closePendingList();

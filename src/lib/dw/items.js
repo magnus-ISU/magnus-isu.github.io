@@ -89,9 +89,19 @@ export function carriedLoad(body) {
 		for (const [start, end] of (inlineSpans.get(i) ?? []).slice().reverse()) {
 			line = line.slice(0, start) + line.slice(end);
 		}
+		// The items on the line (" and " joins them) that are stored: their
+		// armor isn't worn either. "[3 Armor Stored]" is armor not worn alone.
+		const storedAt = [];
+		let from = 0;
+		for (const part of line.split(' and ')) {
+			if (/\[[^\]]*Weight Stored\]/i.test(part)) storedAt.push([from, from + part.length]);
+			from += part.length + 5;
+		}
+		const stored = (at) => storedAt.some(([a, b]) => at >= a && at < b);
 		for (const m of line.matchAll(/\[([+-]?)(\d+)\s+(Weight|Armor|Coin)( Stored)?\]/gi)) {
 			const val = (m[1] === '-' ? -1 : 1) * +m[2];
 			const type = m[3].toLowerCase();
+			if (type === 'armor' && (m[4] || stored(m.index))) continue;
 			if (type === 'weight') {
 				if (m[4]) continue;
 				weight += currentWeight(val, weighedItem(line, m.index + m[0].length));

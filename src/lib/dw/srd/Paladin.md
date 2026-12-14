@@ -1,25 +1,16 @@
 # The Paladin
 
-Hell awaits. An eternity of torment in fire or ice or whatever best suits the
-sins of the damned throngs of Dungeon World. All that stands between the pits
-of that grim torture and salvation is you. Holy man, armored war machine,
-templar of the Good and the Light, right? The cleric may say his prayers at
-night to the gods, dwelling in their heavens. The fighter may wield his sharp
-sword in the name of “good” but you know. Only you.
+Hell awaits. An eternity of torment in fire or ice or whatever best suits the sins of the damned throngs of Dungeon World. All that stands between the pits of that grim torture and salvation is you. Holy man, armored war machine, templar of the Good and the Light, right? The cleric may say his prayers at night to the gods, dwelling in their heavens. The fighter may wield his sharp sword in the name of “good” but you know. Only you.
 
-Eyes, hands, and sweet killing blow of the gods, you are. Yours is the gift of
-righteousness and virtue. Of justice. Vision, too. A purity of intent that
-your companions do not have.
+Eyes, hands, and sweet killing blow of the gods, you are. Yours is the gift of righteousness and virtue. Of justice. Vision, too. A purity of intent that your companions do not have.
 
-So guide these fools, paladin. Take up your holy cause and bring salvation to
-the wastrel world.
+So guide these fools, paladin. Take up your holy cause and bring salvation to the wastrel world.
 
 Vae victis, right?
 
 ## Names
 
-Thaddeus, Augustine, Lux, Cassius, Hadrian, Lucia, Octavia, Regulus, Valeria,
-Sanguinus, Titanius
+Thaddeus, Augustine, Lux, Cassius, Hadrian, Lucia, Octavia, Regulus, Valeria, Sanguinus, Titanius
 
 ## Look
 
@@ -107,7 +98,7 @@ Deny mercy to a criminal or unbeliever.
 
 Endanger yourself to protect someone weaker than you.
 
-## Gear  
+## Gear
 
 Your load is 12+Str. You start with dungeon rations \(5 uses, 1 weight\), scale armor \(2 armor, 3 weight\), and some mark of faith, describe it \(0 weight\). Choose your weapon:
 
@@ -123,17 +114,13 @@ Choose one:
 
 Fill in the name of one of your companions in at least one:
 
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_’s misguided behavior endangers their very
-soul\!
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_’s misguided behavior endangers their very soul\!
 
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ has stood by me in battle and can be trusted
-completely.
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ has stood by me in battle and can be trusted completely.
 
-I respect the beliefs of \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ but hope they will
-someday see the true way.
+I respect the beliefs of \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ but hope they will someday see the true way.
 
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ is a brave soul, I have much to learn from
-them.
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ is a brave soul, I have much to learn from them.
 
 ## Advanced Moves
 
@@ -141,17 +128,11 @@ When you gain a level from 2–5, choose from these moves.
 
 ### Divine Favor
 
-Dedicate yourself to a deity \(name a new one or choose one that’s already
-been established\). You gain the commune and cast a spell cleric moves. When
-you select this move, treat yourself as a cleric of level 1 for using spells.
-Every time you gain a level thereafter, increase your effective cleric level
-by 1.
+Dedicate yourself to a deity \(name a new one or choose one that’s already been established\). You gain the commune and cast a spell cleric moves. When you select this move, treat yourself as a cleric of level 1 for using spells. Every time you gain a level thereafter, increase your effective cleric level by 1.
 
 ### Bloody Aegis
 
-When you take damage you can grit your teeth and accept the blow. If you do
-you take no damage but instead suffer a debility of your choice. If you
-already have all six debilities you can’t use this move.
+When you take damage you can grit your teeth and accept the blow. If you do you take no damage but instead suffer a debility of your choice. If you already have all six debilities you can’t use this move.
 
 ### Smite
 
@@ -159,11 +140,7 @@ While on a quest you deal +1d4 damage.
 
 ### Exterminatus
 
-When you **speak aloud your promise to defeat an enemy**, you deal +2d4 damage
-against that enemy and -4 damage against anyone else. This effect lasts until
-the enemy is defeated. If you fail to defeat the enemy or give up the fight,
-you can admit your failure, but the effect continues until you find a way to
-redeem yourself.
+When you **speak aloud your promise to defeat an enemy**, you deal +2d4 damage against that enemy and -4 damage against anyone else. This effect lasts until the enemy is defeated. If you fail to defeat the enemy or give up the fight, you can admit your failure, but the effect continues until you find a way to redeem yourself.
 
 ### Charge\!
 
@@ -175,8 +152,7 @@ When you defend you always get +1 hold, even on a 6-.
 
 ### Setup Strike
 
-When you hack and slash, choose an ally. Their next attack against your target
-does +1d4 damage.
+When you hack and slash, choose an ally. Their next attack against your target does +1d4 damage.
 
 ### Holy Protection
 
@@ -190,15 +166,13 @@ Take +1 to order hirelings.
 
 When you heal an ally, you heal +1d8 damage.
 
-When you gain a level from 6–10, choose from these moves or the level 2–5
-moves.
+When you gain a level from 6–10, choose from these moves or the level 2–5 moves.
 
 ### Evidence of Faith
 
 Requires: Divine Favor
 
-When you **see divine magic as it happens**, you can ask the GM which deity
-granted the spell and its effects. Take +1 when acting on the answers.
+When you **see divine magic as it happens**, you can ask the GM which deity granted the spell and its effects. Take +1 when acting on the answers.
 
 ### Holy Smite
 
@@ -210,23 +184,19 @@ While on a quest you deal +1d8 damage.
 
 Replaces: Charge\!
 
-When you lead the charge into combat, those you lead take +1 forward and +2
-armor forward.
+When you lead the charge into combat, those you lead take +1 forward and +2 armor forward.
 
 ### Impervious Defender
 
 Replaces: Staunch Defender
 
-When you defend you always get +1 hold, even on a 6-. When you get a 12+ to
-defend instead of getting hold the nearest attacking creature is stymied
-giving you a clear advantage, the GM will describe it.
+When you defend you always get +1 hold, even on a 6-. When you get a 12+ to defend instead of getting hold the nearest attacking creature is stymied giving you a clear advantage, the GM will describe it.
 
 ### Tandem Strike
 
 Replaces: Setup Strike
 
-When you hack and slash, choose an ally. Their next attack against your target
-does +1d4 damage and they take +1 forward against them.
+When you hack and slash, choose an ally. Their next attack against your target does +1d4 damage and they take +1 forward against them.
 
 ### Divine Protection
 
@@ -238,9 +208,7 @@ You get +2 armor while on a quest.
 
 Replaces: Voice of Authority
 
-Take +1 to order hirelings. When you roll a 12+ the hireling transcends their
-moment of fear and doubt and carries out your order with particular
-effectiveness or efficiency.
+Take +1 to order hirelings. When you roll a 12+ the hireling transcends their moment of fear and doubt and carries out your order with particular effectiveness or efficiency.
 
 ### Perfect Hospitaller
 
@@ -250,8 +218,7 @@ When you heal an ally, you heal +2d8 damage.
 
 ### Indomitable
 
-When you suffer a debility \(even through Bloody Aegis\) take +1 forward
-against whatever caused it.
+When you suffer a debility \(even through Bloody Aegis\) take +1 forward against whatever caused it.
 
 ### Perfect Knight
 

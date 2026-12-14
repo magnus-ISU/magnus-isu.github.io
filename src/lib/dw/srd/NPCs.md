@@ -1,13 +1,8 @@
 # Instant NPCs
 
-Sometimes the players will come across someone who becomes important in the
-moment. When the ritual goes wrong and a poor captive gets the power cosmic
-what does that villager do with it? Who were they?
+Sometimes the players will come across someone who becomes important in the moment. When the ritual goes wrong and a poor captive gets the power cosmic what does that villager do with it? Who were they?
 
-When you need a quick NPC all you need is an instinct and some way to pursue
-it. We call that a knack, it can be anything from a skill to a title to a debt
-owed. Combine the two and you have an NPC who has something they want and a
-way to try to get it—you’re ready to go.
+When you need a quick NPC all you need is an instinct and some way to pursue it. We call that a knack, it can be anything from a skill to a title to a debt owed. Combine the two and you have an NPC who has something they want and a way to try to get it—you’re ready to go.
 
 ## 100 Instincts
 
@@ -217,17 +212,5 @@ way to try to get it—you’re ready to go.
 
 ## Names
 
-Finbar, Hywn, One Eye, Alhoro, Arlon, Yev, Slime, Jocat, Ewing, Lim, Poy,
-Milo, Deryl, Medlyn, Astrafel, Daelwyn, Feliana, Damarra, Sistranalle,
-Pendrell, Melliandre, Dagoliir, Baldric, Leena, Dunwick, Willem, Edwyn,
-Florian, Seraphine, Quorra, Charlotte, Lily, Ramonde, Cassandra, Durga,
-Aelfar, Gerda, Rurgosh, Bjorn, Drummond, Helga, Siggrun, Freya, Wesley,
-Brinton, Jon, Sara, Hawthorn, Elise, Clarke, Lenore, Piotr, Dahlia, Carmine,
-Hycorax, Ethanwe, Sinathel, Demanor, Menoliir, Mithralan, Taeros, Aegor,
-Tanner, Dunstan, Rose, Ivy, Robard, Mab, Thistle, Puck, Anne, Serah, Elana,
-Obelis, Herran, Syla, Andanna, Siobhan, Aziz, Pelin, Sibel, Nils, Wei, Ozruk,
-Surtur, Brunhilda, Annika, Janos, Greta, Dim, Rundrig, Jarl, Xotoq, Elohiir,
-Sharaseth, Hasrith, Shevaral, Cadeus, Eldar, Kithracet, Thelian, Finnegan,
-Olive, Randolph, Bartleby, Aubrey, Baldwin, Becca, Hawke, Rudiger, Gregor,
-Brianne, Walton
+Finbar, Hywn, One Eye, Alhoro, Arlon, Yev, Slime, Jocat, Ewing, Lim, Poy, Milo, Deryl, Medlyn, Astrafel, Daelwyn, Feliana, Damarra, Sistranalle, Pendrell, Melliandre, Dagoliir, Baldric, Leena, Dunwick, Willem, Edwyn, Florian, Seraphine, Quorra, Charlotte, Lily, Ramonde, Cassandra, Durga, Aelfar, Gerda, Rurgosh, Bjorn, Drummond, Helga, Siggrun, Freya, Wesley, Brinton, Jon, Sara, Hawthorn, Elise, Clarke, Lenore, Piotr, Dahlia, Carmine, Hycorax, Ethanwe, Sinathel, Demanor, Menoliir, Mithralan, Taeros, Aegor, Tanner, Dunstan, Rose, Ivy, Robard, Mab, Thistle, Puck, Anne, Serah, Elana, Obelis, Herran, Syla, Andanna, Siobhan, Aziz, Pelin, Sibel, Nils, Wei, Ozruk, Surtur, Brunhilda, Annika, Janos, Greta, Dim, Rundrig, Jarl, Xotoq, Elohiir, Sharaseth, Hasrith, Shevaral, Cadeus, Eldar, Kithracet, Thelian, Finnegan, Olive, Randolph, Bartleby, Aubrey, Baldwin, Becca, Hawke, Rudiger, Gregor, Brianne, Walton
 

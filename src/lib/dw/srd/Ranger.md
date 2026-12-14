@@ -1,17 +1,10 @@
 # The Ranger
 
-These city-born folk you travel with. Have they heard the call of the wolf?
-Felt the winds howl in the bleak deserts of the East? Have they hunted their
-prey with the bow and the knife like you? Hell no. That’s why they need you.
+These city-born folk you travel with. Have they heard the call of the wolf? Felt the winds howl in the bleak deserts of the East? Have they hunted their prey with the bow and the knife like you? Hell no. That’s why they need you.
 
-Guide. Hunter. Creature of the wilds. You are these things and more. Your time
-in the wilderness may have been solitary until now, but the call of some
-greater thing—call it fate if you like—has cast your lot with these folk.
-Brave, they may be. Powerful and strong, too. You know the secrets of the
-spaces between, though.
+Guide. Hunter. Creature of the wilds. You are these things and more. Your time in the wilderness may have been solitary until now, but the call of some greater thing—call it fate if you like—has cast your lot with these folk. Brave, they may be. Powerful and strong, too. You know the secrets of the spaces between, though.
 
-Without you, they’d be lost. Blaze a trail through the blood and dark,
-strider.
+Without you, they’d be lost. Blaze a trail through the blood and dark, strider.
 
 ## Names
 
@@ -43,8 +36,7 @@ Choose a race and gain the corresponding move:
 
 ### Elf
 
-When you undertake a perilous journey through wilderness whatever job you take
-you succeed as if you rolled a 10+.
+When you undertake a perilous journey through wilderness whatever job you take you succeed as if you rolled a 10+.
 
 ### Human
 
@@ -76,11 +68,9 @@ Choose a base:
 
 Choose as many strengths as its ferocity:
 
-Fast, burly, huge, calm, adaptable, quick reflexes, tireless, camouflage,
-ferocious, intimidating, keen senses, stealthy
+Fast, burly, huge, calm, adaptable, quick reflexes, tireless, camouflage, ferocious, intimidating, keen senses, stealthy
 
-Your animal companion is trained to fight humanoids. Choose as many additional
-trainings as its cunning:
+Your animal companion is trained to fight humanoids. Choose as many additional trainings as its cunning:
 
 Hunt, search, scout, guard, fight monsters, perform, labor, travel
 
@@ -115,7 +105,7 @@ Endanger yourself to combat an unnatural threat.
 
 Help an animal or spirit of the wild.
 
-## Gear  
+## Gear
 
 Your load is 11+Str. You start with dungeon rations \(5 uses, 1 weight\),
 leather armor \(1 armor, 1 weight\), and a bundle of arrows \(3 ammo, 1
@@ -135,14 +125,11 @@ Fill in the name of one of your companions in at least one:
 
 I have guided \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ before and they owe me for it.
 
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ is a friend of nature, so I will be their
-friend as well.
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ is a friend of nature, so I will be their friend as well.
 
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ has no respect for nature, so I have no respect
-for them.
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ has no respect for nature, so I have no respect for them.
 
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ does not understand life in the wild, so I will
-teach them.
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ does not understand life in the wild, so I will teach them.
 
 ## Advanced Moves
 
@@ -150,9 +137,7 @@ You may take this move only if it is your first advancement.
 
 ### Half-Elven
 
-Somewhere in your lineage lies mixed blood and it begins to show its presence.
-You gain the elf starting move if you took the human one at character creation
-or vice versa.
+Somewhere in your lineage lies mixed blood and it begins to show its presence. You gain the elf starting move if you took the human one at character creation or vice versa.
 
 When you gain a level from 2-5, choose from these moves.
 
@@ -166,13 +151,11 @@ When you spout lore about a monster you use WIS instead of INT.
 
 ### Viper’s Strike
 
-When you strike an enemy with two weapons at once, add an extra 1d4 damage for
-your off-hand strike.
+When you strike an enemy with two weapons at once, add an extra 1d4 damage for your off-hand strike.
 
 ### Camouflage
 
-When you **keep still in natural surroundings**, enemies never spot you until
-you make a movement.
+When you **keep still in natural surroundings**, enemies never spot you until you make a movement.
 
 ### Man’s Best Friend
 
@@ -180,9 +163,7 @@ When you **allow your animal companion to take a blow that was meant for you**, 
 
 ### Blot Out the Sun
 
-When you volley you may spend extra ammo before rolling. For each point of
-ammo spent you may choose an extra target. Roll once and apply damage to all
-targets.
+When you volley you may spend extra ammo before rolling. For each point of ammo spent you may choose an extra target. Roll once and apply damage to all targets.
 
 ### Well-Trained
 
@@ -190,23 +171,17 @@ Choose another training for your animal companion.
 
 ### God Amidst the Wastes
 
-Dedicate yourself to a deity \(name a new one or choose one that’s already
-been established\). You gain the commune and cast a spell cleric moves. When
-you select this move, treat yourself as a cleric of level 1 for using spells.
-Every time you gain a level thereafter, increase your effective cleric level
-by 1.
+Dedicate yourself to a deity \(name a new one or choose one that’s already been established\). You gain the commune and cast a spell cleric moves. When you select this move, treat yourself as a cleric of level 1 for using spells. Every time you gain a level thereafter, increase your effective cleric level by 1.
 
 ### Follow Me
 
-When you undertake a perilous journey you can take two roles. You make a
-separate roll for each.
+When you undertake a perilous journey you can take two roles. You make a separate roll for each.
 
 ### A Safe Place
 
 When you **set the watch for the night**, everyone takes +1 to take watch.
 
-When you gain a level from 6-10, choose from these moves or the level 2-5
-moves.
+When you gain a level from 6-10, choose from these moves or the level 2-5 moves.
 
 ### Wild Speech
 
@@ -218,16 +193,13 @@ You can speak with and understand any non-magical, non-planar creature.
 
 Replaces: Familiar Prey
 
-When you spout lore about a monster you use WIS instead of INT. On a 12+, in
-addition to the normal effects, you get to ask the GM any one question about
-the subject.
+When you spout lore about a monster you use WIS instead of INT. On a 12+, in addition to the normal effects, you get to ask the GM any one question about the subject.
 
 ### Viper’s Fangs
 
 Replaces: Viper’s Strike
 
-When you strike an enemy with two weapons at once, add an extra 1d8 damage for
-your off-hand strike.
+When you strike an enemy with two weapons at once, add an extra 1d8 damage for your off-hand strike.
 
 ### Smaug’s Belly
 
@@ -237,28 +209,23 @@ When you know your target’s weakest point your arrows have 2 piercing.
 
 Replaces: Follow Me
 
-When you undertake a perilous journey you can take two roles. Roll twice and
-use the better result for both roles.
+When you undertake a perilous journey you can take two roles. Roll twice and use the better result for both roles.
 
 ### A Safer Place
 
 Replaces: A Safe Place
 
-When you set the watch for the night everyone takes +1 to take watch. After a
-night in camp when you set the watch everyone takes +1 forward.
+When you set the watch for the night everyone takes +1 to take watch. After a night in camp when you set the watch everyone takes +1 forward.
 
 ### Observant
 
-When you hunt and track, on a hit you may also ask one question about the
-creature you are tracking from the discern realities list for free.
+When you hunt and track, on a hit you may also ask one question about the creature you are tracking from the discern realities list for free.
 
 ### Special Trick
 
-Choose a move from another class. So long as you are working with your animal
-companion you have access to that move.
+Choose a move from another class. So long as you are working with your animal companion you have access to that move.
 
 ### Unnatural Ally
 
-Your animal companion is a monster, not an animal. Describe it. Give it +2
-ferocity and +1 instinct, plus a new training.
+Your animal companion is a monster, not an animal. Describe it. Give it +2 ferocity and +1 instinct, plus a new training.
 
