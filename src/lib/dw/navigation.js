@@ -512,6 +512,13 @@ export const navigation = [
 			{ title: 'NPCs', slug: 'npcs', source: 'srd', file: 'NPCs' },
 			{ title: 'Teaching the Game', slug: 'teaching', source: 'srd', file: 'Teaching' },
 			{ title: 'Thanks', slug: 'thanks', source: 'srd', file: 'Thanks' },
+			{
+				title: 'Medieval Prices',
+				slug: 'medieval-prices',
+				source: 'homebrew',
+				file: 'Medieval_Prices',
+				homebrew: true,
+			},
 		],
 	},
 ];

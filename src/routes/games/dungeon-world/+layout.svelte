@@ -282,10 +282,32 @@ function onContextMenu(e) {
 }
 
 let loreTipEl = null;
+let loreTipTarget = null;
+let loreTipHide = null;
+
+// The tooltip stays open while the mouse is over it, or text in it is
+// selected, so its text can be selected and copied.
+function hideLoreTipSoon() {
+	clearTimeout(loreTipHide);
+	loreTipHide = setTimeout(() => {
+		const sel = window.getSelection?.();
+		if (sel && !sel.isCollapsed && loreTipEl?.contains(sel.anchorNode)) return;
+		if (loreTipEl?.matches(':hover') || loreTipTarget?.matches(':hover')) return;
+		loreTipEl?.classList.remove('visible');
+		loreTipTarget = null;
+	}, 200);
+}
 
 function onLoreTipOver(e) {
+	if (loreTipEl?.contains(e.target)) {
+		clearTimeout(loreTipHide);
+		return;
+	}
 	const target = e.target.closest?.('.lore-tip');
 	if (!target) return;
+	clearTimeout(loreTipHide);
+	if (target === loreTipTarget && loreTipEl?.classList.contains('visible')) return;
+	loreTipTarget = target;
 	if (!loreTipEl) {
 		loreTipEl = document.createElement('div');
 		loreTipEl.className = 'lore-tooltip';
@@ -313,14 +335,19 @@ function onLoreTipOver(e) {
 	});
 }
 
-function onLoreTipOut(e) {
-	const target = e.target.closest?.('.lore-tip');
-	if (!target || !loreTipEl) return;
+function onLoreTipDown(e) {
+	if (!loreTipEl || loreTipEl.contains(e.target) || e.target.closest?.('.lore-tip')) return;
 	loreTipEl.classList.remove('visible');
+	loreTipTarget = null;
+}
+
+function onLoreTipOut(e) {
+	if (!loreTipEl) return;
+	if (loreTipEl.contains(e.target) || e.target.closest?.('.lore-tip')) hideLoreTipSoon();
 }
 </script>
 
-<svelte:window onscroll={() => { scrolled = window.scrollY > 0; }} onkeydown={onSidebarKeydown} onclick={(e) => { if (!sidebarEl?.contains(e.target)) sidebarHasFocus = false; }} onpointerover={onLoreTipOver} onpointerout={onLoreTipOut} />
+<svelte:window onscroll={() => { scrolled = window.scrollY > 0; }} onkeydown={onSidebarKeydown} onclick={(e) => { if (!sidebarEl?.contains(e.target)) sidebarHasFocus = false; }} onpointerover={onLoreTipOver} onpointerout={onLoreTipOut} onpointerdown={onLoreTipDown} />
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="dw-layout" oncontextmenu={onContextMenu}>
@@ -806,12 +833,16 @@ function onLoreTipOut(e) {
 		max-width: 280px;
 		white-space: pre-line;
 		pointer-events: none;
+		user-select: text;
+		-webkit-user-select: text;
+		cursor: text;
 		opacity: 0;
 		transform: translateY(4px);
 		transition: opacity 0.12s ease-out, transform 0.12s ease-out;
 	}
 
 	:global(.lore-tooltip.visible) {
+		pointer-events: auto;
 		opacity: 1;
 		transform: translateY(0);
 		transition: opacity 0.08s ease-out, transform 0.08s ease-out;
