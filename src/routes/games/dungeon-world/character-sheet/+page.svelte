@@ -1172,10 +1172,18 @@ function sourceOffsetAt(el, x, y) {
 	if (!range) return 'end';
 	const raw = rangeText(editCtx(), range);
 	if (!node || !el.contains(node)) return raw.length;
+	// Past the end of the line's last row: the end of the source, after any
+	// trailing markup such as `**` or `[3 uses]`.
+	const all = document.createRange();
+	all.selectNodeContents(el);
+	const rects = [...all.getClientRects()].filter((r) => r.width > 0);
+	const last = rects.at(-1);
+	if (last && y >= last.top && x > last.right) return raw.length;
 	const pre = document.createRange();
 	pre.selectNodeContents(el);
 	pre.setEnd(node, offset);
 	const shown = pre.toString().replace(/\u200b/g, '');
+	if (shown.length >= all.toString().replace(/\u200b/g, '').length) return raw.length;
 	let j = 0;
 	for (const ch of shown) {
 		const at = raw.indexOf(ch, j);
