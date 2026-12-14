@@ -209,10 +209,10 @@ When you **successfully aid someone** you take +1 forward as well.
 When **an ally's health drops to 4 or below and you give a rallying cry**, immediately roll for a quick **Stirring Speech** with doubled effects.
 
 ### Multiclass Dabbler
-Get one move from another class. Treat your level as 2 lower.
+Get one non-multiclass move from another class. Treat your level as 2 lower.
 
 ### Multiclass Initiate
-Get one move from another class. Treat your level as 2 lower.
+Get one non-multiclass move from another class. Treat your level as 2 lower.
 
 ## Mastery Moves (?[Level Up]>Moves)
 
@@ -240,6 +240,6 @@ When you **meet someone you’ve met before** (your call) after some time apart 
 When you **Hack & Slash** or use **Cutting Jibes**, gain +2 armor for the exchange.
 
 ### Multiclass Master
-Get one move from another class. Treat your level as 2 lower.
+Get one non-multiclass move from another class. Treat your level as 2 lower.
 
 *A playbook by Homebrew World, Awful Good Games, Unlimited Dungeons, and Magnus Anderson*

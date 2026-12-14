@@ -136,11 +136,11 @@ When you **meet a new person of high status**, tell the GM how you know of them.
 When you Discern Realities you may also choose from the following: *Who here is trustworthy? Who here is untrustworthy? Who here needs help?*
 
 ### Warrior Princess
-Take one non-multiclass move from the Fighter. Your damage die increases.
+Get one non-multiclass move from the Fighter. Your damage die increases.
 (?damage+1)
 
 ### Rebellious Princess
-Take one non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as 2 lower.
+Get one non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as 2 lower.
 
 ## Mastery Moves (?[Level Up]>Moves)
 
@@ -167,11 +167,11 @@ While you **fight for the honor or safety of your True Love**, take +1 ongoing u
 
 ### Battle Princess
 *Requires Warrior Princess*  
-Take one more non-multiclass move from the Fighter. Your damage die increases.
+Get one non-multiclass move from the Fighter. Your damage die increases.
 (?damage+1)
 
 ### Wicked Princess
 *Requires Rebellious Princess*  
-Take one more non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as 2 lower.
+Get one non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as 2 lower.
 
 *A playbook by June Shores*

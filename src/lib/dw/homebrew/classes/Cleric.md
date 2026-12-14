@@ -201,7 +201,7 @@ When you stand on sanctified or holy ground, no lie can be spoken without your k
 Get one non-multiclass move from the Paladin or Princess. Treat your level as 2 lower.
 
 ### Multiclass Dabbler
-Get one move from another class. Treat your level as 2 lower.
+Get one non-multiclass move from another class. Treat your level as 2 lower.
 
 ## Miracles :: Cleric Miracles
 

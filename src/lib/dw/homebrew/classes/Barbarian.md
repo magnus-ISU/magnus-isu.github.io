@@ -134,7 +134,7 @@ When you **defy a danger caused by movement** (maybe falling off a narrow bridge
 As long as you have 4 or less health take +1 ongoing.
 
 ### Appetite for Destruction
-Take a non-multiclass move from the fighter, bard or thief class list.
+Get one non-multiclass move from the fighter, bard or thief class list.
 
 ## Mastery Moves (?[Level Up]>Moves)
 
@@ -159,6 +159,6 @@ Whenever the unclean magic wielded by mortal men causes you to defy danger, trea
 You are initiated in the old ways, the ways of sacrifice. Choose something your gods (or the ancestor spirits, or your totem, etc) value — gold, blood, bones or the like. When you **sacrifice those things as per your rites and rituals**, roll+WIS. On a 10+ the GM will grant you insight into your current trouble or a boon to help you. On a 7-9 the sacrifice is not enough and your gods take of your flesh as well, but still grant you some insight or boon. On a miss, you earn the ire of the fickle spirits.
 
 ### Kill 'em All
-Take a non-multiclass move from the fighter, bard or thief class list.
+Get one non-multiclass move from the fighter, bard or thief class list.
 
 *A playbook by Sage LaTorra and Adam Koebel*

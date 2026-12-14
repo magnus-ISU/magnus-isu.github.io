@@ -213,7 +213,7 @@ When you set the watch for the night everyone takes +1 to take watch. After a ni
 When you hunt and track, on a hit you may also ask one question about the creature you are tracking from the discern realities list for free.
 
 ### Special Trick
-Choose a move from another class. So long as you are working with your animal companion you have access to that move.
+Get one non-multiclass move from another class. So long as you are working with your animal companion you have access to that move.
 
 ### Unnatural Ally
 Your animal companion is a monster; or it has grown in skill alongside you. Describe it and why and how it changed. Give it +2 ferocity, plus a new training.

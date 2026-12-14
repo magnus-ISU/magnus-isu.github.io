@@ -119,7 +119,7 @@ Take the Wizard's **Prepare Spells** and **Cast a Spell** moves. Treat your leve
 (?*>$) You start out with the cantrips, two level 1 spells, and two higher level spells. Talk with the GM about how you can learn new spells, such as by finding spell scrolls or studying other mages' spellbooks.
 
 ### Multiclass Dabbler
-Get one move from another class. Treat your level as 2 lower.
+Get one non-multiclass move from another class. Treat your level as 2 lower.
 
 ## Mastery Moves (?[Level Up]>Moves)
 
@@ -154,7 +154,7 @@ You take on a student to carry on the techniques you have learned. The student c
 
 ### Multiclass Initiate
 *Requires Multiclass Dabbler*  
-Get one move from another class. Treat your level as 2 lower.
+Get one non-multiclass move from another class. Treat your level as 2 lower.
 
 ### Spell Capture
 *Requires Spell Ripper*  

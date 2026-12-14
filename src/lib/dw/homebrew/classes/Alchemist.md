@@ -176,7 +176,7 @@ Reagents you carry weigh nothing. When you **fumble on Calculated Throw**, you l
 When you **choose "It takes all night" while making Simple Brews**, you're not exhausted. When you miss, you still make your brews as on a 7-9, but the GM also makes a move.
 
 ### Multiclass Dabbler
-Get one move from the Wizard, Thief, or Ranger class. Treat your level as 2 lower.
+Get one non-multiclass move from the Wizard, Thief, or Ranger class. Treat your level as 2 lower.
 
 ### Sovereign Glue (>Book of Brews)
 Add the Sovereign Glue to your Book of Brews. (?*>Book of Brews)
@@ -212,7 +212,7 @@ When you **make Simple Brews**, you can give each damaging brew you make either 
 
 ### Multiclass Initiate
 *Requires Multiclass Dabbler*  
-Get one move from the Wizard, Thief, or Ranger class. Treat your level as 2 lower.
+Get one non-multiclass move from the Wizard, Thief, or Ranger class. Treat your level as 2 lower.
 
 ### Elixir of Life (>Book of Brews)
 Add the Elixir of Life to your Book of Brews. (?*>Book of Brews)
