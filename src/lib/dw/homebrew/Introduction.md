@@ -16,7 +16,7 @@ If you do what a move describes, you make the move. Don't say *"I run and Hack &
 
 When nothing triggers a move, there's no roll; you simply do it. If you teleport next to the orc and stab it, you're not fighting in melee; you're surprising it and just **Dealing Damage**. The GM might reveal that the orc was an illusion, and that you tumble into a pit trap set up under the illusion. Most actions in a dangerous situation will trigger **Defy Danger** though; with quick thinking, you might be able to leap over the pit as the illusion fades away, or your reflexes might let you catch the edge.
 
-The GM usually will decide what happens, but everyone in the conversation will help decide which moves trigger.
+While the GM usually will decide what happens, everyone in the conversation will help decide which moves trigger.
 
 ### Stats and Rolling
 **Roll+STAT** means roll two six-sided dice and add that stat:
