@@ -10,6 +10,12 @@ let {
 	class: className = '',
 	style = '',
 	children,
+	// Instead of up/down: the change a drag makes, from where it is now
+	// ((ev, start) => number), told as it goes (ondragchange, null at the end)
+	// and made with ondragcommit (default: oncommit("+n")).
+	getDelta = null,
+	ondragchange = null,
+	ondragcommit = null,
 } = $props();
 
 let editing = $state(false);
@@ -35,17 +41,19 @@ function beginTracking(e) {
 	if (editing) return;
 	e.preventDefault();
 	startY = e.clientY;
+	const start = { x: e.clientX, y: e.clientY };
 	didDrag = false;
 	dragDelta = 0;
 
 	function onMove(ev) {
 		const dy = startY - ev.clientY;
-		const newDelta = Math.round(dy / dragPx);
+		const newDelta = getDelta ? getDelta(ev, start) : Math.round(dy / dragPx);
 		const clamped = maxDelta ? Math.max(-maxDelta, Math.min(maxDelta, newDelta)) : newDelta;
-		if (!didDrag && Math.abs(dy) > 4) didDrag = true;
+		if (!didDrag && Math.abs(dy) + Math.abs(ev.clientX - start.x) > 4) didDrag = true;
 		if (didDrag) {
 			dragging = true;
 			dragDelta = clamped;
+			ondragchange?.(dragDelta);
 			updatePreviewPos();
 		}
 	}
@@ -53,9 +61,10 @@ function beginTracking(e) {
 	function onUp() {
 		window.removeEventListener('pointermove', onMove);
 		window.removeEventListener('pointerup', onUp);
+		if (didDrag) ondragchange?.(null);
 		if (didDrag && dragDelta !== 0) {
-			const sign = dragDelta > 0 ? '+' : '';
-			oncommit(`${sign}${dragDelta}`);
+			if (ondragcommit) ondragcommit(dragDelta);
+			else oncommit(`${dragDelta > 0 ? '+' : ''}${dragDelta}`);
 		} else if (!didDrag) {
 			editing = true;
 			tick().then(() => inputEl?.select());
@@ -113,7 +122,7 @@ function fmtDelta(d) {
 	{/if}
 </span>
 
-{#if dragging && dragDelta !== 0}
+{#if dragging && dragDelta !== 0 && !getDelta}
 	<div class="dc-preview" style="left: {previewX}px; top: {previewY}px">
 		{fmtDelta(dragDelta)}
 	</div>

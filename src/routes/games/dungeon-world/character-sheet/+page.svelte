@@ -738,7 +738,53 @@ let statDragMode = $state(null); // 'swap' or 'adjust'
 
 // How far down a stat must be dragged to count.
 const STAT_ADJUST_DROP = 40;
-let statZonesTop = $state(0);
+
+// Dragging a stat, HP or EXP down out of the header shows the sheet's halves
+// to drop it on: the left takes away, the right adds. { top, left, width,
+// delta } while one is dragged.
+let dropZones = $state(null);
+
+function openDropZones() {
+	const sheet = document.querySelector('.cs-article')?.getBoundingClientRect();
+	dropZones = {
+		top: sheetTopEl?.getBoundingClientRect().bottom ?? 0,
+		left: sheet?.left ?? 0,
+		width: sheet?.width ?? window.innerWidth,
+		delta: 0,
+	};
+}
+
+// The change a drag from startY to ev makes: which half it is over, below the
+// header, times `size` (how much, from how far out from the middle it is).
+function dropDelta(ev, startY, size = () => 1) {
+	const z = dropZones;
+	if (!z || ev.clientY < z.top || ev.clientY - startY < STAT_ADJUST_DROP) return 0;
+	const mid = z.left + z.width / 2;
+	return (ev.clientX < mid ? -1 : 1) * size(Math.abs(ev.clientX - mid));
+}
+
+// HP: one more for each 30px out from the middle.
+const hpDropDelta = (ev, start) => {
+	if (!dropZones) openDropZones();
+	return dropDelta(ev, start.y, (out) => 1 + Math.floor(out / 30));
+};
+const expDropDelta = (ev, start) => {
+	if (!dropZones) openDropZones();
+	return dropDelta(ev, start.y);
+};
+const showDropDelta = (d) => {
+	if (d === null) dropZones = null;
+	else if (dropZones) dropZones = { ...dropZones, delta: d };
+};
+
+// A drag is a change of HP, not damage: armor doesn't come off it.
+function dragHp(delta) {
+	const r = commitHpFn(`${delta > 0 ? '+' : '-'}${Math.abs(delta)}`, parsed.hp ?? 0, maxHp, 0);
+	if (r !== null) updateHpInText(r);
+}
+function dragExp(delta) {
+	updateExpInText(Math.max(0, (parsed.exp ?? 0) + delta));
+}
 
 let statLongTimer = null;
 let statLongPressed = false;
@@ -778,8 +824,7 @@ function onStatPointerDown(e, ab) {
 			dragStat = startAb;
 			// Lock to swap or adjust based on initial direction
 			statDragMode = Math.abs(dx) > Math.abs(dy) ? 'swap' : 'adjust';
-			// The halves to drop on start below the header.
-			statZonesTop = sheetTopEl?.getBoundingClientRect().bottom ?? 0;
+			if (statDragMode === 'adjust') openDropZones();
 		}
 		if (!didStartDrag) return;
 		dragCurX = ev.clientX;
@@ -795,10 +840,9 @@ function onStatPointerDown(e, ab) {
 				dropTarget = null;
 			}
 		} else {
-			// Down onto the left half of the screen takes one away, the right
-			// half adds one (see .stat-adjust-zones).
-			const below = ev.clientY >= statZonesTop && dy >= STAT_ADJUST_DROP;
-			statDragDelta = !below ? 0 : ev.clientX < window.innerWidth / 2 ? -1 : 1;
+			// Down onto the sheet's left half takes one away, the right adds one.
+			statDragDelta = dropDelta(ev, dragStartY);
+			showDropDelta(statDragDelta);
 		}
 	}
 
@@ -819,6 +863,7 @@ function onStatPointerDown(e, ab) {
 		didStartDrag = false;
 		statDragDelta = 0;
 		statDragMode = null;
+		dropZones = null;
 	}
 
 	window.addEventListener('pointermove', onMove);
@@ -2102,7 +2147,7 @@ function expandSection(sectionName) {
 						{#if parsed.exp !== null}
 							<!-- svelte-ignore a11y_no_static_element_interactions -->
 							<div class="circle circle-xs circle-exp circle-draggable" onpointerdown={(e) => expDcRef?.handlePointerDown(e)}>
-								<DraggableCounter bind:this={expDcRef} value={parsed.exp} oncommit={commitExpRaw} inputWidth="1.5rem" class="circle-text" style="font-size: 0.7rem">
+								<DraggableCounter bind:this={expDcRef} value={parsed.exp} oncommit={commitExpRaw} getDelta={expDropDelta} ondragchange={showDropDelta} ondragcommit={dragExp} inputWidth="1.5rem" class="circle-text" style="font-size: 0.7rem">
 									{#snippet children()}{parsed.exp}{/snippet}
 								</DraggableCounter>
 								<span class="circle-label">EXP</span>
@@ -2160,7 +2205,7 @@ function expandSection(sectionName) {
 							<!-- svelte-ignore a11y_no_static_element_interactions -->
 							<div class="circle circle-lg circle-draggable" style="border-color: {hpC}" onpointerdown={(e) => hpDcRef?.handlePointerDown(e)}>
 								<div class="circle-fill" style="height: {hpFillPct}%; background: {hpC}"></div>
-								<DraggableCounter bind:this={hpDcRef} value={parsed.hp} oncommit={commitHpRaw} inputWidth="2.5rem" class="circle-text" style="color: {hpC}">
+								<DraggableCounter bind:this={hpDcRef} value={parsed.hp} oncommit={commitHpRaw} getDelta={hpDropDelta} ondragchange={showDropDelta} ondragcommit={dragHp} inputWidth="2.5rem" class="circle-text" style="color: {hpC}">
 									{#snippet children()}{parsed.hp}/{maxHp}{/snippet}
 								</DraggableCounter>
 								<span class="circle-label" style="color: {hpC}">Health</span>
@@ -2202,10 +2247,15 @@ function expandSection(sectionName) {
 
 			{#if isPhone}{@render sectionBar()}{/if}
 
-			{#if dragStat && statDragMode === 'adjust'}
-				<div class="stat-adjust-zones" aria-hidden="true" style="top: {statZonesTop}px">
-					<div class="stat-adjust-zone minus" class:on={statDragDelta < 0}>−</div>
-					<div class="stat-adjust-zone plus" class:on={statDragDelta > 0}>+</div>
+			{#if dropZones}
+				{@const d = dropZones.delta}
+				<div
+					class="stat-adjust-zones"
+					aria-hidden="true"
+					style="top: {dropZones.top}px; left: {dropZones.left}px; width: {dropZones.width}px"
+				>
+					<div class="stat-adjust-zone minus" class:on={d < 0}>−{d < -1 ? -d : ''}</div>
+					<div class="stat-adjust-zone plus" class:on={d > 0}>+{d > 1 ? d : ''}</div>
 				</div>
 			{/if}
 			{#if dragStat && parsed.stats[dragStat] !== undefined}
@@ -2810,7 +2860,7 @@ function expandSection(sectionName) {
 	/* While a stat is dragged down: the screen's halves, to drop it on. */
 	.stat-adjust-zones {
 		position: fixed;
-		inset: 0;
+		bottom: 0;
 		z-index: 999;
 		display: flex;
 		pointer-events: none;
