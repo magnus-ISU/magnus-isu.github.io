@@ -79,14 +79,20 @@ function stripCollapsed(full) {
 	return out.join('\n');
 }
 
-// The collapsed sections, each with where it goes back: before the n-th
-// occurrence of the next shown h2 line (`anchor`), or at the end (null).
+// The collapsed sections, each with where it goes back: before the next shown
+// h2, found by its name (the n-th of that name), or failing that by its place
+// among the shown h2s (`index`); after the last one: `index` past the end.
+// While a heading is being typed its name changes on every key, so the place
+// keeps a section from falling to the end.
+const h2Key = (line) => parseH2(line)?.text.trim().toLowerCase() ?? null;
+
 function getCollapsedSections(full) {
 	const lines = full.split('\n');
 	const sections = [];
 	const seen = new Map();
 	let cur = null;
 	let pending = [];
+	let index = 0;
 	for (let i = headerLineCount(full); i < lines.length; i++) {
 		const h = parseH2(lines[i]);
 		if (h) {
@@ -96,40 +102,47 @@ function getCollapsedSections(full) {
 				cur = [lines[i]];
 				continue;
 			}
-			const n = seen.get(lines[i]) ?? 0;
-			seen.set(lines[i], n + 1);
-			for (const s of pending) sections.push({ anchor: lines[i], n, lines: s });
+			const key = h2Key(lines[i]);
+			const n = seen.get(key) ?? 0;
+			seen.set(key, n + 1);
+			for (const s of pending) sections.push({ anchor: key, n, index, lines: s });
 			pending = [];
+			index++;
 			continue;
 		}
 		if (cur) cur.push(lines[i]);
 	}
 	if (cur) pending.push(cur);
-	for (const s of pending) sections.push({ anchor: null, n: 0, lines: s });
+	for (const s of pending) sections.push({ anchor: null, n: 0, index: Infinity, lines: s });
 	return sections;
 }
 
 function reconstruct(displayText, sections) {
 	const lines = displayText.split('\n');
-	const before = (anchor, n) => sections.filter((s) => s.anchor === anchor && s.n === n);
-	const placed = new Set();
+	const hc = headerLineCount(displayText);
+	// Where each shown h2 is, by name and by place.
+	const h2s = [];
 	const seen = new Map();
-	const out = [];
-	for (let i = 0; i < lines.length; i++) {
-		const line = lines[i];
-		if (i >= headerLineCount(displayText) && parseH2(line)) {
-			const n = seen.get(line) ?? 0;
-			seen.set(line, n + 1);
-			for (const s of before(line, n)) {
-				out.push(...s.lines);
-				placed.add(s);
-			}
-		}
-		out.push(line);
+	for (let i = hc; i < lines.length; i++) {
+		if (!parseH2(lines[i])) continue;
+		const key = h2Key(lines[i]);
+		const n = seen.get(key) ?? 0;
+		seen.set(key, n + 1);
+		h2s.push({ i, key, n });
 	}
-	// The rest go at the end: those that were there, and any whose next heading
-	// was edited away.
-	for (const s of sections) if (!placed.has(s)) out.push(...s.lines);
+	const at = new Map(); // line index → sections that go before it
+	for (const s of sections) {
+		let h = s.anchor !== null && h2s.find((x) => x.key === s.anchor && x.n === s.n);
+		if (!h && s.index !== Infinity) h = h2s[s.index];
+		const i = h ? h.i : lines.length;
+		if (!at.has(i)) at.set(i, []);
+		at.get(i).push(s);
+	}
+	const out = [];
+	for (let i = 0; i <= lines.length; i++) {
+		for (const s of at.get(i) ?? []) out.push(...s.lines);
+		if (i < lines.length) out.push(lines[i]);
+	}
 	return out.join('\n');
 }
 

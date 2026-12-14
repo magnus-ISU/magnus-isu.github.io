@@ -14,6 +14,7 @@ let roll = $state(null);
 let rollKey = $state(0);
 let downPos = null;
 let suppress = false;
+let hadSelection = false; // a click that only ends a selection rolls nothing
 
 const rollDie = (sides) => Math.ceil(Math.random() * sides);
 
@@ -52,6 +53,7 @@ export function move(e) {
 
 export function pointerdown(e, skip) {
 	downPos = { x: e.clientX, y: e.clientY };
+	hadSelection = !!String(window.getSelection?.() ?? '');
 	if (e.target.closest('.radial-btn')) return;
 	if (skip && e.target.closest(skip)) {
 		suppress = true;
@@ -70,7 +72,10 @@ export function click(e, skip) {
 		if (dx * dx + dy * dy > 100) return;
 	}
 	if (skip && e.target.closest(skip)) return;
-	if (String(window.getSelection?.() ?? '')) return;
+	if (hadSelection || String(window.getSelection?.() ?? '')) {
+		hadSelection = false;
+		return;
+	}
 	if (menu && !menu.closing) return close();
 	if (!clickOk(e.clientX, e.clientY)) return;
 	const x = Math.min(Math.max(e.clientX, MARGIN), window.innerWidth - MARGIN),
