@@ -67,7 +67,7 @@ Choose one for your arms: (?)
 Choose one for your defenses: (?)
 [1 Weight] [1 Armor] **Cloth Armor**
 [1 Weight] **Healing Potion** [1 use]
-Choose two: (?)
+Choose two: (?2)
 [1 Weight] **Adventuring Gear** [3 uses]
 [1 Weight] **Bandages** *slow* [3 uses] and **Silk Robes**
 [0 Weight] **Ornate Jewelry** *valuable*
