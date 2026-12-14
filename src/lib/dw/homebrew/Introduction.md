@@ -1,8 +1,8 @@
 # Introduction
-Dungeon World is a game of fantastic adventure. You and your friends play a band of heroes, venturing into the most dangerous corners of the world in search of gold and glory. One of you is the Game Master (GM), who plays everything else: the world, its monsters, and its people.
+Dungeon World is a game of fantastic adventure. You and your friends play a band of heroes, venturing into the most dangerous corners of the world in search of gold and glory.
 
 ## Play Is a Conversation
-The GM describes where you are and what's happening. The players say what their characters think, feel, and do. The GM tells them what happens next, and so on.
+One of you (the GM) describes where you are and what's happening. The other players describe what their characters think, feel, and do. The GM tells them what happens next, controlling the world, its monsters, and its people.
 
 ### Moves
 When something you describe triggers a **move**, the rules join the conversation. Every move says when it happens and what it does:
@@ -16,7 +16,7 @@ If you do what a move describes, you make the move. Don't say *"I run and Hack &
 
 When nothing triggers a move, there's no roll; you simply do it. If you teleport next to the orc and stab it, you're not fighting in melee; you're surprising it and just **Dealing Damage**. The GM might reveal that the orc was an illusion, and that you tumble into a pit trap set up under the illusion. Most actions in a dangerous situation will trigger **Defy Danger** though; with quick thinking, you might be able to leap over the pit as the illusion fades away, or your reflexes might let you catch the edge.
 
-The GM usually decides what moves trigger, but everyone in the conversation can help decide that.
+The GM usually will decide what happens, but everyone in the conversation will help decide which moves trigger.
 
 ### Stats and Rolling
 **Roll+STAT** means roll two six-sided dice and add that stat:
