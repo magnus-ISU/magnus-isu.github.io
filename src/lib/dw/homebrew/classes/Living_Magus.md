@@ -1,5 +1,4 @@
 # The Wizard
-
 Dungeon World has rules. Not the laws of men or the rule of some petty tyrant. Bigger, better rules. You drop something—it falls. You can't make something out of nothing. The dead stay dead, right?
 
 Oh, the things we tell ourselves to feel better about the long, dark nights.
@@ -15,12 +14,12 @@ Yeah. We didn't think so.
 ### Prepare Spells
 You carry a spellbook of power. When you **spend an hour or so in contemplation of your spellbook**, you memorize all your cantrips and up to three spells from your spellbook, forgetting any others. These spells must be of your level or lower.
 
-When you **sleep with spells still memorized**, your rest is subpar (cantrips are okay). You may release and forget your spells at any time.
+When you **sleep with spells still memorized**, your rest is subpar. You may release and forget your spells at any time.
 
 ### Cast A Spell
 When you **cast a memorized spell**, roll+INT. On a 7-9, choose one:
 - The spell is released unpredictably or disturbs the fabric of reality; or you draw unwelcome attention; or you are put in a spot by the casting.
-- The casting agitates your memorized spells; take -1 ongoing to Cast a Spell and Prepare a Spell until you have no prepared spells.
+- The casting agitates your memorized spells; take -1 ongoing to Cast a Spell until you Prepare Spells.
 - The living spell is cast, and you forget. You must memorize it again.
 
 ### Ritual
