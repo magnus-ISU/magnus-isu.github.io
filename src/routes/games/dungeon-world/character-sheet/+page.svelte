@@ -744,9 +744,10 @@ const STAT_ADJUST_DROP = 40;
 // delta } while one is dragged.
 let dropZones = $state(null);
 
-function openDropZones() {
+function openDropZones(kind = null) {
 	const sheet = document.querySelector('.cs-article')?.getBoundingClientRect();
 	dropZones = {
+		kind,
 		top: sheetTopEl?.getBoundingClientRect().bottom ?? 0,
 		left: sheet?.left ?? 0,
 		width: sheet?.width ?? window.innerWidth,
@@ -755,18 +756,19 @@ function openDropZones() {
 }
 
 // The change a drag from startY to ev makes: which half it is over, below the
-// header, times `size` (how much, from how far out from the middle it is).
+// header, times `size` (how much, from how far below where it counts it is).
 function dropDelta(ev, startY, size = () => 1) {
 	const z = dropZones;
-	if (!z || ev.clientY < z.top || ev.clientY - startY < STAT_ADJUST_DROP) return 0;
+	const from = Math.max(z?.top ?? 0, startY + STAT_ADJUST_DROP);
+	if (!z || ev.clientY < from) return 0;
 	const mid = z.left + z.width / 2;
-	return (ev.clientX < mid ? -1 : 1) * size(Math.abs(ev.clientX - mid));
+	return (ev.clientX < mid ? -1 : 1) * size(ev.clientY - from);
 }
 
-// HP: one more for each 30px out from the middle.
+// HP: one more for each 30px further down.
 const hpDropDelta = (ev, start) => {
-	if (!dropZones) openDropZones();
-	return dropDelta(ev, start.y, (out) => 1 + Math.floor(out / 30));
+	if (!dropZones) openDropZones('hp');
+	return dropDelta(ev, start.y, (down) => 1 + Math.floor(down / 30));
 };
 const expDropDelta = (ev, start) => {
 	if (!dropZones) openDropZones();
@@ -776,6 +778,9 @@ const showDropDelta = (d) => {
 	if (d === null) dropZones = null;
 	else if (dropZones) dropZones = { ...dropZones, delta: d };
 };
+
+// The armor's shield, as an item's "[2 Armor]" shows it.
+const armorIcon = $derived(renderMarkdown(`[${totalArmor} Armor]`).replace(/^<p>|<\/p>$/g, ''));
 
 // A drag is a change of HP, not damage: armor doesn't come off it.
 function dragHp(delta) {
@@ -2249,13 +2254,19 @@ function expandSection(sectionName) {
 
 			{#if dropZones}
 				{@const d = dropZones.delta}
+				{@const hp = dropZones.kind === 'hp'}
 				<div
 					class="stat-adjust-zones"
 					aria-hidden="true"
 					style="top: {dropZones.top}px; left: {dropZones.left}px; width: {dropZones.width}px"
 				>
-					<div class="stat-adjust-zone minus" class:on={d < 0}>−{d < -1 ? -d : ''}</div>
-					<div class="stat-adjust-zone plus" class:on={d > 0}>+{d > 1 ? d : ''}</div>
+					<!-- HP always says how much; taking it away, how much damage
+					     that is through armor. -->
+					<div class="stat-adjust-zone minus" class:on={d < 0}>
+						<span>−{d < -1 || (hp && d < 0) ? -d : hp ? 1 : ''}</span>
+						{#if hp && d < 0 && totalArmor > 0}<span class="zone-note">{-d + totalArmor} damage {@html armorIcon}</span>{/if}
+					</div>
+					<div class="stat-adjust-zone plus" class:on={d > 0}>+{d > 1 || (hp && d > 0) ? d : hp ? 1 : ''}</div>
 				</div>
 			{/if}
 			{#if dragStat && parsed.stats[dragStat] !== undefined}
@@ -2877,14 +2888,40 @@ function expandSection(sectionName) {
 		transition: opacity 0.12s, background 0.12s;
 	}
 
+	.stat-adjust-zone {
+		flex-direction: column;
+	}
+
+	.zone-note {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 1.5rem;
+		font-weight: normal;
+	}
+
+	.zone-note :global(.armor-icon) {
+		width: 1.6em;
+		height: 1.6em;
+		transform: none !important;
+	}
+
+	/* White, glowing red or green. */
 	.stat-adjust-zone.minus {
 		background: rgba(224, 85, 85, 0.12);
-		color: #e05555;
+		color: #fff;
+		text-shadow: 0 0 6px #e05555, 0 2px 14px #e05555;
 	}
 
 	.stat-adjust-zone.plus {
 		background: rgba(90, 170, 106, 0.12);
-		color: #5aaa6a;
+		color: #fff;
+		text-shadow: 0 0 6px #5aaa6a, 0 2px 14px #5aaa6a;
+	}
+
+	.stat-adjust-zone :global(.armor-icon),
+	.stat-adjust-zone :global(.armor-icon *) {
+		text-shadow: none;
 	}
 
 	.stat-adjust-zone.on {
