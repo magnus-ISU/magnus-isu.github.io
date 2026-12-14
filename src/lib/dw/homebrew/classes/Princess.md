@@ -37,9 +37,9 @@ If you asked a player and they spoke true, they take +1 forward when they act on
 Your voice is particularly arresting. You have no trouble speaking over chatter, crowds, or other loud noise.
 
 ### Nemesis
-Your princess has a nemesis. A villain who pursues her and would kill for something she has. What is that thing? A Birthright? A Destiny? An item of power? A power within herself? A love? A slight committed? Choose two tags to describe your nemesis. The GM will choose one additional tag.
+Your princess has a nemesis. A villain who pursues her and would kill for something she has. What is that thing? A Birthright? A Destiny? An item of power? A power within herself? A love? A slight committed?
 
-*Cold, Witch, Queen, Dark, Bright, Beautiful, Relative, Ugly, Old, Young, Royal, Wrathful, Chancellor, Faery*
+Choose two tags to describe your nemesis. The GM will choose one additional tag: *[Cold | Witch | Queen | Dark | Bright | Beautiful | Relative | Ugly | Old | Young | Royal | Wrathful | Chancellor | Faery](?3)*
 
 ## Background (?1>Moves)
 

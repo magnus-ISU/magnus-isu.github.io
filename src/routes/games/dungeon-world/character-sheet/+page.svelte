@@ -1783,18 +1783,24 @@ function setHeadingCopy(e) {
 // A click along the bottom of the sheet opens the text editor; anywhere else,
 // the dice.
 const EDITOR_STRIP = 42;
+const inEditorStrip = (e) =>
+	!editorOpen &&
+	!!parsed.name &&
+	e.clientY >= window.innerHeight - EDITOR_STRIP &&
+	!e.target.closest?.('input, textarea, select, .line-editor');
+
+// Ahead of every other click there (a counter, a choice…): caught on the
+// way down.
+function onStripClickCapture(e) {
+	if (!inEditorStrip(e)) return;
+	e.stopPropagation();
+	e.preventDefault();
+	diceRing?.dismiss();
+	stripHint = null;
+	toggleEditor();
+}
+
 function onArticleClick(e) {
-	if (
-		!editorOpen &&
-		parsed.name &&
-		e.clientY >= window.innerHeight - EDITOR_STRIP &&
-		!e.target.closest('button, input, textarea, select, a, .line-editor')
-	) {
-		diceRing?.dismiss();
-		stripHint = null;
-		toggleEditor();
-		return;
-	}
 	diceRing?.click(e, DICE_SKIP, DICE_DEFER);
 }
 
@@ -1805,10 +1811,7 @@ let stripHint = $state(null); // { x, from, to, up }
 function updateStripHint(e) {
 	const arrow = document.querySelector('.drawer-arrow');
 	const toggle = arrow?.closest('.drawer-toggle');
-	let want =
-		!!e && !!toggle && !editorOpen && !!parsed.name &&
-		e.clientY >= window.innerHeight - EDITOR_STRIP &&
-		!e.target.closest('button, input, textarea, select, a, .line-editor');
+	let want = !!e && !!toggle && inEditorStrip(e);
 	if (want) {
 		const r = arrow.getBoundingClientRect();
 		const to = window.innerHeight - toggle.getBoundingClientRect().height / 2;
@@ -1975,7 +1978,7 @@ function expandSection(sectionName) {
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<article class="dw-article cs-article" class:editor-mode={editorOpen && !!parsed.name} onclick={onArticleClick} onpointerdown={(e) => {
+<article class="dw-article cs-article" class:editor-mode={editorOpen && !!parsed.name} onclick={onArticleClick} onclickcapture={onStripClickCapture} onpointerdown={(e) => {
 	setHeadingCopy(e);
 	diceRing?.pointerdown(e, lineEditing ? '*' : DICE_SKIP);
 }} onmousemove={(e) => {

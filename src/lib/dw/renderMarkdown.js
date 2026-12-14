@@ -287,7 +287,7 @@ export function renderMarkdown(src, opts = {}) {
 						: inline(o),
 				);
 				choiceHtml[k] =
-					`<span class="choice-inline">${parts.join('<span class="choice-sep"> / </span>')}</span>`;
+					`<span class="choice-inline">${parts.join('<span class="choice-sep"> ○ </span>')}</span>`;
 				t = `${t.slice(0, c.start)}\x00CH${k}\x00${t.slice(c.end)}`;
 			}
 		}

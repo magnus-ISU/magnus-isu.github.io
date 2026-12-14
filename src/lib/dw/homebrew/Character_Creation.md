@@ -2,7 +2,7 @@
 
 ## Using This Website
 
-Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. Usually you can do so in the main character sheet view, but you may want to scroll down to edit your character's raw markdown as well.
+Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to edit any text.
 
 When you level up, clicking an advanced move will guide you through the full level up process. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. Spellcasters will get their spell lists as options.
 

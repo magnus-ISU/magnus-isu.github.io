@@ -738,8 +738,11 @@ function onLoreTipOut(e) {
 
 	/* Choice markup (see choices.js). Options carry data-cs only where they
 	   can be picked (the character sheet); elsewhere they are plain text. */
+	/* An inline list ("[A | B](?)"), italic or not: the prompt's colour, with
+	   the open circle of an option between its options. */
+	:global(.dw-article .choice-inline),
 	:global(.dw-article .choice-sep) {
-		color: #777;
+		color: #d4a847;
 	}
 
 	:global(.dw-article .choice-prompt:not(h1, h2, h3, h4, h5, h6)) {
