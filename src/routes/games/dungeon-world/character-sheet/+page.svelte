@@ -736,6 +736,10 @@ let didStartDrag = false;
 let statDragDelta = $state(0);
 let statDragMode = $state(null); // 'swap' or 'adjust'
 
+// How far down a stat must be dragged to count.
+const STAT_ADJUST_DROP = 40;
+let statZonesTop = $state(0);
+
 let statLongTimer = null;
 let statLongPressed = false;
 
@@ -774,6 +778,8 @@ function onStatPointerDown(e, ab) {
 			dragStat = startAb;
 			// Lock to swap or adjust based on initial direction
 			statDragMode = Math.abs(dx) > Math.abs(dy) ? 'swap' : 'adjust';
+			// The halves to drop on start below the header.
+			statZonesTop = sheetTopEl?.getBoundingClientRect().bottom ?? 0;
 		}
 		if (!didStartDrag) return;
 		dragCurX = ev.clientX;
@@ -789,7 +795,10 @@ function onStatPointerDown(e, ab) {
 				dropTarget = null;
 			}
 		} else {
-			statDragDelta = Math.max(-1, Math.min(1, -Math.round(dy / 300)));
+			// Down onto the left half of the screen takes one away, the right
+			// half adds one (see .stat-adjust-zones).
+			const below = ev.clientY >= statZonesTop && dy >= STAT_ADJUST_DROP;
+			statDragDelta = !below ? 0 : ev.clientX < window.innerWidth / 2 ? -1 : 1;
 		}
 	}
 
@@ -2193,6 +2202,12 @@ function expandSection(sectionName) {
 
 			{#if isPhone}{@render sectionBar()}{/if}
 
+			{#if dragStat && statDragMode === 'adjust'}
+				<div class="stat-adjust-zones" aria-hidden="true" style="top: {statZonesTop}px">
+					<div class="stat-adjust-zone minus" class:on={statDragDelta < 0}>−</div>
+					<div class="stat-adjust-zone plus" class:on={statDragDelta > 0}>+</div>
+				</div>
+			{/if}
 			{#if dragStat && parsed.stats[dragStat] !== undefined}
 				<div class="stat-drag-ghost" style="left: {dragCurX}px; top: {dragCurY}px">
 					<span class="stat-label">{dragStat}</span>
@@ -2779,9 +2794,10 @@ function expandSection(sectionName) {
 		border-radius: 999px;
 		flex: 0 1 auto;
 		min-width: 0;
-		padding: 0.2rem clamp(0.3rem, 1.6vw, 0.6rem);
+		padding: 0.2rem calc(clamp(0.35rem, 1.7vw, 0.65rem) + 3px) 0.2rem clamp(0.35rem, 1.7vw, 0.65rem);
 		font: inherit;
-		font-size: clamp(0.66rem, 3.3vw, 0.88rem);
+		/* Shrinks on a narrow screen, so six still fit on a row. */
+		font-size: clamp(0.6rem, 2.75vw, 0.88rem);
 		white-space: nowrap;
 		color: #ddd;
 		cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='3' fill='%23222' stroke='%23aaa' stroke-width='1.5'/%3E%3Ccircle cx='7' cy='7' r='2' fill='%23fff'/%3E%3Ccircle cx='17' cy='7' r='2' fill='%23fff'/%3E%3Ccircle cx='7' cy='17' r='2' fill='%23fff'/%3E%3Ccircle cx='17' cy='17' r='2' fill='%23fff'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23fff'/%3E%3C/svg%3E") 12 12, pointer;
@@ -2789,6 +2805,48 @@ function expandSection(sectionName) {
 		touch-action: none;
 		-webkit-user-select: none;
 		user-select: none;
+	}
+
+	/* While a stat is dragged down: the screen's halves, to drop it on. */
+	.stat-adjust-zones {
+		position: fixed;
+		inset: 0;
+		z-index: 999;
+		display: flex;
+		pointer-events: none;
+	}
+
+	.stat-adjust-zone {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 6rem;
+		font-weight: bold;
+		opacity: 0.45;
+		transition: opacity 0.12s, background 0.12s;
+	}
+
+	.stat-adjust-zone.minus {
+		background: rgba(224, 85, 85, 0.12);
+		color: #e05555;
+	}
+
+	.stat-adjust-zone.plus {
+		background: rgba(90, 170, 106, 0.12);
+		color: #5aaa6a;
+	}
+
+	.stat-adjust-zone.on {
+		opacity: 1;
+	}
+
+	.stat-adjust-zone.minus.on {
+		background: rgba(224, 85, 85, 0.28);
+	}
+
+	.stat-adjust-zone.plus.on {
+		background: rgba(90, 170, 106, 0.28);
 	}
 
 	.stat-pill.dragging {
@@ -2865,18 +2923,23 @@ function expandSection(sectionName) {
 		font-weight: bold;
 	}
 
-	/* Every pill the same width, whatever its stat or number: just room for
-	   the widest of each ("CON"/"CHA", "+3"), in step with the pill's size. */
-	.stat-pill .stat-label {
-		display: inline-block;
-		width: 2.45em;
-		text-align: center;
+	/* Every pill the same width, whatever its stat or number: fixed boxes for
+	   each, in step with the pill's size. The names start and the numbers end
+	   at the same place in every pill. */
+	:is(.stat-pill, .stat-drag-ghost) :is(.stat-label, .stat-value) {
+		flex: none;
 	}
 
-	.stat-pill .stat-value {
+	:is(.stat-pill, .stat-drag-ghost) .stat-label {
 		display: inline-block;
-		width: 1.1em;
-		text-align: center;
+		width: 2.5em;
+		text-align: left;
+	}
+
+	:is(.stat-pill, .stat-drag-ghost) .stat-value {
+		display: inline-block;
+		width: 1.25em;
+		text-align: right;
 		font-variant-numeric: tabular-nums;
 	}
 
