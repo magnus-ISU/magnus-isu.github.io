@@ -12,6 +12,26 @@
 import { parseChoices } from './choices.js';
 import { collapseTooltips } from './tooltips.js';
 
+// The items on a line, which " and " joins. An " and " within bold or italic
+// text is part of an item's name: "**Poultices and Herbs**".
+export function splitItems(line) {
+	const parts = [];
+	let start = 0,
+		inEm = false;
+	for (let i = 0; i < line.length; i++) {
+		if (line[i] === '*') {
+			while (line[i + 1] === '*') i++;
+			inEm = !inEm;
+		} else if (!inEm && line.startsWith(' and ', i)) {
+			parts.push(line.slice(start, i));
+			start = i + 5;
+			i += 4;
+		}
+	}
+	parts.push(line.slice(start));
+	return parts;
+}
+
 const COUNTER_WORDS = { uses: 'uses?', charges: 'charges?', ammo: 'ammo', rations: 'rations?' };
 export const COUNTER_KINDS = Object.keys(COUNTER_WORDS);
 
@@ -93,7 +113,7 @@ export function carriedLoad(body) {
 		// armor isn't worn either. "[3 Armor Stored]" is armor not worn alone.
 		const storedAt = [];
 		let from = 0;
-		for (const part of line.split(' and ')) {
+		for (const part of splitItems(line)) {
 			if (/\[[^\]]*Weight Stored\]/i.test(part)) storedAt.push([from, from + part.length]);
 			from += part.length + 5;
 		}

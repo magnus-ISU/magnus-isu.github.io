@@ -30,7 +30,7 @@ import {
 } from '$lib/dw/encounterParse.js';
 import { formatHeading, parseHeading } from '$lib/dw/headings.js';
 import { commitHp as commitHpFn } from '$lib/dw/hpCommit.js';
-import { COUNTER_KINDS, carriedLoad, counterRe } from '$lib/dw/items.js';
+import { COUNTER_KINDS, carriedLoad, counterRe, splitItems } from '$lib/dw/items.js';
 import { allMonsters } from '$lib/dw/monsters.js';
 import { collapseTooltips, renderMarkdown, splitMarkdownChunks } from '$lib/dw/renderMarkdown.js';
 import { getSpellPage } from '$lib/dw/spellPages.js';
@@ -493,7 +493,7 @@ function deleteSpentItem(el) {
 	const idx = lines.indexOf(src);
 	if (idx === -1) return;
 	const trailingWs = src.match(/\s*$/)[0];
-	const parts = src.replace(/\s*$/, '').split(' and ');
+	const parts = splitItems(src.replace(/\s*$/, ''));
 	pushUndo();
 	if (parts.length === 1) lines.splice(idx, 1);
 	else {
@@ -2423,9 +2423,13 @@ function expandSection(sectionName) {
 	}
 
 
-	/* Copy-lines (incl. inside dungeon descriptions) are click-to-copy, so show a
-	   pointer rather than inheriting the radial dice cursor. */
+	/* Item lines show a text cursor, ready to select; only their counters
+	   (uses, charges, rations, ammo) show a pointer. */
 	:global(.char-body .copy-line) {
+		cursor: text;
+	}
+	:global(.char-body .consumable-group),
+	:global(.char-body .consumable-group *) {
 		cursor: pointer;
 	}
 
@@ -3539,13 +3543,6 @@ function expandSection(sectionName) {
 		vertical-align: middle;
 		-webkit-user-select: none;
 		user-select: none;
-	}
-
-	:global(.char-body .uses-icon),
-	:global(.char-body .charges-icon),
-	:global(.char-body .ammo-icon),
-	:global(.char-body .rations-icon) {
-		cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 100 100'%3E%3Cpath d='M22 54 Q34 76 46 80 Q58 50 84 22' fill='none' stroke='black' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 54 Q34 76 46 80 Q58 50 84 22' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 15 26, pointer;
 	}
 
 	:global(.char-body .uses-icon),

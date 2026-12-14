@@ -1,6 +1,6 @@
 import { APPEND_RE, DAMAGE_RE, TAKE_RE, findInlineChoices, parseChoices } from './choices.js';
 import { parseHeading, splitChoiceMarker } from './headings.js';
-import { WEIGHT_RE, counterRe, currentWeight, isSpent, weighedItem } from './items.js';
+import { WEIGHT_RE, counterRe, currentWeight, isSpent, splitItems, weighedItem } from './items.js';
 import { collapseTooltips } from './tooltips.js';
 
 export { collapseTooltips };
@@ -228,7 +228,7 @@ export function renderMarkdown(src, opts = {}) {
 				// Used-up items are crossed out; clicking one deletes it. A line can
 				// hold several items joined by " and ", each crossed out alone.
 				if (hasConsumable && !hasChoice && !isPrompt) {
-					const parts = stripped.split(' and ');
+					const parts = splitItems(stripped);
 					if (parts.some(isSpent)) {
 						rendered = parts
 							.map((part, pi) =>
@@ -352,7 +352,8 @@ export function renderMarkdown(src, opts = {}) {
 				// Stored, or on a stored item ("[4 Weight Stored]"): not worn, so
 				// dimmed (see carriedLoad).
 				(_, n, own, at, whole) => {
-					const item = whole.slice(0, at).split(' and ').at(-1) + whole.slice(at).split(' and ')[0];
+					let from = 0;
+					const item = splitItems(whole).find((part) => (from += part.length + 5) > at) ?? '';
 					const stored = own || /\[[^\]]*Weight Stored\]/i.test(item);
 					return '<svg class="armor-icon" width="22" height="22" style="display:inline-block;vertical-align:middle;transform:translateY(-2px)'+(stored ? ';opacity:0.4' : '')+'" viewBox="0 0 512 559" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,47)"><path d="M256 16L48 96v160c0 138.5 89 229.3 208 240 119-10.7 208-101.5 208-240V96L256 16z" fill="#3a6faa" stroke="#2a4f7a" stroke-width="16"/><path d="M256 48L80 116v140c0 120 78 199 176 210 98-11 176-90 176-210V116L256 48z" fill="#5a8fd4"/></g><text x="256" y="305" text-anchor="middle" dominant-baseline="central" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">'+n+'</text></svg>';
 				},
