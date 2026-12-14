@@ -309,7 +309,7 @@ test('a fighter can be built by clicking alone', () => {
 	assert.doesNotMatch(text, /Scale Armor/);
 	assert.match(
 		text,
-		/^\[72 Coin\]\n\[1 Weight\] \*\*1 Healing Potion\*\* \[1 use\]\n\[1 Weight\] \*\*1 Healing Potion\*\* \[1 use\]\n\n## Stats/m,
+		/^\[72 Coin\]\n\[1 Weight\] \*\*Healing Potion\*\* \[1 use\]\n\[1 Weight\] \*\*Healing Potion\*\* \[1 use\]\n\n## Stats/m,
 	);
 	assert.doesNotMatch(text, /^Choose .*:/m);
 	assert.match(text, /^### Names\n\*Dwarf\*: Ozruk *\n\n### Alignment$/m);
