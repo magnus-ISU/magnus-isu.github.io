@@ -45,7 +45,7 @@ To use your character sheet, click stats and damage to roll them, or anywhere to
 - Fighters are just really damn good at slaying their enemies.
 - Wizards use arcane secrets to cast powerful magic.
 - Clerics speak for the gods and protect their allies from evil.
-- Thieves are masters of being where they aren't supposed to and handling deadly poisons.
+- Thieves can snoop where they aren't supposed to and handle deadly poisons.
 - Paladins go on divine quests to uphold order and justice.
 - Rangers know the wilds and fight alongside powerful animal companions.
 - Druids keep balance between spirits, nature, and civilization.
@@ -54,13 +54,13 @@ To use your character sheet, click stats and damage to roll them, or anywhere to
 - Alchemists peer into the fundamental nature of the mundane world.
 - Branded use firebending to watch the world burn, sacrificing ever more for power.
 - Dashing Heroes perform impossible feats on their romantic adventures.
-- Princesses keep sight of their ideals despite their nemesis' dark influence.
-- Dogs can smell out danger and are Man's best friend.
+- Princesses hold onto their ideals despite the dark influence of their nemesis.
+- Dogs can sniff out danger and are Man's best friend.
 - Arcane Duelists combine magic and swordplay to overwhelm their foes.
 
 ### Where Next
-- **Character Creation:** Step-by-step instructions for making a character.
-- **Basic Moves:** These rules cover the most common actions any adventure will be taking.
-- **Equipment** and **Magic Items:** what you can carry, buy, and find.
 - **Classes:** Read the options for the class you want to play.
+- **Character Creation:** Step-by-step instructions for making a character.
+- **Basic Moves:** These rules cover the most common actions any adventurer will be taking.
+- **Equipment** and **Magic Items:** what you can carry, buy, and find.
 `;export{e as default};
