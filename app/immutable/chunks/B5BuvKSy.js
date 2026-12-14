@@ -1,14 +1,16 @@
 var e=`# Character Creation
 
 ## Using This Website
-Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to begin editing any text. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. You can swap your stats around by dragging them.
+Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to begin editing any text. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. When you create your character, you can swap your stats around by dragging them.
 
-When you level up, open the sidebar option for your advanced moves. Clicking an advanced move will guide you through the level up process.
+When making your character, think about what they want, who they are, and how the relate to the other party members. You don't need to make a full backstory; as you play, you can decide things about your history. Decide on your **Alignment**, which describes a fundamental part of your personality. You'll make explicit **Bonds** with the other characters which will tie you together. By playing the game, your relationship with the other characters and the world will change over time.
+
+When you can level up, open the sidebar option for your advanced moves. Clicking an advanced move will guide you through the level up process.
 
 You can create any number of characters on this website, stored in the browser or synced to your Google Drive account. Scroll down and click to open the markdown text editor at the bottom of the character sheet to switch characters or view their raw text.
 
-## Pen and Paper
-Making Dungeon World characters is quick and easy. You should all create your first characters together at the beginning of your first session. Character creation is, just like play, a kind of conversation—everyone should be there for it.
+## Step by Step
+You should all create your first characters together at the beginning of your first session. Character creation is, just like play, a kind of conversation — everyone should be there for it.
 
 You may need to make another character during play, if yours gets killed for example. If so, no worries, the character creation process helps you make a new character that fits into the group in just a few minutes. All characters, even replacement characters, start at first level.
 
@@ -52,7 +54,7 @@ Each class has choices to make for starting gear. Keep your load in mind — it 
 
 > I’m worried about my HP, so I take armor over healing. A dagger sounds about right for rituals; I choose that over a staff. It’s a toss-up between the healing potion and the books, but healing wins out. I also end up with some rations.
 
-## Choose Fiction
+---
 
 ### 7. Choose a Look
 
