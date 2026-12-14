@@ -36,6 +36,12 @@ When you fail, you gain XP, which will let you level up. When you succeed, you p
 ## How to get started
 Pick the class you want to play. You might already know what kind of hero you want to be, or you might click through the class pages to see what they can do and whether they interest you.
 
+Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to begin editing any text. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. When you create your character, you can swap your stats around by dragging them.
+
+When making your character, think about what they want, who they are, and how the relate to the other party members. You don't need to make a full backstory; as you play, you can decide things about your history. Decide on your **Alignment**, which describes a fundamental part of your personality. You'll make explicit **Bonds** with the other characters which will tie you together. By playing the game, your relationship with the other characters and the world will change over time.
+
+To use your character sheet, click stats and damage to roll them, or anywhere to roll generic dice. Click or drag to change your health and XP. Double click your character sheet to add equipment or take notes.
+
 - Fighters are just really damn good at slaying their enemies.
 - Wizards use arcane secrets to cast powerful magic.
 - Clerics speak for the gods and protect their allies from evil.
@@ -51,10 +57,6 @@ Pick the class you want to play. You might already know what kind of hero you wa
 - Princesses keep sight of their ideals despite their nemesis' dark influence.
 - Dogs can smell out danger and are Man's best friend.
 - Arcane Duelists combine magic and swordplay to overwhelm their foes.
-
-Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to begin editing any text. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. When you create your character, you can swap your stats around by dragging them.
-
-To use your character sheet, click stats and damage to roll them, or anywhere to roll generic dice. Click or drag to change your health and XP. Double click your character sheet to add equipment or take notes.
 
 ### Where Next
 - **Character Creation:** Step-by-step instructions for making a character.
