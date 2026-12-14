@@ -56,9 +56,9 @@ Choose one for your defenses: (?)
 [1 Weight] [1 Armor] **Hide Armor**
 [1 Weight] [+1 Armor] **Wooden Shield**
 Choose your armament: (?)
-[2 Weight] **Shillelagh** *close, +1 damage*
-[1 Weight] **Staff** *close, two-handed*
 [1 Weight] **Spear** *reach, thrown*
+[1 Weight] **Staff** *close, two-handed*
+[2 Weight] **Shillelagh** *close*
 [0 Weight] **Sling** *near* and [2 Weight] **Bag of Bullets** [1 ammo]
 Choose one: (?)
 [1 Weight] **Adventuring Gear** [3 uses]

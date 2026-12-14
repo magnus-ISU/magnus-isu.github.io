@@ -65,7 +65,7 @@ Choose one: (?)
 A tattered **scarf** with a familiar scent
 A **collar** with your name on it from a previous owner
 A raggedy **toy** from your puppyhood
-A tiny **friend** that follows you everywhere, what is it? ______
+A tiny **friend** that follows you everywhere, what is it?
 A **sack** with 2 coins, tied to your neck
 
 ## Stats

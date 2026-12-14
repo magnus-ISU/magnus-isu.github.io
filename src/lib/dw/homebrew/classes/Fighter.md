@@ -79,8 +79,8 @@ Choose one for your defenses: (?)
 [3 Weight] [2 Armor] **Scale Armor** *clumsy*
 Choose three: (?3)
 [72 Coin]
-[1 Weight] **1 Healing Potion** [1 use]
-[1 Weight] **1 Healing Potion** [1 use]
+[1 Weight] **Healing Potion** [1 use]
+[1 Weight] **Healing Potion** [1 use]
 [2 Weight] [+1 Armor] **Shield**
 [1 Weight] **Antitoxin** [3 uses] and [1 Weight] **Poultices and Herbs** *slow, soothing* [2 uses]
 
