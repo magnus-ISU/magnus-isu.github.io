@@ -17,7 +17,6 @@ On a 10+, you pull it off as well as one could hope; on a 7-9, you can do it, bu
 When you **fight in melee or close quarters**, roll+STR: on a 10+, your maneuver works as expected, Deal Damage (distributed how you want between targets), and pick 1:
 - Evade, prevent, or counter the enemy's attack
 - Strike hard and fast, for 1d6 extra damage, but suffer the enemy's attack.
-
 On a 7-9, your maneuver works, mostly. Deal Damage but suffer the enemy's attack.
 
 ### Volley

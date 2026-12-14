@@ -1,15 +1,13 @@
 # Character Creation
 
 ## Using This Website
+Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to begin editing any text. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. You can swap your stats around by dragging them.
 
-Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to edit any text.
+When you level up, open the sidebar option for your advanced moves. Clicking an advanced move will guide you through the level up process. Spellcasters will get their spell lists as options.
 
-When you level up, clicking an advanced move will guide you through the full level up process. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. Spellcasters will get their spell lists as options.
-
-You can create any number of characters on this website, stored in the browser or synced to your Google Drive account. Scroll down and click to open the markdown text editor at the bottom of the character sheet to change characters.
+You can create any number of characters on this website, stored in the browser or synced to your Google Drive account. Scroll down and click to open the markdown text editor at the bottom of the character sheet to switch characters or view their raw text.
 
 ## Pen and Paper
-
 Making Dungeon World characters is quick and easy. You should all create your first characters together at the beginning of your first session. Character creation is, just like play, a kind of conversation—everyone should be there for it.
 
 You may need to make another character during play, if yours gets killed for example. If so, no worries, the character creation process helps you make a new character that fits into the group in just a few minutes. All characters, even replacement characters, start at first level.
@@ -17,13 +15,11 @@ You may need to make another character during play, if yours gets killed for exa
 Most everything you need to create a character you’ll find on the character sheets. These steps will walk you through filling out a character sheet.
 
 ### 1. Choose a Class
-
 Look over the character classes and choose one that interests you. Everyone chooses a different class; there probably aren’t two of The Wizard.
 
 > I sit down with Paul and Shannon to play a game run by John. I’ve got some cool ideas for a wizard, so I mention that would be my first choice. No one else was thinking of playing one, so I take the wizard character sheet.
 
 ### 2. Choose Starting Moves
-
 The front side of each character sheet lists the starting moves. Some classes, like the fighter, have choices to make as part of one of their moves. Make these choices now. The wizard will need to choose spells for their spellbook. Both the cleric and the wizard will need to choose which spells they have prepared to start with.
 
 > A _Summoning_ spell is an easy choice, so I take Contact Spirits. I choose Alarm for my other spell, since I can think of some interesting uses for it.

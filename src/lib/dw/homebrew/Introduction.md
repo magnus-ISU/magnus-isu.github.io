@@ -1,54 +1,63 @@
 # Introduction
-
 Dungeon World is a game of fantastic adventure. You and your friends play a band of heroes, venturing into the most dangerous corners of the world in search of gold and glory. One of you is the Game Master (GM), who plays everything else: the world, its monsters, and its people.
 
-This page is enough to play your first session. Everything else is on the other pages, to look up when it matters.
-
 ## Play Is a Conversation
+The GM describes where you are and what's happening. The players say what their characters think, feel, and do. The GM tells them what happens next, and so on.
 
-The GM describes where you are and what's happening. The players say what their characters think, feel, and do. The GM tells them what happens next, and so on. There are no turns or rounds: you talk when it makes sense to, like any conversation.
-
-Listen as much as you talk. What the others say changes what your character can do, sets up opportunities, and creates trouble you'll have to face. Ask questions, and build on what everyone else adds.
-
-## Moves
-
+### Moves
 When something you describe triggers a **move**, the rules join the conversation. Every move says when it happens and what it does:
 
-> When you **fight in melee or close quarters**, roll+STR. On a 10+, Deal Damage and pick one: evade the enemy's attack, or strike hard for +1d6 damage but suffer their attack. On a 7-9, Deal Damage but suffer the enemy's attack.
+> When you **fight in melee or close quarters**, roll+STR: on a 10+, your maneuver works as expected, Deal Damage, and pick 1:
+> - Evade, prevent, or counter the enemy's attack
+> - Strike hard and fast, for 1d6 extra damage, but suffer the enemy's attack.
+> On a 7-9, your maneuver works, mostly. Deal Damage but suffer the enemy's attack.
 
-If you do what a move describes, you make the move: you can't charge the orc without fighting it, and you can't roll to fight without charging. When nothing triggers a move, there's no roll; you simply do it.
+If you do what a move describes, you make the move. Don't say *"I run and Hack & Slash the orc"*, say **"I charge the orc and duck under his club, slashing at his hand and trying to get him to drop the weapon."** You may know that Hack & Slash triggers, but it's important to stay in the fiction.
 
+When nothing triggers a move, there's no roll; you simply do it. If you teleport next to the orc and stab it, you're not fighting in melee; you're surprising it and just **Dealing Damage**. The GM might reveal that the orc was an illusion, and that you tumble into a pit trap set up under the illusion. Most actions in a dangerous situation will trigger **Defy Danger** though; with quick thinking, you might be able to leap over the pit as the illusion fades away, or your reflexes might let you catch the edge.
+
+The GM usually decides what moves trigger, but everyone in the conversation can help decide that.
+
+### Stats and Rolling
 **Roll+STAT** means roll two six-sided dice and add that stat:
-
 - **10+**: you do it, well.
 - **7-9**: you do it, but there's a cost, a compromise, or a hard choice.
 - **6-**: things go wrong, and the GM says how. Mark XP: you learn from your mistakes.
+Your stats are **STR, DEX, CON, INT, WIS,** and **CHA**, from -1 to +3. Everyone has the **Basic Moves**; your class gives you more.
 
-Your stats are **STR, DEX, CON, INT, WIS,** and **CHA**, from -1 to +3. The **Basic Moves** are the ones everyone has; your class gives you more.
+### Health and Damage
+Your **health (HP)** represents how wounded you are, or how close your luck is to running out. When you take damage, that reduces your health, modified by your **armor**. When you hurt something, you'll roll your class's **damage die**. At 0 health, you're out of the fight, and probably **dying**; see the move **Last Breath**. When you bandage your wounds, sleep it off, or apply magical healing, you regain health.
 
-## Getting Hurt
+### Progression
+You go into the dungeon and risk life and limb to become legendary heroes, achieve personal perfection, become ridiculously rich and throw crazy parties, learn the mysteries of the world, destroy evil, or save those in distress.
 
-Your **health (HP)** is how much more you can take. Each class has a **damage die** you roll when you hurt something. **Armor** takes its value off any damage you take.
+When you fail, you gain XP, which will let you level up. When you succeed, you probably get a lot of money, to spend on new equipment or open new doors for you. The GM will try to **fill your lives with adventure**, giving you new heights to reach and new problems to resolve.
 
-At 0 HP you're dying, and you make your **Last Breath** move: roll 2d6, and on a 10+ you've cheated Death. On a 7-9 Death offers you a bargain. On a 6- you're Death's own.
+## How to get started
+Pick the class you want to play. You might already know what kind of hero you want to be, or you might click through the class pages to see what they can do and whether they interest you.
 
-Rest heals you. Making camp with a ration heals half your max HP, and bandaging heals 4.
+- Fighters are just really damn good at slaying their enemies.
+- Wizards use arcane secrets to cast powerful magic.
+- Clerics speak for the gods and protect their allies from evil.
+- Thieves are masters of being where they aren't supposed to and handling deadly poisons.
+- Paladins go on divine quests to uphold order and justice.
+- Rangers know the wilds and fight alongside powerful animal companions.
+- Druids keep balance between spirits, nature, and civilization.
+- Barbarians use their strength and single-minded focus to achieve their goals.
+- Bards are masters of music and manipulation.
+- Alchemists peer into the fundamental nature of the mundane world.
+- Branded use firebending to watch the world burn, sacrificing ever more for power.
+- Dashing Heroes perform impossible feats on their romantic adventures.
+- Princesses keep sight of their ideals despite their nemesis' dark influence.
+- Dogs can smell out danger and are Man's best friend.
+- Arcane Duelists combine magic and swordplay to overwhelm their foes.
 
-## Getting Better
+Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to begin editing any text. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. When you create your character, you can swap your stats around by dragging them.
 
-At the end of each session, everyone answers the End of Session questions to mark XP. When you have your Level + 7 XP and some downtime, you **Level Up**: you choose a new advanced move from your class, and at even levels you increase a stat.
+To use your character sheet, click stats and damage to roll them, or anywhere to roll generic dice. Click or drag to change your health and XP. Double click your character sheet to add equipment or take notes.
 
-Your character's **bonds** tie them to the rest of the party. When one no longer describes how you relate to that person, resolve it, mark XP, and write a new one.
-
-## Playing on This Website
-
-1. **Make a character.** Long press a class in the sidebar to start a character sheet. Then click the options the class offers you: a background, gear, a look, and so on.
-2. **Play from the sheet.** Click a stat to roll it, a damage circle to roll damage, and click anywhere else for the dice. Drag your HP down to take damage or heal. Double click any line to edit it.
-3. **Level up from the sheet.** Click an advanced move when you have enough XP, and the sheet will walk you through the rest.
-
-## Where Next
-
-- **Character Creation:** making a character, step by step.
-- **Basic Moves:** every move everyone has, and how they work.
+### Where Next
+- **Character Creation:** Step-by-step instructions for making a character.
+- **Basic Moves:** These rules cover the most common actions any adventure will be taking.
 - **Equipment** and **Magic Items:** what you can carry, buy, and find.
-- **Core Rules:** the full rules, including the original Dungeon World introduction and Playing the Game.
+- **Classes:** Read the options for the class you want to play.
