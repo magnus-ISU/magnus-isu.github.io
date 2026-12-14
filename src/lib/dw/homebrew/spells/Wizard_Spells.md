@@ -130,8 +130,7 @@ Tell a single lie to someone you're alone with. They will believe it with zealou
 ### Thunderstep <span style="float:right" >Evocation 5</span>
 Transform for an instant into lightning, being able to travel in a straight line instantly as far as a kilometer, so long as there is a reasonably porous path. Any living thing you pass through takes 2d4 damage.
 ### Dreamweaving <span style="float:right" >Illusion 5</span>
-While you concentrate on nothing else, you and someone you can see experience the world exactly as you want them to, not as it really is. The effect is suggestive even if it makes no sense, except to the very intelligent or strong-willed.
-If they were already asleep, you gain even more control. You can enter the dreams of many; bring their dreams to other planes where their actions are very real; and trap them there, extending their sleep indefinitely unless their mind or body breaks free.
+While you concentrate on nothing else, you and someone you can see experience the world exactly as you want them to, not as it really is. The effect is suggestive even if it makes no sense, except to the very intelligent or strong-willed. If they were already asleep, you gain even more control. You can enter the dreams of many; bring their dreams to other planes where their actions are very real; and trap them there, extending their sleep indefinitely unless their mind or body breaks free.
 ### Larloch's Draining  <span style="float:right" >Necromancy 5</span>
 Lay your hands on a creature, which may be difficult in combat. It takes 2d8 damage and you or another you also touch heals the same.
 ### Deepcrush <span style="float:right" >Transmutation 5</span>

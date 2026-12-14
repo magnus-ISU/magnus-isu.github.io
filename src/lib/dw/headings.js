@@ -7,8 +7,6 @@
 //          option's body (without its heading) moves to the section called
 //          Dest instead of wherever its choice would put it. An empty "(>)"
 //          keeps the option out of the leftovers a ">Rest" choice passes on
-//   "  "   two or more trailing spaces — break mode: every newline in the
-//          section renders as a line break
 //   :: Src options from the page Src (h2 only, before the collapsed marker):
 //          "## Spell Options :: Wizard Spells ::" — see spellSources.js
 //   ::     collapsed (h2 only)
@@ -66,16 +64,11 @@ export function formatChoiceMarker({ count, dest, rest, auto, effect }) {
 // "### Elixir of Life (>Simple Brews)" — see the top of this file.
 const MOVE_TO_RE = /(?:^|\s)\(>\s*([^()>]*?)\s*\)$/;
 
-// Sections that break on every newline without needing the trailing spaces.
-const AUTO_BREAK_RE = /^(?:gear|items|inventory|bonds)$/i;
-
 export function parseHeading(line) {
 	const m = line.match(/^(#{1,6})\s+(.*)$/);
 	if (!m) return null;
 	const level = m[1].length;
 	let rest = m[2];
-	// Spaces after the last marker count too ("## Gear ::  ").
-	let breaks = / {2,}$/.test(rest);
 	let collapsed = false;
 	let glow = false;
 	if (level === 2 && /::\s*$/.test(rest)) {
@@ -85,7 +78,6 @@ export function parseHeading(line) {
 		glow = true;
 		rest = rest.replace(/###\s*$/, '');
 	}
-	if (/ {2,}$/.test(rest)) breaks = true;
 	// "## Spell Options :: Wizard Spells": the section's options come from
 	// that page (see spellSources.js).
 	let source = null;
@@ -101,7 +93,7 @@ export function parseHeading(line) {
 		moveTo = mt[1];
 		text = text.slice(0, mt.index).trimEnd();
 	}
-	return { level, text, choice, moveTo, breaks, collapsed, glow, source };
+	return { level, text, choice, moveTo, collapsed, glow, source };
 }
 
 export function formatHeading(h) {
@@ -109,14 +101,7 @@ export function formatHeading(h) {
 	if (h.choice) out += ` ${formatChoiceMarker(h.choice)}`;
 	else if (h.moveTo != null) out += ` (>${h.moveTo})`;
 	if (h.source && h.level === 2) out += ` :: ${h.source}`;
-	if (h.breaks) out += '  ';
-	const pad = h.breaks ? '' : ' ';
-	if (h.collapsed && h.level === 2) out += `${pad}::`;
-	else if (h.glow && h.level === 3) out += `${pad}###`;
+	if (h.collapsed && h.level === 2) out += ' ::';
+	else if (h.glow && h.level === 3) out += ' ###';
 	return out;
-}
-
-// Whether the section under this heading renders every newline as a break.
-export function headingBreaks(h, autoBreak = true) {
-	return h.breaks || (autoBreak && AUTO_BREAK_RE.test(h.text));
 }

@@ -1,16 +1,10 @@
 # Magic Items
 
-There are stranger things in the world than swords and leather. Magic items
-are the non-mundane items that have intrinsic power.
+There are stranger things in the world than swords and leather. Magic items are the non-mundane items that have intrinsic power.
 
-Magic items are for you to make for your game. Players can make magic items
-through the wizard’s ritual and similar moves. The GM can introduce magic
-items in the spoils of battle or the rewards for jobs and quests. This list
-provides some ideas, but magic items are ultimately for you to decide.
+Magic items are for you to make for your game. Players can make magic items through the wizard’s ritual and similar moves. The GM can introduce magic items in the spoils of battle or the rewards for jobs and quests. This list provides some ideas, but magic items are ultimately for you to decide.
 
-When making your own magic items keep in mind that these items are _magical_.
-Simple modifiers, like+1 damage, are the realm of the mundane—magic items
-should provide more interesting bonuses.
+When making your own magic items keep in mind that these items are _magical_. Simple modifiers, like+1 damage, are the realm of the mundane—magic items should provide more interesting bonuses.
 
 ## Arms
 
@@ -23,7 +17,7 @@ None know from whence this spear of twisted white coral comes. Those who bear it
 ### [2 Weight] Violation Glaive _reach, +1 damage_
 A legendary blade said to have been thrust backwards in time from some grim future, the violation glaive is crafted of strange green iron. The blade strikes at the mind of those it wounds, as well as the body. When you Hack & Slash on a 10+ you can deal your normal damage, let them counterattack you, and instill the overwhelming emotion of your choice (maybe fear, reverence, or trust).
 
-### [2 Weight] Vorpal Sword _close, messy, +2 damage, +3 piercing_
+### [2 Weight] Vorpal Sword _close, messy, ignores armor, +2 damage_
 Sharp as anything, this simple-seeming sword means to separate one thing from another—the limb from the body or folk from their lives. When you deal damage with the Vorpal Sword, your enemy must choose something (an item, an advantage, a limb) and lose it, permanently.
 
 ### [3 Weight] Argo-Thaan, Holy Avenger _close_
@@ -82,7 +76,7 @@ A stealthy suit of armor, it appears as many things to many people and blends in
 ### [1 Weight] The Eyes of Truth
 The wearer of this helm can see through shadow and falsehood.
 
-### [1 Weight] [+3 Armor] Helm of Opposite Alignment *cursed*
+### [1 Weight] [+1 Armor] Helm of Opposite Alignment *cursed*
 Whosoever wears this helm is turned Opposite. All that they loved becomes hated, all evil seems right and just.
 
 ### [0 Weight] Ring of Protection
@@ -198,10 +192,7 @@ Crafted by dwarven whitesmiths, this mirrored-metal hand is deeply scored with r
 Crafted in the name of Vellius the Clumsy, Vellius the Butter-Fingered, Vellius the Clod, these gloves of simple cloth prevent you from dropping any object you don’t intent to. You cannot be disarmed and will not fall from any rope or ladder, for example. This item can get very messy if you have something strong pulling at your legs while you grip onto something solid.
 
 ### [0 Weight] Titus’ Truthful Tallow
-A candle of ivory- and copper-colored tallow with a wick of spun silver. When
-lit, none upon whom its light falls is able to tell a lie. They may keep
-silent or dissemble but when asked a question directly, they can speak naught
-but truth.
+A candle of ivory- and copper-colored tallow with a wick of spun silver. When lit, none upon whom its light falls is able to tell a lie. They may keep silent or dissemble but when asked a question directly, they can speak naught but truth.
 
 ## Consumables
 
@@ -222,11 +213,7 @@ A holy oil, created in limited supply by a mute sect of mountain monks whose ord
 If applied to the edges of a doorway or drawn in a circle, the oil will repel creatures whose home is any of the outer planes. They cannot pass across it. The oil lasts for one full day before it soaks in or evaporates.
 
 ### [0 Weight] Earworm Wax _1 use_
-A yellowish candle. Seems never to burn out and the light it casts is strange
-and weak. Its wax is always cool, too. Drip the wax into the ear of a target
-and gain 3 hold. Spend that hold and ask your target a question. They find
-themselves telling you the whole truth, despite themselves. The consequences,
-after the fact? Those are up to you to deal with.
+A yellowish candle. Seems never to burn out and the light it casts is strange and weak. Its wax is always cool, too. Drip the wax into the ear of a target and gain 3 hold. Spend that hold and ask your target a question. They find themselves telling you the whole truth, despite themselves. The consequences, after the fact? Those are up to you to deal with.
 
 ### [0 Weight] The Echo _1 use_
 A seemingly empty bottle. Once unstoppered, the whispers of another plane resound once and fall silent. In the silence, the bearer learns in his soul the coming of one great danger and how he can avoid it. At any point after you use the Echo, you can ignore the results of any single die roll—yours or another player’s—and set the die to a different value of your choice. Once opened, the Echo is released and gone forever.

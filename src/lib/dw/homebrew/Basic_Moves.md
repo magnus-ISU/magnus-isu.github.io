@@ -68,8 +68,7 @@ When you **interact carefully and watchfully with someone**, roll+INT. On a 10+,
 ## Party Moves
 
 ### Aid or Interfere
-When you **act alongside one of your companions**, they roll with +1 but you are both exposed to any costs or consequences associated with their move.
-When you **hinder one of your companions**, they roll with Disadvantage but you also expose yourself to danger, retribution, or cost.
+When you **act alongside one of your companions**, they roll with +1 but you are both exposed to any costs or consequences associated with their move. When you **hinder one of your companions**, they roll with Disadvantage but you also expose yourself to danger, retribution, or cost.
 
 ### Push Yourself
 When you roll with one of your stats, don't like the result, but **put all of your effort into one act**, you may take a debility in that stat to reroll and choose either result. The debility does not affect this roll.

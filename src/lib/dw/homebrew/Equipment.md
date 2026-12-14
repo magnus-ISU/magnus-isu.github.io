@@ -104,8 +104,7 @@ If you're trusted by a library or noble, they might let you have the books you n
 Ostentatious to say the least.
 
 [1 Coin] [1 Weight] **Dwarven Hardtack** *requires Dwarf* [7 rations]  
-Dwarves say it tastes like home. Everyone else agrees, if
-home is a hog farm, and on fire.
+Dwarves say it tastes like home. Everyone else agrees, if home is a hog farm, and on fire.
 
 [100 Coin] [0 Weight] **Elven Bread** [7 rations]  
 Only the greatest friends of elves and smugglers are treated to this rare delicacy.
@@ -268,18 +267,15 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 These are general tags that can apply to just about any piece of gear. You'll see them on armor, weapons or general adventuring tools.
 
+[n Coin] _n coins_: How much it costs to buy, normally.
+
 [n Weight] _n weight_: Count the listed amount against your load. 100 coins is 1 weight. Most items have weight, and if you're not careful about it you might have to leave certain things behind.
 
-_n Uses_: It can only be used _n_ times.
+[1 use] _n Uses_: It can only be used _n_ times.
 
 _+Bonus_: It modifies your effectiveness in a specified situation. It might be "+1 forward to spout lore" or "-1 ongoing to hack and slash."
 
-_Applied_: It's only useful when carefully applied to a person or to something
-they eat or drink.
-
 _Awkward_: It's unwieldy and tough to use.
-
-[n Coin] _n coins_: How much it costs to buy, normally.
 
 _Dangerous_: It's easy to get in trouble with it. If you interact with it without proper precautions the GM may freely invoke the consequences of your foolish actions.
 
@@ -287,9 +283,9 @@ _Requires_: It's only useful to certain people. If you don't meet the requiremen
 
 _Slow_: It takes minutes or more to use.
 
-_Touch_: It's used by touching it to the target's skin.
+_Applied_: It's only useful when carefully applied to a person or to something they eat or drink.
 
-_Two-handed_: It takes two hands to use it effectively.
+_Touch_: It's used by touching it to the target's skin.
 
 ### Weapon Tags
 
@@ -305,14 +301,15 @@ _Ammo_: It counts as ammunition for appropriate ranged weapons. **Volley** allow
 
 _+n Damage_: It is particularly harmful to your enemies. When you deal damage, you add _n_ to it.
 
-_+n Piercing_: It goes right through armor. When you deal damage with _n_
-piercing, you subtract _n_ from the enemy's armor for that attack.
+_+n Piercing_: It goes right through armor. When you deal damage with _n_ piercing, you subtract _n_ from the enemy's armor for that attack.
 
 _Ignores Armor_: Don't subtract armor from the damage taken.
 
 _Reload_: After you attack with it, it takes more than a moment to reset for another attack.
 
 _Precise_: It rewards careful strikes. You use DEX to hack and slash with this weapon, not STR.
+
+_Two-handed_: It takes two hands to use it effectively.
 
 ### Weapon Ranges
 

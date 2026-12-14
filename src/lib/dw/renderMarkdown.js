@@ -1,5 +1,5 @@
 import { APPEND_RE, TAKE_RE, findInlineChoices, parseChoices } from './choices.js';
-import { headingBreaks, parseHeading, splitChoiceMarker } from './headings.js';
+import { parseHeading, splitChoiceMarker } from './headings.js';
 import { WEIGHT_RE, counterRe, currentWeight, isSpent, weighedItem } from './items.js';
 import { collapseTooltips } from './tooltips.js';
 
@@ -66,8 +66,7 @@ function chooseLabel(choice) {
 // character sheet mounts interactive components into. opts.battleCounter is a shared
 // { n } object so indices stay sequential across recursive renders.
 //
-// opts.autoBreak (default true): sections called Gear / Items / Inventory /
-// Bonds break on every newline. Turn it off for hard-wrapped sources.
+// Every newline is a line break; a blank line ends the paragraph.
 //
 // opts.choiceScope: when set, choice options (see choices.js) are rendered
 // clickable and tagged data-cs=<scope> data-cg=<group id> data-co=<option>, the
@@ -78,15 +77,21 @@ export function renderMarkdown(src, opts = {}) {
 
 	const battle = !!opts.battle;
 	const battleCounter = opts.battleCounter || { n: 0 };
-	const autoBreak = opts.autoBreak !== false;
 	const choiceScope = opts.choiceScope || '';
-	const childOpts = { battle, battleCounter, autoBreak };
+	const childOpts = { battle, battleCounter };
 
 	src = collapseTooltips(src);
 
 	const lines = src.split('\n');
 	const choiceRoles = parseChoices(lines).roles;
 	const optAttrs = (id, index) => ` data-cs="${choiceScope}" data-cg="${id}" data-co="${index}"`;
+	// opts.lineTags: what each source line rendered as carries its line
+	// ("data-ln", and "data-ln-end" for several), so the sheet can edit it in place.
+	const lineTags = !!opts.lineTags && !!choiceScope;
+	const lnAttrs = (a, b = a, scoped = false) =>
+		lineTags
+			? `${scoped ? '' : ` data-cs="${choiceScope}"`} data-ln="${a}"${b > a ? ` data-ln-end="${b}"` : ''}`
+			: '';
 
 	// Pre-scan: count h3s under each h2 (by line index)
 	const h2H3Counts = new Map();
@@ -115,12 +120,6 @@ export function renderMarkdown(src, opts = {}) {
 	let _h2Collapsed = false;
 	let inBlockquote = false;
 	let bqLines = [];
-	// "Break mode": a heading ending in 2+ spaces makes every following normal
-	// line break, until a heading of equal or greater strength (<= level).
-	// Initial values can be passed in when rendering a chunk of a larger
-	// document (see splitMarkdownChunks).
-	let breakMode = !!opts.breakMode;
-	let breakModeLevel = opts.breakModeLevel || 0;
 
 	function closeMoveBlock() {
 		if (inMoveBlock) {
@@ -178,13 +177,13 @@ export function renderMarkdown(src, opts = {}) {
 		if (role?.prompt) {
 			const label = chooseLabel(role.prompt.choice);
 			const shown = splitChoiceMarker(text.trimEnd()).text;
-			return `<li><span class="choice-prompt">${inline(shown, idx) || label}</span></li>`;
+			return `<li${lnAttrs(idx)}><span class="choice-prompt">${inline(shown, idx) || label}</span></li>`;
 		}
 		if (role?.option && choiceScope) {
 			const move = isOpenChoice(role.option.group.choice) ? ' choice-move' : '';
-			return `<li class="choice-opt${move}"${optAttrs(role.option.group.id, role.option.index)}>${body(text)}</li>`;
+			return `<li class="choice-opt${move}"${optAttrs(role.option.group.id, role.option.index)}${lnAttrs(idx, idx + more.length, true)}>${body(text)}</li>`;
 		}
-		return `<li>${body(text)}</li>`;
+		return `<li${lnAttrs(idx, idx + more.length)}>${body(text)}</li>`;
 	}
 
 	function closePendingList() {
@@ -207,12 +206,10 @@ export function renderMarkdown(src, opts = {}) {
 				const isPrompt = !!role?.prompt;
 				const option = !isPrompt && role?.option;
 				let l = p.line;
-				const hasBreak =
-					!isLast &&
-					(breakMode || / {2,}$/.test(l) || ownLine(role) || ownLine(roleOf(paraLines[i + 1])));
-				const hasBackslash = !isLast && !hasBreak && /\\$/.test(l);
+				const hasBreak = !isLast;
 				if (isPrompt) l = splitChoiceMarker(l.trimEnd()).text;
-				const stripped = hasBackslash ? l.slice(0, -1) : l.replace(/ {2,}$/, '');
+				// A line's last "\" escapes the newline after it (see below).
+				const stripped = (endsEscaped(l) ? l.slice(0, -1) : l).replace(/ {2,}$/, '');
 				let rendered = inline(stripped, p.idx);
 
 				if (isPrompt) {
@@ -222,7 +219,7 @@ export function renderMarkdown(src, opts = {}) {
 				} else if (option && choiceScope) {
 					// Not yet the character's own, so no click-to-copy: a click picks it.
 					const move = isOpenChoice(option.group.choice) ? ' choice-move' : '';
-					rendered = `<span class="choice-opt choice-line${move}"${optAttrs(option.group.id, option.index)}>${rendered}</span>`;
+					rendered = `<span class="choice-opt choice-line${move}"${optAttrs(option.group.id, option.index)}${lnAttrs(p.idx, p.idx, true)}>${rendered}</span>`;
 					return hasBreak ? `${rendered}<br>` : rendered;
 				}
 
@@ -262,7 +259,10 @@ export function renderMarkdown(src, opts = {}) {
 					}
 				}
 
-				return hasBreak || hasBackslash ? `${rendered}<br>` : rendered;
+				// An empty line still takes up its line.
+				if (!l.trim()) rendered = '\u200b';
+				if (lineTags) rendered = `<span class="ln"${lnAttrs(p.idx)}>${rendered}</span>`;
+				return hasBreak ? `${rendered}<br>` : rendered;
 			})
 			.join('\n');
 		html += `<p>${content}</p>`;
@@ -293,7 +293,8 @@ export function renderMarkdown(src, opts = {}) {
 		}
 
 		const escapes = [];
-		t = t.replace(/\\([\\`*_[\]{}()#+\-.!|~])/g, (_, ch) => {
+		// "\x" is a literal x, whatever x is ("\\" a backslash).
+		t = t.replace(/\\(.)/g, (_, ch) => {
 			escapes.push(ch);
 			return `\x00ESC${escapes.length - 1}\x00`;
 		});
@@ -374,8 +375,16 @@ export function renderMarkdown(src, opts = {}) {
 		return t;
 	}
 
+	// After a paragraph line ending in "\", the newline is literal: the next
+	// line is more of the paragraph, whatever it is (empty, "- ", "#"…).
+	let escapedNewline = false;
 	for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
 		const line = lines[lineIdx];
+		if (escapedNewline) {
+			escapedNewline = endsEscaped(line);
+			paraLines.push({ line, idx: lineIdx });
+			continue;
+		}
 
 		const mapStart = line.match(/^---\s+Map:\s+(.+?)\s*$/);
 		if (mapStart) {
@@ -407,11 +416,6 @@ export function renderMarkdown(src, opts = {}) {
 			flushBlockquote();
 			closePendingList();
 			const level = hd.level;
-			if (breakMode && level <= breakModeLevel) breakMode = false;
-			if (headingBreaks(hd, autoBreak)) {
-				breakMode = true;
-				breakModeLevel = level;
-			}
 			// A heading can prompt a choice ("## Background (?)") and be an
 			// option of its parent's choice at the same time.
 			const role = choiceRoles.get(lineIdx);
@@ -426,7 +430,9 @@ export function renderMarkdown(src, opts = {}) {
 			const headingHtml = (extraClasses = [], extraAttrs = '') => {
 				const cls = [...extraClasses, ...classes];
 				const clsAttr = cls.length ? ` class="${cls.join(' ')}"` : '';
-				return `<h${level}${clsAttr}${extraAttrs}${attrs}>${inline(hd.text, lineIdx)}</h${level}>`;
+				// Options too: arrows reach them, though a click picks them.
+				const ln = lnAttrs(lineIdx, lineIdx, (extraAttrs + attrs).includes('data-cs='));
+				return `<h${level}${clsAttr}${extraAttrs}${attrs}${ln}>${inline(hd.text, lineIdx)}</h${level}>`;
 			};
 			if (level <= 2) {
 				closeH2Section();
@@ -529,8 +535,10 @@ export function renderMarkdown(src, opts = {}) {
 					r = c.endsWith(':');
 				return l && r ? 'center' : r ? 'right' : null;
 			});
+			const tableStart = lineIdx;
 			lineIdx += 2; // skip header + separator
-			html += '<table><thead><tr>';
+			const before = html;
+			html = '<thead><tr>';
 			for (let ci = 0; ci < headers.length; ci++) {
 				const a = aligns[ci] ? ` style="text-align:${aligns[ci]}"` : '';
 				html += `<th${a}>${inline(headers[ci])}</th>`;
@@ -546,7 +554,7 @@ export function renderMarkdown(src, opts = {}) {
 				html += '</tr>';
 				lineIdx++;
 			}
-			html += '</tbody></table>';
+			html = `${before}<table${lnAttrs(tableStart, lineIdx - 1)}>${html}</tbody></table>`;
 			lineIdx--; // outer loop will increment
 			continue;
 		}
@@ -593,6 +601,17 @@ export function renderMarkdown(src, opts = {}) {
 		}
 
 		if (!line.trim()) {
+			// Past two newlines, each is an empty line at the end of the paragraph
+			// before (or of one of their own, after a list or a heading); the
+			// last two end it.
+			if (lineIdx > 0 && lines[lineIdx + 1] !== undefined && !lines[lineIdx + 1].trim()) {
+				if (!paraLines.length) {
+					flushBlockquote();
+					closePendingList();
+				}
+				paraLines.push({ line: '', idx: lineIdx });
+				continue;
+			}
 			flushPara();
 			closePendingList();
 			continue;
@@ -607,12 +626,18 @@ export function renderMarkdown(src, opts = {}) {
 
 		closePendingList();
 		paraLines.push({ line, idx: lineIdx });
+		escapedNewline = endsEscaped(line);
 	}
 	flushPara();
 	flushBlockquote();
 	closePendingList();
 	closeH2Section();
 	return html;
+}
+
+// Whether a line ends in a "\" that isn't itself escaped.
+function endsEscaped(line) {
+	return (line.match(/\\+$/)?.[0].length ?? 0) % 2 === 1;
 }
 
 // A list item's continuation: an indented line that is not itself a list item.
@@ -626,12 +651,7 @@ function isContinuation(line) {
 // structure (paragraph, list, blockquote, columns, h2 section) at those — and
 // standalone `--- Map:` blocks outside any h2 section. Lines inside ``` fences
 // and map blocks are never split on, even if they look like headings.
-//
-// Each chunk records the break-mode state it starts in (a heading ending in
-// 2+ spaces turns it on for following content), since that's the only renderer
-// state that can legitimately cross an h1/h2 boundary (from an h1).
-export function splitMarkdownChunks(src, opts = {}) {
-	const autoBreak = opts.autoBreak !== false;
+export function splitMarkdownChunks(src) {
 	// Same pre-pass as renderMarkdown so multiline tooltips never straddle a
 	// chunk boundary. renderMarkdown's own pre-pass then no-ops on each chunk.
 	src = collapseTooltips(src);
@@ -639,10 +659,6 @@ export function splitMarkdownChunks(src, opts = {}) {
 	const lines = src.split('\n');
 	const chunks = [];
 	let cur = [];
-	let breakMode = false;
-	let breakModeLevel = 0;
-	let curBreakMode = false;
-	let curBreakModeLevel = 0;
 	let inCode = false;
 	let inMap = false;
 	let mapStandalone = false;
@@ -650,15 +666,9 @@ export function splitMarkdownChunks(src, opts = {}) {
 
 	function push() {
 		if (cur.length) {
-			chunks.push({
-				text: cur.join('\n'),
-				breakMode: curBreakMode,
-				breakModeLevel: curBreakModeLevel,
-			});
+			chunks.push({ text: cur.join('\n') });
 			cur = [];
 		}
-		curBreakMode = breakMode;
-		curBreakModeLevel = breakModeLevel;
 	}
 
 	for (const line of lines) {
@@ -693,11 +703,6 @@ export function splitMarkdownChunks(src, opts = {}) {
 			if (level <= 2) {
 				push();
 				inSection = level === 2;
-			}
-			if (breakMode && level <= breakModeLevel) breakMode = false;
-			if (headingBreaks(hd, autoBreak)) {
-				breakMode = true;
-				breakModeLevel = level;
 			}
 		}
 		cur.push(line);

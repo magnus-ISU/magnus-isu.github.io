@@ -61,7 +61,25 @@ export function pointerdown(e, skip) {
 	}
 }
 
-export function click(e, skip) {
+// A click on what matches `defer` opens the ring a moment later, and a double
+// click (which edits text on the sheet) closes it at once.
+let pending = null;
+const DOUBLE_CLICK_MS = 50;
+
+// Close at once, with no animation.
+export function dismiss() {
+	clearTimeout(pending);
+	pending = null;
+	if (menu?.timer) clearTimeout(menu.timer);
+	menu = null;
+}
+
+export function click(e, skip, defer) {
+	if (e.detail >= 2) {
+		dismiss();
+		suppress = false;
+		return;
+	}
 	if (suppress) {
 		suppress = false;
 		return;
@@ -80,8 +98,14 @@ export function click(e, skip) {
 	if (!clickOk(e.clientX, e.clientY)) return;
 	const x = Math.min(Math.max(e.clientX, MARGIN), window.innerWidth - MARGIN),
 		y = Math.min(Math.max(e.clientY, MARGIN), window.innerHeight - MARGIN);
-	if (menu?.timer) clearTimeout(menu.timer);
-	menu = { x, y, closing: false, timer: setTimeout(close, 5000) };
+	const open = () => {
+		pending = null;
+		if (menu?.timer) clearTimeout(menu.timer);
+		menu = { x, y, closing: false, timer: setTimeout(close, 5000) };
+	};
+	clearTimeout(pending);
+	if (defer && e.target.closest(defer)) pending = setTimeout(open, DOUBLE_CLICK_MS);
+	else open();
 }
 
 function rollFormula(formula, e) {

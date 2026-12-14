@@ -9,8 +9,7 @@ They will underestimate you. Let them.
 ## Starting Moves
 
 ### The World is Made of...!
-Choose two principles which represent your most deeply held beliefs:
-[Love | Sacrifice | Honor | Peace | Duty | Glory | Possibility | Fear | Hope | Entropy | Power](?2)
+Choose two principles which represent your most deeply held beliefs: [Love | Sacrifice | Honor | Peace | Duty | Glory | Possibility | Fear | Hope | Entropy | Power](?2)
 
 You ignore magical persuasion, thunderous distraction, or any other mental effect which would keep you from upholding these.
 
@@ -39,6 +38,7 @@ Your voice is particularly arresting. You have no trouble speaking over chatter,
 
 ### Nemesis
 Your princess has a nemesis. A villain who pursues her and would kill for something she has. What is that thing? A Birthright? A Destiny? An item of power? A power within herself? A love? A slight committed? Choose two tags to describe your nemesis. The GM will choose one additional tag.
+
 *Cold, Witch, Queen, Dark, Bright, Beautiful, Relative, Ugly, Old, Young, Royal, Wrathful, Chancellor, Faery*
 
 ## Background (?1>Moves)

@@ -222,7 +222,7 @@ let copyStart = null;
 let copyFired = false;
 
 const copyTarget = (e) => {
-	if (e.target.closest?.('button, input, textarea, select, a')) return null;
+	if (e.target.closest?.('button, input, textarea, select, a, .line-editor')) return null;
 	return e.target.closest?.(COPYABLE) ?? null;
 };
 

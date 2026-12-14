@@ -64,16 +64,12 @@ When you **both attack in a flurry of swordplay and magic (describe which elemen
 When **someone comes to you for advice and you tell them what you think is best**, they take +1 forward to act on the answers, and you mark XP if the plan is crazy enough that they don't. Lie about that last part when explaining this move to others.
 
 ### My eyes are up here
-When you talk to someone to distract them while your buddy gets to work within the trenchcoat, roll+CHA.
-On a 10+, you've got just enough time to manage whatever plot you devised.
-On a 7-9, choose one.
+When you talk to someone to distract them while your buddy gets to work within the trenchcoat, roll+CHA. On a 10+, you've got just enough time to manage whatever plot you devised. On a 7-9, choose one.
 - They realize you're stalling for time
 - You'll need something else to make your plan work, the GM will tell you what
 
 ### Accio Broom
-When you **name an item and magically pull one into the trenchcoat**, (hopefully the one you wanted, it was hard to tell from the description), roll+INT.
-On a 10+, it flies straight into its many folds of fabric.
-On a 7-9, choose one:
+When you **name an item and magically pull one into the trenchcoat**, (hopefully the one you wanted, it was hard to tell from the description), roll+INT. On a 10+, it flies straight into its many folds of fabric. On a 7-9, choose one:
 - It clunks you on the head, I mean, belly.
 - You're not able to exert enough force to bring it to you.
 - You have to stop moving and concentrate really hard, leaving you in a spot.

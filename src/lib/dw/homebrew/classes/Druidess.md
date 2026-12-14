@@ -16,8 +16,7 @@ You learned your magic in a place whose spirits are strong and ancient and they�
 Chose a tell—a physical attribute that reflects the spirit of your land. It might be antlers, leopard’s spots, hair like leaves, or eyes of glittering crystal. Your tell remains no matter what shape you take.
 
 ### The Secret Tongue
-You can communicate with natural beasts, spirits of the wild, and others who speak the Secret Tongue.
-When you **Parley using the Secret Tongue**, roll with WIS instead of CHA.
+You can communicate with natural beasts, spirits of the wild, and others who speak the Secret Tongue. When you **Parley using the Secret Tongue**, roll with WIS instead of CHA.
 
 ### Spirit-Touched
 You can always ask the GM "What spirits are active here?" and get an honest answer.
@@ -32,21 +31,22 @@ While in your borrowed form, you have its innate armor, qualities, tags, and abi
 
 ### Communion
 When you **perform a little ritual and make an offering of something they'd like (whisky, incense, blood, etc.)**, the spirits of a place manifest before you—not always friendly, but at least curious and willing to hear you out.
-When you commune with the spirit of a beast and ask to borrow its form, it will ask something of you. Meet its request, and henceforth you can shapechange into that beast, as though it were native to your homeland.
+
+When you **commune with the spirit of a beast and ask to borrow its form**, it will ask something of you. Meet its request, and henceforth you can shapechange into that beast as though it were native to your homeland.
 
 ## Background (?1>Moves)
 
 ### Initiate of the First Circle
 You belong to a far-flung sect devoted to balance and the natural order. When you **use adventurer's gear to mark an area with sacred symbols**, the area is warded against one of the following so long as the symbols remain:
-- Unclean spirits and perversions of nature
 - Natural beasts and spirits of the wild
+- Unclean spirits and perversions of nature
+- People unknown or unfriendly to you
 
 ### Totem Spirit
 Choose a natural beast native to your homeland. When you **borrow the form of your totem**, don't roll to Shapechange; you automatically get a 10+. However, when **you act against to your totem's instincts during Shapechange**, you Defy Danger with a -1 penalty.
 
 ### Trickster of the Woods
-When you **Defy Danger or Parley using flattery or deceit**, you take +1 forward.
-When you **use adventurer's gear**, you can produce something strange & magical. Say how you stole/ won it and how it's useful right now, but ask the GM how it's limited and problematic.
+When you **Defy Danger or Parley using flattery or deceit**, you take +1 forward. When you **use adventurer's gear**, you can produce something strange & magical. Say how you stole or won it and how it's useful right now; the GM will say how it is limited or problematic.
 
 ## Gear
 You start with: (?*)
@@ -149,7 +149,8 @@ When you **Shapechange to an appropriate form**, you can swap one of your physic
 
 ### Austere Serenity
 Your personality is as distant and inevitable as Nature herself. You become immune to charms and enchantment magic, and know when and why it is being used on you.
-Additionally, when you Parley, those who look on nature with awe and without knowledge will take just your promise to do something as evidence that it will get done.
+
+Additionally, when you parley, those who look on nature with awe and without knowledge will take just your promise to do something as evidence that it will get done.
 
 ### Flesh of my Flesh
 When you **borrow a form**, you may spend a minute to grant the form to your companions as well. They may change back at will but after each time they roll (except damage) they take -1 ongoing while shapechanged until they revert to their natural form.

@@ -1,4 +1,4 @@
-// Heading markers, break mode and choice markup. Run with `bun run test`.
+// Heading markers, line breaks and choice markup. Run with `bun run test`.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -24,30 +24,27 @@ const pick = (text, id, opt, header) => {
 test('heading markers round-trip', () => {
 	for (const line of [
 		'## Gear',
-		'## Notes  ',
 		'## Notes ::',
-		'## Notes  ::',
 		'## Background (?)',
-		'## Picks (?2)  ::',
+		'## Picks (?2) ::',
 		'## All of these (?*)',
 		'## Advanced Moves (?>Starting Moves) ::',
 		'## Take one (?1>Moves)',
 		'### Hack ###',
-		'### Bonds  ###',
+		'### Bonds ###',
 		'# Title',
 	]) {
 		assert.equal(formatHeading(parseHeading(line)), line);
 	}
 });
 
-test('collapsing and expanding keeps break mode and the choice marker', () => {
-	const h = parseHeading('## Notes (?)  ');
+test('collapsing and expanding keeps the choice marker', () => {
+	const h = parseHeading('## Notes (?)');
 	const collapsed = formatHeading({ ...h, collapsed: true });
-	assert.equal(collapsed, '## Notes (?)  ::');
+	assert.equal(collapsed, '## Notes (?) ::');
 	const back = parseHeading(collapsed);
-	assert.equal(back.breaks, true);
 	assert.deepEqual(back.choice, { count: 1, dest: null });
-	assert.equal(formatHeading({ ...back, collapsed: false }), '## Notes (?)  ');
+	assert.equal(formatHeading({ ...back, collapsed: false }), '## Notes (?)');
 });
 
 test('heading text excludes every marker', () => {
@@ -59,33 +56,27 @@ test('heading text excludes every marker', () => {
 	assert.equal(parseHeading('### A ::').text, 'A ::');
 });
 
-// --- break mode ---
+// --- line breaks ---
 
 const breaksIn = (html) => (html.match(/<br>/g) || []).length;
 
-test('two spaces after a heading break every line, collapsed or not', () => {
-	assert.equal(breaksIn(renderMarkdown('## Notes  \na\nb\nc')), 2);
-	assert.equal(breaksIn(renderMarkdown('## Notes  ::\na\nb\nc')), 2);
-	assert.equal(breaksIn(renderMarkdown('## Notes\na\nb\nc')), 0);
+test('every newline breaks the line, and a blank line ends the paragraph', () => {
+	assert.equal(breaksIn(renderMarkdown('## Notes\na\nb\nc')), 2);
+	assert.equal(breaksIn(renderMarkdown('## Notes ::\na\nb\nc')), 2);
+	// Trailing spaces mean nothing.
+	assert.equal(breaksIn(renderMarkdown('## Notes  \na  \nb')), 1);
+	const html = renderMarkdown('a\nb\n\nc');
+	assert.equal((html.match(/<p>/g) || []).length, 2);
+	assert.equal(breaksIn(html), 1);
 });
 
-test('gear, items and bonds break by default', () => {
-	assert.equal(breaksIn(renderMarkdown('## Gear\na\nb\nc')), 2);
-	assert.equal(breaksIn(renderMarkdown('## Gear ::\na\nb\nc')), 2);
-	assert.equal(breaksIn(renderMarkdown('## Items\na\nb')), 1);
-	assert.equal(breaksIn(renderMarkdown('## Stats\nx\ny\n### Bonds\na\nb\nc')), 2);
-	// …until a heading of the same or higher level…
-	assert.equal(breaksIn(renderMarkdown('## Gear\na\nb\n## Other\nc\nd')), 1);
-	// …and not for hard-wrapped sources.
-	assert.equal(breaksIn(renderMarkdown('## Gear\na\nb\nc', { autoBreak: false })), 0);
-});
-
-test('chunks carry the break mode they start in', () => {
-	const chunks = splitMarkdownChunks('# Doc  \nx\n## Gear\na\n## Plain\nb');
-	assert.deepEqual(
-		chunks.map((c) => c.breakMode),
-		[false, true, true],
-	);
+test('a backslash makes the next character literal, a newline too', () => {
+	assert.equal(renderMarkdown('\\- not a list'), '<p>- not a list</p>');
+	assert.equal(renderMarkdown('\\# not a heading'), '<p># not a heading</p>');
+	assert.equal(renderMarkdown('a \\\\ b \\_c\\_ \\*d\\*'), '<p>a \\ b _c_ *d*</p>');
+	// An escaped newline keeps the next line in the paragraph, whatever it is.
+	assert.equal(renderMarkdown('a\\\n- b'), '<p>a<br>\n- b</p>');
+	assert.equal((renderMarkdown('a\\\n\nb').match(/<p>/g) || []).length, 1);
 });
 
 test('class files no longer need trailing spaces in gear and bonds', () => {
@@ -388,7 +379,7 @@ test('a pick from one of several lists in a row lands above them all', () => {
 // --- (?N>Dest>Rest): the options not taken move on ---
 
 test('a second arrow round-trips and parses as count, destination, rest', () => {
-	const line = '## Starting Choices (?2>Starting Moves>Advanced Moves)  ::';
+	const line = '## Starting Choices (?2>Starting Moves>Advanced Moves) ::';
 	const h = parseHeading(line);
 	assert.equal(h.text, 'Starting Choices');
 	assert.deepEqual(h.choice, { count: 2, dest: 'Starting Moves', rest: 'Advanced Moves' });

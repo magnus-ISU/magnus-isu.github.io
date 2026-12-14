@@ -21,7 +21,7 @@ const contentHtml = $derived.by(() => {
 	if (!data.rawSource) return null;
 	const lines = data.rawSource.split('\n');
 	const credit = takeCredit(lines);
-	const opts = { autoBreak: !data.hardWrapped };
+	const opts = {};
 	const body = expandSpellSources(lines, getSpellPage, {
 		pick: false,
 		collapsed: true,

@@ -2,7 +2,7 @@
 // a new character sheet.
 
 import { autoResolve } from './choices.js';
-import { formatHeading, headingBreaks, parseHeading } from './headings.js';
+import { formatHeading, parseHeading } from './headings.js';
 import {
 	knownSpellLines,
 	optionLines,
@@ -18,34 +18,6 @@ const DEFAULT_STATS = 'STR 2, DEX 1, CON 1, INT 0, WIS 0, CHA -1';
 const isBlank = (l) => !l.trim();
 // takeCredit (spellSources.js) drops a class's closing credit line: left at the
 // end it would be the tail of the last move, and travel with it when picked.
-
-// Join the hard-wrapped lines of each paragraph in sections that break on
-// every newline (Gear, Bonds…). SRD text is wrapped at 80 columns, which would
-// otherwise turn every wrap into a line break on the sheet.
-function unwrapBreakSections(lines) {
-	const out = [];
-	let unwrapLevel = 0; // level of the auto-break heading we are under, or 0
-	let joinable = false; // the previous output line is paragraph text
-	for (const line of lines) {
-		const h = parseHeading(line);
-		if (h) {
-			if (unwrapLevel && h.level <= unwrapLevel) unwrapLevel = 0;
-			if (headingBreaks(h)) unwrapLevel = h.level;
-			out.push(line);
-			joinable = false;
-			continue;
-		}
-		const plain = line.trim() && !/^\s*(?:[-*>|]|\d+\.\s|```)/.test(line);
-		if (unwrapLevel && plain && joinable) {
-			out[out.length - 1] = `${out[out.length - 1].trimEnd()} ${line.trim()}`;
-		} else {
-			out.push(line);
-		}
-		// A list item's wrapped continuation joins it too.
-		joinable = !!line.trim() && !/^\s*(?:[>|]|```)/.test(line);
-	}
-	return out;
-}
 
 const h2At = (lines, i) => {
 	const h = lines[i]?.startsWith('## ') ? parseHeading(lines[i]) : null;
@@ -128,10 +100,9 @@ function spellSections({ raw, heading = 'Spells', emptyNote = '', note = '', col
 //   end
 function transformClassForSheet(
 	raw,
-	{ hardWrapped = false, spells: spellList = null, getPage = null } = {},
+	{ spells: spellList = null, getPage = null } = {},
 ) {
 	let lines = raw.split('\n');
-	if (hardWrapped) lines = unwrapBreakSections(lines);
 	// The playbook's credit is for the class page, not a sheet: dropped, so that
 	// "(?*>$)" sections land at the true end.
 	takeCredit(lines);
@@ -202,7 +173,6 @@ function transformClassForSheet(
 	return lines.join('\n');
 }
 
-// opts.hardWrapped: the source wraps paragraphs at a fixed width (the SRD).
 // opts.spells: the class's spell list, if it has one:
 //   { raw, heading, emptyNote, collapsed }
 //   (see spellSections).

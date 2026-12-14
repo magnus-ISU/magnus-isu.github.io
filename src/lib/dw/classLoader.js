@@ -34,7 +34,6 @@ export async function loadClassSheet(entry, artUrl) {
 	const spells = typeof entry.spells === 'string' ? { page: entry.spells } : entry.spells;
 	const spellsEntry = spells ? contentIndex[spells.page] : null;
 	return buildCharacterSheet(raw, artUrl, {
-		hardWrapped: entry.source === 'srd',
 		spells: spellsEntry ? { ...spells, raw: await loadClassRaw(spellsEntry) } : null,
 		// The class's own "## … :: Wizard Spells" sections (spellSources.js).
 		getPage: getSpellPage,

@@ -143,8 +143,7 @@ When you use threats of violence to get someone you've cornered to do or tell yo
 - You get the message across really fast.
 
 ### Respectful Aura
-Those who see you know you mean business. When you **say something with honesty, conviction, and finality**, no one can doubt you.
-When it's your word against someone else's, roll+CHA. On a 10+, you're believed if there was any plausibility at all. On a 7-9, you're believed, but your grim demeanor makes the situation interpreted as unfavorably as possible for you within that context.
+Those who see you know you mean business. When you **say something with honesty, conviction, and finality**, no one can doubt you. When it's your word against someone else's, roll+CHA. On a 10+, you're believed if there was any plausibility at all. On a 7-9, you're believed, but your grim demeanor makes the situation interpreted as unfavorably as possible for you within that context.
 
 ### It Takes One To Know One
 You know whether another person has killed or not, after speaking with them even briefly.

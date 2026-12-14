@@ -10,6 +10,17 @@ import { characterSheet } from '$lib/dw/characterSheet.svelte.js';
 import { autoResolve, parseChoices, pickChoice } from '$lib/dw/choices.js';
 import LevelUpModal from '$lib/components/LevelUpModal.svelte';
 import { insertAfterMove, levelUpHeader } from '$lib/dw/levelUp.js';
+import {
+	caretAtPoint,
+	caretRows,
+	createEditor,
+	editorText,
+	getCaret,
+	rehighlight,
+	setCaret,
+	setText,
+	textRows,
+} from '$lib/dw/lineEditor.js';
 import { diceHistory } from '$lib/dw/diceHistory.svelte.js';
 import {
 	extractBattleBlocks,
@@ -903,7 +914,7 @@ const bodyChunks = $derived.by(() => {
 	const seen = new Map();
 	let line = 0;
 	const out = chunks.map((c) => {
-		const base = `${c.breakMode ? 1 : 0}:${c.breakModeLevel}:${c.text}`;
+		const base = c.text;
 		const nth = seen.get(base) || 0;
 		seen.set(base, nth + 1);
 		const key = `${nth}:${base}`;
@@ -914,9 +925,8 @@ const bodyChunks = $derived.by(() => {
 				scope,
 				html: renderMarkdown(c.text, {
 					battle: true,
-					breakMode: c.breakMode,
-					breakModeLevel: c.breakModeLevel,
 					choiceScope: scope,
+					lineTags: true,
 				}),
 			};
 		}
@@ -1005,6 +1015,448 @@ function acceptLevelUp(choice) {
 	levelUp = null;
 	commitPick(lu.id, lu.opt, { ...choice, moveName: lu.name });
 }
+// --- Editing the sheet in place ---
+// A double click on a line of the sheet (or beside it) edits that line's
+// markdown where it is (see lineEditor.js). Arrows go on to the lines around
+// it, Enter splits it, and the edit is saved on leaving the line. What the
+// renderer tagged with its source line ("data-ln") can be edited; spells filled
+// in from a spell page, counters, choices and statblocks can't.
+const NO_LINE_EDIT = `${COUNTER_ICON_SEL}, .spent-item, .choice-opt, .battle-block, .dungeon-block, .code-block, a, .line-editor`;
+let lineEdit = null; // { ed, el, range, kind }
+let lineEditing = $state(false);
+
+// The body as stored (tooltips on one line, as rendered), with the lines
+// that filled-in spell sections add.
+function editCtx() {
+	const all = cs.value.split('\n');
+	const hc = headerLineCount(cs.value);
+	const stored = collapseTooltips(all.slice(hc).join('\n')).split('\n');
+	const { generated } = expandSpellSources(stored, getSpellPage);
+	return { all, hc, stored, generated };
+}
+
+function writeStored(ctx) {
+	// eslint-disable-next-line no-control-regex
+	cs.value = [...ctx.all.slice(0, ctx.hc), ...ctx.stored].join('\n').replace(/\x01/g, '\n');
+}
+
+// The stored lines an element shows, or null if they can't be edited.
+function srcRange(el, ctx) {
+	const start = chunkStartLines.get(el.dataset.cs);
+	if (start === undefined || el.dataset.ln === undefined) return null;
+	const a = start + +el.dataset.ln;
+	const b = start + +(el.dataset.lnEnd ?? el.dataset.ln);
+	let off = 0;
+	for (const g of ctx.generated) {
+		if (g >= a && g <= b) return null;
+		if (g < a) off++;
+	}
+	const i = a - off;
+	if (parseHeading(ctx.stored[i] ?? '')?.source) return null;
+	return { i, j: b - off };
+}
+
+const lineCount = (text) => collapseTooltips(text).split('\n').length;
+// eslint-disable-next-line no-control-regex
+const rangeText = (ctx, r) => ctx.stored.slice(r.i, r.j + 1).join('\n').replace(/\x01/g, '\n');
+
+function editableEls() {
+	return [...charBodyEl.querySelectorAll('[data-ln]')].filter((el) => el.getClientRects().length);
+}
+
+function neighbour(ed, dir) {
+	const els = editableEls();
+	if (dir < 0) {
+		const before = els.filter((el) => el.compareDocumentPosition(ed) & Node.DOCUMENT_POSITION_FOLLOWING);
+		return before.at(-1) ?? null;
+	}
+	return els.find((el) => ed.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING && !ed.contains(el)) ?? null;
+}
+
+// Centre a floating editor in the gap where its mark is.
+function placeInGap(ed, mark) {
+	const box = mark.parentElement ?? charBodyEl;
+	const r = box.getBoundingClientRect();
+	const cs = getComputedStyle(box);
+	ed.style.font = getComputedStyle(charBodyEl).font;
+	ed.style.color = getComputedStyle(charBodyEl).color;
+	// Where a paragraph there would start and end.
+	const left = r.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
+	const right = r.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
+	const prev = neighbour(mark, -1)?.getBoundingClientRect();
+	const next = neighbour(mark, 1)?.getBoundingClientRect();
+	const h = ed.getBoundingClientRect().height;
+	const top = prev ? prev.bottom : next ? next.top - h : r.top;
+	const bottom = next && (!prev || next.top > prev.bottom) ? next.top : top + h;
+	ed.style.top = `${(top + bottom) / 2 - h / 2 + window.scrollY}px`;
+	ed.style.left = `${left + window.scrollX}px`;
+	ed.style.width = `${right - left}px`;
+}
+
+// Where in an element's markdown a point on its rendered text is: the
+// rendered text up to the point, found in order in the markdown (which has the
+// same text, with markup around it).
+function sourceOffsetAt(el, x, y) {
+	let node, offset;
+	if (document.caretPositionFromPoint) {
+		const p = document.caretPositionFromPoint(x, y);
+		node = p?.offsetNode;
+		offset = p?.offset;
+	} else if (document.caretRangeFromPoint) {
+		const r = document.caretRangeFromPoint(x, y);
+		node = r?.startContainer;
+		offset = r?.startOffset;
+	}
+	const range = srcRange(el, editCtx());
+	if (!range) return 'end';
+	const raw = rangeText(editCtx(), range);
+	if (!node || !el.contains(node)) return raw.length;
+	const pre = document.createRange();
+	pre.selectNodeContents(el);
+	pre.setEnd(node, offset);
+	const shown = pre.toString().replace(/\u200b/g, '');
+	let j = 0;
+	for (const ch of shown) {
+		const at = raw.indexOf(ch, j);
+		if (at === -1) continue;
+		j = at + 1;
+	}
+	return j;
+}
+
+function kindOf(el) {
+	if (el.tagName === 'TABLE') return 'table';
+	if (el.tagName === 'LI') return 'li';
+	if (/^H\d$/.test(el.tagName)) return 'heading';
+	return 'line';
+}
+
+// The line at a point, or to the left of it: a double click beside a line
+// edits it.
+function lineAtPoint(target, x, y) {
+	const box = target.closest('.move-block, .h2-section, .h2-group') ?? charBodyEl;
+	let best = null;
+	for (const el of editableEls()) {
+		if (!box.contains(el)) continue;
+		if ([...el.getClientRects()].some((r) => y >= r.top && y <= r.bottom && x >= r.left - 4)) best = el;
+	}
+	return best;
+}
+
+async function onBodyDblClick(e) {
+	if (lineEdit) return;
+	// The first click may have toggled an h3's glow, which renders it anew:
+	// edit the heading as it is now, at the same place.
+	if (pendingGlow) {
+		pendingGlow();
+		await tick();
+	}
+	let target = e.target;
+	if (!target.isConnected) {
+		await tick();
+		target = document.elementFromPoint(e.clientX, e.clientY) ?? target;
+	}
+	if (!charBodyEl.contains(target) || target.closest(NO_LINE_EDIT)) return;
+	let el = target.closest('[data-ln]');
+	if (!el) el = lineAtPoint(target, e.clientX, e.clientY);
+	if (!el) return;
+	diceRing?.dismiss();
+	openEditor(el, sourceOffsetAt(el, e.clientX, e.clientY));
+}
+
+// Open the editor on `el`, or (`phantom`) on a blank line, which shows as
+// nothing: `phantom` is { range, place(ed) }. `caret`: 'start', 'end', an
+// offset, a point { x, y }, or { x, edge: 'top' | 'bottom' } (from the line
+// above or below).
+function openEditor(el, caret, phantom = null) {
+	const ctx = editCtx();
+	const range = phantom ? phantom.range : srcRange(el, ctx);
+	if (!range) return false;
+	const kind = phantom ? 'line' : kindOf(el);
+	const text = rangeText(ctx, range);
+	// A heading keeps its look; anything else is a plain block, laid out by
+	// layoutEditor as what its text would render as.
+	const ed = createEditor(kind === 'heading' ? el.tagName.toLowerCase() : 'div', text);
+	let mark = null;
+	let hiddenBr = null;
+	if (phantom) {
+		// An empty line takes up no room on the sheet: a mark keeps its place
+		// among the lines. A comment, which no layout or CSS (:last-child…)
+		// sees, so nothing moves.
+		mark = document.createComment('line-editor');
+		phantom.place(mark);
+		mark.after(ed);
+	} else {
+		el.before(ed);
+		// Spaced as what it stands in for (a list item's line height, a
+		// heading's margins as the first in its block…), so nothing moves.
+		const cs = getComputedStyle(el);
+		for (const k of ['lineHeight', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom']) ed.style[k] = cs[k];
+		el.style.display = 'none';
+		// A paragraph's line: its line break goes too, or the editor (a block
+		// of its own) would leave an empty line under it.
+		let br = el.nextSibling;
+		while (br?.nodeType === Node.TEXT_NODE && !br.textContent.trim()) br = br.nextSibling;
+		if (el.classList.contains('ln') && br?.nodeName === 'BR') {
+			br.style.display = 'none';
+			hiddenBr = br;
+		}
+	}
+	lineEdit = { ed, el: phantom ? null : el, range, kind, mark, br: hiddenBr };
+	lineEditing = true;
+	ed.addEventListener('keydown', onEditKey);
+	ed.addEventListener('input', (e) => {
+		if (e.isComposing) return;
+		rehighlight(ed);
+		layoutEditor(lineEdit);
+	});
+	ed.addEventListener('focusout', () => {
+		if (lineEdit?.ed === ed && !lineEdit.moving) commitEdit(lineEdit, editorText(ed), null);
+	});
+	ed.focus({ preventScroll: true });
+	layoutEditor(lineEdit);
+	const len = text.length;
+	if (caret === 'start') setCaret(ed, 0);
+	else if (caret === 'end' || caret == null) setCaret(ed, len);
+	else if (typeof caret === 'number') setCaret(ed, caret);
+	else {
+		const rows = textRows(ed);
+		const y = caret.y ?? (caret.edge === 'top' ? rows.top : rows.bottom);
+		if (!caretAtPoint(ed, caret.x, y)) setCaret(ed, caret.edge === 'top' ? 0 : len);
+	}
+	return true;
+}
+
+// Save the edit (the text replaces the lines it was opened on) and go on to
+// `target`: { idx (a stored line, as it will be after saving), caret,
+// insertBlank (add an empty line there first) }.
+// `after` runs once the sheet shows the saved text; with `drop` the lines go
+// altogether rather than becoming `text`.
+async function commitEdit(le, text, target, range = le.range, after = null, drop = false) {
+	lineEdit = null;
+	le.ed.remove();
+	le.mark?.remove();
+	if (le.el) le.el.style.display = '';
+	if (le.br) le.br.style.display = '';
+	const ctx = editCtx();
+	const changed = drop || text !== rangeText(ctx, range) || target?.insertBlank;
+	if (changed) {
+		pushUndo();
+		const repl = drop ? [] : [text, ...(target?.insertBlank ? [''] : [])];
+		ctx.stored.splice(range.i, range.j - range.i + 1, ...repl);
+		writeStored(ctx);
+	}
+	if (after) {
+		await tick();
+		after();
+		if (!lineEdit) lineEditing = false;
+		return;
+	}
+	if (!target) {
+		lineEditing = false;
+		return;
+	}
+	await tick();
+	if (!openAt(target)) lineEditing = false;
+}
+
+function openAt({ idx, caret }) {
+	const ctx = editCtx();
+	const els = editableEls();
+	const el = els.find((x) => srcRange(x, ctx)?.i === idx);
+	if (el) return openEditor(el, caret);
+	// A blank line: an editor of its own, after what comes before it.
+	if (ctx.stored[idx] === undefined || ctx.stored[idx].trim()) return false;
+	let anchor = null;
+	for (const x of els) {
+		const r = srcRange(x, ctx);
+		if (r && r.j < idx) anchor = x;
+	}
+	return openEditor(null, caret, {
+		range: { i: idx, j: idx },
+		place(ed) {
+			if (!anchor) return charBodyEl.prepend(ed);
+			let block = anchor.closest('li, p, h1, h2, h3, h4, table') ?? anchor;
+			if (block.tagName === 'LI') block = block.parentElement;
+			const section = block.nextElementSibling;
+			if (block.tagName === 'H2' && section?.classList.contains('h2-section')) section.prepend(ed);
+			else block.after(ed);
+		},
+	});
+}
+
+const LIST_MARK = /^(\s*)([-*]|\d+\.)(\s+)/;
+const ONLY_MARK = /^\s*(?:[-*]|\d+\.)\s*$/;
+
+// Show the line being edited as what it would render as, on every change: an
+// empty line floats in the gap it would leave (nothing moves), any other is
+// in place, and one starting "- " is set in by a list's indent (or out by it,
+// in a list, without).
+function layoutEditor(le) {
+	if (!le) return;
+	const { ed, mark } = le;
+	const text = editorText(ed);
+	if (mark) {
+		const float = text === '';
+		if (float !== ed.classList.contains('line-editor-gap')) {
+			const off = getCaret(ed) ?? text.length;
+			le.moving = true;
+			// Floating, it's outside the sheet altogether (over it, on the page).
+			if (float) document.body.append(ed);
+			else mark.after(ed);
+			ed.classList.toggle('line-editor-gap', float);
+			if (!float) for (const k of ['top', 'left', 'width', 'font', 'color']) ed.style[k] = '';
+			ed.focus({ preventScroll: true });
+			setCaret(ed, off);
+			le.moving = false;
+		}
+		if (float) placeInGap(ed, mark);
+	}
+	if (le.kind === 'table' || le.kind === 'heading') return;
+	const list = LIST_MARK.test(text);
+	const inList = /^(?:UL|OL)$/.test(ed.parentElement?.tagName);
+	const ul = charBodyEl.querySelector('ul, ol');
+	const pad = (ul && getComputedStyle(ul).paddingLeft) || '1.5em';
+	ed.style.marginLeft = list === inList ? '' : list ? pad : `-${pad}`;
+}
+
+function onEditKey(e) {
+	const le = lineEdit;
+	if (!le || e.isComposing) return;
+	const { ed, kind, range } = le;
+	const text = editorText(ed);
+	const off = getCaret(ed);
+	const offEnd = getCaret(ed, true);
+	const collapsed = off === offEnd;
+	const plain = !e.shiftKey && !e.altKey && !e.metaKey && !e.ctrlKey;
+	// Where a line after this one will be once the edit is saved.
+	const delta = lineCount(text) - (range.j - range.i + 1);
+	const shift = (r) => (r.i > range.j ? r.i + delta : r.i);
+	const go = (el, caret) => {
+		const r = el && srcRange(el, editCtx());
+		if (!r) return;
+		e.preventDefault();
+		commitEdit(le, text, { idx: shift(r), caret });
+	};
+
+	if (e.key === 'Escape') {
+		e.preventDefault();
+		commitEdit(le, text, null);
+		return;
+	}
+	// Shift+Enter is just Enter.
+	if (e.key === 'Enter') {
+		e.preventDefault();
+		const before = text.slice(0, off);
+		const rest = text.slice(offEnd);
+		if (kind === 'table') {
+			// At the end of a row, a new row after it; elsewhere a new line.
+			const row = before.split('\n').at(-1) + rest.split('\n')[0];
+			if (collapsed && (rest === '' || rest.startsWith('\n')) && row.trim().startsWith('|')) {
+				const cols = Math.max(1, (row.match(/\|/g)?.length ?? 2) - 1);
+				// Not between the header and its |---| line.
+				const sep = rest.match(/^\n\|[ :|-]+\|[ \t]*(?=\n|$)/)?.[0] ?? '';
+				const at = off + sep.length;
+				setText(ed, `${text.slice(0, at)}\n|${'  |'.repeat(cols)}${text.slice(at)}`, at + 3);
+			} else {
+				setText(ed, `${before}\n${rest}`, off + 1);
+			}
+			return;
+		}
+		const isList = kind !== 'heading' && LIST_MARK.test(text);
+		const atEnd = collapsed && off === text.length;
+		const rows = text.split('\n');
+		// In a list, Enter on an empty item makes a new line in the item above
+		// instead, and Enter on that (empty) line leaves the list.
+		if (isList && atEnd && rows.length === 1 && ONLY_MARK.test(text)) {
+			const ctx = editCtx();
+			const prevEl = neighbour(le.mark ?? ed, -1);
+			const pr = prevEl && srcRange(prevEl, ctx);
+			const prevText = pr && rangeText(ctx, pr);
+			if (pr && pr.j === range.i - 1 && LIST_MARK.test(prevText)) {
+				const indent = ' '.repeat(prevText.match(LIST_MARK)[0].length);
+				commitEdit(le, '', null, { i: range.i, j: range.j }, () => {
+					// The item above, open with a new empty line of its own.
+					const el = editableEls().find((x) => srcRange(x, editCtx())?.i === pr.i);
+					if (!el || !openEditor(el, 'end')) return;
+					const t = `${editorText(lineEdit.ed)}\n${indent}`;
+					setText(lineEdit.ed, t, t.length);
+				}, true);
+				return;
+			}
+		}
+		if (isList && atEnd && rows.length > 1 && !rows.at(-1).trim()) {
+			const kept = rows.slice(0, -1).join('\n');
+			commitEdit(le, `${kept}\n`, { idx: range.i + lineCount(kept), caret: 0 });
+			return;
+		}
+		// A list item goes on as a new item.
+		let prefix = '';
+		const m = isList && text.match(LIST_MARK);
+		if (m) prefix = m[1] + (/\d/.test(m[2]) ? `${parseInt(m[2], 10) + 1}.` : m[2]) + m[3];
+		commitEdit(le, `${before}\n${prefix}${rest}`, {
+			idx: range.i + lineCount(before),
+			caret: prefix.length,
+		});
+		return;
+	}
+	if (e.key === 'Backspace' && collapsed && off === 0 && kind !== 'table') {
+		const ctx = editCtx();
+		const above = ctx.stored[range.i - 1];
+		if (above === undefined) return;
+		e.preventDefault();
+		if (!above.trim()) {
+			// The empty line above goes.
+			commitEdit(le, text, { idx: range.i - 1, caret: 0 }, { i: range.i - 1, j: range.j });
+			return;
+		}
+		const prevEl = neighbour(le.mark ?? ed, -1);
+		const pr = prevEl && srcRange(prevEl, ctx);
+		if (!pr || pr.j !== range.i - 1) return;
+		const prevText = rangeText(ctx, pr);
+		const own = kind === 'li' && LIST_MARK.test(prevText) ? text.replace(LIST_MARK, '') : text;
+		commitEdit(le, prevText + own, { idx: pr.i, caret: prevText.length }, { i: pr.i, j: range.j });
+		return;
+	}
+	if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && plain) {
+		const rows = caretRows(ed);
+		const up = e.key === 'ArrowUp';
+		if (up ? !rows.atTop : !rows.atBottom) return;
+		const next = neighbour(le.mark ?? ed, up ? -1 : 1);
+		// Each empty line on the way (a paragraph break too) is stopped at, to
+		// be typed on or removed.
+		const ctx = editCtx();
+		const beside = up ? range.i - 1 : range.j + 1;
+		if (beside >= 0 && ctx.stored[beside] !== undefined && !ctx.stored[beside].trim()) {
+			e.preventDefault();
+			commitEdit(le, text, { idx: up ? beside : range.i + lineCount(text), caret: 0 });
+			return;
+		}
+		// Down from a section's last line: a line to write on, the empty one
+		// there or a new one. From an empty line, on to the heading.
+		if (!up && (kind === 'line' || kind === 'li') && text.trim() && (!next || /^H\d$/.test(next.tagName))) {
+			e.preventDefault();
+			const after = editCtx().stored[range.j + 1];
+			commitEdit(le, text, {
+				idx: range.i + lineCount(text),
+				caret: 0,
+				insertBlank: !(after !== undefined && !after.trim()),
+			});
+			return;
+		}
+		if (next) go(next, { x: rows.x, edge: up ? 'bottom' : 'top' });
+		else e.preventDefault();
+		return;
+	}
+	if (e.key === 'ArrowLeft' && plain && collapsed && off === 0) {
+		go(neighbour(le.mark ?? ed, -1), 'end');
+		return;
+	}
+	if (e.key === 'ArrowRight' && plain && collapsed && off === text.length) {
+		go(neighbour(le.mark ?? ed, 1), 'start');
+	}
+}
+
 // A click on an h3 that isn't an option (a background once chosen, an advanced
 // move once taken, a spell) marks it glowing ("### Name ###"), or unmarks it:
 // a wizard's prepared spells, say. Fading out comes first, then the text.
@@ -1031,11 +1483,21 @@ function toggleH3Glow(el) {
 	};
 	if (h.glow) {
 		el.classList.remove('glow');
-		setTimeout(commit, 200);
+		const t = setTimeout(() => {
+			pendingGlow = null;
+			commit();
+		}, 200);
+		pendingGlow = () => {
+			clearTimeout(t);
+			pendingGlow = null;
+			commit();
+		};
 	} else {
 		commit();
 	}
 }
+// An unglow waiting for its fade (a double click edits the text it leaves).
+let pendingGlow = null;
 const hasBody = $derived(bodyChunks.some((c) => c));
 
 // The sticky header only makes sense for an actual character sheet, whose first
@@ -1302,7 +1764,75 @@ $effect(() => {
 // --- Radial dice menu (see DiceRing.svelte) ---
 // A glowing h3 toggles instead of opening the ring.
 const DICE_SKIP =
-	'button, input, textarea, a, select, .circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .choice-opt, .sheet-editor, .sheet-drawer, .char-tabs, .code-block, .copy-line, .char-name, .dungeon-map, .battle-block, .char-body h3[data-hl]';
+	'button, input, textarea, a, select, .circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .choice-opt, .sheet-editor, .sheet-drawer, .char-tabs, .code-block, .char-name, .dungeon-map, .battle-block, .char-body h3[data-hl], .line-editor';
+// Long pressing a heading copies its section: the heading and everything
+// under it, up to the next heading as strong (see the layout's long press).
+function setHeadingCopy(e) {
+	const h = e.target.closest?.('.char-body :is(h1, h2, h3, h4, h5, h6)[data-ln]');
+	if (!h) return;
+	const ctx = editCtx();
+	const r = srcRange(h, ctx);
+	const level = r && parseHeading(ctx.stored[r.i] ?? '')?.level;
+	if (!level) return;
+	let end = r.i + 1;
+	while (end < ctx.stored.length && !((parseHeading(ctx.stored[end]) ?? { level: 9 }).level <= level)) end++;
+	// eslint-disable-next-line no-control-regex
+	h.dataset.copy = ctx.stored.slice(r.i, end).join('\n').replace(/\x01/g, '\n').trimEnd();
+}
+
+// A click along the bottom of the sheet opens the text editor; anywhere else,
+// the dice.
+const EDITOR_STRIP = 42;
+function onArticleClick(e) {
+	if (
+		!editorOpen &&
+		parsed.name &&
+		e.clientY >= window.innerHeight - EDITOR_STRIP &&
+		!e.target.closest('button, input, textarea, select, a, .line-editor')
+	) {
+		diceRing?.dismiss();
+		stripHint = null;
+		toggleEditor();
+		return;
+	}
+	diceRing?.click(e, DICE_SKIP, DICE_DEFER);
+}
+
+// Over that strip, the drawer's arrow rises to where it is when scrolled all
+// the way down (from where it is now, or from below the screen), to show what
+// a click there does. Not when that is where it is already.
+let stripHint = $state(null); // { x, from, to, up }
+function updateStripHint(e) {
+	const arrow = document.querySelector('.drawer-arrow');
+	const toggle = arrow?.closest('.drawer-toggle');
+	let want =
+		!!e && !!toggle && !editorOpen && !!parsed.name &&
+		e.clientY >= window.innerHeight - EDITOR_STRIP &&
+		!e.target.closest('button, input, textarea, select, a, .line-editor');
+	if (want) {
+		const r = arrow.getBoundingClientRect();
+		const to = window.innerHeight - toggle.getBoundingClientRect().height / 2;
+		const at = r.top + r.height / 2;
+		if (at <= to + 1) want = false;
+		else if (!stripHint?.up) {
+			stripHint = { x: r.left + r.width / 2, from: Math.min(at, window.innerHeight + 12), to, up: false };
+			requestAnimationFrame(() =>
+				requestAnimationFrame(() => {
+					if (stripHint) stripHint = { ...stripHint, up: true };
+				}),
+			);
+		}
+	}
+	if (!want && stripHint?.up) {
+		stripHint = { ...stripHint, up: false };
+		setTimeout(() => {
+			if (stripHint && !stripHint.up) stripHint = null;
+		}, 200);
+	}
+}
+
+// A click on text waits a moment: a double click edits it instead.
+const DICE_DEFER = '.char-body [data-ln], .char-body p';
 let diceRing = $state();
 
 function expandAllAndScrollTo(sectionName) {
@@ -1407,7 +1937,7 @@ function expandSection(sectionName) {
 </script>
 
 <svelte:window onkeydown={(e) => {
-	if ((e.metaKey || e.ctrlKey) && e.key === 'z' && !e.shiftKey && undoStack.length) {
+	if ((e.metaKey || e.ctrlKey) && e.key === 'z' && !e.shiftKey && undoStack.length && !e.target.closest?.('.line-editor')) {
 		e.preventDefault();
 		undo();
 	}
@@ -1445,7 +1975,13 @@ function expandSection(sectionName) {
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<article class="dw-article cs-article" class:editor-mode={editorOpen && !!parsed.name} onclick={(e) => diceRing?.click(e, DICE_SKIP)} onpointerdown={(e) => diceRing?.pointerdown(e, DICE_SKIP)} onmousemove={(e) => diceRing?.move(e)}>
+<article class="dw-article cs-article" class:editor-mode={editorOpen && !!parsed.name} onclick={onArticleClick} onpointerdown={(e) => {
+	setHeadingCopy(e);
+	diceRing?.pointerdown(e, lineEditing ? '*' : DICE_SKIP);
+}} onmousemove={(e) => {
+	diceRing?.move(e);
+	updateStripHint(e);
+}} onmouseleave={() => updateStripHint(null)}>
 	{#if mounted && !parsed.name}
 		<h1>Character Sheet</h1>
 	{/if}
@@ -1667,7 +2203,8 @@ function expandSection(sectionName) {
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div class="char-body" bind:this={charBodyEl} onmousedown={(e) => {
 					if (e.target.closest(COUNTER_ICON_SEL)) e.preventDefault();
-				}} onclick={(e) => {
+				}} ondblclick={onBodyDblClick} onclick={(e) => {
+					if (e.target.closest('.line-editor')) return;
 					// An unresolved choice: clicking anywhere on an option picks it,
 					// ahead of whatever the option's content would do once it is yours.
 					const option = e.target.closest('.choice-opt');
@@ -1697,7 +2234,8 @@ function expandSection(sectionName) {
 					}
 					if (e.target.closest('.battle-block')) return;
 					const glowH3 = e.target.closest('h3[data-hl]');
-					if (glowH3) {
+					// The second click of a double click edits instead (onBodyDblClick).
+					if (glowH3 && e.detail < 2) {
 						toggleH3Glow(glowH3);
 						return;
 					}
@@ -1714,7 +2252,7 @@ function expandSection(sectionName) {
 					title={editorOpen ? 'Hide the text editor' : 'Edit the text, or pick another character'}
 					onclick={toggleEditor}
 				>
-					<svg class="drawer-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+					<svg class="drawer-arrow" class:hinted={!!stripHint} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
 				</button>
 				{#if editorOpen}
 					{@render editorDrawer()}
@@ -1727,6 +2265,15 @@ function expandSection(sectionName) {
 </article>
 
 <DiceRing bind:this={diceRing} />
+
+{#if stripHint}
+	<svg
+		class="strip-hint"
+		viewBox="0 0 24 24"
+		aria-hidden="true"
+		style="left: {stripHint.x}px; top: {stripHint.up ? stripHint.to : stripHint.from}px"
+	><path d="M6 9l6 6 6-6" /></svg>
+{/if}
 
 <!-- Roll result -->
 {#key rollKey}
@@ -1751,6 +2298,42 @@ function expandSection(sectionName) {
 {/key}
 
 <style>
+	/* A line being edited in place (see lineEditor.js): its markdown, plain. */
+	:global(.line-editor) {
+		white-space: pre-wrap;
+		-webkit-user-select: text;
+		user-select: text;
+		cursor: text;
+		caret-color: #d4a847;
+		outline: none;
+		position: relative;
+	}
+
+	/* Just a bar at its left, beside the text so nothing moves. */
+	:global(.line-editor)::before {
+		content: '';
+		position: absolute;
+		left: -0.5rem;
+		top: 0;
+		bottom: 0;
+		width: 2px;
+		background: #d4a847;
+	}
+
+	:global(.line-editor.line-editor-gap) {
+		position: absolute;
+		margin: 0;
+		z-index: 5;
+	}
+
+	/* Lines are edited on a row of their own; a list item's "- " stands where
+	   its bullet was. */
+	:global(.char-body div.line-editor) {
+		display: block;
+		min-height: 1lh;
+	}
+
+
 	/* Copy-lines (incl. inside dungeon descriptions) are click-to-copy, so show a
 	   pointer rather than inheriting the radial dice cursor. */
 	:global(.char-body .copy-line) {
@@ -1966,6 +2549,25 @@ function expandSection(sectionName) {
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		transition: transform 0.2s;
+	}
+
+	.drawer-arrow.hinted {
+		visibility: hidden;
+	}
+
+	.strip-hint {
+		position: fixed;
+		z-index: 50;
+		width: 24px;
+		height: 24px;
+		margin: -12px 0 0 -12px;
+		pointer-events: none;
+		fill: none;
+		stroke: #aaa;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: top 0.2s ease-out;
 	}
 
 	.sheet-drawer.open .drawer-arrow {
@@ -2294,6 +2896,8 @@ function expandSection(sectionName) {
 		padding: 0.75rem 1.25rem;
 		white-space: normal;
 		word-wrap: break-word;
+		/* For an editor floating over a paragraph break. */
+		position: relative;
 	}
 
 	.collapsed-sidebar {

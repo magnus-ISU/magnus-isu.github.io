@@ -90,8 +90,7 @@ You see all things as they truly are, including the effects of magic. This effec
 
 ## Level 9
 ### Flesh to Stone
-You begin the process of returning to nature one who has defied it. Shout your accusation at another; if accepted by the spirits, first your target increases in density; then they become incredibly drowsy; finally, their arms, chest, and head turn to stone. You cannot cast any other spells while you focus on this process, and your target must remain nearby the entire duration.
-Alternatively, reverse this and turn Stone to Flesh.
+You begin the process of returning to nature one who has defied it. Shout your accusation at another; if accepted by the spirits, first your target increases in density; then they become incredibly drowsy; finally, their arms, body, and lastly head turn to stone. You cannot cast any other spells while you focus on this process, and your target must remain nearby the entire duration. Alternatively, reverse this and turn Stone to Flesh.
 ### Mooncalling
 You bring the Moon Spirit to your cause. It moves across the sky to where you want, and glows full or vanishes. You can cause an eclipse, bring the tides in or out, use her power to illuminate your foes and force them back to their true forms, or something else. *Concentration*
 ### Mould Earth
