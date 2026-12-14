@@ -69,29 +69,29 @@ When you first enter a civilized settlement someone who respects the custom of h
 
 ## Gear
 You start with: (?*)
-[1 Weight] Dungeon Rations [5 rations]
+[1 Weight] **Dungeon Rations** [5 rations]
 Choose your instrument or make up your own: (?)
-[0 Weight] Your father’s mandolin, repaired
-[0 Weight] A fine lute, a gift from a noble
-[0 Weight] The pipes with which you courted your first love
-[0 Weight] A stolen horn
-[0 Weight] A fiddle, never before played
-[0 Weight] A songbook in a forgotten tongue
-[40 Weight Stored] A grand piano, on your estate grounds
+[0 Weight] Your father’s **mandolin**, repaired
+[0 Weight] A fine **lute**, a gift from a noble
+[0 Weight] The **pipes** with which you courted your first love
+[0 Weight] A stolen **horn**
+[0 Weight] A **fiddle**, never before played
+[0 Weight] A **songbook** in a forgotten tongue
+[40 Weight Stored] A **grand piano**, on your estate grounds
 Choose your clothing: (?)
-[1 Weight] [1 Armor] Leather Doublet
-[0 Weight] A thick, worn cloak and [1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
-[0 Weight] Ostentatious clothes
+[1 Weight] [1 Armor] **Leather Doublet**
+[0 Weight] A thick, worn **cloak** and [1 Weight] **Poultices and Herbs** *slow, soothing* [2 uses]
+[0 Weight] Ostentatious **clothes**
 Choose one for your armaments: (?)
-[0 Weight] A slender short sword *close, precise* and [0 Weight] An easily concealed dagger *hand, thrown* [1 use]
-[1 Weight] Your axe-guitar, with a sharp steel edge *close, musical*
-[2 Weight] An elaborately crafted longsword *close, precious, +1 damage*
-[1 Weight] Worn bow *near*, [1 Weight] Quiver of Arrows [1 ammo], and [1 Weight] Short sword *close*
+[0 Weight] A slender **short sword** *close, precise* and [0 Weight] An easily concealed **dagger** *hand, thrown* [1 use]
+[1 Weight] Your **axe-guitar**, with a sharp steel edge *close, musical*
+[2 Weight] An elaborately crafted **longsword** *close, precious, +1 damage*
+[1 Weight] Worn **bow** *near*, [1 Weight] **Quiver of Arrows** [1 ammo], and [1 Weight] **Short sword** *close*
 Choose one: (?)
-[1 Weight] Adventuring Gear [3 uses]
-[1 Weight] Bandages *slow* [3 uses]
-[0 Weight] Halfling Pipeleaf [3 uses]
-[2 Weight] Bag of Books [3 uses]
+[1 Weight] **Adventuring Gear** [3 uses]
+[1 Weight] **Bandages** *slow* [3 uses]
+[0 Weight] **Halfling Pipeleaf** [3 uses]
+[2 Weight] **Bag of Books** [3 uses]
 
 ## Stats
 Damage: d6, HP: 15+Constitution, Load: 9+STR

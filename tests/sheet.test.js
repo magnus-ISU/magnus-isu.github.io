@@ -402,7 +402,7 @@ test('every class in the sidebar has a stat spread of +2, +1, +1, 0, 0, -1', () 
 });
 
 test("the wizard's spellbook weighs 1", () => {
-	assert.match(sheet('homebrew/classes/Living_Magus.md'), /^\[1 Weight\] Your Spellbook$/m);
+	assert.match(sheet('homebrew/classes/Living_Magus.md'), /^\[1 Weight\] Your \*\*Spellbook\*\*$/m);
 });
 
 test('the alchemist learns brews into the Book of Brews, from mastery moves and backgrounds too', () => {

@@ -50,21 +50,21 @@ When you **use adventurer's gear**, you can produce something strange & magical.
 
 ## Gear
 You start with: (?*)
-[0 Weight] Some Token of Your Land, describe it
-[1 Weight] Dungeon Rations [5 rations]
+[0 Weight] Some **Token of Your Land**, describe it
+[1 Weight] **Dungeon Rations** [5 rations]
 Choose one for your defenses: (?)
-[1 Weight] [1 Armor] Hide Armor
-[1 Weight] [+1 Armor] Wooden Shield
+[1 Weight] [1 Armor] **Hide Armor**
+[1 Weight] [+1 Armor] **Wooden Shield**
 Choose your armament: (?)
-[2 Weight] Shillelagh *close, +1 damage*
-[1 Weight] Staff *close, two-handed*
-[1 Weight] Spear *reach, thrown*
-[0 Weight] Sling *near* and [2 Weight] Bag of Bullets [1 ammo]
+[2 Weight] **Shillelagh** *close, +1 damage*
+[1 Weight] **Staff** *close, two-handed*
+[1 Weight] **Spear** *reach, thrown*
+[0 Weight] **Sling** *near* and [2 Weight] **Bag of Bullets** [1 ammo]
 Choose one: (?)
-[1 Weight] Adventuring Gear [3 uses]
-[1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
-[0 Weight] Halfling Pipeleaf [3 uses]
-[1 Weight] Antitoxin [3 uses]
+[1 Weight] **Adventuring Gear** [3 uses]
+[1 Weight] **Poultices and Herbs** *slow, soothing* [2 uses]
+[0 Weight] **Halfling Pipeleaf** [3 uses]
+[1 Weight] **Antitoxin** [3 uses]
 
 ## Stats
 Damage: d6, HP: 15+Constitution, Load: 7+STR

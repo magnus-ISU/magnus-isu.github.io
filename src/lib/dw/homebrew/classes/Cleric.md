@@ -71,20 +71,20 @@ Your god smiles upon your many travels. Any road between cities counts as holy g
 
 ## Gear
 You start with: (?*)
-[0 Weight] Some Symbol of the Divine, describe it
-[1 Weight] Dungeon Rations [5 rations]
-[1 Weight] Adventuring Gear [3 uses]
+[0 Weight] Some **Symbol of the Divine**, describe it
+[1 Weight] **Dungeon Rations** [5 rations]
+[1 Weight] **Adventuring Gear** [3 uses]
 Choose one for your defenses: (?)
-[2 Weight] [1 Armor] Chainmail and Gambeson *+1 armor vs cuts*
-[2 Weight] [+1 Armor] Shield
+[2 Weight] [1 Armor] **Chainmail and Gambeson** *+1 armor vs cuts*
+[2 Weight] [+1 Armor] **Shield**
 Choose one armament: (?)
-[1 Weight] Warhammer *close*
-[1 Weight] Mace *close*
-[1 Weight] Staff *close, two-handed* and [1 Weight] Bandages *slow* [3 uses]
-[0 Weight] Sling *near* and [2 Weight] Bag of Bullets [1 ammo]
+[1 Weight] **Warhammer** *close*
+[1 Weight] **Mace** *close*
+[1 Weight] **Staff** *close, two-handed* and [1 Weight] **Bandages** *slow* [3 uses]
+[0 Weight] **Sling** *near* and [2 Weight] **Bag of Bullets** [1 ammo]
 Choose one: (?)
-[1 Weight] Adventuring Gear [3 uses] and [1 Weight] Dungeon Rations [5 rations]
-[1 Weight] Healing Potion [1 use]
+[1 Weight] **Adventuring Gear** [3 uses] and [1 Weight] **Dungeon Rations** [5 rations]
+[1 Weight] **Healing Potion** [1 use]
 
 ## Stats
 Damage: d6, HP: 17+Constitution, Load: 10+STR

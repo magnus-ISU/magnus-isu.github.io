@@ -78,20 +78,20 @@ Any brew you make can be tasteless and scentless. When you would **slip somethin
 
 ## Gear
 You start with: (?*)
-[1 Weight] Dungeon Rations [5 rations]
-[3 Weight] Reagents [3 uses], which you may have already brewed into any brew you know
-[0 Weight] Your Book of Brews
+[1 Weight] **Dungeon Rations** [5 rations]
+[3 Weight] **Reagents** [3 uses], which you may have already brewed into any brew you know
+[0 Weight] Your **Book of Brews**
 Choose four: (?4)
-[0 Weight] Dagger *hand*
-[2 Weight] Fine Crossbow *near, reload, +1 damage* and [1 Weight] Quiver of Arrows [1 ammo]
-[1 Weight] [1 Armor] Leather Robe and [0 Weight] Plague Mask *airtight*
-[2 Weight] 2 Healing Potions [2 uses]
-[1 Weight] Potion of Invulnerability, which you stole to research
-[1 Weight] Potion of Beauty, which you are sworn to deliver
-[1 Weight] Potion of Forgetfulness, which you have forgotten why you have
-[1 Weight] Potion of Flame *dangerous*. It was the last thing your imprisoned friend gave you
-[3 Weight] Portable Alembic and Burner; you can brew without a laboratory
-[10 Weight Stored] Bombard *far, slow, inaccurate, messy, +15 damage* drawn by a loyal horse
+[0 Weight] **Dagger** *hand*
+[2 Weight] **Fine Crossbow** *near, reload, +1 damage* and [1 Weight] **Quiver of Arrows** [1 ammo]
+[1 Weight] [1 Armor] **Leather Robe** and [0 Weight] **Plague Mask** *airtight*
+[2 Weight] **2 Healing Potions** [2 uses]
+[1 Weight] **Potion of Invulnerability**, which you stole to research
+[1 Weight] **Potion of Beauty**, which you are sworn to deliver
+[1 Weight] **Potion of Forgetfulness**, which you have forgotten why you have
+[1 Weight] **Potion of Flame** *dangerous*. It was the last thing your imprisoned friend gave you
+[3 Weight] **Portable Alembic and Burner**; you can brew without a laboratory
+[10 Weight Stored] **Bombard** *far, slow, inaccurate, messy, +15 damage* drawn by a loyal horse
 
 ## Stats
 Damage: d4, HP: 16+Constitution, Load: 12+STR

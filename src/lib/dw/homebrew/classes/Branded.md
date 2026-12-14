@@ -49,14 +49,14 @@ You walked into a fire and walked out the other side, into a place you shouldn't
 
 ## Gear
 You start with: (?*)
-[0 Weight] A Keepsake of Your Sacrifices Past, describe it
-[1 Weight] Adventuring Gear [3 uses]
-[1 Weight] Healing Potion [1 use]
+[0 Weight] A **Keepsake** of Your Sacrifices Past, describe it
+[1 Weight] **Adventuring Gear** [3 uses]
+[1 Weight] **Healing Potion** [1 use]
 Choose two: (?2)
-[1 Weight] Dungeon Rations [5 rations] and [1 Weight] Bandages *slow* [3 uses]
-[1 Weight] Healing Potion [1 use]
-[1 Weight] [1 Armor] Scorched Leathers
-[1 Weight] Adventuring Gear [3 uses] and [10 Coin]
+[1 Weight] **Dungeon Rations** [5 rations] and [1 Weight] **Bandages** *slow* [3 uses]
+[1 Weight] **Healing Potion** [1 use]
+[1 Weight] [1 Armor] **Scorched Leathers**
+[1 Weight] **Adventuring Gear** [3 uses] and [10 Coin]
 
 ## Stats
 Damage: d8, HP: 13+Constitution, Load: 9+STR

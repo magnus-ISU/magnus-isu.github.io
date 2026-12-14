@@ -69,17 +69,17 @@ You can mimic any sound that you've heard a wild animal make, and communicate wi
 
 ## Gear
 You start with: (?*)
-[1 Weight] [1 Armor] Leather Cuirass
-[0 Weight] Hunter's Bow *near, far*
-[1 Weight] Quiver of Arrows [1 ammo]
-[1 Weight] Adventuring Gear [3 uses]
-[1 Weight] Dungeon Rations [5 rations]
+[1 Weight] [1 Armor] **Leather Cuirass**
+[0 Weight] **Hunter's Bow** *near, far*
+[1 Weight] **Quiver of Arrows** [1 ammo]
+[1 Weight] **Adventuring Gear** [3 uses]
+[1 Weight] **Dungeon Rations** [5 rations]
 Choose your melee weapon: (?)
-[1 Weight] Short Sword *close*
-[1 Weight] Spear *reach, thrown*
+[1 Weight] **Short Sword** *close*
+[1 Weight] **Spear** *reach, thrown*
 Choose one: (?)
-[1 Weight] Poultices and Herbs *slow, soothing* [2 uses]
-[1 Weight] Quiver of Arrows [1 ammo]
+[1 Weight] **Poultices and Herbs** *slow, soothing* [2 uses]
+[1 Weight] **Quiver of Arrows** [1 ammo]
 
 ## Stats
 Damage: d8, HP: 17+Constitution, Load: 11+STR

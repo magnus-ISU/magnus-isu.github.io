@@ -41,17 +41,17 @@ Your blades dance around your enemies' defenses with ease. When you **deal +1d6 
 
 ## Gear
 You start with: (?*)
-[1 Weight] Dungeon Rations [5 rations]
-[1 Weight] Rapier *close, precise*
-[1 Weight] [1 Armor] Shining Armor
+[1 Weight] **Dungeon Rations** [5 rations]
+[1 Weight] **Rapier** *close, precise*
+[1 Weight] [1 Armor] **Shining Armor**
 Choose your backup weapon: (?)
-[1 Weight] Hidden Stiletto *hand*, which is never found when you are searched
-[1 Weight] 3 Throwing Daggers *thrown* [3 uses]
-[1 Weight] [+1 Armor] Parrying Gauntlet *hand*
+[1 Weight] **Hidden Stiletto** *hand*, which is never found when you are searched
+[1 Weight] **3 Throwing Daggers** *thrown* [3 uses]
+[1 Weight] [+1 Armor] **Parrying Gauntlet** *hand*
 Choose two: (?2)
-[1 Weight] Adventuring Gear [3 uses] and a map, describe it
-[1 Weight] Bandages *slow* [3 uses] and [69 Coin]
-A noble steed, describe it
+[1 Weight] **Adventuring Gear** [3 uses] and a **map**, describe it
+[1 Weight] **Bandages** *slow* [3 uses] and [69 Coin]
+A noble **steed**, describe it
 
 ## Stats
 Damage: d8, HP: 17+Constitution, Load: 7+STR

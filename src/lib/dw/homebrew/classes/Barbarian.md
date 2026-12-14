@@ -60,16 +60,16 @@ The spirits of your ancestors still guide you. When you sleep, you can speak wit
 
 ## Gear
 You start with: (?*)
-[1 Weight] Dungeon Rations [5 rations]
-[0 Weight] Dagger *hand*
-[0 Weight] Some token of where you've traveled or where you're from
+[1 Weight] **Dungeon Rations** [5 rations]
+[0 Weight] **Dagger** *hand*
+[0 Weight] Some **token** of where you've traveled or where you're from
 Choose your weapon: (?)
-[1 Weight] Axe *close*
-[0 Weight] Sling *near* and [2 Weight] Bag of Bullets [1 ammo]
-[3 Weight] Greatsword *close, reach, two-handed, +1 damage*
+[1 Weight] **Axe** *close*
+[0 Weight] **Sling** *near* and [2 Weight] **Bag of Bullets** [1 ammo]
+[3 Weight] **Greatsword** *close, reach, two-handed, +1 damage*
 Choose one: (?)
-[1 Weight] Adventuring Gear [3 uses] and [1 Weight] Dungeon Rations [5 rations]
-[2 Weight] [1 Armor] Chainmail and Gambeson *+1 armor vs cuts*
+[1 Weight] **Adventuring Gear** [3 uses] and [1 Weight] **Dungeon Rations** [5 rations]
+[2 Weight] [1 Armor] **Chainmail and Gambeson** *+1 armor vs cuts*
 
 ## Stats
 Damage: d10, HP: 17+Constitution, Load: 8+STR

@@ -41,12 +41,15 @@ Something went wrong in your making; the Brain's voice is faint, and you have st
 You and your host struck a bargain in the dark, and now you share the body more than you steal it. When you **let the host speak or act freely**, they can use one starting move from another class, chosen at character creation. When you Hold the Leash, roll+CHA instead of WIS.
 
 ## Gear
-Your load is 8+STR. You start with dungeon rations (5 uses, 1 weight), whatever your host was wearing, and choose two:
-- A dagger *hand* (1 weight)
-- A staff *close, two-handed* (1 weight)
-- A heavy hooded cloak that hides your host's eyes (0 weight)
-- A keepsake of the host's former life that you can't bring yourself to throw away (0 weight)
-- A jar of brine for when the body fails you (1 weight)
+You start with: (?*)
+[1 Weight] **Dungeon Rations** [5 rations]
+Whatever your host was **wearing**
+Choose two: (?2)
+[1 Weight] **Dagger** *hand*
+[1 Weight] **Staff** *close, two-handed*
+[0 Weight] A heavy hooded **cloak** that hides your host's eyes
+[0 Weight] A **keepsake** of the host's former life that you can't bring yourself to throw away
+[1 Weight] A **jar of brine** for when the body fails you
 
 ## Stats
 Damage: d8, HP: 17+Constitution, Load: 8+STR

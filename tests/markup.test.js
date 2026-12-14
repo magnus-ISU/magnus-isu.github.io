@@ -313,18 +313,18 @@ test('a fighter can be built by clicking alone', () => {
 	assert.match(text, /^## Moves\n+### Human\n/m);
 	assert.doesNotMatch(text, /^## Background/m);
 	assert.doesNotMatch(text, /### Elf/);
-	assert.match(text, /^\[2 Weight\] \[1 Armor\] Chainmail and /m);
+	assert.match(text, /^\[2 Weight\] \[1 Armor\] \*\*Chainmail and Gambeson\*\* /m);
 	assert.doesNotMatch(text, /Scale Armor/);
 	assert.match(
 		text,
-		/^\[72 Coin\]\n\[1 Weight\] 1 Healing Potion \[1 use\]\n\[1 Weight\] 1 Healing Potion \[1 use\]\n\n## Stats/m,
+		/^\[72 Coin\]\n\[1 Weight\] \*\*1 Healing Potion\*\* \[1 use\]\n\[1 Weight\] \*\*1 Healing Potion\*\* \[1 use\]\n\n## Stats/m,
 	);
 	assert.doesNotMatch(text, /^Choose .*:/m);
 	assert.match(text, /^### Names\n\*Dwarf\*: Ozruk *\n\n### Alignment$/m);
 	assert.doesNotMatch(text, /You start with/);
 	assert.match(
 		text,
-		/^## Gear\n\[0 Weight\] Your Signature Weapon\n\[1 Weight\] Dungeon Rations \[5 rations\]\n\[2 Weight\] \[1 Armor\] Chainmail/m,
+		/^## Gear\n\[0 Weight\] Your \*\*Signature Weapon\*\*\n\[1 Weight\] \*\*Dungeon Rations\*\* \[5 rations\]\n\[2 Weight\] \[1 Armor\] \*\*Chainmail/m,
 	);
 });
 

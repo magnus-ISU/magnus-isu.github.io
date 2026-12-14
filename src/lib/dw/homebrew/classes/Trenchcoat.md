@@ -15,12 +15,16 @@ You hatched from the same egg and think alike. When you **Aid each other** (top 
 The top half is a wizard's runaway apprentice; the bottom half is their familiar. When you **Spout Lore about magic**, take +1.
 
 ## Gear
-Your load is 5+STR. You start with dungeon rations (5 uses, 1 weight), the Trenchcoat itself (0 weight, many pockets), a wide-brimmed hat, and choose two:
-- A short sword *close* (1 weight)
-- A wand of bent willow (0 weight)
-- A fake mustache (0 weight)
-- A suspiciously official-looking badge (0 weight)
-- Stilts, for emergencies (1 weight)
+You start with: (?*)
+[1 Weight] **Dungeon Rations** [5 rations]
+[0 Weight] The **Trenchcoat** itself, with many pockets
+A wide-brimmed **hat**
+Choose two: (?2)
+[1 Weight] **Short Sword** *close*
+[0 Weight] A **wand** of bent willow
+[0 Weight] A fake **mustache**
+[0 Weight] A suspiciously official-looking **badge**
+[1 Weight] **Stilts**, for emergencies
 
 ## Stats
 Damage: d6, HP: 18+Constitution, Load: 5+STR
