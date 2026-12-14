@@ -75,6 +75,15 @@ export const navigation = [
 				source: 'homebrew',
 				file: 'Introduction',
 				homebrew: true,
+				srdSlug: 'introduction-srd',
+			},
+			{
+				title: 'Introduction',
+				slug: 'introduction-srd',
+				source: 'srd',
+				file: 'Introduction',
+				hidden: true,
+				homebrewSlug: 'introduction',
 			},
 			{
 				title: 'Character Creation',
@@ -436,8 +445,6 @@ export const navigation = [
 	{
 		category: 'Core Rules',
 		items: [
-			// The SRD's own introduction; the site's is under Playing.
-			{ title: 'Introduction', slug: 'introduction-srd', source: 'srd', file: 'Introduction' },
 			{
 				title: 'Playing the Game',
 				slug: 'playing-the-game',
