@@ -107,7 +107,7 @@ You raise your hand and with a brilliant flash of light, you teleport a creature
 All life around you is drained; plants wither to dust, living creatures take 1d6 damage (ignore armor) when they come into *reach* and when you take damage. *Concentration*
 (?damage+) 1d6
 ### Fire Shield
-Flames spring from your body, harmless to you and your allies. You cannot be harmed by fire or cold. Whenever you take damage, you may deal 1d6 damage to something within *Reach*.
+Flames spring from your body, harmless to you and your allies. You cannot be harmed by fire and cold. Whenever you take damage, you may deal 1d6 damage to something within *Reach*.
 (?damage+) 1d6
 
 ## Level 5
