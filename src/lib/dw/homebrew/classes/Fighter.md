@@ -114,6 +114,7 @@ ______ is soft, but I will make them hard like me.
 
 ### Merciless
 When you deal damage, deal +1d4 damage.
+(?damage+) +d4
 
 ### Armor Mastery
 When you **make your armor take the brunt of damage dealt to you**, the damage is negated but you must reduce the armor value of your armor or shield (your choice) by 1. The value is reduced each time you make this choice. If the reduction leaves the item with 0 armor it is destroyed.
@@ -159,6 +160,7 @@ Get one move from another class. Treat your level as 2 lower.
 ### Bloodthirsty
 *Replaces Merciless*  
 When you deal damage, deal +1d8 damage.
+(?damage+) +d8
 
 ### Armored Perfection
 *Replaces Armor Mastery*  

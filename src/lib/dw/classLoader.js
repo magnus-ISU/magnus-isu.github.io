@@ -37,7 +37,6 @@ export async function loadClassSheet(entry, artUrl) {
 		spells: spellsEntry ? { ...spells, raw: await loadClassRaw(spellsEntry) } : null,
 		// The class's own "## … :: Wizard Spells" sections (spellSources.js).
 		getPage: getSpellPage,
-		extraDamage: entry.extraDamage,
 		stats: entry.stats,
 	});
 }

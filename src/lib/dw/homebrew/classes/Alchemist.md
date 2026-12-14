@@ -8,8 +8,10 @@ Mages tempt fate by playing with arcane forces beyond their control, and clerics
 You know these simple brews and 1 other from the Brews list. When your Level increases, learn one more.
 - **Lesser Healing Potion**   *Boil blood and correctly stir in mercury.*  
   When you drink it, heal 1d6 health.
+  (?damage+) 1d6
 - **Black Powder**   *Grind saltpeter, charcoal, and sulfur, and pack it.*  
   When you light and throw it (*near*), it explodes for 1d8 damage in a Large area.
+  (?damage+) 1d8
 
 ### Simple Brews
 You must use reagents to work your alchemy. For you, they are not difficult to find: when it's reasonable and you spend time searching, such as while you **Make Camp**, you can find at least 3 safely. You'll likely find more, but they might be hard to get, cost coin, or drive some other bargain. Both reagents and brews are 1 Load each. For others, they are *dangerous*.
@@ -226,12 +228,16 @@ Add the Universal Solvent to your Book of Brews. (?*>Book of Brews)
 
 - **Hydrochloric Acid**   *Warm salt in oil of vitriol, and bubble the fumes through cold water.*  
   When splashed on a creature, reduce their armor by 1 until repaired and deal 1d6 damage, ignoring armor. When you pour it on an object, it dissolves.
+  (?damage+) 1d6
 - **Firebreath**   *Distill spirit of wine, and steep it with pine.*  
   When you spit it over its built-in flame, a gout of fire deals 1d10+2 damage with *reach* range. You take 1 damage, ignoring armor.
+  (?damage+) 1d10+2
 - **Chlorine Gas**   *Warm sea salt and black manganese in oil of vitriol, catch the fumes.*  
   When you unstopper it, a yellow-green fog spills across the floor and lingers. Those caught in it are blinded. Everyone who breathes it takes 1d4 damage, ignoring armor.
+  (?damage+) 1d4
 - **Fulminating Mercury**   *Dissolve quicksilver in aqua fortis and spirit of wine, then dry.*  
   When you set it down, the next creature to step on or strike it takes 1d8 damage as it explodes.
+  (?damage+) 1d8
 - **Stink Bomb**   *Fuse potash with brimstone, and wet it with vinegar.*  
   When you break it open, a stench of rotten eggs fills the room: leave, or retch.
 - **Smoke Bomb**   *Melt saltpeter with sugar into a paper twist.*  

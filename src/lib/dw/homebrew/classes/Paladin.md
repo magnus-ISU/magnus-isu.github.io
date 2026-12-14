@@ -12,6 +12,7 @@ Vae victis, right?
 
 ### Lay on Hands
 When you **touch someone, skin to skin, and pray for their well-being**, roll+CHA. On a 10+ you heal 1d8 damage or remove one disease. On a 7-9, they are healed, but the damage or disease is transferred to you.
+(?damage+) 1d8
 
 ### Armored
 You ignore the *clumsy* tag on armor you wear.
@@ -109,9 +110,11 @@ When you take damage you can grit your teeth and accept the blow. If you do you 
 
 ### Smite
 While on a quest you deal +1d4 damage.
+(?damage+) +d4
 
 ### Exterminatus
 When you **speak aloud your promise to defeat an enemy**, you deal +2d4 damage against that enemy and -4 damage against anyone else. This effect lasts until the enemy is defeated. If you fail to defeat the enemy or give up the fight, you can admit your failure, but the effect continues until you find a way to redeem yourself.
+(?damage+) +2d4
 
 ### Charge!
 When you **lead the charge into combat**, those who charge with you take +1 forward.
@@ -130,6 +133,7 @@ Take +1 to order hirelings.
 
 ### Hospitaller
 When you heal an ally, you heal +1d8 damage.
+(?damage+) 2d8
 
 ## Mastery Moves (?[Level Up]>Moves)
 
@@ -140,6 +144,7 @@ When you **see divine magic as it happens**, you can ask the GM which deity gran
 ### Holy Smite
 *Replaces Smite*  
 While on a quest you deal +1d8 damage.
+(?damage+) +d8
 
 ### Ever Onward
 *Replaces Charge!*  
@@ -164,6 +169,7 @@ Take +1 to order hirelings. When you roll a 12+ the hireling transcends their mo
 ### Perfect Hospitaller
 *Replaces Hospitaller*  
 When you heal an ally, you heal +2d8 damage.
+(?damage+) 3d8
 
 ### Indomitable
 When you suffer a debility (even through Bloody Aegis) take +1 forward against whatever caused it.

@@ -51,6 +51,7 @@ You have been sent to many cities on diplomatic missions from your country. When
 
 ### A Warring Kingdom
 Your kingdom's strongholds and agents are scattered throughout the lands. Whenever you come to them they will provide shelter. Additionally, increase your damage die.
+(?damage+1)
 
 ### A Secret Heir
 You were raised as a commoner, and few know who you truly are. No one recognizes you as royalty unless you tell them. Once, **when you reveal your true lineage**, those loyal to your bloodline rally to your side.
@@ -136,6 +137,7 @@ When you Discern Realities you may also choose from the following: *Who here is 
 
 ### Warrior Princess
 Take one non-multiclass move from the Fighter. Your damage die increases.
+(?damage+1)
 
 ### Rebellious Princess
 Take one non-multiclass move from the Thief, the Bard, or the Wizard. Treat your level as 2 lower.
@@ -165,7 +167,8 @@ While you **fight for the honor or safety of your True Love**, take +1 ongoing u
 
 ### Battle Princess
 *Requires Warrior Princess*  
-Take one more non-multiclass move from the Fighter. Your damage increases.
+Take one more non-multiclass move from the Fighter. Your damage die increases.
+(?damage+1)
 
 ### Wicked Princess
 *Requires Rebellious Princess*  

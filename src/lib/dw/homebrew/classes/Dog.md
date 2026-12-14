@@ -56,6 +56,7 @@ When you **try to communicate with people**, you take +1, and even on a miss the
 
 ### Wolfdog
 When you **fight like a wild animal**, increase your damage to d10 instead of d6. When you **encounter other wild animals**, even those not of your species, you can speak and Parley with them freely.
+(?damage+) d10
 
 ### Stray
 When you **enter a steading or settlement**, you can always find a kind citizen to take you in, providing you with food and shelter. While you **act harmless and meek**, nobody will notice you are present until you make yourself known.

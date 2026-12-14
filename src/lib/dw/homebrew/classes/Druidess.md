@@ -28,6 +28,7 @@ When you **focus for a few seconds and borrow the form of a natural beast, nativ
 - on a 6-, the form's instincts are particularly strong and you're stuck in that form until you calm yourself and take the time to set the form aside
 
 While in your borrowed form, you have its innate armor, qualities, tags, and abilities, your damage die increases to d8 if appropriate, but use your own stats (STR/DEX/CON/etc). It is difficult to act contrary to the instincts or nature of your borrowed form (often Defying Danger with WIS).
+(?damage+) d8
 
 ### Communion
 When you **perform a little ritual and make an offering of something they'd like (whisky, incense, blood, etc.)**, the spirits of a place manifest before you—not always friendly, but at least curious and willing to hear you out.
@@ -141,7 +142,8 @@ When you call on the primal spirits of fire, water, earth or air to perform a ta
 - You retain control
 
 ### Red of Tooth and Claw
-When you **Shapechange**, increase your damage die to a d10.  
+When you **Shapechange**, increase your damage die to a d10.
+(?damage+) d10
 When you **have rolled a 10 to Shapechange** you can at any time choose one of the 7-9 or 6- Shapechange options to take +1 forward.
 
 ### Formcrafter
@@ -162,7 +164,7 @@ When you **Shapechange**, you can take -1 to the roll in order to take on the fo
 
 ### Formshaper
 *Requires Formcrafter*  
-When you **Shapechange**, choose to increase your armor by 1 or deal an additional d4 damage.
+When you **Shapechange**, choose to increase your armor by 1 or deal +1d4 damage.
 
 ### Grove of the Gods
 You know and walk the secret paths to the eldest glens. Even in the busiest city or the harshest dungeons, when you **seek the Grove**, you and those you directly lead will find it. You can always return the way you came; but the spirits may show you other ways out, for a price.

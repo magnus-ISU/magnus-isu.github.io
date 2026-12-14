@@ -582,6 +582,19 @@ export const APPEND_RE = /^\(\?\*>([^)]*)\)\s+/;
 //   (?-) Half-Elven (Human)
 export const TAKE_RE = /^\(\?([+-])\)\s+(.*?)\s*$/;
 
+// "(?damage+1)" / "(?damage-1)": once free, the damage die goes a size up or
+// down (d6 → d8). "(?damage+) 1d8" adds a roll beside the damage roll (a
+// heal, say), and "(?damage+) +d4" one of the damage die plus that (d10 →
+// d10+d4 beside d10); "(?damage-) …" takes such a roll away again. They change the sheet's header (see damage.js),
+// which autoResolve leaves to its caller: the changes go into `effects`.
+// Never shown.
+//
+//   ### A Warring Kingdom
+//   … Additionally, increase your damage die.
+//   (?damage+1)
+// Indented, it can go in a list item (a brew), as one of its lines.
+export const DAMAGE_RE = /^\s*\(\?damage([+-])(1)?\)\s*(.*?)\s*$/i;
+
 // "*Replaces Duelist's Parry*", on a mastery move: once taken, the move it
 // replaces leaves the sheet, or the list of advanced moves (see autoResolve).
 const REPLACES_RE = /^\s*\*+Replaces\s+(.+?)\*+\s*$/i;
@@ -660,13 +673,22 @@ function replaceInPlace(lines, parsed, inOption, at, name) {
 // Brews)") that stands on its own: one inside an option not yet picked waits
 // until that option is taken. Returns the new lines (the same array if there
 // was nothing to take).
-export function autoResolve(lines) {
+export function autoResolve(lines, effects = []) {
 	for (let guard = 0; guard < 1000; guard++) {
 		const parsed = parseChoices(lines);
 		const inOption = new Set();
 		for (const g of parsed.groups.values()) {
 			if (g.kind === 'inline') continue;
 			for (const o of g.options) for (let j = o.start; j < o.end; j++) inOption.add(j);
+		}
+		const dmg = lines.findIndex(
+			(l, i) => DAMAGE_RE.test(l) && !inOption.has(i) && parsed.kind[i] !== 'skip',
+		);
+		if (dmg !== -1) {
+			const [, sign, step, value] = lines[dmg].match(DAMAGE_RE);
+			effects.push({ sign, step: !!step, value });
+			lines = [...lines.slice(0, dmg), ...lines.slice(dmg + 1)];
+			continue;
 		}
 		const take = lines.findIndex(
 			(l, i) => TAKE_RE.test(l) && !inOption.has(i) && parsed.kind[i] !== 'skip',

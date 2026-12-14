@@ -10,6 +10,7 @@ import { characterSheet } from '$lib/dw/characterSheet.svelte.js';
 import { autoResolve, parseChoices, pickChoice } from '$lib/dw/choices.js';
 import LevelUpModal from '$lib/components/LevelUpModal.svelte';
 import { insertAfterMove, levelUpHeader } from '$lib/dw/levelUp.js';
+import { applyHeaderDamage, damageRolls } from '$lib/dw/damage.js';
 import {
 	caretAtPoint,
 	caretRows,
@@ -883,10 +884,8 @@ const debilities = $derived(
 // Parse damage field into rollable entries (split on semicolons)
 const damageEntries = $derived.by(() => {
 	if (!parsed.damage) return [];
-	return parsed.damage
-		.split(';')
-		.map((s) => s.trim())
-		.filter(Boolean);
+	// "+d4": the damage die plus d4 (see damage.js).
+	return damageRolls(parsed.damage);
 });
 
 // The body renders as independent chunks (split at top-level headings and
@@ -992,16 +991,19 @@ function commitPick(id, opt, levelUpChoice = null) {
 	});
 	if (!picked) return;
 	// A pick can free a "*" choice that was inside it: that one takes itself.
-	let body = autoResolve(shown.compact(picked));
+	// What a move does to damage ("(?damage+1)") changes the header.
+	const effects = [];
+	let body = autoResolve(shown.compact(picked), effects);
 	if (levelUpChoice) {
 		// "noLevel": the move alone, no level, EXP or stat change.
 		if (!levelUpChoice.noLevel) header = levelUpHeader(header, levelUpChoice);
 		// A multiclass move's pick goes right after it, and may bring its own
 		// "(?*>…)" lines (a spell list, say).
 		if (levelUpChoice.extra) {
-			body = autoResolve(insertAfterMove(body, levelUpChoice.moveName, levelUpChoice.extra));
+			body = autoResolve(insertAfterMove(body, levelUpChoice.moveName, levelUpChoice.extra), effects);
 		}
 	}
+	if (hc === 4) header = applyHeaderDamage(header, effects);
 	pushUndo();
 	// eslint-disable-next-line no-control-regex
 	cs.value = [...header, ...body].join('\n').replace(/\x01/g, '\n');

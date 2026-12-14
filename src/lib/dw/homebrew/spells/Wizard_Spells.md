@@ -8,6 +8,7 @@ You perform minor tricks of true magic. If you touch an item as part of the cast
 An item you touch glows with arcane light, about as bright as a torch. It gives off no heat or sound and requires no fuel, but it is otherwise like a mundane torch. You have complete control of the color of the flame. The spell lasts as long as it is in your presence, or forever cast in a gemstone.
 ### Magic Missiles <span style="float:right"> Evocation 0 </span> 
 Projectiles of pure magic spring from your fingers. Deal 2d4 damage to one target.
+(?damage+) 2d4
 
 ## Level 1
 ### Alarm <span style="float:right">Abjuration 1</span>
@@ -50,6 +51,7 @@ Rest your hand on a wooden, glass, or stone object for a long moment, as you foc
 Summon rich, expensive clothes tailored just for you to wear, onto your body. Fashionable, by the standards of 150 years ago.
 ### Melf's Acid Arrow <span style="float:right" >Conjuration 2</span>
 Deal 1d4 damage (ignores armor), and the next attack the target suffers deals +1d6 damage.
+(?damage+) 1d4
 ### Inksplit <span style="float:right" >Necromancy 2</span>
 Point your hand. A thin wall of liquid darkness leaves your hand and divides what's on the left from the right. Try not to fall through into the planes of shadow.
 ### Aganazzar's Scorcher <span style="float:right" >Evocation 2</span>
@@ -66,6 +68,7 @@ Gaze into a still surface of water and name someone you have met. You see them a
 1d4 enemies you can see of the GM’s choice fall asleep. Only creatures capable of sleeping are affected. They awake as normal: loud noises, jolts, pain.
 ### Fireball <span style="float:right" >Evocation 3</span>
 You evoke a mighty ball of flame that envelops your target and everyone nearby, inflicting 2d6 damage which ignores armor.
+(?damage+) 2d6
 ### Mirror Image <span style="float:right" >Illusion 3</span>
 You create an illusory image of yourself. When you are attacked, you're only as likely as any of your images to be hit. The image then dissipates and the spell ends.
 ### Mimic <span style="float:right" >Transmutation 3</span>
@@ -102,8 +105,10 @@ A protective shell of stone forms around your body. The next time something phys
 You raise your hand and with a brilliant flash of light, you teleport a creature or object you touch to another location on the ground which you can see. It teleports instantly upon contact, leaving you unharmed in melee.
 ### Withering Aura  <span style="float:right" >Necromancy 4</span>
 All life around you is drained; plants wither to dust, living creatures take 1d6 damage (ignore armor) when they come into *reach* and when you take damage. *Concentration*
+(?damage+) 1d6
 ### Fire Shield
 Flames spring from your body, harmless to you and your allies. You cannot be harmed by fire or cold. Whenever you take damage, you may deal 1d6 damage to something within *Reach*.
+(?damage+) 1d6
 
 ## Level 5
 ### Cage  <span style="float:right" >Abjuration 5</span>
@@ -133,6 +138,7 @@ Transform for an instant into lightning, being able to travel in a straight line
 While you concentrate on nothing else, you and someone you can see experience the world exactly as you want them to, not as it really is. The effect is suggestive even if it makes no sense, except to the very intelligent or strong-willed. If they were already asleep, you gain even more control. You can enter the dreams of many; bring their dreams to other planes where their actions are very real; and trap them there, extending their sleep indefinitely unless their mind or body breaks free.
 ### Larloch's Draining  <span style="float:right" >Necromancy 5</span>
 Lay your hands on a creature, which may be difficult in combat. It takes 2d8 damage and you or another you also touch heals the same.
+(?damage+) 2d8
 ### Deepcrush <span style="float:right" >Transmutation 5</span>
 A sphere of water is pulled into place from existing sources, keeping water away from where you don't want it and enveloping no more than a horse and subjecting all within to crushing, suffocating pressure. Only the strongest or fastest can swim free of the sphere, and those that can’t will soon drown. The sphere lasts until you do (or are forced to do) anything more complex than walking around.
 ### Fly <span style="float:right" >Transmutation 5</span>
@@ -162,6 +168,7 @@ A cloud of fog drifts into this realm from beyond the Black Gates of Death, fill
 Your mind is separated from the rest of the world, and cannot be targeted by any glamour. Others cannot divine your thoughts, enchant you into doing anything, detect your presence through magic, send telepathic messages to you, or alter your state of mind. This effect lasts until you dismiss it.
 ### Forked Lightning <span style="float:right" >Evocation 7</span>
 Lightning strikes out at your foes. Roll 2d10, then pick one die to be the number of enemy targets to pick, and the other to be the amount of damage each one takes (ignoring armor).
+(?damage+) 2d10
 ### Greater Invisibility <span style="float:right" >Illusion 7</span>
 Reach out and touch someone else or an object smaller than yourself. Poof! They are invisible. The spell persists until you dismiss it or they leave your sight. *Concentration*
 ### Bubble <span style="float:right" >Transmutation 7</span>

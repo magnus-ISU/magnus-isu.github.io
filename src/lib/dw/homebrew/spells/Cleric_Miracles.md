@@ -9,7 +9,8 @@ The symbol of your deity appears before you and gestures towards the direction o
 
 ## Level 1
 ### Cure Wounds
-At your touch wounds scab and bones cease to ache. Heal an ally you touch 1d8 + Level health.  
+At your touch wounds scab and bones cease to ache. Heal an ally you touch 1d8 + Level health.
+(?damage+) 1d8
 When you roll a 6- to cast this spell, it works, do not mark XP, and you cannot cast it again for 24 hours.
 ### Bless
 Your deity smiles upon a combatant of your choice. They take +1 ongoing so long as battle continues and they stand and fight. *Concentration*
@@ -17,6 +18,7 @@ Your deity smiles upon a combatant of your choice. They take +1 ongoing so long 
 Choose a target you can see and a nearby object. The target is afraid of the object so long as you maintain the spell. Their reaction is up to them: flee, panic, beg, fight. You cannot target entities with less than animal intelligence (magical constructs, undead, automatons, and the like). *Concentration*
 ### Holy Weapon
 The weapon you hold while casting does +1d4 damage until you lose sight of it or dismiss this spell. *Concentration*
+(?damage+) +d4
 ### Martyr's Bond
 Touch an ally. When you see them take damage, you may choose to take it instead. *Concentration*.
 ### Sanctuary
@@ -50,6 +52,7 @@ You or an ally you touch becomes immune to fear, charm, and magical compulsion u
 Each time you prepare this Miracle, you or your deity choose fire, ice, poison, acid, lightning, or shadow. This Miracle renders one person you can see completely immune to any harm from your chosen energy. *Concentration*
 ### Holy Nova
 Divine light bathes you or an ally. Enemies of your god around them take 1d4 damage (ignores armor). Your target heals for the total damage dealt.
+(?damage+) 1d4
 
 ## Level 5
 ### Warding Prayer

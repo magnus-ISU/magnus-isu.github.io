@@ -84,7 +84,8 @@ test('a class without spells gets no spell sections', () => {
 });
 
 test('the wizard starts with cantrips, the other spells as options, and a 2d4 damage button', () => {
-	const text = sheet('homebrew/classes/Living_Magus.md', null, { extraDamage: '2d4' });
+	// The 2d4 is Magic Missiles' own "(?damage+) 2d4".
+	const text = sheet('homebrew/classes/Living_Magus.md');
 	assert.match(text.split('\n')[1], /Damage d4;2d4,/);
 	// Stored: just the heading and the class's own intro, no spells.
 	const stored = sections(text).get('Spell Options');

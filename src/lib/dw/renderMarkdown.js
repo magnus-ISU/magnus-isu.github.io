@@ -1,4 +1,4 @@
-import { APPEND_RE, TAKE_RE, findInlineChoices, parseChoices } from './choices.js';
+import { APPEND_RE, DAMAGE_RE, TAKE_RE, findInlineChoices, parseChoices } from './choices.js';
 import { parseHeading, splitChoiceMarker } from './headings.js';
 import { WEIGHT_RE, counterRe, currentWeight, isSpent, weighedItem } from './items.js';
 import { collapseTooltips } from './tooltips.js';
@@ -406,7 +406,7 @@ export function renderMarkdown(src, opts = {}) {
 
 		// "(?*>) …": added to the end of the sheet once free (see autoResolve);
 		// not for reading.
-		if (APPEND_RE.test(line) || TAKE_RE.test(line)) {
+		if (APPEND_RE.test(line) || TAKE_RE.test(line) || DAMAGE_RE.test(line)) {
 			continue;
 		}
 
@@ -582,7 +582,11 @@ export function renderMarkdown(src, opts = {}) {
 			const more = [];
 			while (isContinuation(lines[lineIdx + 1 + more.length]))
 				more.push(lines[lineIdx + 1 + more.length]);
-			html += listItem(ul[1], lineIdx, more);
+			html += listItem(
+				ul[1],
+				lineIdx,
+				more.filter((m) => !DAMAGE_RE.test(m)),
+			);
 			lineIdx += more.length;
 			continue;
 		}

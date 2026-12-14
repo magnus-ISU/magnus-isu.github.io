@@ -190,10 +190,8 @@ export const navigation = [
 				homebrew: true,
 				srdSlug: 'wizard-srd',
 				// A character sheet made from this class starts with the
-				// `stats` above (every class has them), and also gets a second
-				// damage button (the Magic Missiles cantrip). Its spells come
-				// from the class's own "## … :: Wizard Spells" sections.
-				extraDamage: '2d4',
+				// `stats` above (every class has them). Its spells come from
+				// the class's own "## … :: Wizard Spells" sections.
 			},
 			{
 				title: 'The Wizard',

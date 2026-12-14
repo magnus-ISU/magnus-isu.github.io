@@ -63,6 +63,7 @@ You’ve traveled among the wilds and the civilized lands, speaking to everyone 
 
 ### Preferred Enemy
 Choose a creature type, such as dragons, giants, undead, constructs, or elves. Your animal companion is trained in *finding and fighting them*, and you get +1d4 damage against them.
+(?damage+) +d4
 
 ### Birdcaller
 You can mimic any sound that you've heard a wild animal make, and communicate with your animal companion from one kilometer away.
@@ -158,6 +159,7 @@ When you spout lore about a monster you use WIS instead of INT.
 
 ### Viper's Strike
 When you strike an enemy with two weapons at once, add an extra 1d4 damage for your off-hand strike.
+(?damage+) +d4
 
 ### Camouflage
 When you **keep still in natural surroundings**, enemies never spot you until you make a movement.
@@ -194,6 +196,7 @@ When you spout lore about a monster you use WIS instead of INT. On a 12+, in add
 ### Viper's Fangs
 *Replaces Viper's Strike*  
 When you strike an enemy with two weapons at once, add an extra 1d8 damage for your off-hand strike.
+(?damage+) +d8
 
 ### Incredibly Armored
 **Replaces Well-Armored**  

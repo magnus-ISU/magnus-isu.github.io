@@ -158,7 +158,7 @@ When you consecrate an area through **Vessel of Power**, no demon, planar being,
 When you declare someone an enemy of your faith before witnesses, word spreads. No faithful will knowingly shelter, trade with, or aid them.
 
 ### Keeper of the Order
-Get one non-multiclass move from the Paladin or Princess.
+Get one non-multiclass move from the Paladin or Princess. Treat your level as 2 lower.
 
 ## Mastery Moves (?[Level Up]>Moves)
 
@@ -198,7 +198,7 @@ When you Work Miracles, on a 10-11 you have the option of choosing from the 7-9 
 When you stand on sanctified or holy ground, no lie can be spoken without your knowledge or consent and you can compel the full truth, no matter how damning, from any who resist it.
 
 ### Defender of the Faith
-Get one non-multiclass move from the Paladin or Princess.
+Get one non-multiclass move from the Paladin or Princess. Treat your level as 2 lower.
 
 ### Multiclass Dabbler
 Get one move from another class. Treat your level as 2 lower.

@@ -9,10 +9,12 @@ When you cast this spell name your recipient, and a small animal, such as a squi
 
 ## Level 1
 ### Cure Wounds
-At your touch wounds scab and bones cease to ache. Heal an ally you touch 1d8 + Level health.  
+At your touch wounds scab and bones cease to ache. Heal an ally you touch 1d8 + Level health.
+(?damage+) 1d8
 When you roll a 6- to cast this spell, it works, do not mark XP, and you cannot cast it again for 24 hours.
 ### Shillelagh
 The wooden weapon you hold while casting does +1d4 damage until you let go of it. *Concentration*
+(?damage+) +d4
 ### Breath
 Breathe in, or breathe into another's mouth. You or they don't need to take another breath for an hour or two.
 ### Heat Metal
@@ -49,6 +51,7 @@ Nearby grasses begin to grow very rapidly, a meter or two in a few seconds. You 
 Roots and vines weave themselves into a bridge, ladder, raft, or other simple structure you describe. It holds until you dismiss it.
 ### Fire Shield
 Flames spring from your body, harmless to you and your allies. You cannot be harmed by fire or cold. Whenever you take damage, you may deal 1d6 damage to something within *Reach*.
+(?damage+) 1d6
 
 ## Level 5
 ### Contagion
@@ -68,7 +71,8 @@ All who stand amidst the flowers can do nothing but listen to you, so long as yo
 ### Vortex of Thales
 You create or destroy water, under the right conditions. If you destroy it, a whirlpool forms which pushes the water into the fountains of the deep. If you create it, a geyser erupts, spilling over everywhere.
 ### Tar Pit
-The earth bubbles and sears, dealing d8 damage in a small area and quickly forming a burning pit of tar. The pit is sticky, hard to escape, and those who fully sink into its depths probably die. *Concentration*
+The earth bubbles and sears, dealing 1d8 damage in a small area and quickly forming a burning pit of tar. The pit is sticky, hard to escape, and those who fully sink into its depths probably die. *Concentration*
+(?damage+) 1d8
 ### Awaken Grove
 The trees in a large area become watchful and hostile to those you name. Branches grab, roots trip, paths close. Lasts until the next sunrise.
 

@@ -292,7 +292,8 @@ test('a fighter can be built by clicking alone', () => {
 	}
 	const text = lines.join('\n');
 	assert.equal(name, 'Ozruk');
-	assert.deepEqual(text.match(/\(\?[^)]*\)/g), [
+	// (Moves not taken keep their "(?damage+)" lines.)
+	assert.deepEqual(text.match(/\(\?(?!damage)[^)]*\)/g), [
 		'(?[Level Up]>Moves)',
 		'(?[Level Up]>Moves)',
 	]);

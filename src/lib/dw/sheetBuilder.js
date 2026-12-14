@@ -2,6 +2,7 @@
 // a new character sheet.
 
 import { autoResolve } from './choices.js';
+import { applyDamage } from './damage.js';
 import { formatHeading, parseHeading } from './headings.js';
 import {
 	knownSpellLines,
@@ -176,7 +177,6 @@ function transformClassForSheet(
 // opts.spells: the class's spell list, if it has one:
 //   { raw, heading, emptyNote, collapsed }
 //   (see spellSections).
-// opts.extraDamage: a second damage formula for the header ("2d4").
 // opts.stats: the class's suggested stat line ("STR 2, DEX 1, …").
 export function buildCharacterSheet(raw, artUrl, opts = {}) {
 	// Extract class name from "# The Fighter" → "Fighter"
@@ -191,12 +191,16 @@ export function buildCharacterSheet(raw, artUrl, opts = {}) {
 
 	// Extract Damage from "Damage: dX" or "Your base damage is dX."
 	const dmgMatch = raw.match(/Damage:\s*(d\d+)/i) || raw.match(/base damage is (d\d+)/i);
-	const damage = [dmgMatch ? dmgMatch[1] : 'd6', opts.extraDamage].filter(Boolean).join(';');
+	const baseDamage = dmgMatch ? dmgMatch[1] : 'd6';
 
 	// Extract Load from "Load: X+STR" or "Your load is X+Str"
 	const loadMatch = raw.match(/Load:\s*(\d+)\s*\+/i) || raw.match(/load is (\d+)\+/i);
 	const baseLoad = loadMatch ? +loadMatch[1] : 0;
 
+	// What every character starts with ("You start with: (?*)") is taken already.
+	const effects = [];
+	const body = autoResolve(collapseTooltips(transformClassForSheet(raw, opts)).split('\n'), effects);
+	const damage = applyDamage(baseDamage, effects);
 	const stats = opts.stats || DEFAULT_STATS;
 	const con = +(stats.match(/CON\s*([+-]?\d+)/i)?.[1] ?? 0);
 	const initialMaxHp = baseHp + 3 * con;
@@ -208,8 +212,6 @@ export function buildCharacterSheet(raw, artUrl, opts = {}) {
 		artUrl || '',
 	].join('\n');
 
-	// What every character starts with ("You start with: (?*)") is taken already.
-	const body = autoResolve(collapseTooltips(transformClassForSheet(raw, opts)).split('\n'));
 	// eslint-disable-next-line no-control-regex
 	return `${header}\n${body.join('\n').replace(/\x01/g, '\n')}`;
 }

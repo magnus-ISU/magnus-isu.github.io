@@ -33,6 +33,7 @@ Choose your poison: (?)
 - Serrulatus' Sting (touch): This neurotoxin makes the target fly into a spastic rage, unable to be consoled for a few minutes.
 - Curare (touch): The limb touched by this plant extract goes numb and useless.
 - Fiddleback Venom (touch): The target takes 2d4 damage soon unless they fall back to bind, wash, or cauterize the wound.
+  (?damage+) 2d4
 - Oil of Tagit (applied): The target falls into a light sleep
 - Goldenroot (applied): The target treats the next creature they see as a trusted ally, until proved otherwise
 - Arsenic Bloom (applied): After an hour, the target begins vomiting; a few hours later they die unless treated with antitoxin.
@@ -157,6 +158,7 @@ When you walk through shadows or darkness, enemies never spot you unless they sa
 ### Dirty Fighter
 *Replaces Cheap Shot*  
 When using a precise or hand weapon, your backstab deals an extra +1d8 damage and all other attacks deal +1d4 damage.
+(?damage+) +d4
 
 ### Extremely Cautious
 *Replaces Cautious*  

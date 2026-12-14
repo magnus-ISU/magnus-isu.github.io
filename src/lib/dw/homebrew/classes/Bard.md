@@ -192,6 +192,7 @@ When you **Hack & Slash** or use **Cutting Jibes**, gain +1 armor for the exchan
 
 ### Under Pressure
 When you **Hack & Slash and your reputation is on the line** - people are watching, or you've made repeated public promises to defeat someone and they know it - you deal +1d6 damage.
+(?damage+) +d6
 
 ### Gobsmacked
 When you **reveal a secret of the enemy to their face**, hold 1 Intimidation against them. Spend it at any time to: [1 Charge]
