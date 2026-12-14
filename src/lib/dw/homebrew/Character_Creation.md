@@ -3,7 +3,7 @@
 ## Using This Website
 Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to begin editing any text. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. You can swap your stats around by dragging them.
 
-When you level up, open the sidebar option for your advanced moves. Clicking an advanced move will guide you through the level up process. Spellcasters will get their spell lists as options.
+When you level up, open the sidebar option for your advanced moves. Clicking an advanced move will guide you through the level up process.
 
 You can create any number of characters on this website, stored in the browser or synced to your Google Drive account. Scroll down and click to open the markdown text editor at the bottom of the character sheet to switch characters or view their raw text.
 
