@@ -6,7 +6,15 @@ The rules help shape that conversation. Every rule has an explicit fictional tri
 
 ### Stats
 
-Your character has six stats: **Strength (STR), Dexterity (DEX), Constitution (CON), Intelligence (INT), Wisdom (WIS),** and **Charisma (CHA)**. Each stat is a modifier ranging from -1 to +3, assigned during character creation from the array: **+2, +1, +1, +0, +0, -1**.
+Your character has six stats: **Strength, Dexterity, Constitution, Intelligence, Wisdom,** and **Charisma**. Each stat is a modifier ranging from -1 to +3, assigned during character creation from: **+2, +1, +1, +0, +0, -1**.
+
+## Ability Scores, in the SRD ::
+
+*The SRD gives each stat a score from 3 to 18 as well; this game uses only the modifiers.*
+
+Many of the rules discussed in this chapter rely on a player character’s abilities and their modifiers. The abilities are Strength, Constitution, Dexterity, Intelligence, Wisdom, and Charisma. They measure a player character’s raw ability in each of those areas on a scale from 3 to 18, where 18 is the peak of mortal ability.
+
+Each ability has a modifier associated with it that is used when rolling with that ability. These are written as three-letter abbreviations: Str, Con, Dex, Int, Wis, Cha. Modifiers range from -3 to +3. The modifier is always derived from the current ability score.
 
 ## Making Moves
 
@@ -121,72 +129,76 @@ A move should describe if and how it affects multiple creatures. Hack & Slash al
 
 #### Non-lethal attacks.
 
-Non-lethal attacks are possible, but will not interact with hitpoints. Health represents your distance to death's door. If you're stunned by a blow to your temple, you're not necessarily going to die, but fictionally you aren't in a great position to do anything. Whatever you do, you're likely Defying Danger first; the danger being "you're stunned." This lasts as long as it makes sense in the fiction-you're stunned until you can get a chance to clear your head, or fix whatever stunned you. If you fail to Defy Danger, you might face more severe consequences; slipping into unconciousness, or being unable to act effectively. Your fictional positioning matters more than your hit points do; they aren't a magical shield that prevents you from disaster. If you're knocked out, then you'll have no way of preventing a knife from slitting your throat and sending you to Death's door, regardless of how many hit points you have.
+Most attacks are lethal, and being reduced to 0 Health will have you rolling your Last Breath.
 
-A GM character that takes non-lethal damage doesn't count it against their HP but will act accordingly, staggering around for a few seconds, fumbling blindly, and so on. Depending on what you do to them and how you take advantage of that, you could defeat them without depleting their hit points at all.
+Non-lethal attacks are sometimes possible. Health represents your distance to death's door, but it is an abstraction. A low HP character might have just run out of their luck and unable to block the next attack, or they might be severely wounded already. But despite how lethal most weapons are, a greedy bandit king might knock you out for ransom rather than kill you with an attack that sends you to 0 Health, or a clever princess might tie up a sleeping knight and incapacitate him despite their difference in strength. Non-lethal attacks may or may not trigger damage, and if you've previously been stabbed in the thigh, being knocked out won't stop you from bleeding out and dying. You might have to Defy Danger to continue fighting even after a single blow to the temple, even if it also dealt nonlethal damage to you; the danger being slipping into unconsciousness, or being dazed and unable to act effectively. If you're knocked out, then you'll have no way of preventing a knife from slitting your throat and sending you to Death's door, regardless of how many hit points you have.
+
+If you want to deal non-lethal damage with a regular attack, make sure you describe your attacks in a non-lethal way. That will be tough to do with a two-handed greatsword, but could be more reasonable with a staff. They might additionally stagger around for a few seconds, fumble blindly, and so on. Depending on what you do to them and how you take advantage of that, you could defeat them without depleting their health at all.
 
 ### Healing
-
 Healing comes from medical aid, magic, and the passage of time.
-
-- **Bandage:** Spend a few minutes eating and bandaging someone's wounds to heal them 4 HP. If you're in a rush, this might be your only option.
+- **Bandage:** Spend a few minutes eating and bandaging someone's wounds or applying poultices and herbs to heal them 4 HP.
 - **Make Camp:** Consume a ration and sleep for at least a few hours to heal half your max HP.
-- **Recover:** Do nothing but rest in comfort and safety for a day to recover all HP. After two days, remove a debility.
+- **Recover:** Do absolutely nothing but rest in comfort and safety under care of a healer for a day to remove a debility.
 - **Magical healing** works as described by the spell or move.
-
 No matter the source, HP can never increase above your maximum.
 
 ### Death
+Death stalks the edges of every battle. A character who is reduced to 0 HP usually takes their **Last Breath**—they catch a glimpse of what lies beyond the Black Gates of Death's Kingdom (the GM will describe it). Then roll 2d6. On a **10+**, you've cheated death—you're in a bad spot but still alive at 0 HP. On a **7-9**, Death will offer you a grim bargain; take it and return, or refuse and pass beyond the Black Gates into whatever fate awaits you. On a **6-**, your fate is sealed—you're marked as Death's own and you'll cross the threshold soon, or be permanently marked and changed according to Death's whim.
 
-Death stalks the edges of every battle. A character who is reduced to 0 HP immediately takes their **Last Breath**—they catch a glimpse of what lies beyond the Black Gates of Death's Kingdom (the GM will describe it). Then roll 2d6. On a **10+**, you've cheated death—you're in a bad spot but still alive at 0 HP. On a **7-9**, Death will offer you a grim bargain; take it and return, or refuse and pass beyond the Black Gates into whatever fate awaits you. On a **6-**, your fate is sealed—you're marked as Death's own and you'll cross the threshold soon, or be permanently marked and changed according to Death's whim.
-
-No one knows what lies beyond the Black Gates, but it is said that many secrets of the mortal plane are laid bare in the land of Death's dominion. Death offers bargains from the simple to the costly. Death is capricious and may ask a favor in the future or exact a toll—a sacrifice, something strange and seemingly innocent. Death's whim cannot be predicted.
+No one knows what lies beyond the Black Gates, but it is said that many secrets of the mortal plane are laid bare in the land of Death's dominion. Death offers bargains from the simple to the costly. Death is capricious and may ask a favor in the future or exact a toll — a sacrifice, something strange, or seemingly innocent. Death's whim cannot be predicted.
 
 Even if you cheat or bargain with Death, at 0HP you're compromised. If you would take damage again you would be sent back to the Black Gates to tempt Death once more. Healing might be required in order to avoid fictional consequences due to your brush with death, if you choose to return to battle or even attempt to flee. Death does not take an interest in most mortals, and brings them swiftly beyond the Gates. If you play dead, most enemies will be inclined to ignore you, thinking you out of the picture.
 
 #### After Death
+If your character dies you can ask the GM and the other players to try and resurrect you. The GM will tell them what it will cost to return you to life. If you fulfill the GM's conditions, the character is returned. The Resurrection miracle is one way: but there may be other paths to the Black Gate which do not rely on a cleric.
 
-If your character dies you can ask the GM and the other players to try and resurrect you. The GM will tell them what it will cost to return you to life. If you fulfill the GM's conditions, the character is returned. The Resurrection spell is one way: but there may be other paths to the Black Gate which do not rely on a cleric's Miracle.
-
-No matter the prospects of resurrection, for now you make a new character at level 1. Maybe a hireling becomes a full-fledged adventurer worthy of a whole share and a part in the real action. Maybe the party finds a new friend in a steading, willing to join them. Maybe your character had a vengeful family member who now seeks to take up their blades and spells. In any case, make your new character as you normally would. If your original character returns to life you can play either character, switching between them as you please (so long as it makes sense).
+Unless resurrection happens immediately, for now you make a new character at level 1. Maybe a hireling becomes a full-fledged adventurer worthy of a whole share and a part in the real action. Maybe the party finds a new friend in a steading, willing to join them. Maybe your character had a vengeful family member who now seeks to take up their blades and spells. In any case, make your new character as you normally would. If your original character returns to life you can play either character, switching between them as you please (so long as it makes sense).
 
 ### Debilities
-
-Losing HP is a general thing—getting tired, bruised, cut. Some wounds are deeper. These are debilities. Each debility is tied to a stat and gives **-1 to that stat's modifier**.
-
+Losing HP is a general thing — getting tired, bruised, cut. Some wounds are deeper. These are debilities. Each debility is tied to a stat and gives **-1 to that stat's modifier**.
 - **Weak (STR):** You can't exert much force. Maybe it's just fatigue and injury, or maybe your strength was drained by magic.
 - **Shaky (DEX):** You're unsteady on your feet and you've got a shake in your hands.
 - **Sick (CON):** Something just isn't right inside. Maybe you've got a disease, ruptured organ, or a wasting illness.
 - **Stunned (INT):** That last knock to the head shook something loose. Brain not work so good.
 - **Confused (WIS):** Ears ringing. Vision blurred. You're more than a little out of it.
 - **Scarred (CHA):** It may not be permanent, but for now you don't look so good.
-
 Not every attack inflicts a debility—they're most often associated with magic, poison, or stranger things like a vampire sucking your blood. You can only have each debility once. If you're already Sick and something makes you Sick, you just ignore it.
 
 Debilities are harder to heal than HP. Your best bet is getting somewhere safe and spending a few days resting, or high-level magic. Debilities are both descriptive and prescriptive: if something happens in the fiction that would remove a debility, that debility is gone. But they don't replace good description either. When someone loses an arm that doesn't mean they're Weak—it means they have one less arm.
 
-## Magic
+## More on Damage, in the SRD ::
 
+##### Adding and Subtracting Damage
+When a move tells you to add damage, you add that damage to the roll on the dice. If it tells you to add some dice \(like “+1d4 damage”\) you roll that extra dice and add its result to the total.
+
+The same goes for subtracting damage: you subtract the number from the total rolled. If you subtract a dice \(like “-1d6 damage”\) you subtract the rolled amount from the original total. Damage never goes negative — 0 damage is the minimum.
+
+##### Best and Worst
+Some monsters and moves have you roll damage multiple times and take the best or worst result. In this case roll as normal but only apply the best \(or worst\) result.
+
+If a monster rolls its d6 damage twice and takes the best result it’s written b\[2d6\]. The b\[\] means “best.” Likewise, w\[\] means worst, so w\[3d10\] means “roll a d10 for damage three times and use the worst result.”
+
+## Magic
 Dungeon World is a fantastic place: there's more to it than mud, blood, and ale in the tavern. Fire and wind conjured from the pure elements. Prayers for health, might, and divine retribution. "Magic" is the name given to those abilities not derived from the strength of man and beast but from forces beyond.
 
 Magic means many things. The druid's ability to take the shape of an animal is magic, as are the practiced effects of the wizard and the divine blessings of the cleric. Any ability that goes beyond the physically possible in real life is magical, but that doesn't have to involve spells, spirits, or deities. The Fighter's connection to Death and ability to sense who will live and die is magic. The Ranger's ability to intuit the desires of her animal companion and work with it is magic. Dungeon World is a magical world, and magic is a part of that world which everyone will encounter and use.
 
 ### Spells, Miracles, and Bindings
-
 Wizards and Clerics (and some Druids) have access to specific magical effects. Each spell has a name, tags, a level, and an effect.
 
-While Wizards memorize spells, and Clerics must walk on holy ground to restore their power, casting a spell doesn't necessarily consume the resources which allowed you to cast it in the first place. A Cleric in tune with their God can produce a string of Miracles even away from a holy site. A Wizard who successfully retains their spell can cast it over and over in a single day.
+While Wizards memorize spells and Clerics pray on holy ground to restore their power, casting a spell doesn't necessarily consume the resources which allowed you to cast it in the first place. A Cleric in tune with their God can produce a string of Miracles even away from a holy site. A Wizard who successfully retains their spell can cast it over and over in a single day.
 
-When rolling to cast a spell, on a 7-9, you may choose to lose the ability to continually cast in order to avoid the other undesirable effects of magic gone wrong. A Cleric may lose their power or, over many castings, even their ability to restore it quickly. A Wizard will forget their spell and need to spend an hour to re-memorize it from their spellbook, a difficult prospect in many situations. A Druid must sleep to restore their connection to the earth.
+When rolling to cast a spell, on a 7-9, you may choose to lose the ability to continually cast in order to avoid the other undesirable effects of magic gone wrong. A Cleric may lose the connection to their god that granted them a specific miracle and need to re-establish it. A Wizard will forget their spell and need to spend an hour to re-memorize it from their spellbook. A Druid must sleep to restore their connection to the earth.
 
 You cannot cast spells that are higher level than you are, unless you're doing so through unorthodox methods which aren't the standard spellcasting moves you get for playing a spellcasting class. Your GM might allow anyone to try reading a Wizard's Scroll or trying to induce a Miracle through a holy artifact, for example, though without the requisite arcane knowledge the consequences for failure might be more severe or unexpected.
 
 **Concentration:** While maintaining an ongoing spell, take -1 ongoing to cast further spells.
 
 ## Character Change
+Your character changes as you play: they gain XP and level up, and what happens to them in the fiction changes what's on their sheet.
 
 ### Progression
-
 As their adventures progress, player characters gain experience (XP), which lets them level up. This prepares them for greater danger, bigger adventures, and mightier deeds.
 
 Advancement, like everything else in Dungeon World, is both prescriptive and descriptive. Prescriptive means that when a player changes their character sheet the character changes in the fiction. Descriptive means that when the character changes in the fiction the player should change the character sheet to match. This isn't an excuse to gain more powers or take them away—it's just a reflection of life in Dungeon World.
@@ -196,7 +208,6 @@ That means that leveling up isn't the only method to change what's on your chara
 However, leveling up is a guaranteed and reliable way for players to change and gain moves.
 
 ### XP and Leveling Up
-
 You gain XP by:
 - Rolling a 6- on any move
 - End of session questions
@@ -205,7 +216,7 @@ You gain XP by:
 When you have **Level + 7 XP** and some downtime, you can **Level Up**:
 - Spend Level+7 XP to increase your Level by 1.
 - Choose a new advanced move from your class.
-- At even levels, increase a stat modifier by 1, capped by your Level or +3. If it's CON, also increase your current and max HP by 3.
+- At even levels, increase a stat modifier by 1, capped by your Level or +3. If it's CON or STR, increase your Health or Load.
 
 ### Beyond 10th Level
 
@@ -220,15 +231,27 @@ If you retire, you create a new character and work with the GM to establish your
 
 ### End of Session
 
-At the end of each session:
+When you **reach the end of a session**, mark XP for each of the following questions (if no one objects):
+- Did my opinion of, or relationship with, another PC or NPC change?
+- Did I fulfill my alignment?
+- Did we learn something new and important about the world?
+- Did we overcome a notable challenge?
+- Did we gain a significant treasure or boon?
+Award a star to someone for a great moment of gameplay. Make a wish for what you'd like to see in a future session.
 
-1. Describe how your opinion of or relationship with another character has changed. If no one objects, mark XP.
-2. Everyone marks XP for each:
-   - Did we learn something new and important about the world?
-   - Did we overcome a notable challenge?
-   - Did we gain a significant treasure or boon?
-3. Award a **star** to someone for a great moment of gameplay.
-4. Make a **wish** for what you'd like to see in a future session.
+## Multiclass Moves, Requires and Replaces, in the SRD ::
+
+##### Multiclass Moves
+
+The multiclass moves allow you to gain moves from another class. You get to choose any move of your level or lower. For the purpose of multiclassing, any starting class moves that depend on each other count as one move—the wizard's cast a spell, spellbook, and prepare spells for example. If a move from another class refers to your level, count your levels from the level where you first gained a move from that class.
+
+##### Requires and Replaces
+
+Some moves that you gain at higher levels depend on other moves. If another move is listed along with the word Requires or Replaces you can only gain the new move if you have the listed move.
+
+A move that requires another move can only be taken if you have the move it requires already. You then have both moves and they both apply.
+
+A move that replaces another move can only be taken if you have the move it replaces already. You lose access to the replaced move and just have the new one. The new move will usually include all the benefits of the replaced one: maybe you replace a move that gives you 1 armor with one that gives you 2 armor instead.
 
 ## Bonds
 
@@ -270,6 +293,48 @@ In some cases a character may switch alignment moves while keeping the same alig
 
 When you change alignment, you're probably not switching between the initial options on your character sheet. Your character is choosing an entirely new goal that they seek to fulfill in life; you can tell everyone what that is.
 
+## Alignment Moves, in the SRD ::
+
+*The SRD's example alignment moves for each alignment, for writing new ones.*
+
+##### Lawful
+
+- Uphold the letter of the law over the spirit
+- Fulfill a promise of import
+- Bring someone to justice
+- Choose honor over personal gain
+- Return treasure to its rightful owner
+
+##### Good
+
+- Ignore danger to aid another
+- Lead others into righteous battle
+- Give up powers or riches for the greater good
+- Reveal a dangerous lie
+- Show mercy
+
+##### Neutral
+
+- Make an ally of someone powerful
+- Defeat a personally important foe
+- Learn a secret about an enemy
+- Uncover a hidden truth
+
+##### Chaotic
+
+- Reveal corruption
+- Break an unjust law to benefit another
+- Defeat a tyrant
+- Reveal hypocrisy
+
+##### Evil
+
+- Take advantage of someone’s trust
+- Cause suffering for its own sake
+- Destroy something beautiful
+- Upset the rightful order
+- Harm an innocent
+
 ## Followers
 
 Followers are those sorry souls that—for money, glory, or stranger needs—venture along with adventurers into the gloom and danger. They are the foolhardy that seek to make their name. To the characters, they're the help—they lend their strength in return for pay. To the players, they're a resource that buys extra time against even the most frightening threats. They're also replacement characters, waiting to step up into the hero's role when a player character falls.
@@ -285,6 +350,95 @@ A follower's **Cost** is what it takes to keep them with you. If the cost isn't 
 - **Do Their Thing:** When a follower acts within the scope of their skills, roll+Quality to see how well they manage it.
 - **Order Hirelings:** When a follower ends up in a dangerous, degrading, or crazy situation because of your orders, roll+Loyalty. On a 10+, they hold firm. On a 7-9, they do it, but may start entertaining serious thoughts about stabbing you in the back.
 - **Call For Assistance:** When a follower helps your move they share the full risk of whatever you're doing. If your move deals damage, roll with advantage. Otherwise take +1 to your roll.
+
+## Hirelings, in the SRD ::
+
+*The SRD's hireling rules, which Followers above replace. Its skills are a good source of followers' skills.*
+
+Hirelings are those sorry souls that—for money, glory, or stranger needs—venture along with adventurers into the gloom and danger. They are the foolhardy that seek to make their name as adventurers.
+
+Hirelings serve a few purposes. To the characters, they’re the help. They lend their strength to the player characters’ efforts in return for their pay. To the players, they’re a resource. They buy the characters some extra time against even the most frightening of threats. They’re also replacement characters, waiting to step up into the hero’s role when a player character falls. To the GM, they’re a human face for the characters to turn to, even in the depths of the earth or the far reaches of the planes.
+
+Hirelings are not heroes. A hireling may become a hero, as a replacement character, but until that time they’re just another GM character. As such their exact HP, armor, and damage aren’t particularly important. A hireling is defined by their **Skill** \(or Skills\) a **Cost** and a **Loyalty** score.
+
+A hireling’s skill is a special benefit they provide to the players. Most skills are related to class abilities, allowing a hireling to fill in for a certain class. If you don’t have a ranger but you need to track the assassin’s route out of Torsea anyway, you need a Tracker. Each skill has a rank, usually from 1 to 10. The higher the rank the more trained the hireling. Generally hirelings only work for adventurers of equal or higher level than their highest skill.
+
+Skills don’t limit what a hireling can do, they just provide mechanics for a certain ability. A hireling with the protector skill can still carry your burdens or check for traps, but the outcome isn’t guaranteed by a rule. It will fall entirely to the circumstances and the GM. Sending a hireling to do something that is clearly beyond their abilities is asking the GM for trouble.
+
+No hireling works for free. The hireling’s cost is what it takes to keep them with the player characters. If the hireling’s cost isn’t paid regularly \(usually once a session\) they’re liable to quit or turn on their employers.
+
+When hirelings are in play, the players may have to make the Order Hirelings move. The move uses the loyalty of the hireling that triggered the move:
+
+Hirelings do what you tell them to, so long as it isn’t obviously dangerous, degrading, or stupid, and their cost is met. **When a hireling find themselves in a dangerous, degrading, or just flat-out crazy situation due to your orders** roll+loyalty. On a 10+ they stand firm and carry out the order. On a 7–9 they do it for now, but come back with serious demands later. Meet them or the hireling quits on the worst terms.
+
+### Making a Hireling
+
+Hirelings are easy to make on the fly. When someone enters the players’ employ note down their name and what cost they’ve agreed to as well as any skills they may have.
+
+Start with a number based on where the hireling was found. Hirelings in villages start with 2–5. Town hirelings get 4–6. Keep hirelings are 5–8. City hirelings are 6–10. Distribute the hireling’s number between loyalty, a main skill, and zero or more secondary skills. Starting loyalty higher than 2 is unusual, as is starting loyalty below 0. Choose a cost for the hireling and you’re done.
+
+A hireling’s stats, especially their loyalty, may change during play as a reflection of events. A particular kindness or bonus from the players is worth +1 loyalty forward. Disrespect is -1 loyalty forward. If it’s been a while since their cost was last paid they get -1 loyalty ongoing until their cost is met. A hireling's loyalty may be permanently increased when they achieve some great deed with the players. A significant failure or beating may permanently lower the hireling’s loyalty.
+
+#### Costs
+
+- The Thrill of Victory
+- Money
+- Uncovered Knowledge
+- Fame and Glory
+- Debauchery
+- Good Accomplished
+
+#### Skills
+
+When you make a hireling, distribute points among one or more of these skills.
+
+##### Adept
+
+An adept has at least apprenticed to an arcane expert, but is not powerful in their own right. They’re the grad students of the arcane world.
+
+_Arcane Assistance_—When an adept aids in the casting of a spell of lower level than their skill, the spell’s effects have greater range, duration, or potency. The exact effects depend on the situation and the spell and are up to the GM. The GM will describe what effects the assist will add before the spell is cast. The most important feature of casting with an adept is that any negative effects of the casting are focused on the adept first.
+
+##### Burglar
+
+Burglars are skilled in a variety of areas, most of them illicit or dangerous. They are good with devices and traps, but not too helpful in the field of battle.
+
+_Experimental Trap Disarming_—When a burglar leads the way they can detect traps almost in time. If a trap would be sprung while a burglar is leading the way the burglar suffers the full effects but the players get +skill against the trap and add the burglar’s skill to their armor against the trap. Most traps leave a burglar in need of immediate healing. If the players Make Camp near the trap, the burglar can disarm it by the time camp is broken.
+
+##### Minstrel
+
+When a smiling face is needed to smooth things over or negotiate a deal a minstrel is always happy to lend their services for the proper price.
+
+_A Hero’s Welcome_—When you enter a place of food, drink, or entertainment with a minstrel you will be treated as a friend by everyone present \(unless your actions prove otherwise\). You also subtract the minstrel’s skill from all prices in town.
+
+##### Priest
+
+Priests are the lower ranking clergy of a religion, performing minor offices and regular sacraments. While not granted spells themselves, they are able to call upon their deity for minor aid.
+
+_Ministry_—When you make camp with a priest if you would normally heal you heal +skill HP.
+
+_First Aid_—When a priest staunches your wounds heal 2×skill HP. You take -1 forward as their healing is painful and distracting.
+
+##### Protector
+
+A protector stands between their employer and the blades, fangs, teeth, and spells that would harm them.
+
+_Sentry_—When a protector stands between you and an attack you increase your armor against that attack by the defender’s skill, then reduce their skill by 1 until they receive healing or have time to mend.
+
+_Intervene_—When a protector helps you defy danger you may opt to take +1 from their aid. If you do you cannot get a 10+ result, a 10+ instead counts as a 7–9.
+
+##### Tracker
+
+Trackers know the secrets of following a trail, but they don’t have the experience with strange creatures and exotic locales that make for a great hunter.
+
+_Track_—When a tracker is given time to study a trail while Making Camp, when camp is broken they can follow the trail to the next major change in terrain, travel, or weather.
+
+_Guide_—When a tracker leads the way you automatically succeed on any Perilous Journey of a distance \(in rations\) lower than the tracker’s skill.
+
+##### Warrior
+
+Warriors are not masters of combat, but they are handy with a weapon.
+
+_Man-at-arms_—When you deal damage while a warrior aids you add their skill to the damage done. If your attack results in consequences \(like a counter attack\) the man-at-arms takes the brunt of it.
 
 ## The Adventurer's Life
 

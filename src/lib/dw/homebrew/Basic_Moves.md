@@ -137,7 +137,6 @@ When you **reach the end of a session**, mark XP for each of the following quest
 - Did we learn something new and important about the world?
 - Did we overcome a notable challenge?
 - Did we gain a significant treasure or boon?
-
 Award a star to someone for a great moment of gameplay. Make a wish for what you'd like to see in a future session.
 
 ## Settlement Moves

@@ -69,22 +69,12 @@ export const navigation = [
 	{
 		category: 'Playing',
 		items: [
-			{ title: 'Introduction', slug: 'introduction', source: 'srd', file: 'Introduction' },
 			{
-				title: 'Playing the Game',
-				slug: 'playing-the-game',
+				title: 'Introduction',
+				slug: 'introduction',
 				source: 'homebrew',
-				file: 'Playing_the_Game',
+				file: 'Introduction',
 				homebrew: true,
-				srdSlug: 'playing-the-game-srd',
-			},
-			{
-				title: 'Playing the Game',
-				slug: 'playing-the-game-srd',
-				source: 'srd',
-				file: 'Playing_the_Game',
-				hidden: true,
-				homebrewSlug: 'playing-the-game',
 			},
 			{
 				title: 'Character Creation',
@@ -444,8 +434,26 @@ export const navigation = [
 		],
 	},
 	{
-		category: 'Detailed Introduction',
+		category: 'Core Rules',
 		items: [
+			// The SRD's own introduction; the site's is under Playing.
+			{ title: 'Introduction', slug: 'introduction-srd', source: 'srd', file: 'Introduction' },
+			{
+				title: 'Playing the Game',
+				slug: 'playing-the-game',
+				source: 'homebrew',
+				file: 'Playing_the_Game',
+				homebrew: true,
+				srdSlug: 'playing-the-game-srd',
+			},
+			{
+				title: 'Playing the Game',
+				slug: 'playing-the-game-srd',
+				source: 'srd',
+				file: 'Playing_the_Game',
+				hidden: true,
+				homebrewSlug: 'playing-the-game',
+			},
 			{ title: 'Example of Play', slug: 'example-of-play', source: 'srd', file: 'Example' },
 			{ title: 'First Session', slug: 'first-session', source: 'srd', file: 'First_Session' },
 			{
