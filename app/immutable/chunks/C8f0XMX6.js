@@ -154,9 +154,6 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 [10 Coin] **A month's unskilled mundane labor**
 [30 Coin] **A month's pay for enlistment in an army**
-
-[20 Coin] **Escort for a day along a bandit-infested road**
-[50 Coin] **Escort for a day along a monster-infested road**
 [120 Coin] **An assassination**
 
 **A custom item from a blacksmith** [50 Coin] plus normal cost
@@ -165,9 +162,11 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 **A fair deal for selling used gear** 50% of the item's cost
 
 ### Transport
-[1 Coin] **Passage on a safe route**
-[10 Coin] **Passage on a tough route**
-[100 Coin] **Passage on a dangerous route**
+[1 Coin] **Passage with a caravan or ship on a safe route**
+[10 Coin] **Passage with a caravan or ship on a tough route**
+[100 Coin] **Passage with a caravan or ship on a dangerous route**
+[20 Coin] **Hired guards for a day along a bandit-infested road**
+[50 Coin] **Hired guards for a day along a monster-infested road**
 
 [50 Coin] **Cart and Donkey, sworn to carry your burdens** load 20
 [75 Coin] **Horse** load 10
