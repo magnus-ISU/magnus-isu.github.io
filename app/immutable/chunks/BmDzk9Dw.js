@@ -49,7 +49,7 @@ When you **hold your holy symbol aloft and call on your deity for protection**, 
 
 ### Dwarf
 You are one with stone. You know Words of Stone, a special version of Words of the Unspeaking which only works on stone. It is a rote for you.
-(?*>Miracles) ### Words of Stone <span style="float:right">Rote</span>
+(?*>Miracles) ### Words of Stone [→Rote]
 (?*>Miracles) With a touch you speak to the spirits within the stone. The stone you touch answers three questions you pose, as best it can.
 
 ### Arcane Devotee

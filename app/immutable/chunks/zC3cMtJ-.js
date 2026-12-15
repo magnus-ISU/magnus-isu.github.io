@@ -3,7 +3,7 @@ var e=`# Character Creation
 ## Using This Website
 Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to begin editing any text. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. When you create your character, you can swap your stats around by dragging them.
 
-When making your character, think about what they want, who they are, and how the relate to the other party members. You don't need to make a full backstory; as you play, you can decide things about your history. Decide on your **Alignment**, which describes a fundamental part of your personality. You'll make explicit **Bonds** with the other characters which will tie you together. By playing the game, your relationship with the other characters and the world will change over time.
+When making your character, think about what they want, who they are, and how the relate to the other party members. You don't need to make a full backstory; as you play, you can decide things about your history. Decide on your **Alignment**, which describes a fundamental part of your personality. You'll make at least one **Bond** with each other character. By playing the game, your relationship with the other characters and the world will change over time.
 
 When you can level up, open the sidebar option for your advanced moves. Clicking an advanced move will guide you through the level up process.
 
