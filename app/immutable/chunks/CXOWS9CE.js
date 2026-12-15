@@ -152,7 +152,7 @@ When you **speak to a group of your fans**, roll+CHA. On a 10+, hold 3. On a 7-9
 Your swordsmanship is unparalleled. When you use **You Seem a Decent Fellow**, choose one additional option from the list.
 
 ### Thrill of Danger
-When an **enemy gets the drop on you** or you **enact an excessively reckless plan**, take +1 to Defy Danger.
+When an **enemy gets the drop on you** or you **enact an excessively reckless plan**, take +1 ongoing to Defy Danger.
 
 ### Otherworldly
 *Requires Worldly*  
