@@ -37,6 +37,11 @@ export async function loadClassSheet(entry, artUrl) {
 		spells: spellsEntry ? { ...spells, raw: await loadClassRaw(spellsEntry) } : null,
 		// The class's own "## … :: Wizard Spells" sections (spellSources.js).
 		getPage: getSpellPage,
+		// A homebrew class's advanced and mastery moves, read from its page.
+		moveSource:
+			entry.source !== 'srd' && /^classes\//.test(entry.file)
+				? entry.file.slice('classes/'.length).replace(/_/g, ' ')
+				: null,
 		stats: entry.stats,
 	});
 }

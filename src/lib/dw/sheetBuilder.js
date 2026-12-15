@@ -6,6 +6,7 @@ import { applyDamage } from './damage.js';
 import { formatHeading, parseHeading } from './headings.js';
 import {
 	knownSpellLines,
+	linkMoveSections,
 	optionLines,
 	parseSpellPage,
 	sourceSections,
@@ -99,10 +100,7 @@ function spellSections({ raw, heading = 'Spells', emptyNote = '', note = '', col
 // - casters get "## Spells" after "## Stats" and, unless the class links its
 //   options ("## Spell Options :: Page"), a collapsed "## Spell Options" at the
 //   end
-function transformClassForSheet(
-	raw,
-	{ spells: spellList = null, getPage = null } = {},
-) {
+function transformClassForSheet(raw, { spells: spellList = null, getPage = null } = {}) {
 	let lines = raw.split('\n');
 	// The playbook's credit is for the class page, not a sheet: dropped, so that
 	// "(?*>$)" sections land at the true end.
@@ -126,7 +124,10 @@ function transformClassForSheet(
 		if (!h) continue;
 		if (/^starting\s+moves$/i.test(h.text)) h = { ...h, text: 'Moves' };
 		if (h.choice?.dest || h.choice?.rest) {
-			h = { ...h, choice: { ...h.choice, dest: toMoves(h.choice.dest), rest: toMoves(h.choice.rest) } };
+			h = {
+				...h,
+				choice: { ...h.choice, dest: toMoves(h.choice.dest), rest: toMoves(h.choice.rest) },
+			};
 			if (!h.choice.rest) delete h.choice.rest;
 		}
 		if (/^(?:Advanced|Mastery)\s+Moves$/i.test(h.text)) h = { ...h, collapsed: true };
@@ -178,6 +179,8 @@ function transformClassForSheet(
 //   { raw, heading, emptyNote, collapsed }
 //   (see spellSections).
 // opts.stats: the class's suggested stat line ("STR 2, DEX 1, …").
+// opts.moveSource: the class's name as a source ("Dashing Hero"), to read its
+//   advanced and mastery moves from with opts.getPage (see linkMoveSections).
 export function buildCharacterSheet(raw, artUrl, opts = {}) {
 	// Extract class name from "# The Fighter" → "Fighter"
 	const nameMatch = raw.match(/^#\s+(?:The\s+)?(.+)/m);
@@ -199,7 +202,12 @@ export function buildCharacterSheet(raw, artUrl, opts = {}) {
 
 	// What every character starts with ("You start with: (?*)") is taken already.
 	const effects = [];
-	const body = autoResolve(collapseTooltips(transformClassForSheet(raw, opts)).split('\n'), effects);
+	// Then the advanced and mastery moves are read from the class's page.
+	const body = linkMoveSections(
+		autoResolve(collapseTooltips(transformClassForSheet(raw, opts)).split('\n'), effects),
+		opts.moveSource,
+		opts.getPage,
+	);
 	const damage = applyDamage(baseDamage, effects);
 	const stats = opts.stats || DEFAULT_STATS;
 	const con = +(stats.match(/CON\s*([+-]?\d+)/i)?.[1] ?? 0);

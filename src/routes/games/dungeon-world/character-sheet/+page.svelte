@@ -969,7 +969,9 @@ function commitPick(id, opt, levelUpChoice = null) {
 	// A pick can free a "*" choice that was inside it: that one takes itself.
 	// What a move does to damage ("(?damage+1)") changes the header.
 	const effects = [];
-	let body = autoResolve(shown.compact(picked), effects);
+	// Before compacting: a freed choice may take a move from the options read
+	// from a page ("Take the mastery move **…**").
+	let body = shown.compact(autoResolve(picked, effects));
 	if (levelUpChoice) {
 		// "noLevel": the move alone, no level, EXP or stat change.
 		if (!levelUpChoice.noLevel) header = levelUpHeader(header, levelUpChoice);

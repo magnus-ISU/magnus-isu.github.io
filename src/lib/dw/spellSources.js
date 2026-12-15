@@ -64,9 +64,7 @@ export function parseSpellPage(raw) {
 		} else if (h?.level === 3 && group) {
 			const tagged = TAG_RE.test(line) || /\b(?:cantrip|rote|level\s+\d+)\b/i.test(h.text);
 			const tag = /\d/.test(group.name) ? group.name : group.name.replace(/s$/, '');
-			spell = [
-				tagged ? line.trimEnd() : `${line.trimEnd()} [→${tag}]`,
-			];
+			spell = [tagged ? line.trimEnd() : `${line.trimEnd()} [→${tag}]`];
 			group.spells.push(spell);
 		} else if (spell) {
 			spell.push(line);
@@ -75,6 +73,49 @@ export function parseSpellPage(raw) {
 		}
 	}
 	return { title, groups, credit };
+}
+
+// A class's section, for "## Advanced Moves (?[Level Up]>Moves) :: Dashing Hero":
+// the page's h2 of the same name, as a page with that one group, or null if
+// the page has none (it's a spell list).
+export function parseSection(raw, name) {
+	const lines = collapseTooltips(raw).split('\n');
+	takeCredit(lines);
+	const want = normName(name);
+	const at = lines.findIndex((l) => {
+		const h = /^##\s/.test(l) ? parseHeading(l) : null;
+		return h?.level === 2 && normName(h.text) === want;
+	});
+	if (at === -1) return null;
+	const group = { name, intro: [], spells: [] };
+	let move = null;
+	for (let i = at + 1; i < lines.length && !/^#{1,2}\s/.test(lines[i]); i++) {
+		if (/^###\s/.test(lines[i])) group.spells.push((move = [lines[i].trimEnd()]));
+		else if (move) move.push(lines[i]);
+		else group.intro.push(lines[i]);
+	}
+	return { title: '', groups: [group], credit: null };
+}
+
+// What a "## … :: Source" section takes its options from: the source page's
+// section of the same name (a class's moves), or failing that the whole page
+// as a spell list.
+export const parseSourcePage = (raw, name) => parseSection(raw, name) ?? parseSpellPage(raw);
+
+// "Duelist’s Parry" and "duelist's parry" are one move.
+export const normName = (s) => s.trim().replace(/[’‘]/g, "'").toLowerCase();
+
+// "*Replaces Duelist's Parry*", on a mastery move (see choices.js).
+const REPLACES_RE = /^\s*\*+Replaces\s+(.+?)\*+\s*$/i;
+
+// A move's description, to know it by when it's been renamed: its first line
+// of real text (not a "*Requires …*" or "*Ongoing*" line), normalized.
+function textKey(block) {
+	const line = block
+		.slice(1)
+		.map((l) => l.trim())
+		.find((l) => l.length >= 25 && !/^\*[^*]*\*$/.test(l) && !/^#/.test(l));
+	return line ? line.replace(/\s+/g, ' ').toLowerCase() : null;
 }
 
 // The options lines for `groups`: each group's spells, a rule between groups.
@@ -151,23 +192,36 @@ export function expandSpellSources(lines, getPage, { pick = true, collapsed, kno
 
 	const pages = found.map(({ h }) => {
 		const raw = getPage(h.source);
-		return raw ? parseSpellPage(raw) : null;
+		return raw ? parseSourcePage(raw, h.text) : null;
 	});
 	// Known spells first: options leave them out.
 	const fill = found.map(({ h }, k) => (h.choice || !known ? null : knownSpellLines(pages[k])));
+	// What the document has already, by name or (renamed) by its text; and what
+	// a move it has replaces.
 	const had = new Set();
-	for (const f of fill) for (const l of f ?? []) if (/^###\s/.test(l)) had.add(spellName(l));
+	const hadText = new Set();
+	for (const f of fill)
+		for (const l of f ?? []) if (/^###\s/.test(l)) had.add(normName(spellName(l)));
 	if (pick) {
+		const inOptions = (i) => found.some((s) => s.h.choice && i > s.at && i < s.end);
 		lines.forEach((l, i) => {
-			const own = found.find((s) => s.h.choice && i > s.at && i < s.end);
-			if (!own && /^###\s/.test(l)) had.add(spellName(l));
+			if (inOptions(i)) return;
+			const r = l.match(REPLACES_RE);
+			if (r) had.add(normName(r[1]));
+			if (!/^###\s/.test(l)) return;
+			had.add(normName(spellName(l)));
+			let j = i + 1;
+			while (j < lines.length && !/^#{1,3}\s/.test(lines[j]) && !/^---\s*$/.test(lines[j])) j++;
+			const t = textKey(lines.slice(i, j));
+			if (t) hadText.add(t);
 		});
 	}
+	const taken = (s) => had.has(normName(spellName(s[0]))) || hadText.has(textKey(s));
 	found.forEach(({ h }, k) => {
 		if (!h.choice) return;
 		const groups = (pages[k]?.groups ?? []).map((g) => ({
 			...g,
-			spells: g.spells.filter((s) => !had.has(spellName(s[0]))),
+			spells: g.spells.filter((s) => !taken(s)),
 		}));
 		fill[k] = [...(pages[k]?.credit ? [pages[k].credit, ''] : []), ...optionLines(groups)];
 	});
@@ -201,7 +255,7 @@ export function expandSpellSources(lines, getPage, { pick = true, collapsed, kno
 			generated.add(out.length);
 			out.push(l);
 		}
-		kept.push([own.length, gap.length + fill[k].length, !!h.choice]);
+		kept.push([own.length, gap.length + fill[k].length, !!h.choice, fill[k]]);
 		i = end - 1;
 		k++;
 	}
@@ -215,18 +269,79 @@ export function expandSpellSources(lines, getPage, { pick = true, collapsed, kno
 				res.push(edited[i]);
 				continue;
 			}
-			const [ownLen, fillLen, isOptions] = kept[n];
+			const [ownLen, fillLen, isOptions, filled] = kept[n];
 			const end = sectionEnd(edited, i + 1);
-			res.push(lines[found[n].at], ...edited.slice(i + 1, i + 1 + ownLen));
-			// Options: the rest was all filled in, picks only take from it.
+			res.push(lines[found[n].at]);
+			// Options: what was filled in goes (picks only take from it); the
+			// section's own lines stay, picks from them gone, and so does what
+			// was added (a background's leftover moves).
 			// Known spells: picks are added after what was filled in.
-			if (!isOptions) res.push(...edited.slice(i + 1 + ownLen + fillLen, end));
+			if (isOptions) {
+				const stored = lines.slice(found[n].at + 1, found[n].end);
+				res.push(
+					...dropFilled(
+						edited.slice(i + 1, end),
+						filled,
+						!!stored.length && isBlank(stored.at(-1)),
+					),
+				);
+			} else
+				res.push(
+					...edited.slice(i + 1, i + 1 + ownLen),
+					...edited.slice(i + 1 + ownLen + fillLen, end),
+				);
 			i = end - 1;
 			n++;
 		}
 		return placePick(res, lines);
 	}
 	return { lines: out, generated, compact };
+}
+
+// A new sheet's "## Advanced Moves (?[Level Up]>Moves)" and "## Mastery Moves
+// …" become "… :: Dashing Hero": the moves are read from the class's page each
+// time the sheet is shown, so editing the class changes every sheet. What else
+// is in the section (its intro, a background's leftover moves) stays.
+export function linkMoveSections(lines, source, getPage) {
+	const raw = source && getPage(source);
+	if (!raw) return lines;
+	const out = lines.slice();
+	for (let i = out.length - 1; i >= 0; i--) {
+		const h = /^##\s/.test(out[i]) ? parseHeading(out[i]) : null;
+		if (h?.level !== 2 || !h.choice || h.source || !/^(?:advanced|mastery)\s+moves$/i.test(h.text))
+			continue;
+		const page = parseSection(raw, h.text);
+		if (!page) continue;
+		const end = sectionEnd(out, i + 1);
+		const rest = dropFilled(out.slice(i + 1, end), optionLines(page.groups));
+		out.splice(i, end - i, formatHeading({ ...h, source }), ...rest);
+	}
+	return out;
+}
+
+// An options section's lines, less the options and rules that were filled in,
+// with a blank line after them if `blankAfter`.
+function dropFilled(section, filled, blankAfter = !!section.length && isBlank(section.at(-1))) {
+	const heads = new Set(filled.filter((l) => /^###\s/.test(l)).map((l) => l.trimEnd()));
+	// The page's credit, before its first option.
+	const first = filled.findIndex((l) => /^###\s/.test(l));
+	const lead = new Set(
+		filled.slice(0, first === -1 ? filled.length : first).filter((l) => l.trim()),
+	);
+	const rules = filled.some((l) => /^---\s*$/.test(l));
+	const out = [];
+	let skipping = false;
+	for (const l of section) {
+		const rule = /^---\s*$/.test(l);
+		if (/^###\s/.test(l)) skipping = heads.has(l.trimEnd());
+		else if (rule) skipping = false;
+		if (skipping || (rule && rules) || lead.has(l)) continue;
+		if (!l.trim() && out.length && !out.at(-1).trim()) continue;
+		out.push(l);
+	}
+	while (out.length && !out.at(-1).trim()) out.pop();
+	if (blankAfter) out.push('');
+	return out;
 }
 
 // A spell's level, from the tag its heading carries: "Level 3" → 3; rotes,
