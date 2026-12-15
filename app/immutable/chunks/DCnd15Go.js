@@ -49,7 +49,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 [15 Coin] [2 Weight] [+1 Armor] **Shield**  
 [90 Coin] [3 Weight] [+1 Armor] **Tower Shield of Proof** *clumsy, cover*  
 
-Armor is [hard to make](Historically, Chainmail cost around 300 coin, and full plate might have cost 500 to 900 coin. For game balance reasons, the prices above are used. They are more in line with prices of mass-produced breastplates, corslets, and lance armor in the 16th and 17th centuries. A significant (50-75%) portion of the cost to make of armor was the straps, padding, etc and not the metal. Chainmail never became very cheap, as it was heavily labor-intensive to link and rivet each individual ring, but it was more comfortable and easier to move in.), heavy, difficult to wear, and damned uncomfortable. Some classes are trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
+Armor is [hard to make](Historically, Chainmail cost around 300 coin, and full plate might have cost 500 to 900 coin. For game balance reasons, the prices above are used. Scale is also more in line with prices of mass-produced breastplates, corslets, and lance armor in the 16th and 17th centuries. Chainmail never became very cheap, as it was heavily labor-intensive to link and rivet each individual ring, but it was more comfortable and easier to move in. A significant (50-75%) portion of the cost to make of armor was the straps, padding, etc and not the metal.), heavy, difficult to wear, and damned uncomfortable. Some classes are trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
 
 ### Armor Tags
 _n Armor_: It protects you from harm. When you take damage, subtract your armor from the total. If you have more than one item with _n Armor_, only the highest value counts.
@@ -162,6 +162,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 **A custom item from a blacksmith** [50 Coin] plus normal cost
 **Repairs to a mundane item** 25% of the item's cost
 **Production of an item at cost** 50% of the item's cost
+**A fair deal for selling used gear** 50% of the item's cost
 
 ### Transport
 [1 Coin] **Passage on a safe route**
