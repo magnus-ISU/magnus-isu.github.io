@@ -879,8 +879,24 @@ function onStatPointerDown(e, ab) {
 function adjustStat(ab, delta) {
 	pushUndo();
 	const lines = cs.value.split('\n');
+	const con = parsed.stats.CON ?? 0;
 	lines[2] = rewriteStats(lines[2], (s) => (s.ab === ab ? { ...s, mod: s.mod + delta } : s));
+	hpForCon(lines, con);
 	cs.value = lines.join('\n');
+}
+
+// After a change to CON (lines[2]), max HP changes by 3 per point: a rise
+// heals by as much, and a fall only brings HP down to the new max.
+function hpForCon(lines, oldCon) {
+	const con = Object.fromEntries(parseStatParts(lines[2]).map((s) => [s.ab, s.mod])).CON ?? 0;
+	if (con === oldCon || parsed.baseHp === null || parsed.hp === null) return;
+	const max = parsed.baseHp + 3 * con;
+	const hp = con > oldCon ? parsed.hp + 3 * (con - oldCon) : Math.min(parsed.hp, max);
+	const parts = lines[1].split(',').map((p) => p.trim());
+	const idx = parts.findIndex((p) => /^HP\s/i.test(p) && !/^Base/i.test(p));
+	if (idx === -1) return;
+	parts[idx] = `HP ${hp}`;
+	lines[1] = parts.join(', ');
 }
 
 // Swapping moves the values; a debility stays with its stat (Weak is STR's).
@@ -891,6 +907,7 @@ function swapStats(a, b) {
 	lines[2] = rewriteStats(lines[2], (s) =>
 		s.ab === a ? { ...s, mod: mods[b] ?? 0 } : s.ab === b ? { ...s, mod: mods[a] ?? 0 } : s,
 	);
+	hpForCon(lines, mods.CON ?? 0);
 	cs.value = lines.join('\n');
 }
 
