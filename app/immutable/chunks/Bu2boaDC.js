@@ -242,8 +242,7 @@ _Applied_: It's only useful when carefully applied to a person or to something t
 _Touch_: It's used by touching it to the target's skin.
 
 ### Weapon Tags
-
-Weapons may have tags that are primarily there to help you describe them \\(like Rusty or Glowing\\) but these tags have a specific, mechanical effect.
+Weapons may have tags that are primarily there to help you describe them (like *Rusty* or *Glowing*) but these tags have a specific, mechanical effect.
 
 _Forceful_: It can knock someone back a pace, maybe even off their feet.
 
@@ -253,31 +252,26 @@ _Thrown_: Designed to be thrown at someone (about *near* range) to hurt them. If
 
 _Ammo_: It counts as ammunition for appropriate ranged weapons. **Volley** allows you to expend a full quiver/container of ammo rather than suffer worse consequences.
 
+_Reload_: After you attack with it, it takes more than a moment to reset for another attack.
+
 _+n Damage_: It is particularly harmful to your enemies. When you deal damage, you add _n_ to it.
 
 _+n Piercing_: It goes right through armor. When you deal damage with _n_ piercing, you subtract _n_ from the enemy's armor for that attack.
 
 _Ignores Armor_: Don't subtract armor from the damage taken.
 
-_Reload_: After you attack with it, it takes more than a moment to reset for another attack.
-
 _Precise_: It rewards careful strikes. You use DEX to hack and slash with this weapon, not STR.
 
 _Two-handed_: It takes two hands to use it effectively.
 
 ### Weapon Ranges
-
 Weapons have tags to indicate the range at which they are useful. Dungeon World doesn't inflict penalties or grant bonuses for "optimal range" or the like, but
 - if your weapon is *Hand* and an enemy with a *Close* weapon is ten yards away, you'll have to justify how your opponent isn't getting a free attack on you before you manage to close the distance.
 - if your weapon is *Reach* and an enemy has a *Hand* weapon, you likely get a free attack on them, but hope you can keep them at range.
 
 _Hand_: It's useful for attacking something within your reach, no further.
-
 _Close_: It's useful for attacking something at arm's reach plus a foot or two.
-
 _Reach_: It's useful for attacking something that's several feet away—maybe as far as ten.
-
 _Near, Thrown_: It's useful for attacking if you can see the whites of their eyes.
-
 _Far_: It's useful for attacking something in shouting distance.
 `;export{e as default};

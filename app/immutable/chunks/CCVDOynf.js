@@ -93,7 +93,7 @@ Choose four: (?4)
 [1 Weight] **Potion of Forgetfulness**, which you have forgotten why you have
 [1 Weight] **Potion of Flame** *dangerous*. It was the last thing your imprisoned friend gave you
 [3 Weight] **Portable Alembic and Burner**; you can brew without a laboratory
-[10 Weight Stored] **Bombard** *far, slow, inaccurate, messy, +15 damage* drawn by a loyal horse
+[10 Weight Stored] **Bombard** *far, reload, inaccurate, messy, +15 damage* drawn by a loyal horse
 
 ## Stats
 Damage: d4, HP: 16+Constitution, Load: 12+STR
