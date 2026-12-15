@@ -47,10 +47,6 @@ function headerLineCount(text) {
 	return (text.split('\n')[0] || '').includes(',') ? 4 : 2;
 }
 
-// --- Collapsed-section display layer ---
-// The textarea shows a stripped view where collapsed (::) section bodies are hidden.
-// The store always holds the full text.
-
 // An h2 heading line, parsed (see headings.js), or null for any other line.
 function parseH2(line) {
 	if (!line.startsWith('## ')) return null;
@@ -71,102 +67,6 @@ function rewriteSectionHeading(text, sectionName, change) {
 		return lines.join('\n');
 	}
 	return null;
-}
-
-function stripCollapsed(full) {
-	const lines = full.split('\n');
-	const hc = headerLineCount(full);
-	const out = [];
-	let skipping = false;
-	for (let i = 0; i < lines.length; i++) {
-		if (i < hc) {
-			out.push(lines[i]);
-			continue;
-		}
-		const h = parseH2(lines[i]);
-		if (h) skipping = h.collapsed;
-		// A collapsed section, heading and all, is not in the editor.
-		if (!skipping) out.push(lines[i]);
-	}
-	return out.join('\n');
-}
-
-// The collapsed sections, each with where it goes back: before the next shown
-// h2, found by its name (the n-th of that name), or failing that by its place
-// among the shown h2s (`index`); after the last one: `index` past the end.
-// While a heading is being typed its name changes on every key, so the place
-// keeps a section from falling to the end.
-const h2Key = (line) => parseH2(line)?.text.trim().toLowerCase() ?? null;
-
-function getCollapsedSections(full) {
-	const lines = full.split('\n');
-	const sections = [];
-	const seen = new Map();
-	let cur = null;
-	let pending = [];
-	let index = 0;
-	for (let i = headerLineCount(full); i < lines.length; i++) {
-		const h = parseH2(lines[i]);
-		if (h) {
-			if (cur) pending.push(cur);
-			cur = null;
-			if (h.collapsed) {
-				cur = [lines[i]];
-				continue;
-			}
-			const key = h2Key(lines[i]);
-			const n = seen.get(key) ?? 0;
-			seen.set(key, n + 1);
-			for (const s of pending) sections.push({ anchor: key, n, index, lines: s });
-			pending = [];
-			index++;
-			continue;
-		}
-		if (cur) cur.push(lines[i]);
-	}
-	if (cur) pending.push(cur);
-	for (const s of pending) sections.push({ anchor: null, n: 0, index: Infinity, lines: s });
-	return sections;
-}
-
-function reconstruct(displayText, sections) {
-	const lines = displayText.split('\n');
-	const hc = headerLineCount(displayText);
-	// Where each shown h2 is, by name and by place.
-	const h2s = [];
-	const seen = new Map();
-	for (let i = hc; i < lines.length; i++) {
-		if (!parseH2(lines[i])) continue;
-		const key = h2Key(lines[i]);
-		const n = seen.get(key) ?? 0;
-		seen.set(key, n + 1);
-		h2s.push({ i, key, n });
-	}
-	const at = new Map(); // line index → sections that go before it
-	for (const s of sections) {
-		let h = s.anchor !== null && h2s.find((x) => x.key === s.anchor && x.n === s.n);
-		if (!h && s.index !== Infinity) h = h2s[s.index];
-		const i = h ? h.i : lines.length;
-		if (!at.has(i)) at.set(i, []);
-		at.get(i).push(s);
-	}
-	const out = [];
-	for (let i = 0; i <= lines.length; i++) {
-		for (const s of at.get(i) ?? []) out.push(...s.lines);
-		if (i < lines.length) out.push(lines[i]);
-	}
-	return out.join('\n');
-}
-
-let displayValue = $state(stripCollapsed(cs.value));
-
-$effect(() => {
-	displayValue = stripCollapsed(cs.value);
-});
-
-function onDisplayInput() {
-	const sections = getCollapsedSections(cs.value);
-	cs.value = reconstruct(displayValue, sections);
 }
 
 // --- Multi-character tabs ---
@@ -404,12 +304,12 @@ const wornArmor = $derived(bodyStats.armor);
 const totalArmor = $derived((parsed.armor ?? 0) + wornArmor);
 
 const placeholders = $derived.by(() => {
-	if (!displayValue.trim()) {
+	if (!cs.value.trim()) {
 		return [
 			'Shift+click or long-press a class in the sidebar to get started, or open a class and click its name, or press right to type anything',
 		];
 	}
-	const lines = displayValue.split('\n');
+	const lines = cs.value.split('\n');
 	// A plain document (first line has no comma) only has a title + image header.
 	const hints = (lines[0] || '').includes(',')
 		? [
@@ -1248,6 +1148,24 @@ async function onBodyDblClick(e) {
 	if (!el) return;
 	diceRing?.dismiss();
 	openEditor(el, sourceOffsetAt(el, e.clientX, e.clientY));
+}
+
+// While editing, a press on another line of the sheet (or beside it) saves the
+// edit and goes on editing there. A press anywhere else (the header, spells
+// filled in from a spell page, counters…) ends the edit, as leaving it does.
+function onBodyMouseDownEditing(e) {
+	const le = lineEdit;
+	if (!le || e.button !== 0 || le.ed.contains(e.target)) return;
+	if (e.target.closest(NO_LINE_EDIT)) return;
+	const el = e.target.closest('[data-ln]') ?? lineAtPoint(e.target, e.clientX, e.clientY);
+	const r = el && srcRange(el, editCtx());
+	if (!r) return;
+	// Keeps the focus in the editor, so leaving it doesn't end the edit first.
+	e.preventDefault();
+	const text = editorText(le.ed);
+	const delta = lineCount(text) - (le.range.j - le.range.i + 1);
+	const caret = sourceOffsetAt(el, e.clientX, e.clientY);
+	commitEdit(le, text, { idx: r.i > le.range.j ? r.i + delta : r.i, caret });
 }
 
 // Open the editor on `el`, or (`phantom`) on a blank line, which shows as
@@ -2097,7 +2015,7 @@ function expandSection(sectionName) {
 	</div>
 
 	<div class="sheet-editor">
-		<TextBox bind:value={displayValue} {placeholders} rows={12} oninput={onDisplayInput} onkeydown={(e) => {
+		<TextBox bind:value={cs.value} {placeholders} rows={12} onkeydown={(e) => {
 			if (e.key === 'ArrowRight' && !cs.value.trim()) {
 				e.preventDefault();
 				cs.value = charSheetDefault;
@@ -2309,8 +2227,10 @@ function expandSection(sectionName) {
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div class="char-body" bind:this={charBodyEl} onmousedown={(e) => {
 					if (e.target.closest(COUNTER_ICON_SEL)) e.preventDefault();
+					onBodyMouseDownEditing(e);
 				}} ondblclick={onBodyDblClick} onclick={(e) => {
-					if (e.target.closest('.line-editor')) return;
+					// Still editing: the click went on to another line (onBodyMouseDownEditing).
+					if (lineEditing || e.target.closest('.line-editor')) return;
 					// An unresolved choice: clicking anywhere on an option picks it,
 					// ahead of whatever the option's content would do once it is yours.
 					const option = e.target.closest('.choice-opt');
