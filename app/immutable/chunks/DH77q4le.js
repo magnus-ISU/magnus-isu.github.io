@@ -49,7 +49,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 [15 Coin] [2 Weight] [+1 Armor] **Shield**  
 [90 Coin] [3 Weight] [+1 Armor] **Tower Shield of Proof** *clumsy, cover*  
 
-Armor is heavy, difficult to wear and is damned uncomfortable. Some classes are better trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
+Armor is [hard to make](Historically, Chainmail and Scale Armor were similar in cost, between 150 to 300 coin, and full plate might have costed 750 to 900 coin. For game balance reasons, the prices above are used), heavy, difficult to wear and is damned uncomfortable. Some classes are trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
 
 ### Armor Tags
 _n Armor_: It protects you from harm. When you take damage, subtract your armor from the total. If you have more than one item with _n Armor_, only the highest value counts.
@@ -137,129 +137,81 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 ## The Wider World
 
+### Meals
+[1 Coin] **A hearty meal for one**
+[1 Coin] **A poor meal for a family**
+[5 Coin] **A feast** per person
+
 ### Services
-
 [2 Coin] **A week's stay at a peasant inn**
-
 [10 Coin] **A week's stay at a civilized inn**
-
 [30 Coin] **A week's stay at the fanciest inn in town**
 
 [10 Coin] **A month's unskilled mundane labor**
-
 [30 Coin] **A month's pay for enlistment in an army**
 
 [50+ Coin] **A custom item from a blacksmith** base item cost + 50
-
 [5 Coin] **A night's "companionship"**
-
 [5 Coin] **An evening of song and dance**
-
 [20 Coin] **Escort for a day along a bandit-infested road**
-
-[54 Coin] **Escort for a day along a monster-infested road**
-
+[50 Coin] **Escort for a day along a monster-infested road**
 [120 Coin] **An assassination**
-
 [5 Coin] **Healing from a chirurgeon**
-
 [4 Coin] **A month's prayers for the departed**
 
 **Repairs to a mundane item** 25% of the item's cost
 
-### Meals
-
-[1 Coin] **A hearty meal for one**
-
-[1 Coin] **A poor meal for a family**
-
-[5 Coin] **A feast** per person
-
 ### Transport
+[1 Coin] **Passage on a safe route**
+[10 Coin] **Passage on a tough route**
+[100 Coin] **Passage on a dangerous route**
 
 [50 Coin] **Cart and Donkey, sworn to carry your burdens** load 20
-
 [75 Coin] **Horse** load 10
-
 [400 Coin] **Warhorse** load 12
-
 [150 Coin] **Wagon** load 40
 
 [50 Coin] **Barge** load 15
-
 [150 Coin] **River boat** load 20
-
-[5k Coin] **Merchant ship** load 200
-
-[20k Coin] **War ship** load 100
-
-[1 Coin] **Passage on a safe route**
-
-[10 Coin] **Passage on a tough route**
-
-[100 Coin] **Passage on a dangerous route**
+[5,000 Coin] **Merchant ship** load 200
+[20,000 Coin] **War ship** load 100
 
 ### Land and Buildings
-
 [20 Coin] **A hovel**
-
 [100 Coin] **A cottage**
-
 [900 Coin] **A craftsman's house**
-
 [2500 Coin] **A merchant's house**
+[50,000 Coin] **A mansion**
 
-[50k Coin] **A mansion**
-
-[75k Coin] **A keep**
-
-[250k Coin] **A castle**
-
-[1M Coin] **A grand castle**
+[75,000 Coin] **A keep**
+[250,000 Coin] **A castle**
+[1,000,000 Coin] **A grand castle**
 
 **A month's upkeep** 1% of the cost
 
 ### Bribes
-
 [5 Coin] **A spilled secret**
-
 [15 Coin] **A peasant dowry**
-
 [100 Coin] **"Protection" for a small business**
-
 [40 Coin] **A government bribe**
-
 [80 Coin] **A compelling bribe**
-
 [500 Coin] **An offer you can't refuse**
 
 ### Gifts and Finery
-
 [1 Coin] **A peasant gift**
-
 [55 Coin] **A fine gift**
-
 [200 Coin] **A noble gift**
-
 [75 Coin] **A ring or cameo**
-
 [105 Coin] **Finery**
-
 [350 Coin] **A fine tapestry**
-
-[5k Coin] **A crown fit for a king**
+[5,000 Coin] **A crown fit for a king**
 
 ### Hoards
-
 [2 Coin] **A goblin's stash**
-
 [5 Coin] **A lizardman's trinkets**
-
 [80 Coin] **A "priceless" sword**
-
 [250 Coin] **An orc warchief's tribute**
-
-[130k Coin] **A dragon's mound of coins and gems**
+[130,000 Coin] **A dragon's mound of coins and gems**
 
 ## Tags
 
