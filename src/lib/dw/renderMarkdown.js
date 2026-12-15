@@ -324,6 +324,9 @@ export function renderMarkdown(src, opts = {}) {
 			.replace(/_(.+?)_/g, '<em>$1</em>')
 			.replace(/`(.+?)`/g, '<code>$1</code>')
 			.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, href) => {
+				// [12 Coin](tooltip): the coin itself is drawn below.
+				if (/ Coin$/i.test(text) && /\s/.test(href) && !/^https?:\/\//.test(href))
+					return `<span class="lore-tip coin-tip" data-tip="${makeTip(href)}">[${text}]</span>`;
 				function makeTip(raw) {
 					// eslint-disable-next-line no-control-regex
 					return raw.replace(/\x01/g, '&#10;').replace(/"/g, '&quot;');
@@ -343,9 +346,16 @@ export function renderMarkdown(src, opts = {}) {
 				return `<a href="${href}">${text}</a>`;
 			})
 			.replace(/\[([^\]]+) Coin\]/gi, (_, val) => {
-				const fs = Math.min(50, Math.floor(130 / val.length));
+				// Up to 3 characters fit a coin; longer values get a gold bar of one
+				// fixed width, in the same font size as a 3-character coin.
+				const bar = val.length > 3;
+				const fs = bar ? 43 : Math.min(50, Math.floor(130 / val.length));
+				const w = bar ? 280 : 100;
 				const gid = `cg${coinId++}`;
-				return `<svg class="coin-icon" width="24" height="24" style="display:inline-block;vertical-align:middle;transform:translateY(-1px)" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="48" fill="url(#${gid})" stroke="#a07020" stroke-width="3"/><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0d060"/><stop offset="100%" stop-color="#c9952a"/></linearGradient></defs><text x="50" y="54" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="bold" fill="#3d2200" font-family="sans-serif">${val}</text></svg>`;
+				const shape = bar
+					? `<rect x="2" y="8" width="276" height="84" rx="14" fill="url(#${gid})" stroke="#a07020" stroke-width="3"/>`
+					: `<circle cx="50" cy="50" r="48" fill="url(#${gid})" stroke="#a07020" stroke-width="3"/>`;
+				return `<svg class="coin-icon${bar ? ' coin-bar' : ''}" width="${w * 0.24}" height="24" style="display:inline-block;vertical-align:middle;transform:translateY(-1px);width:${w * 0.24}px;height:24px" viewBox="0 0 ${w} 100" xmlns="http://www.w3.org/2000/svg">${shape}<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0d060"/><stop offset="100%" stop-color="#c9952a"/></linearGradient></defs><text x="${w / 2}" y="54" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="bold" fill="#3d2200" font-family="sans-serif">${val}</text></svg>`;
 			})
 			.replace(
 				/\[(\+?\d+) Armor( Stored)?\]/gi,
