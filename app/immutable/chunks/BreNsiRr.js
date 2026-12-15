@@ -43,13 +43,13 @@ The stats below are for typical items. There are, of course, variations. A dull 
 
 ### Armor List
 [10 Coin] [1 Weight] [1 Armor] **Leather Cuirass**  
-[80 Coin] [2 Weight] [1 Armor] **Chainmail and Gambeson** *+1 armor vs cuts*  
-[150 Coin] [3 Weight] [2 Armor] **Scale Armor** *clumsy*  
-[400 Coin] [4 Weight] [3 Armor] **Full Plate** *clumsy*  
+[150 Coin] [2 Weight] [1 Armor] **Chainmail and Gambeson** *+1 armor vs cuts*  
+[75 Coin] [3 Weight] [2 Armor] **Scale Armor** *clumsy*  
+[350 Coin] [4 Weight] [3 Armor] **Full Plate** *clumsy*  
 [15 Coin] [2 Weight] [+1 Armor] **Shield**  
 [90 Coin] [3 Weight] [+1 Armor] **Tower Shield of Proof** *clumsy, cover*  
 
-Armor is [hard to make](Historically, Chainmail and Scale Armor were similar in cost, between 150 to 300 coin, and full plate might have costed 500 to 900 coin. For game balance reasons, the prices above are used), heavy, difficult to wear and is damned uncomfortable. Some classes are trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
+Armor is [hard to make](Historically, Chainmail cost around 300 coin, and full plate might have cost 500 to 900 coin. For game balance reasons, the prices above are used. They are more in line with prices of mass-produced breastplates, corslets, and lance armor in the 16th and 17th centuries. A significant (50-75%) portion of the cost to make of armor was the straps, padding, etc and not the metal. Chainmail never became very cheap, as it was heavily labor-intensive to link and rivet each individual ring, but it was more comfortable and easier to move in.), heavy, difficult to wear and is damned uncomfortable. Some classes are trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
 
 ### Armor Tags
 _n Armor_: It protects you from harm. When you take damage, subtract your armor from the total. If you have more than one item with _n Armor_, only the highest value counts.
@@ -147,19 +147,21 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 [10 Coin] **A week's stay at a civilized inn**
 [30 Coin] **A week's stay at the fanciest inn in town**
 
+[5 Coin] **Healing from a chirurgeon**
+[5 Coin] **A month's prayers for the departed**
+[5 Coin] **A night's "companionship"**
+[5 Coin] **An evening of song and dance**
+
 [10 Coin] **A month's unskilled mundane labor**
 [30 Coin] **A month's pay for enlistment in an army**
 
-[50+ Coin] **A custom item from a blacksmith** base item cost + 50
-[5 Coin] **A night's "companionship"**
-[5 Coin] **An evening of song and dance**
 [20 Coin] **Escort for a day along a bandit-infested road**
 [50 Coin] **Escort for a day along a monster-infested road**
 [120 Coin] **An assassination**
-[5 Coin] **Healing from a chirurgeon**
-[4 Coin] **A month's prayers for the departed**
 
+**A custom item from a blacksmith** [50 Coin] plus normal cost
 **Repairs to a mundane item** 25% of the item's cost
+**Production of an item at cost** 50% of the item's cost
 
 ### Transport
 [1 Coin] **Passage on a safe route**
