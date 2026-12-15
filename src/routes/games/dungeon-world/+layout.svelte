@@ -135,14 +135,18 @@ const classOf = (text) =>
 
 // A class in the sidebar, long pressed or shift+clicked: with a blank sheet
 // open on the character sheet page, a new character in it (a second Fighter
-// too); otherwise your first character of that class, or else a new one.
+// too); otherwise your first character of that class, or else a new one. If
+// that character is already open, another new one.
 async function startSheet(item) {
 	const resolved = resolveClassItem(item);
 	const sheet = await loadClassSheet(resolved, getArtUrl(resolved.slug || item.slug));
 	if (!sheet) return;
 	const cls = classOf(sheet);
+	// On the character sheet, already on a character of that class: another one.
+	const onSheet = currentSlug === 'character-sheet';
+	const another = onSheet && !!cls && classOf(characterSheet.value) === cls;
 	const have =
-		currentSlug === 'character-sheet' && characterSheet.isEmpty
+		(onSheet && characterSheet.isEmpty) || another
 			? undefined
 			: Array.from({ length: characterSheet.slotCount }, (_, i) => i).find(
 					(i) => cls && classOf(characterSheet.slotText(i)) === cls,
