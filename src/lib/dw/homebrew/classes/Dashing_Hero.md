@@ -23,7 +23,7 @@ When you **test an opponent's defenses with blade and footwork**, roll+DEX. On a
 - You learn something about their fighting style — ask the GM one Discern Realities question about them
 
 ### True Love and High Adventure
-When you **attempt to enact a daring plan or defend the honor of a friend or lover**, hold 3 Daring. You can spend 1 Daring to take +1 to any You Seem a Decent Fellow, Defy Danger, or Daring Devil roll made to advance your daring plan or defend their honor. You lose all Daring after successfully defending their honor or finishing your plan. [3 Charges]
+When you **attempt to enact a daring plan or defend the honor of a friend or lover**, hold 3 Daring. You can spend 1 Daring to take +1 to any Daring Devil, You Seem a Decent Fellow, or Defy Danger roll made to advance your daring plan or defend their honor. You lose all Daring after successfully defending their honor or finishing your plan. [3 Charges]
 
 ### Plan of Action
 There is always a chandelier, rope, window, cart, easily-spooked herd of livestock, or similar unusual environmental hazard handy in any situation in which it would be convenient for you and remotely plausible.
