@@ -323,7 +323,10 @@ export function renderMarkdown(src, opts = {}) {
 			.replace(/\*(.+?)\*/g, '<em>$1</em>')
 			.replace(/_(.+?)_/g, '<em>$1</em>')
 			.replace(/`(.+?)`/g, '<code>$1</code>')
-			.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, href) => {
+			// [→text]: plain text at the right end of its line, like a spell's
+			// level ([→text](tooltip) is the same with a tooltip).
+			.replace(/\[→([^\]]+)\](?!\()/g, '<span class="right-tag">$1</span>')
+			.replace(/\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)/g, (_, text, href) => {
 				// [12 Coin](tooltip): the coin itself is drawn below.
 				if (/ Coin$/i.test(text) && /\s/.test(href) && !/^https?:\/\//.test(href))
 					return `<span class="lore-tip coin-tip" data-tip="${makeTip(href)}">[${text}]</span>`;
@@ -339,9 +342,13 @@ export function renderMarkdown(src, opts = {}) {
 				const quotedMatch = href.match(/^"(.+)"$/s);
 				if (quotedMatch)
 					return `<span class="lore-tip" data-tip="${makeTip(quotedMatch[1])}">${text}</span>`;
-				// [text](tooltip with spaces) — contains a space, not a URL
+				// [text](tooltip with spaces) — contains a space, not a URL.
+				// [→text](…) sits at the right end of its line; the arrow isn't
+				// shown (write \→ for a visible one).
 				if ((/\s/.test(href) || /\x01/.test(href)) && !/^https?:\/\//.test(href)) {
-					return `<span class="lore-tip" data-tip="${makeTip(href)}">${text}</span>`;
+					const right = text.startsWith('→');
+					const cls = right ? 'lore-tip source-tip' : 'lore-tip';
+					return `<span class="${cls}" data-tip="${makeTip(href)}">${right ? text.slice(1) : text}</span>`;
 				}
 				return `<a href="${href}">${text}</a>`;
 			})

@@ -40,7 +40,7 @@ Add a Level 1 Cleric Miracle to your spellbook. You can scribe cleric Miracles t
 
 ### Elf
 Detect Magic is a cantrip for you.
-(?*>Spells) ### Detect Magic <span style="float:right" >Divination 0</span>
+(?*>Spells) ### Detect Magic [→Divination 0]
 (?*>Spells) One of your senses is briefly attuned to magic. The GM will tell you what here is magical, and what it appears to do.
 
 ### Wild Mage

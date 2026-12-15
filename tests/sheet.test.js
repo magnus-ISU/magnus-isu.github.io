@@ -52,7 +52,7 @@ function sections(text) {
 const spellNames = (lines) =>
 	lines
 		.filter((l) => l.startsWith('### '))
-		.map((l) => parseHeading(l).text.replace(/\s*<span.*$/, ''));
+		.map((l) => parseHeading(l).text.replace(/\s*\[→.*$/, ''));
 
 test('the class title is a collapsible h2 and the credit is left off', () => {
 	const text = sheet('homebrew/classes/Fighter.md');
@@ -144,13 +144,13 @@ test('the cleric has Miracles: rotes to start with, tagged with where they came 
 	const cleric = sections(shown(text));
 	assert.ok(!cleric.has('Spells'));
 	assert.deepEqual(spellNames(cleric.get('Miracles')), ['Light', 'Sanctify', 'Guidance']);
-	assert.ok(cleric.get('Miracles').includes('### Light <span style="float:right">Rote</span>'));
+	assert.ok(cleric.get('Miracles').includes('### Light [→Rote]'));
 	const options = cleric.get('Spell Options');
 	// Not collapsed: the cleric picks four from it right away.
 	assert.equal(options[0], '## Spell Options (?>Miracles) :: Cleric Miracles');
 	assert.ok(!spellNames(options).includes('Light'));
-	assert.ok(options.includes('### Bless <span style="float:right">Level 1</span>'));
-	assert.ok(options.includes('### Heal <span style="float:right">Level 7</span>'));
+	assert.ok(options.includes('### Bless [→Level 1]'));
+	assert.ok(options.includes('### Heal [→Level 7]'));
 });
 
 test('the druid has an empty, collapsed Bindings; the whispers are options', () => {
@@ -219,7 +219,7 @@ test('a picked spell of a new level gets a rule before it, one of the same level
 	const spells = sections(text).get('Spells');
 	const order = spells
 		.filter((l) => l === '---' || l.startsWith('### '))
-		.map((l) => (l === '---' ? '---' : parseHeading(l).text.replace(/\s*<span.*$/, '')));
+		.map((l) => (l === '---' ? '---' : parseHeading(l).text.replace(/\s*\[→.*$/, '')));
 	assert.deepEqual(order.slice(-6), [
 		'Magic Missiles',
 		'---',
@@ -233,7 +233,7 @@ test('a picked spell of a new level gets a rule before it, one of the same level
 const spellOrder = (lines) =>
 	lines
 		.filter((l) => l === '---' || l.startsWith('### '))
-		.map((l) => (l === '---' ? '---' : parseHeading(l).text.replace(/\s*<span.*$/, '')));
+		.map((l) => (l === '---' ? '---' : parseHeading(l).text.replace(/\s*\[→.*$/, '')));
 
 test('a pick of a lower level goes in among its level, not at the end', () => {
 	let text = sheet('homebrew/classes/Living_Magus.md');

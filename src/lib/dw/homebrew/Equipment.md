@@ -49,7 +49,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 [15 Coin] [2 Weight] [+1 Armor] **Shield**  
 [90 Coin] [3 Weight] [+1 Armor] **Tower Shield of Proof** *clumsy, cover*  
 
-Armor is [hard to make](Historically, Chainmail and Scale Armor were similar in cost, between 150 to 300 coin, and full plate might have costed 750 to 900 coin. For game balance reasons, the prices above are used), heavy, difficult to wear and is damned uncomfortable. Some classes are trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
+Armor is [hard to make](Historically, Chainmail and Scale Armor were similar in cost, between 150 to 300 coin, and full plate might have costed 500 to 900 coin. For game balance reasons, the prices above are used), heavy, difficult to wear and is damned uncomfortable. Some classes are trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
 
 ### Armor Tags
 _n Armor_: It protects you from harm. When you take damage, subtract your armor from the total. If you have more than one item with _n Armor_, only the highest value counts.
@@ -191,7 +191,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 
 ### Bribes
 [5 Coin] **A spilled secret**
-[15 Coin] **A peasant dowry**
+[40 Coin] **A peasant dowry**
 [100 Coin] **"Protection" for a small business**
 [40 Coin] **A government bribe**
 [80 Coin] **A compelling bribe**

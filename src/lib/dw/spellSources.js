@@ -62,10 +62,10 @@ export function parseSpellPage(raw) {
 			groups.push(group);
 			spell = null;
 		} else if (h?.level === 3 && group) {
-			const tagged = /<span\b/i.test(line) || /\b(?:cantrip|rote|level\s+\d+)\b/i.test(h.text);
+			const tagged = TAG_RE.test(line) || /\b(?:cantrip|rote|level\s+\d+)\b/i.test(h.text);
 			const tag = /\d/.test(group.name) ? group.name : group.name.replace(/s$/, '');
 			spell = [
-				tagged ? line.trimEnd() : `${line.trimEnd()} <span style="float:right">${tag}</span>`,
+				tagged ? line.trimEnd() : `${line.trimEnd()} [→${tag}]`,
 			];
 			group.spells.push(spell);
 		} else if (spell) {
@@ -87,10 +87,18 @@ export function optionLines(groups) {
 		]);
 }
 
-// "### Fireball <span …>Level 3</span>" → "Fireball"
+// A spell heading's tag, right-aligned: "### Fireball [→Level 3]".
+// Sheets saved before this used <span style="float:right">Level 3</span>.
+const TAG_RE = /\[→([^\]]*)\](?!\()|<span[^>]*>([^<]*)</;
+const tagOf = (line) => {
+	const m = line.match(TAG_RE);
+	return m && (m[1] ?? m[2]).trim();
+};
+
+// "### Fireball [→Level 3]" → "Fireball"
 const spellName = (line) =>
 	parseHeading(line)
-		?.text.replace(/\s*<span.*$/, '')
+		?.text.replace(/\s*(\[→|<span).*$/, '')
 		.trim() ?? '';
 
 // "Wizard Spells" → "spells/Wizard_Spells"
@@ -225,7 +233,7 @@ export function expandSpellSources(lines, getPage, { pick = true, collapsed, kno
 // cantrips ("Cantrip", "Illusion 0") and whispers → 0. Null for a heading
 // without one.
 function rankOf(line) {
-	const tag = line.match(/<span[^>]*>([^<]*)</)?.[1];
+	const tag = tagOf(line);
 	if (tag == null) return null;
 	return /whisper|cantrip|rote/i.test(tag) ? 0 : Number(tag.match(/\d+/)?.[0] ?? 0);
 }
@@ -233,7 +241,7 @@ function rankOf(line) {
 // Its group: the level, or for level 0 which kind it is, since rotes,
 // cantrips and whispers each go in a group of their own.
 function groupKey(line) {
-	const tag = line.match(/<span[^>]*>([^<]*)</)?.[1] ?? '';
+	const tag = tagOf(line) ?? '';
 	return /whisper/i.test(tag) ? 'whisper' : /rote/i.test(tag) ? 'rote' : String(rankOf(line));
 }
 

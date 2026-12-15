@@ -313,7 +313,22 @@ function onLoreTipOver(e) {
 		loreTipEl.className = 'lore-tooltip';
 		document.body.appendChild(loreTipEl);
 	}
-	loreTipEl.textContent = target.dataset.tip;
+	// Links in the tooltip, [text](https://…), are real links.
+	loreTipEl.replaceChildren();
+	const tip = target.dataset.tip;
+	const linkRe = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+	let at = 0;
+	for (const m of tip.matchAll(linkRe)) {
+		loreTipEl.append(tip.slice(at, m.index));
+		const a = document.createElement('a');
+		a.href = m[2];
+		a.textContent = m[1];
+		a.target = '_blank';
+		a.rel = 'noopener';
+		loreTipEl.append(a);
+		at = m.index + m[0].length;
+	}
+	loreTipEl.append(tip.slice(at));
 	loreTipEl.classList.remove('visible');
 	const rect = target.getBoundingClientRect();
 	loreTipEl.style.left = '';
@@ -841,6 +856,16 @@ function onLoreTipOut(e) {
 		transition: opacity 0.12s ease-out, transform 0.12s ease-out;
 	}
 
+	:global(.lore-tooltip a) {
+		color: #e8b4bc;
+	}
+
+	:global(.dw-article .source-tip) {
+		float: right;
+		margin-left: 1em;
+		font-weight: normal;
+	}
+
 	:global(.lore-tooltip.visible) {
 		pointer-events: auto;
 		opacity: 1;
@@ -930,7 +955,14 @@ function onLoreTipOut(e) {
 		text-decoration: underline;
 	}
 
-	:global(.dw-article span[style*="float:right"]) {
+	:global(.dw-article .right-tag) {
+		float: right;
+		margin-left: 1em;
+		font-weight: normal;
+	}
+
+	:global(.dw-article span[style*="float:right"]),
+	:global(.dw-article .right-tag) {
 		color: #999;
 		font-size: 0.85em;
 	}

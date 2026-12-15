@@ -558,7 +558,7 @@ export function pickChoice(lines, id, optIndex, header) {
 //
 //   ### Elf
 //   Detect Magic is a cantrip for you.
-//   (?*>Spells) ### Detect Magic <span style="float:right">Divination 0</span>
+//   (?*>Spells) ### Detect Magic [→Divination 0]
 //   (?*>Spells) One of your senses is briefly attuned to magic. …
 //
 //   ### Acolyte
