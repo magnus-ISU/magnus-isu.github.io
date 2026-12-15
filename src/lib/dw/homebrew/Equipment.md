@@ -162,6 +162,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 **A custom item from a blacksmith** [50 Coin] plus normal cost
 **Repairs to a mundane item** 25% of the item's cost
 **Production of an item at cost** 50% of the item's cost
+**A fair deal for selling used gear** 50% of the item's cost
 
 ### Transport
 [1 Coin] **Passage on a safe route**
