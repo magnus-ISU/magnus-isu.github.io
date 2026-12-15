@@ -1,1 +1,0 @@
-import{C as e,F as t,L as n,Z as r,ct as i,it as a,st as o}from"../chunks/gBKmaqT9.js";import"../chunks/D-lUqesG.js";import"../chunks/DW8SHqHK.js";import{t as s}from"../chunks/BfkvgvIa.js";var c=n(`<h1 class="svelte-6rw1dw">Games</h1> <!>`,1);function l(n){var l=c();e(`6rw1dw`,e=>{r(()=>{a.title=`Games`})}),s(i(o(l),2),{}),t(n,l)}export{l as component};
