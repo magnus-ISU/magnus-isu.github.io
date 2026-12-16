@@ -1131,6 +1131,27 @@ function lineAtPoint(target, x, y) {
 	return best;
 }
 
+// What a point between two lines edits: the empty line there (a paragraph
+// break), where the arrows would stop, as { idx }, its stored line; or with
+// none (between list items, under a heading) the line above, as { el }. Null
+// when the point isn't between two lines.
+function gapAtPoint(target, x, y) {
+	const box = target.closest('.move-block, .h2-section, .h2-group') ?? charBodyEl;
+	const els = editableEls().filter((el) => box.contains(el));
+	const ctx = editCtx();
+	for (let k = 0; k + 1 < els.length; k++) {
+		const a = els[k].getBoundingClientRect();
+		const b = els[k + 1].getBoundingClientRect();
+		if (!(y > a.bottom && y < b.top && x >= Math.min(a.left, b.left) - 4)) continue;
+		const ra = srcRange(els[k], ctx);
+		const rb = srcRange(els[k + 1], ctx);
+		if (!ra) return null;
+		if (rb) for (let i = ra.j + 1; i < rb.i; i++) if (!ctx.stored[i]?.trim()) return { idx: i };
+		return { el: els[k] };
+	}
+	return null;
+}
+
 async function onBodyDblClick(e) {
 	if (lineEdit) return;
 	// The first click may have toggled an h3's glow, which renders it anew:
@@ -1147,7 +1168,14 @@ async function onBodyDblClick(e) {
 	if (!charBodyEl.contains(target) || target.closest(NO_LINE_EDIT)) return;
 	let el = target.closest('[data-ln]');
 	if (!el) el = lineAtPoint(target, e.clientX, e.clientY);
-	if (!el) return;
+	if (!el) {
+		const gap = gapAtPoint(target, e.clientX, e.clientY);
+		if (!gap) return;
+		diceRing?.dismiss();
+		if (gap.el) openEditor(gap.el, 'end');
+		else openAt({ idx: gap.idx, caret: 0 });
+		return;
+	}
 	diceRing?.dismiss();
 	openEditor(el, sourceOffsetAt(el, e.clientX, e.clientY));
 }
@@ -1159,15 +1187,34 @@ function onBodyMouseDownEditing(e) {
 	const le = lineEdit;
 	if (!le || e.button !== 0 || le.ed.contains(e.target)) return;
 	if (e.target.closest(NO_LINE_EDIT)) return;
-	const el = e.target.closest('[data-ln]') ?? lineAtPoint(e.target, e.clientX, e.clientY);
-	const r = el && srcRange(el, editCtx());
-	if (!r) return;
+	let el = e.target.closest('[data-ln]') ?? lineAtPoint(e.target, e.clientX, e.clientY);
+	let r = el && srcRange(el, editCtx());
+	// Between two lines: the empty line there, as the arrows would go, or the
+	// line above.
+	const gap = r ? null : gapAtPoint(e.target, e.clientX, e.clientY);
+	// Under the line being edited (which isn't one of the sheet's lines while
+	// it is): stay on it.
+	if (
+		gap?.el &&
+		gap.el.compareDocumentPosition(le.ed) & Node.DOCUMENT_POSITION_FOLLOWING &&
+		le.ed.getBoundingClientRect().bottom <= e.clientY
+	) {
+		e.preventDefault();
+		return;
+	}
+	if (gap?.el) {
+		el = gap.el;
+		r = srcRange(el, editCtx());
+	}
+	const blank = gap?.idx ?? null;
+	if (!r && (blank === null || (blank >= le.range.i && blank <= le.range.j))) return;
 	// Keeps the focus in the editor, so leaving it doesn't end the edit first.
 	e.preventDefault();
 	const text = editorText(le.ed);
 	const delta = lineCount(text) - (le.range.j - le.range.i + 1);
-	const caret = sourceOffsetAt(el, e.clientX, e.clientY);
-	commitEdit(le, text, { idx: r.i > le.range.j ? r.i + delta : r.i, caret });
+	const i = r ? r.i : blank;
+	const caret = gap?.el ? 'end' : r ? sourceOffsetAt(el, e.clientX, e.clientY) : 0;
+	commitEdit(le, text, { idx: i > le.range.j ? i + delta : i, caret });
 }
 
 // Open the editor on `el`, or (`phantom`) on a blank line, which shows as
