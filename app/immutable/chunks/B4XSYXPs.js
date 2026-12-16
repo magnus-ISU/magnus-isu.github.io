@@ -1,6 +1,6 @@
 import{F as e,L as t,wt as n}from"./gBKmaqT9.js";import"./D-lUqesG.js";import"./DW8SHqHK.js";var r=t(`<h1 id="medieval-prices"><a aria-hidden="true" tabindex="-1" href="#medieval-prices"><span class="icon icon-link"></span></a>Medieval Prices</h1> <p><a href="https://medieval.ucdavis.edu/120D/Money.html" rel="nofollow">Courtesy of Kenneth Hodges. These are real prices from medieval England, mostly 1200 to 1600, to give a feel for what things are worth.</a></p> <p>Prices are in Dungeon World coin, at <strong>about 4 pence per Coin</strong>. Prices under a coin are in farthings (q), 4 farthings to the penny and so about 16 per Coin. Expect huge swings in price depending on quality, era, and place.</p> <h2 id="money"><a aria-hidden="true" tabindex="-1" href="#money"><span class="icon icon-link"></span></a>Money</h2> <p>[60 Coin] = 1 pound (£) = 20 shillings (s) = 240 pence (d)
 [40 Coin] = 1 mark = 13s 4d = 160d
-[25 Coin] = 1 crown = 5 shillings = 60d
+[15 Coin] = 1 crown = 5 shillings = 60d
 [3 Coin] = 1 shilling = 12d
 [.25 Coin] = 1 penny = 4 farthings
 [1 Coin][= 4 pence = 16 farthings](This is an approximation used to convert to game prices, and not a real unit)
