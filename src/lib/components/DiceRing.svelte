@@ -4,7 +4,7 @@
 // handlers, passing what a click must not open the ring on as `skip`.
 import { diceHistory } from '$lib/dw/diceHistory.svelte.js';
 
-const DICE = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', '2d6', '1d6+1d8'];
+const DICE = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', '2d6', 'd6+d8'];
 const RADIUS = 70;
 const MARGIN = 92; // radius + button radius
 const EDGE_DEAD = 48; // clicks this close to a window edge never open it
@@ -111,13 +111,13 @@ export function click(e, skip, defer) {
 function rollFormula(formula, e) {
 	if (menu?.timer) clearTimeout(menu.timer);
 	menu = null;
-	const isMove = formula === '2d6' || formula === '1d6+1d8';
+	const isMove = formula === '2d6' || formula === 'd6+d8';
 	const rolls = formula.split('+').flatMap((part) => {
 		const [n, sides] = part.split('d');
 		return Array.from({ length: +(n || 1) }, () => rollDie(+sides));
 	});
 	const total = rolls.reduce((a, b) => a + b, 0);
-	const barbarian = formula === '1d6+1d8';
+	const barbarian = formula === 'd6+d8';
 	rollKey++;
 	roll = {
 		total,

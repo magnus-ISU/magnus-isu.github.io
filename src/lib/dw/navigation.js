@@ -149,14 +149,7 @@ export const navigation = [
 				hidden: true,
 				homebrewSlug: 'magic-items',
 			},
-		],
-	},
-	{
-		category: 'Characters',
-		items: [
 			{ title: 'Character Sheet', slug: 'character-sheet', skipSlug: true },
-			{ title: 'Encounters', slug: 'encounters' },
-			{ title: 'User Monsters', slug: 'user-monsters', skipSlug: true },
 		],
 	},
 	{
@@ -496,6 +489,8 @@ export const navigation = [
 		items: [
 			{ title: 'About Monsters', slug: 'monsters-srd', source: 'srd', file: 'Monsters' },
 			{ title: 'All Monsters', slug: 'all-monsters', render: 'monsters' },
+			{ title: 'Encounters', slug: 'encounters' },
+			{ title: 'User Monsters', slug: 'user-monsters', skipSlug: true },
 			...monsterSections.map((s) => ({
 				title: s.name,
 				slug: s.slug,

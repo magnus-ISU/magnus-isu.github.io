@@ -386,7 +386,7 @@ function onLoreTipOut(e) {
 	<nav class="dw-sidebar" class:open={sidebarOpen} bind:this={sidebarEl} onclick={() => { sidebarHasFocus = true; }}>
 		<h2><a href="/games/dungeon-world/">{isCharSheet ? 'Character Sheet' : scrolled && pageTitle ? pageTitle : 'Dungeon World'}</a></h2>
 		{#each mergedNavigation as category}
-			<details open>
+			<details open={['Playing', 'Classes', 'Spells'].includes(category.category)}>
 				<summary>{category.category}</summary>
 				<ul>
 					{#each category.items.filter(i => !i.hidden) as item}
