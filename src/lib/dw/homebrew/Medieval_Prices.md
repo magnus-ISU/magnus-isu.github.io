@@ -107,19 +107,20 @@ Horse prices varied dramatically; they [doubled between 1210 and 1310](Dyer, Sta
 [60 Coin](240 pence) per year, rent for a craftsman's house [→1300s?](Dyer, Standards of Living in the Later Middle Ages, page 208)
 [120 Coin](480 pence) to [180 Coin](720 pence) per year, rent for a merchant's house [→1300s?](Dyer, Standards of Living in the Later Middle Ages, page 208)
 [120 Coin](480 pence) [Cottage](With 1 bay and 2 storeys) [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
-Up to [300 Coin](1200 pence) Well-built row house in York [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
+[300 Coin](up to 1200 pence) or less; Well-built row house in York [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
 [600 Coin](2400 pence) to [900 Coin](3600 pence) [Craftsman's house](With a shop, work area, and room for workers, 2-3 bays, and a tile roof) [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
 [720 Coin](2880 pence) Modest hall and chamber, not including materials [→1289](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
 [1,980 Coin](7920 pence) to [3,960 Coin](15840 pence) Merchant's house [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
 [5,400 Coin](21600 pence) or more, house with a courtyard [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
-[8,160 Coin](32640 pence) [Goldsmith's Hall](In London, with a hall, kitchen, buttery, and 2 chambers) [→1365](Myers, London in the Age of Chaucer, page 114)
 [4,980 Coin](19920 pence) Large tiled barn [→1309-1310](Dyer, Standards of Living in the Later Middle Ages, page 79)
-[960 Coin](3840 pence) Wooden gatehouse 30' long, barn, and drawbridge: contracted for [320 Coin](1280 pence) plus clothes [→1341](Dyer, Standards of Living in the Later Middle Ages, page 81)
+[8,160 Coin](32640 pence) [Goldsmith's Hall](In London, with a hall, kitchen, buttery, and 2 chambers) [→1365](Myers, London in the Age of Chaucer, page 114)
+
+[960 Coin](3840 pence) Wooden gatehouse 30' long, barn, and drawbridge: [contracted](The materials were provided seperately, while labor was one third of the cost) for [320 Coin](1280 pence) plus clothes [→1341](Dyer, Standards of Living in the Later Middle Ages, page 81)
 [1,800 Coin](7200 pence) Stone gatehouse, 40' by 18'; [1,000 Coin](4000 pence) without the stone [→1313](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
-[19,980 Coin](79920 pence) to [23,700 Coin](94800 pence) Tower in a castle's curtain wall [→late 1300s](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
-[351,000 Coin](1404000 pence) Castle and college at Tattershall, over 13 years [→1434-1446](Dyer, Standards of Living in the Later Middle Ages, page 81)
-[46,860 Coin](187440 pence) Transept of Gloucester Abbey [→1368-1373](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
 [6,780 Coin](27120 pence) Contract for the stonework of a church, 125' with no tower [→1200s?](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
+[19,980 Coin](79920 pence) to [23,700 Coin](94800 pence) Tower in a castle's curtain wall [→late 1300s](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
+[46,860 Coin](187440 pence) Transept of Gloucester Abbey [→1368-1373](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
+[351,000 Coin](1404000 pence) Castle and college at Tattershall, over 13 years [→1434-1446](Dyer, Standards of Living in the Later Middle Ages, page 81)
 [13 Coin](52 pence) a year of [tithes](A tithe was a tenth of a household's produce or income, owed to the Church. In practice it was often reckoned from rent: 1d a week for every 20s of yearly rent, which is about 22% of the rent.) for every [60 Coin](240 pence) a year of rent [→Source](Norman and Pottinger, English Weapons and Warfare, page 208)
 
 #### Building the Tower of Langeais
@@ -244,7 +245,7 @@ A rule of thumb for a funeral: [a year of income](Dyer, Standards of Living in t
 [110 Coin](441.5 pence) Keeping an earl's warhorse for 82 days in summer [→1287](Dyer, Standards of Living in the Later Middle Ages, page 71)
 
 ### An Inn
-3 men with 4 servants for a night, [1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129):
+3 men with 4 servants for a night:
 [6.8 Coin](27.25 pence) Total [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 [2.5 Coin](10 pence) Fodder for the horses [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 **8q** [Beds](The four servants staying alone sleep 2 nights for 1d. Generally, all 7 spend 2d a night on beds; in London, it is 1d per head.) [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
@@ -253,7 +254,7 @@ A rule of thumb for a funeral: [a year of income](Dyer, Standards of Living in t
 [1 Coin](4 pence) Bread [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 **8q** Beer [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 **5q** Wine [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
-**1q** Potage [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
+**1q** [Potage](A thick stew of vegetables and grain) [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 **1q** Candles [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 
 ---
@@ -278,28 +279,31 @@ Most of these come from inventories of peasants' belongings; fine goods would co
 [1.6 Coin](6.5 pence) per pound, wax candles [→1406-1407](Dyer, Standards of Living in the Later Middle Ages, page 74)
 **6q** per pound, candles in Somerset [→1338](Dyer, Standards of Living in the Later Middle Ages, page 210)
 **8q** to **10q** per pound, candles in London [→1338](Dyer, Standards of Living in the Later Middle Ages, page 210)
-[1 Coin](4 pence) Vat [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+
 **12q** Barrel [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[1 Coin](4 pence) Vat [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1 Coin](4 pence) Bottle [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [3 Coin](12 pence) 2 buckets [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
-[1 Coin](4 pence) A sheet [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+
 **8q** A mattress [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[1 Coin](4 pence) A sheet [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1 Coin](4 pence) 4 pillows [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1 Coin](4 pence) 3 boards for a bed [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [17 Coin](68 pence) 2 sheets and 4 blankets [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [183 Coin](732 pence) 16 bedspreads, 20 sheets, and 8 featherbeds [→1285-1290](Dyer, Standards of Living in the Later Middle Ages, page 206)
 [10,929 Coin](43716 pence) A duke's bed of cloth of gold, with a blue satin canopy [→1397](Dyer, Standards of Living in the Later Middle Ages, page 77)
-[1.5 Coin](6 pence) Table [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+
 **12q** Chair [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[1.5 Coin](6 pence) Table [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [6.5 Coin](26 pence) Chest, with its necessaries [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1.5 Coin](6 pence) Chest [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
-[1.5 Coin](6 pence) Metal ewer [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
-[6 Coin](24 pence) Brass pot [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[1 Coin](4 pence) Stool [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[1.5 Coin](6 pence) Metal [ewer](A decorative jug or pitcher with a spout.) [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [2 Coin](8 pence) Basin and ewer [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [8 Coin](32 pence) Basin and ewer [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[6 Coin](24 pence) Brass pot [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1.5 Coin](6 pence) Towel [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [3 Coin](12 pence) Coffer [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
-[1 Coin](4 pence) Stool [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 **2q** Ceramic cooking pot [→1340s](Dyer, Standards of Living in the Later Middle Ages, page 174)
 
 ### Wages
@@ -348,9 +352,9 @@ About **12q** to [1.1 Coin](4.5 pence) Squires, £⅔ to £1 [→1300s](Jusseran
 
 ## Inflation
 For a very rough sense of inflation, the [average daily wages](Dyer, Standards of Living in the Later Middle Ages, page 206) of a thatcher and a thatcher's mate, in farthings by decade. The 1260s means 1261 to 1270, and so on.
-1260s: **8q** thatcher
+1260s:   **8q** thatcher
 1270s: **10q** thatcher, **4q** mate
-1280s: **9q** thatcher, **4q** mate
+1280s:   **9q** thatcher, **4q** mate
 1290s: **10q** thatcher, **4q** mate
 1300s: **10q** thatcher, **4q** mate
 1310s: **12q** thatcher, **5q** mate
@@ -360,7 +364,7 @@ For a very rough sense of inflation, the [average daily wages](Dyer, Standards o
 1350s: **14q** thatcher, **8q** mate
 1360s: **14q** thatcher, **8q** mate
 1370s: **17q** thatcher, **10q** mate
-1380s: **16q** thatcher, **9q** mate
+1380s: **16q** thatcher,   **9q** mate
 1390s: **17q** thatcher, **11q** mate
 1400s: **18q** thatcher, **12q** mate
 1410s: **19q** thatcher, **12q** mate
@@ -385,3 +389,8 @@ For a very rough sense of inflation, the [average daily wages](Dyer, Standards o
 *The Knight in History*, Frances Gies, Harper & Row, New York, 1984
 *Methods and Practice of Elizabethan Swordplay*, Craig Turner and Tony Soper, Southern Illinois University Press, Carbondale, 1990
 *Life in a Medieval City*, Joseph and Frances Gies, Harper & Row, New York, 1969
+
+---
+
+*Henry Yevele c. 1320 to 1400: The Life of an English Architect*, John H. Harvey, B. T. Batsford, London, 1944
+*The Oxford Companion to British History*, ed. John Cannon, Oxford University Press, 1997

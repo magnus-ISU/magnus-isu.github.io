@@ -870,6 +870,17 @@ function onLoreTipOut(e) {
 		font-weight: normal;
 	}
 
+	/* A citation too wide for its row drops below it; make the next row
+	   start under the citation instead of beside it. flow-root keeps the
+	   clear from also pushing past floats outside the paragraph. */
+	:global(.dw-article p:has(.source-tip)) {
+		display: flow-root;
+	}
+
+	:global(.dw-article p:has(.source-tip) br) {
+		clear: right;
+	}
+
 	:global(.lore-tooltip.visible) {
 		pointer-events: auto;
 		opacity: 1;
