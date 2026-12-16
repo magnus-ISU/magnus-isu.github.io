@@ -2,7 +2,7 @@ var e=`# Medieval Prices
 
 [Courtesy of Kenneth Hodges. These are real prices from medieval England, mostly 1200 to 1600, to give a feel for what things are worth.](https://medieval.ucdavis.edu/120D/Money.html)
 
-Prices are in Dungeon World coin, at **about 4 pence per [1 Coin] Coin**. Prices under a coin are in farthings (q), 4 farthings to the penny and so about 16 per Coin. Expect huge swings in price depending on quality, era, and place. You can estimate [1 Weight] one Load to be about 5kg (10 lb), based on rations, though most other items are lighter than that, as Load also measures bulk and awkwardness.
+Prices are in Dungeon World coin, at **about 4 pence per [1 Coin] Coin**. Prices less than [1 Coin] are in farthings (q). Expect huge swings in price depending on quality, era, and place. You can estimate [1 Weight] one Load to be about 5kg (10 lb), based on rations, though most other items are lighter than that, as Load also measures bulk and awkwardness.
 
 ## Money
 [60 Coin] = 1 pound (£) = 20 shillings (s) = 240 pence (d)
@@ -11,20 +11,20 @@ Prices are in Dungeon World coin, at **about 4 pence per [1 Coin] Coin**. Prices
 [3 Coin] = 1 shilling = 12d
 [.25 Coin] = 1 penny = 4 farthings
 [1 Coin] [= 4 pence = 16 farthings](This is an approximation used to convert to game prices, and not a real unit)
-The French livre, sou, and denier are the pound, shilling, and penny (Latin *libra, solidus,* and *denarius*).
+The French livre, sou, and denier [are the pound, shilling, and penny](These did not have the exact same exchange rate (french coins were debased far more often), but did have the same structure. They come from Charlemagne's money reform around 800, where he set 240 silver denarii (Pennies) equal to one Pound of silver. In England, this remained true until 1279, when one £ gradually began to debase to about 50% of a pound of silver in 1464. Most of western Europe inherited that system, as well as the abbreviations: £, s and d stand for libra, solidus and denarius.) (Latin *libra, solidus,* and *denarius*).
 
 This is by no means complete or thoroughly researched. A price list is a misleading guide to a feudal economy, because so many goods were produced within a household or supplied by a lord. Retainers could get money, but also food, lodging, weapons (sometimes), and cloth. Knights Templar were provided with clothes, horses, and armor.
 
 ### Tools
-[12 Coin](48 pence) 2 yokes [→c. 1350](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[12 Coin](48 pence) 2 [yokes](A wooden beam fastened over the necks of oxen or other draft animals so they can pull together.) [→c. 1350](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1.2 Coin](5 pence) Foot iron of a plough [→c. 1350](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [2.2 Coin](9 pence) 3 mason's tools [→c. 1350](Dyer, Standards of Living in the Later Middle Ages, page 170)
-**12q** A spade and shovel [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [2.5 Coin](10 pence) Spinning wheel [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1.2 Coin](5 pence) Axe [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
-**12q** Augur [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+**12q** [Augur](A hand-cranked woodworking drill used by carpenters and builders.) [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+**12q** A spade and shovel [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [40 Coin](160 pence) Vise [→1514](ffoulkes, The Armourer and his Craft, pages 27-28)
-[180 Coin](720 pence) Large biciron [→1514](ffoulkes, The Armourer and his Craft, pages 27-28)
+[180 Coin](720 pence) Large [biciron](The tapered end of an anvil.) [→1514](ffoulkes, The Armourer and his Craft, pages 27-28)
 [48 Coin](192 pence) Small biciron [→1514](ffoulkes, The Armourer and his Craft, pages 27-28)
 [60 Coin](240 pence) Anvil [→1514](ffoulkes, The Armourer and his Craft, pages 27-28)
 [90 Coin](360 pence) Bellows [→1514](ffoulkes, The Armourer and his Craft, pages 27-28)
@@ -107,19 +107,20 @@ Horse prices varied dramatically; they [doubled between 1210 and 1310](Dyer, Sta
 [60 Coin](240 pence) per year, rent for a craftsman's house [→1300s?](Dyer, Standards of Living in the Later Middle Ages, page 208)
 [120 Coin](480 pence) to [180 Coin](720 pence) per year, rent for a merchant's house [→1300s?](Dyer, Standards of Living in the Later Middle Ages, page 208)
 [120 Coin](480 pence) [Cottage](With 1 bay and 2 storeys) [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
-Up to [300 Coin](1200 pence) Well-built row house in York [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
+[300 Coin](up to 1200 pence) or less; Well-built row house in York [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
 [600 Coin](2400 pence) to [900 Coin](3600 pence) [Craftsman's house](With a shop, work area, and room for workers, 2-3 bays, and a tile roof) [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
 [720 Coin](2880 pence) Modest hall and chamber, not including materials [→1289](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
 [1,980 Coin](7920 pence) to [3,960 Coin](15840 pence) Merchant's house [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
 [5,400 Coin](21600 pence) or more, house with a courtyard [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 205)
-[8,160 Coin](32640 pence) [Goldsmith's Hall](In London, with a hall, kitchen, buttery, and 2 chambers) [→1365](Myers, London in the Age of Chaucer, page 114)
 [4,980 Coin](19920 pence) Large tiled barn [→1309-1310](Dyer, Standards of Living in the Later Middle Ages, page 79)
-[960 Coin](3840 pence) Wooden gatehouse 30' long, barn, and drawbridge: contracted for [320 Coin](1280 pence) plus clothes [→1341](Dyer, Standards of Living in the Later Middle Ages, page 81)
+[8,160 Coin](32640 pence) [Goldsmith's Hall](In London, with a hall, kitchen, buttery, and 2 chambers) [→1365](Myers, London in the Age of Chaucer, page 114)
+
+[960 Coin](3840 pence) Wooden gatehouse 30' long, barn, and drawbridge: [contracted](The materials were provided seperately, while labor was one third of the cost) for [320 Coin](1280 pence) plus clothes [→1341](Dyer, Standards of Living in the Later Middle Ages, page 81)
 [1,800 Coin](7200 pence) Stone gatehouse, 40' by 18'; [1,000 Coin](4000 pence) without the stone [→1313](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
-[19,980 Coin](79920 pence) to [23,700 Coin](94800 pence) Tower in a castle's curtain wall [→late 1300s](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
-[351,000 Coin](1404000 pence) Castle and college at Tattershall, over 13 years [→1434-1446](Dyer, Standards of Living in the Later Middle Ages, page 81)
-[46,860 Coin](187440 pence) Transept of Gloucester Abbey [→1368-1373](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
 [6,780 Coin](27120 pence) Contract for the stonework of a church, 125' with no tower [→1200s?](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
+[19,980 Coin](79920 pence) to [23,700 Coin](94800 pence) Tower in a castle's curtain wall [→late 1300s](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
+[46,860 Coin](187440 pence) Transept of Gloucester Abbey [→1368-1373](Dyer, Standards of Living in the Later Middle Ages, pages 79-80)
+[351,000 Coin](1404000 pence) Castle and college at Tattershall, over 13 years [→1434-1446](Dyer, Standards of Living in the Later Middle Ages, page 81)
 [13 Coin](52 pence) a year of [tithes](A tithe was a tenth of a household's produce or income, owed to the Church. In practice it was often reckoned from rent: 1d a week for every 20s of yearly rent, which is about 22% of the rent.) for every [60 Coin](240 pence) a year of rent [→Source](Norman and Pottinger, English Weapons and Warfare, page 208)
 
 #### Building the Tower of Langeais
@@ -143,19 +144,19 @@ Labor, in average working days:
 
 ### Cloth and Clothing
 [600 Coin](2400 pence) easily, up to [3,000 Coin](12000 pence), fashionable gown [→late 1300s](Myers, London in the Age of Chaucer, page 53)
+**6q** Gentry's purse [→1470s](Dyer, Standards of Living in the Later Middle Ages, page 79)
 [1 Coin](4 pence) Gentry's shoes [→1470s](Dyer, Standards of Living in the Later Middle Ages, page 79)
 [1.5 Coin](6 pence) Gentry's boots [→1470s](Dyer, Standards of Living in the Later Middle Ages, page 79)
-**6q** Gentry's purse [→1470s](Dyer, Standards of Living in the Later Middle Ages, page 79)
 [2.5 Coin](10 pence) to [3.5 Coin](14 pence) Gentry's hat [→1470s](Dyer, Standards of Living in the Later Middle Ages, page 79)
 [9 Coin](36 pence) Craftsman's tabard and supertunic [→1285-1290](Dyer, Standards of Living in the Later Middle Ages, page 206)
-[19 Coin](76 pence) Reeve's [murrey](Dark brown) robe [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 176)
 [16 Coin](63 pence) Reeve's red robe [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 176)
-[2 Coin](8 pence) Wealthy peasant's linen chemise [→1313](Dyer, Standards of Living in the Later Middle Ages, page 175)
+[19 Coin](76 pence) Reeve's [murrey](Dark brown) robe [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 176)
 [1.5 Coin](6 pence) Wealthy peasant's shoes [→1313](Dyer, Standards of Living in the Later Middle Ages, page 175)
-[9 Coin](36 pence) Wealthy peasant's woolen garment [→1313](Dyer, Standards of Living in the Later Middle Ages, page 175)
-[20 Coin](80 pence) Wealthy peasant's fur-lined garments [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 175)
-[9 Coin](36 pence) Wealthy peasant's tunic [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 175)
+[2 Coin](8 pence) Wealthy peasant's linen chemise [→1313](Dyer, Standards of Living in the Later Middle Ages, page 175)
 [3 Coin](12 pence) Wealthy peasant's linen [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 175)
+[9 Coin](36 pence) Wealthy peasant's woolen garment [→1313](Dyer, Standards of Living in the Later Middle Ages, page 175)
+[9 Coin](36 pence) Wealthy peasant's tunic [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 175)
+[20 Coin](80 pence) Wealthy peasant's fur-lined garments [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 175)
 **4q** to [1.5 Coin](6 pence) Landless serfs' tunics [→mid 1300s](Dyer, Standards of Living in the Later Middle Ages, page 176)
 [2 Coin](8 pence) to [3.8 Coin](15 pence) per yard, cloth for peasant tunics [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 176)
 [15 Coin](60 pence) per yard, the best wool [→1380](Dyer, Standards of Living in the Later Middle Ages, page 78)
@@ -163,7 +164,7 @@ Labor, in average working days:
 [30 Coin](120 pence) to [36 Coin](144 pence) per yard, silk [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 78)
 [120 Coin](480 pence) to [180 Coin](720 pence) added to a garment's value by furs [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 79)
 
-The cloth a lord provided [yearly](It is unclear how many yards they provided), [1289-1290](Dyer, Standards of Living in the Later Middle Ages, page 78):
+Value of the cloth a lord provided [yearly](It is unclear how many yards they provided):
 [8.8 Coin](35 pence) per yard, for esquires [→1289-1290](Dyer, Standards of Living in the Later Middle Ages, page 78)
 [6 Coin](24 pence) per yard, for yeomen [→1289-1290](Dyer, Standards of Living in the Later Middle Ages, page 78)
 [4.8 Coin](19 pence) per yard, for lesser servants [→1289-1290](Dyer, Standards of Living in the Later Middle Ages, page 78)
@@ -171,34 +172,39 @@ The cloth a lord provided [yearly](It is unclear how many yards they provided), 
 Loose tunics take 2.25 to 2.5 yards. In the late 14th century, shorter doubled (lined) tunics, known as doublets, became fashionable, [needing 4 yards](Dyer, Standards of Living in the Later Middle Ages, pages 175-176).
 
 ### Armor
-[300 Coin](1200 pence) [Mail](Mail is chainmail; almost all the rest is plate armor. All plate armor was lined with cloth, to pad the wearer, quiet the armor, and reduce wear between the pieces. This, along with the straps, was a large part of the expense.) [→1100s?](The date is uncertain, but perhaps the 12th century. Gies, The Knight in History, page 30)
-[500 Coin](2000 pence) Ready-made Milanese armor [→1441](Norman and Pottinger, English Weapons and Warfare, page 112)
-[300 Coin](1200 pence) to [410 Coin](1640 pence) Squire's armor [→1441](Norman and Pottinger, English Weapons and Warfare, page 112)
-[20,400 Coin](81600 pence) Armor for the Prince of Wales, "gilt and graven" [→1614](ffoulkes, The Armourer and his Craft, page 20)
-[200 Coin](800 pence) Complete lance armor [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[90 Coin](360 pence) Complete corselets [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[120 Coin](480 pence) Cuirass of proof with [pauldrons](Shoulder plates) [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[80 Coin](320 pence) Normal cuirass with pauldrons [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[90 Coin](360 pence) [Target of proof](A target is one of a number of kinds of shield. Armor of proof is tested during the making with blows or shots from the strongest weapons of the time. If a weapon is named, the armor is only proof up to that weapon's strength: pistol proof is not musket proof, but may be sword proof.) [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[10 Coin](40 pence) [Morion](Open helm) [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[12 Coin](48 pence) [Burgonet](Closed helm) [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[78 Coin](312 pence) Cuirass of pistol proof with pauldrons [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-[60 Coin](240 pence) Cuirass without pauldrons [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-[240 Coin](960 pence) Lance armor [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-[72 Coin](288 pence) Targets of proof [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-[240 Coin](960 pence) Cuirass with cap [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-[848 Coin](3392 pence) Armor of proof [→1667](ffoulkes, The Armourer and his Craft, page 68)
-[40 Coin](160 pence) [Bascinet](Closed helm), [50 Coin](200 pence) lined [→1369](ffoulkes, The Armourer and his Craft, page 88)
 [15 Coin](60 pence) Armor in a merchant's house, leather? [→1285-1290](Dyer, Standards of Living in the Later Middle Ages, page 206)
+[300 Coin](1200 pence) [Mail](Mail is chainmail; almost all the rest is plate armor. All plate armor was lined with cloth, to pad the wearer, quiet the armor, and reduce wear between the pieces. This, along with the straps, was a large part of the expense.) [→1100s?](The date is uncertain, but perhaps the 12th century. Gies, The Knight in History, page 30)
+[300 Coin](1200 pence) to [410 Coin](1640 pence) Squire's armor [→1441](Norman and Pottinger, English Weapons and Warfare, page 112)
+[500 Coin](2000 pence) Ready-made Milanese armor [→1441](Norman and Pottinger, English Weapons and Warfare, page 112)
 [980 Coin](3920 pence) [All the armor a knight owned](Probably mail with some plates) [→1374](Dyer, Standards of Living in the Later Middle Ages, page 76)
 [6,180 Coin](24720 pence) [Armor in the house of Thomas of Woodstock, duke of Gloucester](Probably mail with some plates) [→1397](Dyer, Standards of Living in the Later Middle Ages, page 77)
+[20,400 Coin](81600 pence) Armor for the Prince of Wales, "gilt and graven" [→1614](ffoulkes, The Armourer and his Craft, page 20)
+
+[80 Coin](320 pence) Normal cuirass with [pauldrons](Shoulder plates) [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[90 Coin](360 pence) Complete corselets [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[120 Coin](480 pence) Cuirass of proof with pauldrons [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[200 Coin](800 pence) Complete lance armor [→1590](ffoulkes, The Armourer and his Craft, page 185)
+
+[90 Coin](360 pence) [Target of proof](A target refers to any of a number of kinds of shield. Armor of proof is tested during the making with blows or shots from the strongest weapons of the time. If a weapon is named, the armor is only proof up to that weapon's strength: pistol proof is not musket proof, but may be sword proof.) [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[72 Coin](288 pence) Target of proof [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+
+[10 Coin](40 pence) [Morion](Open helm) [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[12 Coin](48 pence) [Burgonet](Closed helm) [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[40 Coin](160 pence) [Bascinet](Closed helm), [50 Coin](200 pence) lined [→1369](ffoulkes, The Armourer and his Craft, page 88)
+
+[60 Coin](240 pence) Cuirass without pauldrons [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+[78 Coin](312 pence) Cuirass of pistol proof with pauldrons [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+[240 Coin](960 pence) Cuirass with cap [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+[240 Coin](960 pence) Lance armor [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+[848 Coin](3392 pence) Armor of proof [→1667](ffoulkes, The Armourer and his Craft, page 68)
+
 [1.2 Coin](5 pence) Fee for cleaning the rust off a corselet [→1567](ffoulkes, The Armourer and his Craft, page 80)
 [4 Coin](16 pence) Fee for varnishing, replacing straps, and riveting a helmet and corselet [→1613](ffoulkes, The Armourer and his Craft, page 90)
-[2.2 Coin](9 pence) [Barrel for cleaning mail](Mail rusted very easily, and was cleaned by rolling it in sand and vinegar in a barrel) [→1467](ffoulkes, The Armourer and his Craft, page 79)
+[2.2 Coin](9 pence) [Barrel for cleaning mail](Mail was extremely susceptible to rust, and was cleaned by rolling it in sand and vinegar in a barrel.) [→1467](ffoulkes, The Armourer and his Craft, page 79)
 
-An armorer asking for money to set up shop in 1624 [estimated his costs](ffoulkes, The Armourer and his Craft, pages 189-190):
-**Cuirass of proof with pauldrons:** plates [16 Coin](66 pence), finishing, rivets, and straps [22 Coin](90 pence), selling for [78 Coin](312 pence) [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-**Lance armor:** plates [43 Coin](173 pence), finishing, rivets, and straps [120 Coin](480 pence), selling for [240 Coin](960 pence) [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+An armorer asking for money to set up shop in 1624 estimated his costs: [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+Cuirass of proof with pauldrons: plates [16 Coin](66 pence), finishing, rivets, and straps [22 Coin](90 pence), selling for [78 Coin](312 pence)
+Lance armor: plates [43 Coin](173 pence), finishing, rivets, and straps [120 Coin](480 pence), selling for [240 Coin](960 pence)
 
 ### Weapons
 [1.5 Coin](6 pence) Peasant's cheap sword [→1340s](Dyer, Standards of Living in the Later Middle Ages, page 174)
@@ -244,7 +250,7 @@ A rule of thumb for a funeral: [a year of income](Dyer, Standards of Living in t
 [110 Coin](441.5 pence) Keeping an earl's warhorse for 82 days in summer [→1287](Dyer, Standards of Living in the Later Middle Ages, page 71)
 
 ### An Inn
-3 men with 4 servants for a night, [1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129):
+3 men with 4 servants for a night:
 [6.8 Coin](27.25 pence) Total [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 [2.5 Coin](10 pence) Fodder for the horses [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 **8q** [Beds](The four servants staying alone sleep 2 nights for 1d. Generally, all 7 spend 2d a night on beds; in London, it is 1d per head.) [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
@@ -253,7 +259,7 @@ A rule of thumb for a funeral: [a year of income](Dyer, Standards of Living in t
 [1 Coin](4 pence) Bread [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 **8q** Beer [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 **5q** Wine [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
-**1q** Potage [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
+**1q** [Potage](A thick stew of vegetables and grain) [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 **1q** Candles [→1331](Jusserand, English Wayfaring Life in the XIVth Century, pages 126-129)
 
 ---
@@ -278,28 +284,30 @@ Most of these come from inventories of peasants' belongings; fine goods would co
 [1.6 Coin](6.5 pence) per pound, wax candles [→1406-1407](Dyer, Standards of Living in the Later Middle Ages, page 74)
 **6q** per pound, candles in Somerset [→1338](Dyer, Standards of Living in the Later Middle Ages, page 210)
 **8q** to **10q** per pound, candles in London [→1338](Dyer, Standards of Living in the Later Middle Ages, page 210)
-[1 Coin](4 pence) Vat [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+
 **12q** Barrel [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[1 Coin](4 pence) Vat [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1 Coin](4 pence) Bottle [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [3 Coin](12 pence) 2 buckets [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
-[1 Coin](4 pence) A sheet [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+
 **8q** A mattress [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[1 Coin](4 pence) A sheet [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1 Coin](4 pence) 4 pillows [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1 Coin](4 pence) 3 boards for a bed [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [17 Coin](68 pence) 2 sheets and 4 blankets [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [183 Coin](732 pence) 16 bedspreads, 20 sheets, and 8 featherbeds [→1285-1290](Dyer, Standards of Living in the Later Middle Ages, page 206)
 [10,929 Coin](43716 pence) A duke's bed of cloth of gold, with a blue satin canopy [→1397](Dyer, Standards of Living in the Later Middle Ages, page 77)
-[1.5 Coin](6 pence) Table [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+
 **12q** Chair [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
-[6.5 Coin](26 pence) Chest, with its necessaries [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[1.5 Coin](6 pence) Table [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1.5 Coin](6 pence) Chest [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
-[1.5 Coin](6 pence) Metal ewer [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[6.5 Coin](26 pence) Chest, with [its necessaries](Lock, key, iron hinges, handles, straps, or internal trays) [→1457](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[1 Coin](4 pence) Stool [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[1.5 Coin](6 pence) Metal [ewer](A decorative jug or pitcher with a spout.) [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
+[2 Coin](8 pence) to [8 Coin](32 pence) Basin and ewer [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [6 Coin](24 pence) Brass pot [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
-[2 Coin](8 pence) Basin and ewer [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
-[8 Coin](32 pence) Basin and ewer [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [1.5 Coin](6 pence) Towel [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 [3 Coin](12 pence) Coffer [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
-[1 Coin](4 pence) Stool [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 170)
 **2q** Ceramic cooking pot [→1340s](Dyer, Standards of Living in the Later Middle Ages, page 174)
 
 ### Wages
@@ -334,6 +342,7 @@ About [18 Coin](73.75 pence) The chief armorer at a certain shop, £16 [→1544]
 About [17 Coin](66.5 pence) The other armorers in the same shop, £14.4 [→1544](ffoulkes, The Armourer and his Craft, page 182)
 About [27 Coin](107.5 pence) The armorer "Old Martyn", £23.3 [→1544](ffoulkes, The Armourer and his Craft, page 182)
 [21 Coin](84 pence) [The King's master mason](Henry Yevele, who designed the nave of Westminster Abbey and Canterbury Cathedral; he also received robes and fees), £18.25 [→1369](Harvey, Henry Yevele: The Life of an English Architect)
+[46 Coin](184 pence) The usual landed income above which a man could be made to take up knighthood, £40 [→1292](Oxford Companion to British History, "distraint of knighthood")
 [346 Coin](1384.5 pence) [Sergeant at law](A top lawyer), £300 [→1455](Dyer, Standards of Living in the Later Middle Ages, page 47)
 
 About **2q** to **4q** Kitchen servants, £0.1 to £0.2 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
@@ -347,9 +356,9 @@ About **12q** to [1.1 Coin](4.5 pence) Squires, £⅔ to £1 [→1300s](Jusseran
 
 ## Inflation
 For a very rough sense of inflation, the [average daily wages](Dyer, Standards of Living in the Later Middle Ages, page 206) of a thatcher and a thatcher's mate, in farthings by decade. The 1260s means 1261 to 1270, and so on.
-1260s: **8q** thatcher
+1260s:   **8q** thatcher
 1270s: **10q** thatcher, **4q** mate
-1280s: **9q** thatcher, **4q** mate
+1280s:   **9q** thatcher, **4q** mate
 1290s: **10q** thatcher, **4q** mate
 1300s: **10q** thatcher, **4q** mate
 1310s: **12q** thatcher, **5q** mate
@@ -359,7 +368,7 @@ For a very rough sense of inflation, the [average daily wages](Dyer, Standards o
 1350s: **14q** thatcher, **8q** mate
 1360s: **14q** thatcher, **8q** mate
 1370s: **17q** thatcher, **10q** mate
-1380s: **16q** thatcher, **9q** mate
+1380s: **16q** thatcher,   **9q** mate
 1390s: **17q** thatcher, **11q** mate
 1400s: **18q** thatcher, **12q** mate
 1410s: **19q** thatcher, **12q** mate
@@ -384,4 +393,9 @@ For a very rough sense of inflation, the [average daily wages](Dyer, Standards o
 *The Knight in History*, Frances Gies, Harper & Row, New York, 1984
 *Methods and Practice of Elizabethan Swordplay*, Craig Turner and Tony Soper, Southern Illinois University Press, Carbondale, 1990
 *Life in a Medieval City*, Joseph and Frances Gies, Harper & Row, New York, 1969
+
+---
+
+*Henry Yevele c. 1320 to 1400: The Life of an English Architect*, John H. Harvey, B. T. Batsford, London, 1944
+*The Oxford Companion to British History*, ed. John Cannon, Oxford University Press, 1997
 `;export{e as default};
