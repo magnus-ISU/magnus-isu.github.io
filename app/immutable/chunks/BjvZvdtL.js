@@ -41,17 +41,19 @@ Up to [4,800 Coin](19200 pence) War horse [→1200s](Dyer, Standards of Living i
 Horse prices varied dramatically; they [doubled between 1210 and 1310](Dyer, Standards of Living in the Later Middle Ages, page 37).
 
 ### Drinks
+**12q** to [1 Coin](4 pence) per gallon, the cheapest wine [→late 1200s](Dyer, Standards of Living in the Later Middle Ages, page 62)
 [1 Coin](4 pence) per gallon, the best Gascon wine in London [→1331](Myers, London in the Age of Chaucer, page 194)
 [2 Coin](8 pence) per gallon, the best Rhenish wine in London [→1331](Myers, London in the Age of Chaucer, page 194)
-**12q** to [1 Coin](4 pence) per gallon, the cheapest wine [→late 1200s](Dyer, Standards of Living in the Later Middle Ages, page 62)
 [2 Coin](8 pence) to [2.5 Coin](10 pence) per gallon, the best wine [→late 1200s](Dyer, Standards of Living in the Later Middle Ages, page 62)
-**6q** per gallon, good ale [→1300s](Myers, London in the Age of Chaucer, page 201)
-**4q** per gallon, medium ale [→1300s](Myers, London in the Age of Chaucer, page 201)
+
 **3q** per gallon, poor ale [→1300s](Myers, London in the Age of Chaucer, page 201)
-**4q** to **5q** per gallon, first-rate ale [→1320 to 1420](Dyer, Standards of Living in the Later Middle Ages, page 58)
-**3q** to **4q** per gallon, second-rate ale [→1320 to 1420](Dyer, Standards of Living in the Later Middle Ages, page 58)
 **3q** per gallon, the best Somerset ale [→1338](Dyer, Standards of Living in the Later Middle Ages, page 210)
+**3q** to **4q** per gallon, second-rate ale [→1320 to 1420](Dyer, Standards of Living in the Later Middle Ages, page 58)
+**4q** per gallon, medium ale [→1300s](Myers, London in the Age of Chaucer, page 201)
+**4q** to **5q** per gallon, first-rate ale [→1320 to 1420](Dyer, Standards of Living in the Later Middle Ages, page 58)
 **5q** per gallon, the best London ale [→1338](Dyer, Standards of Living in the Later Middle Ages, page 210)
+**6q** per gallon, good ale [→1300s](Myers, London in the Age of Chaucer, page 201)
+
 [1 Coin](4 pence) per gallon, good beer [→late 1500s](Turner and Soper, Methods and Practice of Elizabethan Swordplay)
 
 ### Food
