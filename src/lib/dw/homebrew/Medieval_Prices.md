@@ -2,7 +2,7 @@
 
 [Courtesy of Kenneth Hodges. These are real prices from medieval England, mostly 1200 to 1600, to give a feel for what things are worth.](https://medieval.ucdavis.edu/120D/Money.html)
 
-Prices are in Dungeon World coin, at **about 4 pence per [1 Coin] Coin**. Prices under a coin are in farthings (q), 4 farthings to the penny and so about 16 per Coin. Expect huge swings in price depending on quality, era, and place. You can estimate [1 Weight] one Load to be about 5kg (10 lb), based on rations, though most other items are lighter than that, as Load also measures bulk and awkwardness.
+Prices are in Dungeon World coin, at **about 4 pence per [1 Coin] Coin**. Prices less than [1 Coin] are in farthings (q). Expect huge swings in price depending on quality, era, and place. You can estimate [1 Weight] one Load to be about 5kg (10 lb), based on rations, though most other items are lighter than that, as Load also measures bulk and awkwardness.
 
 ## Money
 [60 Coin] = 1 pound (£) = 20 shillings (s) = 240 pence (d)
@@ -11,7 +11,7 @@ Prices are in Dungeon World coin, at **about 4 pence per [1 Coin] Coin**. Prices
 [3 Coin] = 1 shilling = 12d
 [.25 Coin] = 1 penny = 4 farthings
 [1 Coin] [= 4 pence = 16 farthings](This is an approximation used to convert to game prices, and not a real unit)
-The French livre, sou, and denier are the pound, shilling, and penny (Latin *libra, solidus,* and *denarius*).
+The French livre, sou, and denier [are the pound, shilling, and penny](These did not have the exact same exchange rate (french coins were debased far more often), but did have the same structure. They come from Charlemagne's money reform around 800, where he set 240 silver denarii (Pennies) equal to one Pound of silver. In England, this remained true until 1279, when one £ gradually began to debase to about 50% of a pound of silver in 1464. Most of western Europe inherited that system, as well as the abbreviations: £, s and d stand for libra, solidus and denarius.) (Latin *libra, solidus,* and *denarius*).
 
 This is by no means complete or thoroughly researched. A price list is a misleading guide to a feudal economy, because so many goods were produced within a household or supplied by a lord. Retainers could get money, but also food, lodging, weapons (sometimes), and cloth. Knights Templar were provided with clothes, horses, and armor.
 
@@ -144,19 +144,19 @@ Labor, in average working days:
 
 ### Cloth and Clothing
 [600 Coin](2400 pence) easily, up to [3,000 Coin](12000 pence), fashionable gown [→late 1300s](Myers, London in the Age of Chaucer, page 53)
+**6q** Gentry's purse [→1470s](Dyer, Standards of Living in the Later Middle Ages, page 79)
 [1 Coin](4 pence) Gentry's shoes [→1470s](Dyer, Standards of Living in the Later Middle Ages, page 79)
 [1.5 Coin](6 pence) Gentry's boots [→1470s](Dyer, Standards of Living in the Later Middle Ages, page 79)
-**6q** Gentry's purse [→1470s](Dyer, Standards of Living in the Later Middle Ages, page 79)
 [2.5 Coin](10 pence) to [3.5 Coin](14 pence) Gentry's hat [→1470s](Dyer, Standards of Living in the Later Middle Ages, page 79)
 [9 Coin](36 pence) Craftsman's tabard and supertunic [→1285-1290](Dyer, Standards of Living in the Later Middle Ages, page 206)
-[19 Coin](76 pence) Reeve's [murrey](Dark brown) robe [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 176)
 [16 Coin](63 pence) Reeve's red robe [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 176)
-[2 Coin](8 pence) Wealthy peasant's linen chemise [→1313](Dyer, Standards of Living in the Later Middle Ages, page 175)
+[19 Coin](76 pence) Reeve's [murrey](Dark brown) robe [→1349-1352](Dyer, Standards of Living in the Later Middle Ages, page 176)
 [1.5 Coin](6 pence) Wealthy peasant's shoes [→1313](Dyer, Standards of Living in the Later Middle Ages, page 175)
-[9 Coin](36 pence) Wealthy peasant's woolen garment [→1313](Dyer, Standards of Living in the Later Middle Ages, page 175)
-[20 Coin](80 pence) Wealthy peasant's fur-lined garments [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 175)
-[9 Coin](36 pence) Wealthy peasant's tunic [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 175)
+[2 Coin](8 pence) Wealthy peasant's linen chemise [→1313](Dyer, Standards of Living in the Later Middle Ages, page 175)
 [3 Coin](12 pence) Wealthy peasant's linen [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 175)
+[9 Coin](36 pence) Wealthy peasant's woolen garment [→1313](Dyer, Standards of Living in the Later Middle Ages, page 175)
+[9 Coin](36 pence) Wealthy peasant's tunic [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 175)
+[20 Coin](80 pence) Wealthy peasant's fur-lined garments [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 175)
 **4q** to [1.5 Coin](6 pence) Landless serfs' tunics [→mid 1300s](Dyer, Standards of Living in the Later Middle Ages, page 176)
 [2 Coin](8 pence) to [3.8 Coin](15 pence) per yard, cloth for peasant tunics [→early 1300s](Dyer, Standards of Living in the Later Middle Ages, page 176)
 [15 Coin](60 pence) per yard, the best wool [→1380](Dyer, Standards of Living in the Later Middle Ages, page 78)
@@ -164,7 +164,7 @@ Labor, in average working days:
 [30 Coin](120 pence) to [36 Coin](144 pence) per yard, silk [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 78)
 [120 Coin](480 pence) to [180 Coin](720 pence) added to a garment's value by furs [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 79)
 
-The cloth a lord provided [yearly](It is unclear how many yards they provided), [1289-1290](Dyer, Standards of Living in the Later Middle Ages, page 78):
+Value of the cloth a lord provided [yearly](It is unclear how many yards they provided):
 [8.8 Coin](35 pence) per yard, for esquires [→1289-1290](Dyer, Standards of Living in the Later Middle Ages, page 78)
 [6 Coin](24 pence) per yard, for yeomen [→1289-1290](Dyer, Standards of Living in the Later Middle Ages, page 78)
 [4.8 Coin](19 pence) per yard, for lesser servants [→1289-1290](Dyer, Standards of Living in the Later Middle Ages, page 78)
@@ -172,34 +172,39 @@ The cloth a lord provided [yearly](It is unclear how many yards they provided), 
 Loose tunics take 2.25 to 2.5 yards. In the late 14th century, shorter doubled (lined) tunics, known as doublets, became fashionable, [needing 4 yards](Dyer, Standards of Living in the Later Middle Ages, pages 175-176).
 
 ### Armor
-[300 Coin](1200 pence) [Mail](Mail is chainmail; almost all the rest is plate armor. All plate armor was lined with cloth, to pad the wearer, quiet the armor, and reduce wear between the pieces. This, along with the straps, was a large part of the expense.) [→1100s?](The date is uncertain, but perhaps the 12th century. Gies, The Knight in History, page 30)
-[500 Coin](2000 pence) Ready-made Milanese armor [→1441](Norman and Pottinger, English Weapons and Warfare, page 112)
-[300 Coin](1200 pence) to [410 Coin](1640 pence) Squire's armor [→1441](Norman and Pottinger, English Weapons and Warfare, page 112)
-[20,400 Coin](81600 pence) Armor for the Prince of Wales, "gilt and graven" [→1614](ffoulkes, The Armourer and his Craft, page 20)
-[200 Coin](800 pence) Complete lance armor [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[90 Coin](360 pence) Complete corselets [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[120 Coin](480 pence) Cuirass of proof with [pauldrons](Shoulder plates) [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[80 Coin](320 pence) Normal cuirass with pauldrons [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[90 Coin](360 pence) [Target of proof](A target is one of a number of kinds of shield. Armor of proof is tested during the making with blows or shots from the strongest weapons of the time. If a weapon is named, the armor is only proof up to that weapon's strength: pistol proof is not musket proof, but may be sword proof.) [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[10 Coin](40 pence) [Morion](Open helm) [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[12 Coin](48 pence) [Burgonet](Closed helm) [→1590](ffoulkes, The Armourer and his Craft, page 185)
-[78 Coin](312 pence) Cuirass of pistol proof with pauldrons [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-[60 Coin](240 pence) Cuirass without pauldrons [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-[240 Coin](960 pence) Lance armor [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-[72 Coin](288 pence) Targets of proof [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-[240 Coin](960 pence) Cuirass with cap [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-[848 Coin](3392 pence) Armor of proof [→1667](ffoulkes, The Armourer and his Craft, page 68)
-[40 Coin](160 pence) [Bascinet](Closed helm), [50 Coin](200 pence) lined [→1369](ffoulkes, The Armourer and his Craft, page 88)
 [15 Coin](60 pence) Armor in a merchant's house, leather? [→1285-1290](Dyer, Standards of Living in the Later Middle Ages, page 206)
+[300 Coin](1200 pence) [Mail](Mail is chainmail; almost all the rest is plate armor. All plate armor was lined with cloth, to pad the wearer, quiet the armor, and reduce wear between the pieces. This, along with the straps, was a large part of the expense.) [→1100s?](The date is uncertain, but perhaps the 12th century. Gies, The Knight in History, page 30)
+[300 Coin](1200 pence) to [410 Coin](1640 pence) Squire's armor [→1441](Norman and Pottinger, English Weapons and Warfare, page 112)
+[500 Coin](2000 pence) Ready-made Milanese armor [→1441](Norman and Pottinger, English Weapons and Warfare, page 112)
 [980 Coin](3920 pence) [All the armor a knight owned](Probably mail with some plates) [→1374](Dyer, Standards of Living in the Later Middle Ages, page 76)
 [6,180 Coin](24720 pence) [Armor in the house of Thomas of Woodstock, duke of Gloucester](Probably mail with some plates) [→1397](Dyer, Standards of Living in the Later Middle Ages, page 77)
+[20,400 Coin](81600 pence) Armor for the Prince of Wales, "gilt and graven" [→1614](ffoulkes, The Armourer and his Craft, page 20)
+
+[80 Coin](320 pence) Normal cuirass with [pauldrons](Shoulder plates) [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[90 Coin](360 pence) Complete corselets [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[120 Coin](480 pence) Cuirass of proof with pauldrons [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[200 Coin](800 pence) Complete lance armor [→1590](ffoulkes, The Armourer and his Craft, page 185)
+
+[90 Coin](360 pence) [Target of proof](A target refers to any of a number of kinds of shield. Armor of proof is tested during the making with blows or shots from the strongest weapons of the time. If a weapon is named, the armor is only proof up to that weapon's strength: pistol proof is not musket proof, but may be sword proof.) [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[72 Coin](288 pence) Target of proof [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+
+[10 Coin](40 pence) [Morion](Open helm) [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[12 Coin](48 pence) [Burgonet](Closed helm) [→1590](ffoulkes, The Armourer and his Craft, page 185)
+[40 Coin](160 pence) [Bascinet](Closed helm), [50 Coin](200 pence) lined [→1369](ffoulkes, The Armourer and his Craft, page 88)
+
+[60 Coin](240 pence) Cuirass without pauldrons [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+[78 Coin](312 pence) Cuirass of pistol proof with pauldrons [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+[240 Coin](960 pence) Cuirass with cap [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+[240 Coin](960 pence) Lance armor [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+[848 Coin](3392 pence) Armor of proof [→1667](ffoulkes, The Armourer and his Craft, page 68)
+
 [1.2 Coin](5 pence) Fee for cleaning the rust off a corselet [→1567](ffoulkes, The Armourer and his Craft, page 80)
 [4 Coin](16 pence) Fee for varnishing, replacing straps, and riveting a helmet and corselet [→1613](ffoulkes, The Armourer and his Craft, page 90)
-[2.2 Coin](9 pence) [Barrel for cleaning mail](Mail rusted very easily, and was cleaned by rolling it in sand and vinegar in a barrel) [→1467](ffoulkes, The Armourer and his Craft, page 79)
+[2.2 Coin](9 pence) [Barrel for cleaning mail](Mail was extremely susceptible to rust, and was cleaned by rolling it in sand and vinegar in a barrel.) [→1467](ffoulkes, The Armourer and his Craft, page 79)
 
-An armorer asking for money to set up shop in 1624 [estimated his costs](ffoulkes, The Armourer and his Craft, pages 189-190):
-**Cuirass of proof with pauldrons:** plates [16 Coin](66 pence), finishing, rivets, and straps [22 Coin](90 pence), selling for [78 Coin](312 pence) [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
-**Lance armor:** plates [43 Coin](173 pence), finishing, rivets, and straps [120 Coin](480 pence), selling for [240 Coin](960 pence) [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+An armorer asking for money to set up shop in 1624 estimated his costs: [→1624](ffoulkes, The Armourer and his Craft, pages 189-190)
+Cuirass of proof with pauldrons: plates [16 Coin](66 pence), finishing, rivets, and straps [22 Coin](90 pence), selling for [78 Coin](312 pence)
+Lance armor: plates [43 Coin](173 pence), finishing, rivets, and straps [120 Coin](480 pence), selling for [240 Coin](960 pence)
 
 ### Weapons
 [1.5 Coin](6 pence) Peasant's cheap sword [→1340s](Dyer, Standards of Living in the Later Middle Ages, page 174)
