@@ -2,7 +2,7 @@ var e=`# Medieval Prices
 
 [Courtesy of Kenneth Hodges. These are real prices from medieval England, mostly 1200 to 1600, to give a feel for what things are worth.](https://medieval.ucdavis.edu/120D/Money.html)
 
-Prices are in Dungeon World coin, at **about 4 pence per Coin**. Prices under a coin are in farthings (q), 4 farthings to the penny and so about 16 per Coin. Expect huge swings in price depending on quality, era, and place.
+Prices are in Dungeon World coin, at **about 4 pence per [1 Coin] Coin**. Prices under a coin are in farthings (q), 4 farthings to the penny and so about 16 per Coin. Expect huge swings in price depending on quality, era, and place. You can estimate [1 Weight] one Load to be about 5kg (10 lb), based on rations, though most other items are lighter than that, as Load also measures bulk and awkwardness.
 
 ## Money
 [60 Coin] = 1 pound (£) = 20 shillings (s) = 240 pence (d)
@@ -220,9 +220,9 @@ These costs vary wildly with circumstance.
 [3 Coin](12 pence) to [40 Coin](160 pence) A serf's [mechet](Marriage fees, which depended on wealth) to their lord [→1300s?](Dyer, Standards of Living in the Later Middle Ages, page 179)
 [60 Coin](240 pence) Wealthy peasant's wedding feast [→1300s?](Dyer, Standards of Living in the Later Middle Ages, page 179)
 [180 Coin](720 pence) to [240 Coin](960 pence) Wealthy peasant's wedding, in total [→1300s?](Dyer, Standards of Living in the Later Middle Ages, page 179)
-Up to [4,000 Coin](16000 pence) Dowry for an esquire's daughter [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 84)
-[60,000 Coin](240000 pence) or more, dowry for a baron's daughter [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 84)
+[4,000 Coin](up to 16000 pence) or less, Dowry for an esquire's daughter [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 84)
 [6,000 Coin](24000 pence) offered to the couple by each set of London parents [→1385](Myers, London in the Age of Chaucer, page 154)
+[60,000 Coin](240000 pence) or more, dowry for a baron's daughter [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 84)
 
 ### Funerals
 [420 Coin](1680 pence) A cheap gentlewoman's funeral, with bell-ringing, clergy, and food [→1497](Dyer, Standards of Living in the Later Middle Ages, page 85)
@@ -260,19 +260,21 @@ A rule of thumb for a funeral: [a year of income](Dyer, Standards of Living in t
 
 ### Miscellaneous
 Most of these come from inventories of peasants' belongings; fine goods would cost more.
-[42 Coin](168 pence) 6 silver spoons [→1382](Myers, London in the Age of Chaucer, page 24)
-[900 Coin](3600 pence) 2 gold rings with diamonds [→1382](Myers, London in the Age of Chaucer, page 24)
-[80 Coin](320 pence) Gold ring with a ruby [→1382](Myers, London in the Age of Chaucer, page 24)
-[210 Coin](840 pence) 3 strings of pearls [→1382](Myers, London in the Age of Chaucer, page 24)
-[300 Coin](1200 pence) 6 gold necklaces [→1382](Myers, London in the Age of Chaucer, page 24)
-[6 Coin](24 pence) Fee to enroll an apprentice with the mercers (cloth dealers) [→1300s](Myers, London in the Age of Chaucer, page 111)
+[7 Coin](168 pence) each for 6 silver spoons [→1382](Myers, London in the Age of Chaucer, page 24)
+[50 Coin](1200 pence) each for 6 gold necklaces [→1382](Myers, London in the Age of Chaucer, page 24)
+[70 Coin](840 pence) each for 3 strings of pearls [→1382](Myers, London in the Age of Chaucer, page 24)
+[80 Coin](320 pence) total for 1 gold ring with a ruby [→1382](Myers, London in the Age of Chaucer, page 24)
+[450 Coin](3600 pence) each for 2 gold rings with diamonds [→1382](Myers, London in the Age of Chaucer, page 24)
+
 [3 Coin](12 pence) Fee to enroll an apprentice with the carpenters [→1300s](Myers, London in the Age of Chaucer, page 111)
-[60 Coin](240 pence) Fee to join the mercers' guild at the end of an apprenticeship [→1300s](Myers, London in the Age of Chaucer, page 111)
+[6 Coin](24 pence) Fee to enroll an apprentice with the mercers (cloth dealers) [→1300s](Myers, London in the Age of Chaucer, page 111)
 [10 Coin](40 pence) Fee to join the carpenters' guild at the end of an apprenticeship [→1300s](Myers, London in the Age of Chaucer, page 111)
+[60 Coin](240 pence) Fee to join the mercers' guild at the end of an apprenticeship [→1300s](Myers, London in the Age of Chaucer, page 111)
 [20 Coin](80 pence) to [180 Coin](720 pence) Fee to join a guild [→1300s?](Dyer, Standards of Living in the Later Middle Ages, page 208)
 [10 Coin](40 pence) to [60 Coin](240 pence) Fee to gain the [freedom of a town](To enjoy its exemption from feudal duties) [→1300s?](Dyer, Standards of Living in the Later Middle Ages, page 208)
+
 [20 Coin](80 pence) Emptying a cesspit in a city [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 209)
-**6q** per pound, [tallow candles](Great houses could use 100 pounds of wax and tallow in a single winter night. Others, not as rich, would go to sleep earlier. Standards of Living, page 74) [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 74)
+**6q** per pound, [tallow candles](Great houses could use 100 pounds = 38 Coin of wax and tallow in a single winter night. Others, not as rich, would go to sleep earlier. Standards of Living, page 74) [→1400s?](Dyer, Standards of Living in the Later Middle Ages, page 74)
 [1.6 Coin](6.5 pence) per pound, wax candles [→1406-1407](Dyer, Standards of Living in the Later Middle Ages, page 74)
 **6q** per pound, candles in Somerset [→1338](Dyer, Standards of Living in the Later Middle Ages, page 210)
 **8q** to **10q** per pound, candles in London [→1338](Dyer, Standards of Living in the Later Middle Ages, page 210)
@@ -302,7 +304,8 @@ Most of these come from inventories of peasants' belongings; fine goods would co
 
 ### Wages
 In coin per week, with pounds per year after.
-[84 Coin](336 pence) Mercenary knight banneret, £72.8 [→1316](Norman and Pottinger, English Weapons and Warfare, page 78)
+
+[84 Coin](336 pence) [Mercenary knight banneret](In an army, a banneret would to fly a square banner and command other knights. He also had higher costs, since he supplied several horses and armour and led the company. You would pay other men seperately, but he would command them.), £72.8 [→1316](Norman and Pottinger, English Weapons and Warfare, page 78)
 [42 Coin](168 pence) Mercenary knight, £36.4 [→1316](Norman and Pottinger, English Weapons and Warfare, page 78)
 [21 Coin](84 pence) Mercenary man-at-arms or squire, £18.2 [→1316](Norman and Pottinger, English Weapons and Warfare, page 78)
 [21 Coin](84 pence) Army esquires, constables, and centenars, £18.2 [→1346](Norman and Pottinger, English Weapons and Warfare, page 79)
@@ -310,32 +313,37 @@ In coin per week, with pounds per year after.
 [7 Coin](28 pence) Army Welsh vintenars, about £6.06 [→1346](Norman and Pottinger, English Weapons and Warfare, page 79)
 [5.2 Coin](21 pence) Army archers, £4.55 [→1346](Norman and Pottinger, English Weapons and Warfare, page 79)
 [3.5 Coin](14 pence) Army Welsh infantry, about £3.03 [→1346](Norman and Pottinger, English Weapons and Warfare, page 79)
+
 [168 Coin](672 pence) Army captain, £145.6 [→late 1500s](Norman and Pottinger, English Weapons and Warfare, page 181)
 [84 Coin](336 pence) Army lieutenant, £72.8 [→late 1500s](Norman and Pottinger, English Weapons and Warfare, page 181)
 [42 Coin](168 pence) Army ensign, £36.4 [→late 1500s](Norman and Pottinger, English Weapons and Warfare, page 181)
 [35 Coin](140 pence) Army drummer or trumpeter, £30⅔ [→late 1500s](Norman and Pottinger, English Weapons and Warfare, page 181)
 [32 Coin](126 pence) Army cavalryman, £27.3 [→late 1500s](Norman and Pottinger, English Weapons and Warfare, page 181)
 [14 Coin](56 pence) Army infantry, about £12.1 [→late 1500s](Norman and Pottinger, English Weapons and Warfare, page 181)
-Less than about [2.3 Coin](9.25 pence) Laborer, £2 at most [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
-About [34,615 Coin](138461.5 pence) Crown revenues at peace, £30000 [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
-About [231 Coin](923 pence) to [577 Coin](2307.75 pence) Barons, £200 to £500 or more [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
-About [462 Coin](1846.25 pence) to [12,692 Coin](50769.25 pence) Earls, £400 to £11000 [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
-[346 Coin](1384.5 pence) [Sergeant at law](A top lawyer), £300 [→1455](Dyer, Standards of Living in the Later Middle Ages, page 47)
+
+[1.1 Coin](4.5 pence) Income from the wool of 30 adult sheep, £1 [→1299](Dyer, Standards of Living in the Later Middle Ages, page 114)
+[2.3 Coin]("£2 per year at most" is the price listed, which works out to 40 pence per month or 9.25 pence per week.) [ish]("£2 per year at most" is the price listed, which works out to 40 pence per month or 9.25 pence per week.) Laborer, £2 at most [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
+[5.2 Coin](21 pence) Master carpenter, £4.55 [→1351](Myers, London in the Age of Chaucer, page 24)
+[3.5 Coin](14 pence) The carpenters' guild's stipend to a sick member, about £3 [→1333](Myers, London in the Age of Chaucer, page 156)
+[5.4 Coin](21.5 pence) Chantry priest, £4⅔ [→1379](Myers, London in the Age of Chaucer, page 24)
+[7 Coin](28 pence) [Master mason](The maximum legal pay; they often got more under the table), about £6.1 [→1351](Myers, London in the Age of Chaucer, page 24)
+[8.8 Coin](35 pence) [Weavers, without food](This is after inflation; but a master weaver who ran his own shop and employed others could earn more than a hired mason. The weaver had to pay for his own food. This goes for most of the other workers here. Squires were part of a lord's household, so they would get food and a smaller wage), about £7.6 [→1407](Myers, London in the Age of Chaucer, page 146)
+[12 Coin](46 pence) [Wardens of London Bridge](The sheriffs of London paid the crown 300 pounds a year for the right to collect the city's royal revenues and fines, hoping to profit from the fines they collected), £10 [→1382](Myers, London in the Age of Chaucer, page 128)
+[10 Coin](42 pence) Apprentice armorers, about £9.125 [→1544](ffoulkes, The Armourer and his Craft, page 182)
 About [18 Coin](73.75 pence) The chief armorer at a certain shop, £16 [→1544](ffoulkes, The Armourer and his Craft, page 182)
 About [17 Coin](66.5 pence) The other armorers in the same shop, £14.4 [→1544](ffoulkes, The Armourer and his Craft, page 182)
 About [27 Coin](107.5 pence) The armorer "Old Martyn", £23.3 [→1544](ffoulkes, The Armourer and his Craft, page 182)
-[10 Coin](42 pence) Apprentice armorers, about £9.125 [→1544](ffoulkes, The Armourer and his Craft, page 182)
-[7 Coin](28 pence) Master mason, about £6.1 [→1351](Myers, London in the Age of Chaucer, page 24)
-[5.2 Coin](21 pence) Master carpenter, £4.55 [→1351](Myers, London in the Age of Chaucer, page 24)
-[3.5 Coin](14 pence) The carpenters' guild's stipend to a sick member, about £3 [→1333](Myers, London in the Age of Chaucer, page 156)
-[8.8 Coin](35 pence) Weavers, without food, about £7.6 [→1407](Myers, London in the Age of Chaucer, page 146)
-About [5.4 Coin](21.5 pence) Chantry priest, £4⅔ [→1379](Myers, London in the Age of Chaucer, page 24)
-About **12q** to [1.1 Coin](4.5 pence) Squires, £⅔ to £1 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
-About **5q** to **8q** Carters, porters, falconers, grooms, and messengers, £0.25 to £0.43 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
+[21 Coin](84 pence) [The King's master mason](Henry Yevele, who designed the nave of Westminster Abbey and Canterbury Cathedral; he also received robes and fees), £18.25 [→1369](Harvey, Henry Yevele: The Life of an English Architect)
+[346 Coin](1384.5 pence) [Sergeant at law](A top lawyer), £300 [→1455](Dyer, Standards of Living in the Later Middle Ages, page 47)
+
 About **2q** to **4q** Kitchen servants, £0.1 to £0.2 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
 About **1q** to **6q** Boys and pages, £0.05 to £0.3 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
-About [12 Coin](46 pence) [Wardens of London Bridge](The sheriffs of London paid 300 pounds a year, hoping to profit from the fines they collected), £10 [→1382](Myers, London in the Age of Chaucer, page 128)
-About [1.1 Coin](4.5 pence) Income from the wool of 30 adult sheep, £1 [→1299](Dyer, Standards of Living in the Later Middle Ages, page 114)
+About **5q** to **8q** Carters, porters, falconers, grooms, and messengers, £0.25 to £0.43 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
+About **12q** to [1.1 Coin](4.5 pence) Squires, £⅔ to £1 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
+
+[231 Coin](923 pence) to [577 Coin](2307.75 pence) Baron's revenue, £200 to £500 or more [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
+[462 Coin](1846.25 pence) to [12,692 Coin](50769.25 pence) Earl's revenue, £400 to £11000 [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
+[34,615 Coin](138461.5 pence) Crown revenues at peace, £30000 [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
 
 ## Inflation
 For a very rough sense of inflation, the [average daily wages](Dyer, Standards of Living in the Later Middle Ages, page 206) of a thatcher and a thatcher's mate, in farthings by decade. The 1260s means 1261 to 1270, and so on.
