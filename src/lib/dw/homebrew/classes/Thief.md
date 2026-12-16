@@ -32,7 +32,7 @@ Choose your poison: (?)
 - Serpent's Tears (touch): Anyone dealing damage to the target has advantage.
 - Serrulatus' Sting (touch): This neurotoxin makes the target fly into a spastic rage, unable to be consoled for a few minutes.
 - Curare (touch): The limb touched by this plant extract goes numb and useless.
-- Fiddleback Venom (touch): The target takes 2d4 damage soon unless they fall back to bind, wash, or cauterize the wound.
+- Fiddleback Venom (touch): The target takes 2d4 damage (*ignores armor*) soon unless they fall back to bind, wash, or cauterize the wound.
   (?damage+) 2d4
 - Oil of Tagit (applied): The target falls into a light sleep
 - Goldenroot (applied): The target treats the next creature they see as a trusted ally, until proved otherwise

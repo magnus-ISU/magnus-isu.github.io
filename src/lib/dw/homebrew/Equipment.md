@@ -49,7 +49,7 @@ The stats below are for typical items. There are, of course, variations. A dull 
 [15 Coin] [2 Weight] [+1 Armor] **Shield**  
 [90 Coin] [3 Weight] [+1 Armor] **Tower Shield of Proof** *clumsy, cover*  
 
-Armor is [hard to make](Historically, Chainmail cost around 300 coin, and full plate might have cost 500 to 900 coin. For game balance reasons, the prices above are used. Scale is also more in line with prices of mass-produced breastplates, corslets, and lance armor in the 16th and 17th centuries. Chainmail never became very cheap, as it was heavily labor-intensive to link and rivet each individual ring, but it was more comfortable and easier to move in. A significant (50-75%) portion of the cost to make of armor was the straps, padding, etc and not the metal.), heavy, difficult to wear, and damned uncomfortable. Some classes are trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
+Armor is [hard to make](Historically, Chainmail cost around 300 coin, and full plate might have cost 500 to 900 coin. For game balance reasons, the prices above are used. Scale is also more in line with prices of mass-produced breastplates, corslets, and lance armor in the 16th and 17th centuries. Chainmail never became very cheap, as it was heavily labor-intensive to link and rivet each individual ring, but it was more comfortable and easier to move in. A significant (50-75%) portion of the cost-to-make of armor was the straps, padding, etc and not the metal.), heavy, difficult to wear, and damned uncomfortable. Some classes are trained to ignore these drawbacks, but anyone can strap on a suit of armor and enjoy the benefits it grants.
 
 ### Armor Tags
 _n Armor_: It protects you from harm. When you take damage, subtract your armor from the total. If you have more than one item with _n Armor_, only the highest value counts.
@@ -124,7 +124,7 @@ This neurotoxin throws the target into a spastic rage—they become uncontrollab
 The limb touched by this rare plant extract becomes numb and useless.
 
 [20 Coin] [0 Weight] **Fiddleback Venom** *dangerous, touch* [1 use]  
-The target takes 2d4 damage soon after contact unless they take time to bind, wash, or cauterize the wound.
+The target takes 2d4 damage (*ignores armor*) soon after contact unless they take time to bind, wash, or cauterize the wound.
 
 [20 Coin] [0 Weight] **Oil of Tagit** *dangerous, applied* [1 use]  
 The target falls into a light sleep.
