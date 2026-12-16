@@ -7,7 +7,7 @@ Prices are in Dungeon World coin, at **about 4 pence per Coin**. Prices under a 
 ## Money
 [60 Coin] = 1 pound (£) = 20 shillings (s) = 240 pence (d)
 [40 Coin] = 1 mark = 13s 4d = 160d
-[25 Coin] = 1 crown = 5 shillings = 60d
+[15 Coin] = 1 crown = 5 shillings = 60d
 [3 Coin] = 1 shilling = 12d
 [.25 Coin] = 1 penny = 4 farthings
 [1 Coin] [= 4 pence = 16 farthings](This is an approximation used to convert to game prices, and not a real unit)
