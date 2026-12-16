@@ -334,6 +334,7 @@ About [18 Coin](73.75 pence) The chief armorer at a certain shop, £16 [→1544]
 About [17 Coin](66.5 pence) The other armorers in the same shop, £14.4 [→1544](ffoulkes, The Armourer and his Craft, page 182)
 About [27 Coin](107.5 pence) The armorer "Old Martyn", £23.3 [→1544](ffoulkes, The Armourer and his Craft, page 182)
 [21 Coin](84 pence) [The King's master mason](Henry Yevele, who designed the nave of Westminster Abbey and Canterbury Cathedral; he also received robes and fees), £18.25 [→1369](Harvey, Henry Yevele: The Life of an English Architect)
+[46 Coin](184 pence) The usual landed income above which a man could be made to take up knighthood, £40 [→1292](Oxford Companion to British History, "distraint of knighthood")
 [346 Coin](1384.5 pence) [Sergeant at law](A top lawyer), £300 [→1455](Dyer, Standards of Living in the Later Middle Ages, page 47)
 
 About **2q** to **4q** Kitchen servants, £0.1 to £0.2 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
