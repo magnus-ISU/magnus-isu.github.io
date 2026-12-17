@@ -288,6 +288,10 @@ function onContextMenu(e) {
 let loreTipEl = null;
 let loreTipTarget = null;
 let loreTipHide = null;
+// A mouse drag that starts outside a tooltip is a text selection: it closes
+// tooltips and opens none until the button is released.
+let dragStart = null;
+let dragging = false;
 
 // The tooltip stays open while the mouse is over it, or text in it is
 // selected, so its text can be selected and copied.
@@ -303,6 +307,7 @@ function hideLoreTipSoon() {
 }
 
 function onLoreTipOver(e) {
+	if (dragging) return;
 	if (loreTipEl?.contains(e.target)) {
 		clearTimeout(loreTipHide);
 		return;
@@ -365,7 +370,23 @@ function onLoreTipOver(e) {
 	});
 }
 
+function onDragMove(e) {
+	if (!dragStart || dragging || !(e.buttons & 1)) return;
+	if (Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) < 4) return;
+	dragging = true;
+	clearTimeout(loreTipHide);
+	loreTipEl?.classList.remove('visible');
+	loreTipTarget = null;
+}
+
+function onDragEnd() {
+	dragStart = null;
+	dragging = false;
+}
+
 function onLoreTipDown(e) {
+	if (e.pointerType === 'mouse' && e.button === 0 && !loreTipEl?.contains(e.target))
+		dragStart = { x: e.clientX, y: e.clientY };
 	if (!loreTipEl || loreTipEl.contains(e.target) || e.target.closest?.('.lore-tip')) return;
 	loreTipEl.classList.remove('visible');
 	loreTipTarget = null;
@@ -377,7 +398,7 @@ function onLoreTipOut(e) {
 }
 </script>
 
-<svelte:window onscroll={() => { scrolled = window.scrollY > 0; }} onkeydown={onSidebarKeydown} onclick={(e) => { if (!sidebarEl?.contains(e.target)) sidebarHasFocus = false; }} onpointerover={onLoreTipOver} onpointerout={onLoreTipOut} onpointerdown={onLoreTipDown} />
+<svelte:window onscroll={() => { scrolled = window.scrollY > 0; }} onkeydown={onSidebarKeydown} onclick={(e) => { if (!sidebarEl?.contains(e.target)) sidebarHasFocus = false; }} onpointerover={onLoreTipOver} onpointerout={onLoreTipOut} onpointerdown={onLoreTipDown} onpointermove={onDragMove} onpointerup={onDragEnd} onpointercancel={onDragEnd} />
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="dw-layout" oncontextmenu={onContextMenu}>
