@@ -347,7 +347,18 @@ function onLoreTipOver(e) {
 		if (left + tw > window.innerWidth - 8) left = window.innerWidth - 8 - tw;
 		if (left < 8) left = 8;
 		loreTipEl.style.left = left + 'px';
-		loreTipEl.style.top = rect.top - loreTipEl.offsetHeight - 6 + 'px';
+		// Above the text if it fits, else below; failing both, the side with
+		// more room, kept on screen.
+		const th = loreTipEl.offsetHeight;
+		const vh = window.innerHeight;
+		const above = rect.top - th - 6;
+		const below = rect.bottom + 6;
+		let top;
+		if (above >= 8) top = above;
+		else if (below + th <= vh - 8) top = below;
+		else top = rect.top > vh - rect.bottom ? above : below;
+		top = Math.max(8, Math.min(top, vh - 8 - th));
+		loreTipEl.style.top = top + 'px';
 		loreTipEl.style.visibility = '';
 		loreTipEl.style.opacity = '';
 		loreTipEl.classList.add('visible');
@@ -850,6 +861,8 @@ function onLoreTipOut(e) {
 		line-height: 1.4;
 		width: max-content;
 		max-width: 280px;
+		max-height: calc(100vh - 16px);
+		overflow-y: auto;
 		white-space: pre-line;
 		pointer-events: none;
 		user-select: text;
