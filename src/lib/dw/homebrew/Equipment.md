@@ -198,6 +198,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 [40 Coin] **A government bribe**
 [80 Coin] **A compelling bribe**
 [500 Coin] **An offer you can't refuse**
+[6,000 Coin] **A knight's ransom**
 
 ### Gifts and Finery
 [1 Coin] **A peasant gift**
@@ -211,8 +212,13 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 ### Hoards
 [2 Coin] **A goblin's stash**
 [5 Coin] **A lizardman's trinkets**
+[35 Coin] **A bandit camp's takings**
 [80 Coin] **A "priceless" sword**
-[250 Coin] **An orc warchief's tribute**
+[120 Coin] **The money a village can spare**
+[400 Coin] **All the cult's silver**
+[900 Coin] **A wealthy merchant's strongbox**
+[2,500 Coin] **An orc warchief's plunder**
+[18,000 Coin] **All the loose wealth in a baron's manor**
 [130,000 Coin] **A dragon's mound of coins and gems**
 
 ## Tags
