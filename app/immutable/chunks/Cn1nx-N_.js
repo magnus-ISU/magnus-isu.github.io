@@ -210,17 +210,25 @@ Lance armor: plates [43 Coin](173 pence), finishing, rivets, and straps [120 Coi
 
 ### Weapons
 [1.5 Coin](6 pence) Peasant's cheap sword [→1340s](Dyer, Standards of Living in the Later Middle Ages, page 174)
-[168 Coin](672 pence) Pair of wheel-lock pistols, with their tools [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
-[1.5 Coin](6 pence) Holsters for pistols [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
+[3 Coin](80 pence for 6 battle-axes and one bill) [Battle-axe or Normandy bill](An inventory of a London townsman's house, not a soldier's, valued 6 battle-axes and one Normandy bill together at 6s 8d, about 11 pence each. The battle-axes were probably poleaxes: an axe blade, hammer, and spike on a shaft about 5 or 6 feet long. A bill was a hooked farm blade turned into a polearm. Townsmen were expected to keep weapons for the city watch and to defend their homes.) [→1400s](Upton, "Armour & Weapons in Non-Military Households")
+[8 Coin](30 pence) [Ordinary sword](One of 10 swords valued together at 100 sous, in the inventory of Raoul II de Nesle, Constable of France. Prices were in French money, converted at about 4 livres to the English pound.) [→1302](Living by the Sword: Weapons and Material Culture in France and Britain, 600-1600)
+[10 Coin](40 pence) Sword stolen from the household of [John de Swynnerton](A member of the Swynnerton family, Staffordshire knights who served as sheriffs and royal officials. This was a gentry household, so these were good swords rather than cheap ones. Several swords were taken, each valued at 3s 4d; the summary of the record does not say how many.) [→1324](Prestwich, Armies and Warfare in the Middle Ages)
+[45 Coin](180 pence) to [90 Coin](360 pence) [Fine sword](Several swords valued at 3 to 6 livres each, in the inventory of Raoul II de Nesle, Constable of France. Prices were in French money, converted at about 4 livres to the English pound.) [→1302](Living by the Sword: Weapons and Material Culture in France and Britain, 600-1600)
+[150 Coin](600 pence) [Genoese sword garnished with silver](Valued at 10 livres, in the inventory of Raoul II de Nesle, Constable of France. Prices were in French money, converted at about 4 livres to the English pound.) [→1302](Living by the Sword: Weapons and Material Culture in France and Britain, 600-1600)
+
+[4.5 Coin](18 pence) Bow, bought for Chester Castle [→1300s](Weapons and Warfare, "The English Longbow")
+[4 Coin](16 pence) Sheaf of 24 arrows [→1300s](Weapons and Warfare, "The English Longbow")
+[10 Coin](40 pence) [Longbow, the legal maximum price](Set by Henry VII's Price of Long Bows Act, 3 Hen. 7 c. 13, "agaynst the excessyve price of Longe bowes") [→1487](Price of Long Bows Act 1487)
+
+[50 Coin](198 pence) to [56 Coin](222 pence) [Musket](The infantry's main gun. Muskets were long, heavy, muzzle-loaded, and slow; maybe 2 shots a minute. Early, heavy matchlock muskets needed a forked rest and a smoldering match; lighter flintlocks took over late in the 1600s. Effective to roughly 100 yards.) [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
+[66 Coin](264 pence) Flintlock [carbine](A shortened musket, with a barrel of about 2 feet, for soldiers on horseback. The range and accuracy were better than a pistol, worse than a musket. A burning match was impractical on horseback, so cavalry carbines would often use a wheel-lock (a steel wheel wound up with a key, spinning against iron pyrite to throw sparks. Expensive, intricate clockwork) or a flintlock (a spring-loaded hammer holding flint, striking a steel plate; cheaper, simpler, and more durable than a wheel-lock, but invented later). You could shoot a carbine, then usually rode in to fire pistols, then drew a sword or rode off.) [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
 [90 Coin](360 pence) Wheel-lock carbine [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
 [3 Coin](12 pence) Shoulder belt for a carbine [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
-[135 Coin](540 pence) Pair of flintlock pistols [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
-[66 Coin](264 pence) Flintlock carbine [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
-[50 Coin](198 pence) to [56 Coin](222 pence) Musket [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
+[135 Coin](540 pence) Pair of flintlock [pistols](Cavalrymen carried two in saddle holsters. Like every gun of the time a pistol was loaded from the muzzle: powder, then wadding and ball rammed down, then powder in the pan. That takes perhaps 30 to 60 seconds standing still, far too slow on a horse in a fight, so a rider fired one pistol and then the other at very close range, then drew his sword and reloaded once clear of the fighting.) [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
+[168 Coin](672 pence) Pair of wheel-lock pistols, with their tools [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
+[1.5 Coin](6 pence) Holsters for pistols [→mid 1600s](Norman and Pottinger, English Weapons and Warfare, page 208)
 
-That's all Kenneth found. In England, it was mandatory for all freemen had to own certain types of weapons and armor. In 1181, every freeman with goods worth 10 marks = [400 Coin] had to have a mail shirt, a helmet, and a spear, and [all other freemen a helmet, spear, and gambeson](Quilted armor. Norman and Pottinger, English Weapons and Warfare, page 39). Later, the government stored arms and armour in churches; in the 13th century anyone with an income of £2 to £5 (wealthy peasants, [120 Coin] to [300 Coin] per year) had to have bows, and archery practice became compulsory on Sundays and holidays. The longbow's extreme range was [400 yards](366 meters), and a [statute of Henry VIII](Norman and Pottinger, English Weapons and Warfare, page 95 and elsewhere) forbade anyone over 24 to practice at less than [220 yards.](201 meters)
-
-To guess other prices, see the tools: an axe costs [1.2 Coin](5 pence). An armorer might make 24s a month; say a week to make a decent sword. See Books and Education for fencing instruction.
+An armorer might make 24s a month; say a week to make a decent sword. In England, it was mandatory for all freemen had to own certain types of weapons and armor. In 1181, every freeman with goods worth 10 marks = [400 Coin] had to have a mail shirt, a helmet, and a spear, and [all other freemen a helmet, spear, and gambeson](Quilted armor. Norman and Pottinger, English Weapons and Warfare, page 39). Later, the government stored arms and armour in churches; in the 13th century anyone with an income of £2 to £5 (wealthy peasants, [120 Coin] to [300 Coin] per year) had to have bows, and archery practice became compulsory on Sundays and holidays. The longbow's extreme range was [400 yards](366 meters), and a [statute of Henry VIII](Norman and Pottinger, English Weapons and Warfare, page 95 and elsewhere) forbade anyone over 24 to practice at less than [220 yards.](201 meters)
 
 ### Marriage
 These costs vary wildly with circumstance.
@@ -331,6 +339,11 @@ In coin per week, with pounds per year after.
 [32 Coin](126 pence) Army cavalryman, £27.3 [→late 1500s](Norman and Pottinger, English Weapons and Warfare, page 181)
 [14 Coin](56 pence) Army infantry, about £12.1 [→late 1500s](Norman and Pottinger, English Weapons and Warfare, page 181)
 
+About **2q** to **4q** Kitchen servants, £0.1 to £0.2 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
+About **1q** to **6q** Boys and pages, £0.05 to £0.3 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
+About **5q** to **8q** Carters, porters, falconers, grooms, and messengers, £0.25 to £0.43 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
+About **12q** to [1.1 Coin](4.5 pence) Squires, £⅔ to £1 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
+
 [1.1 Coin](4.5 pence) Income from the wool of 30 adult sheep, £1 [→1299](Dyer, Standards of Living in the Later Middle Ages, page 114)
 [2.3 Coin]("£2 per year at most" is the price listed, which works out to 40 pence per month or 9.25 pence per week.) [ish]("£2 per year at most" is the price listed, which works out to 40 pence per month or 9.25 pence per week.) Laborer, £2 at most [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
 [5.2 Coin](21 pence) Master carpenter, £4.55 [→1351](Myers, London in the Age of Chaucer, page 24)
@@ -340,17 +353,13 @@ In coin per week, with pounds per year after.
 [8.8 Coin](35 pence) [Weavers, without food](This is after inflation; but a master weaver who ran his own shop and employed others could earn more than a hired mason. The weaver had to pay for his own food. This goes for most of the other workers here. Squires were part of a lord's household, so they would get food and a smaller wage), about £7.6 [→1407](Myers, London in the Age of Chaucer, page 146)
 [12 Coin](46 pence) [Wardens of London Bridge](The sheriffs of London paid the crown 300 pounds a year for the right to collect the city's royal revenues and fines, hoping to profit from the fines they collected), £10 [→1382](Myers, London in the Age of Chaucer, page 128)
 [10 Coin](42 pence) Apprentice armorers, about £9.125 [→1544](ffoulkes, The Armourer and his Craft, page 182)
-About [18 Coin](73.75 pence) The chief armorer at a certain shop, £16 [→1544](ffoulkes, The Armourer and his Craft, page 182)
-About [17 Coin](66.5 pence) The other armorers in the same shop, £14.4 [→1544](ffoulkes, The Armourer and his Craft, page 182)
-About [27 Coin](107.5 pence) The armorer "Old Martyn", £23.3 [→1544](ffoulkes, The Armourer and his Craft, page 182)
+[18 Coin](73.75 pence) about, the chief armorer at a certain shop, £16 [→1544](ffoulkes, The Armourer and his Craft, page 182)
+[17 Coin](66.5 pence) about, the other armorers in the same shop, £14.4 [→1544](ffoulkes, The Armourer and his Craft, page 182)
+[27 Coin](107.5 pence) about, the armorer "Old Martyn", £23.3 [→1544](ffoulkes, The Armourer and his Craft, page 182)
 [21 Coin](84 pence) [The King's master mason](Henry Yevele, who designed the nave of Westminster Abbey and Canterbury Cathedral; he also received robes and fees), £18.25 [→1369](Harvey, Henry Yevele: The Life of an English Architect)
-[46 Coin](184 pence) The usual landed income above which a man could be made to take up knighthood, £40 [→1292](Oxford Companion to British History, "distraint of knighthood")
-[346 Coin](1384.5 pence) [Sergeant at law](A top lawyer), £300 [→1455](Dyer, Standards of Living in the Later Middle Ages, page 47)
-
-About **2q** to **4q** Kitchen servants, £0.1 to £0.2 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
-About **1q** to **6q** Boys and pages, £0.05 to £0.3 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
-About **5q** to **8q** Carters, porters, falconers, grooms, and messengers, £0.25 to £0.43 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
-About **12q** to [1.1 Coin](4.5 pence) Squires, £⅔ to £1 [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, pages 116-117)
+[46 Coin](184 pence) Landed income above which you could be made to take up knighthood, £40 [→1292](Oxford Companion to British History, "distraint of knighthood")
+[346 Coin](1384.5 pence) [Sergeant at law](A top lawyer, one of a handful appointed by the crown. Anyone suing over land needed one, and so they were paid yearly fees to be available to nobles, towns, monastaries, and gentry. They would then invest that into more land, increasing their fortunes.), £300 [→1455](Dyer, Standards of Living in the Later Middle Ages, page 47)
+[1,151 Coin](4603 pence) [One of the wealthiest merchants in England](Richard Whittington, a knight's son who was not a nobleman, and three times mayor of London. He sold cloth to the crown and other buyers, lent money, and gained rents from property. This is an estimate: he sold £3,500 of goods to Richard II in 1392-1394, and left enough to rebuild Newgate prison and found an almshouse, college, and library.), £500 to £1,500 [→c. 1395-1415](Wikipedia, "Richard Whittington")
 
 [231 Coin](923 pence) to [577 Coin](2307.75 pence) Baron's revenue, £200 to £500 or more [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
 [462 Coin](1846.25 pence) to [12,692 Coin](50769.25 pence) Earl's revenue, £400 to £11000 [→c. 1300](Dyer, Standards of Living in the Later Middle Ages, page 29)
@@ -400,4 +409,11 @@ For a very rough sense of inflation, the [average daily wages](Dyer, Standards o
 
 *Henry Yevele c. 1320 to 1400: The Life of an English Architect*, John H. Harvey, B. T. Batsford, London, 1944
 *The Oxford Companion to British History*, ed. John Cannon, Oxford University Press, 1997
+*Inns, innkeepers and the society of later medieval England, 1350–1600*, John Hare, Journal of Medieval History 39:4, 2013
+*Price of Long Bows Act 1487* (3 Hen. 7 c. 13), [List of acts of the Parliament of England, 1485–1503](https://en.wikipedia.org/wiki/List_of_acts_of_the_Parliament_of_England,_1485%E2%80%931503)
+*The English Longbow*, [Weapons and Warfare](https://weaponsandwarfare.com/?p=10595)
+*Richard Whittington*, [Wikipedia](https://en.wikipedia.org/wiki/Richard_Whittington)
+*Armies and Warfare in the Middle Ages: The English Experience*, Michael Prestwich, Yale University Press, New Haven, 1996
+*Armour & Weapons in Non-Military Households*, Tim Upton, [Substack](https://timadepto.substack.com/p/armour-and-weapons-in-non-military)
+*Living by the Sword: Weapons and Material Culture in France and Britain, 600-1600*, Cornell University Press, 2022
 `;export{e as default};
