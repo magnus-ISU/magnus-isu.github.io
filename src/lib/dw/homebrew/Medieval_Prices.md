@@ -250,7 +250,7 @@ A rule of thumb for a funeral: [a year of income](Dyer, Standards of Living in t
 
 ### Travel
 [24,000 Coin](96000 pence) The queen's chariot [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, page 99)
-[60,000 Coin](240000 pence) Lady Eleanor's chariot [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, page 99)
+[60,000 Coin](240000 pence) [Lady Eleanor's](Lady Eleanor was Edward III's sister, as Jusserand's footnote says. "Sixth of Edward III" is 1332, the year she married Reynald, Count of Guelders. The carriage would have been made for her journey to the Low Countries, where she married into a foreign court. A princess's wedding progress was diplomatic theatre: her carriage, clothes and train showed foreign princes what the English crown could afford.) chariot [→1300s](Jusserand, English Wayfaring Life in the XIVth Century, page 99)
 [480 Coin](1920 pence) Chariot [→1381](Dyer, Standards of Living in the Later Middle Ages, page 72)
 [3 Coin](12 pence) to [9 Coin](36 pence) per year, chariot maintenance [→1300s](Dyer, Standards of Living in the Later Middle Ages, page 72)
 [600 Coin](2400 pence) Barge [→1300s](Dyer, Standards of Living in the Later Middle Ages, page 72)
