@@ -276,11 +276,11 @@ A rule of thumb for a funeral: [a year of income](Dyer, Standards of Living in t
 
 ### Miscellaneous
 Most of these come from inventories of peasants' belongings; fine goods would cost more.
-[7 Coin](168 pence) each for 6 silver spoons [→1382](Myers, London in the Age of Chaucer, page 24)
-[50 Coin](1200 pence) each for 6 gold necklaces [→1382](Myers, London in the Age of Chaucer, page 24)
-[70 Coin](840 pence) each for 3 strings of pearls [→1382](Myers, London in the Age of Chaucer, page 24)
+[7 Coin](168 pence total) each for 6 silver spoons [→1382](Myers, London in the Age of Chaucer, page 24)
+[50 Coin](1200 pence total) each for 6 gold necklaces [→1382](Myers, London in the Age of Chaucer, page 24)
+[70 Coin](840 pence total) each for 3 strings of pearls [→1382](Myers, London in the Age of Chaucer, page 24)
 [80 Coin](320 pence) total for 1 gold ring with a ruby [→1382](Myers, London in the Age of Chaucer, page 24)
-[450 Coin](3600 pence) each for 2 gold rings with diamonds [→1382](Myers, London in the Age of Chaucer, page 24)
+[450 Coin](3600 pence total) each for 2 gold rings with diamonds [→1382](Myers, London in the Age of Chaucer, page 24)
 
 [3 Coin](12 pence) Fee to enroll an apprentice with the carpenters [→1300s](Myers, London in the Age of Chaucer, page 111)
 [6 Coin](24 pence) Fee to enroll an apprentice with the mercers (cloth dealers) [→1300s](Myers, London in the Age of Chaucer, page 111)
