@@ -194,9 +194,9 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 ### Bribes
 [5 Coin] **A spilled secret**
 [40 Coin] **A peasant dowry**
-[100 Coin] **"Protection" for a small business**
 [40 Coin] **A government bribe**
 [80 Coin] **A compelling bribe**
+[100 Coin] **"Protection" for a small business**
 [500 Coin] **An offer you can't refuse**
 [2,000 Coin] **A knight's ransom**
 [100,000 Coin] **A poor king's ransom**
@@ -205,6 +205,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 [1 Coin] **A peasant gift**
 [55 Coin] **A fine gift**
 [200 Coin] **A noble gift**
+
 [75 Coin] **A ring or cameo**
 [105 Coin] **Finery**
 [350 Coin] **A fine tapestry**
@@ -226,7 +227,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 [5,000 Coin] **All a merchant ship's cargo**
 [10,000 Coin] **An orc warchief's plunder**
 [18,000 Coin] **All the loose wealth in a baron's manor**
-[50,000 Coin] **A stretched king's treasury**
+[50,000 Coin] **A stretched royal treasury**
 [130,000 Coin] **A dragon's mound of coins and gems**
 
 ## Tags
