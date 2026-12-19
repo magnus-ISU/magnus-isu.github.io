@@ -223,7 +223,8 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 [175 Coin] **Jewelry in a noble's grave**
 [250 Coin] **All the cult's silver**
 [350 Coin] **A tax collector or wealthy merchant's chest**
-[600 Coin] **A smuggler's hidden cache**
+[500 Coin] **A smuggler's hidden cache**
+[750 Coin] **A golden idol**
 [1,000 Coin] **An orc warchief's personal plunder**
 [1,500 Coin] **A scholar's library**
 [2,500 Coin] **An army supply caravan, in food and gear**
