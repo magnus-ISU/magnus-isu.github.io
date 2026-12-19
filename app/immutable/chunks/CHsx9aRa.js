@@ -216,16 +216,18 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 [5 Coin] **A lizardman's trinkets**
 [10 Coin] **A gentleman's pockets**
 [25 Coin] **A dead adventurer's pack**
-[50 Coin] **A bandit camp's takings**
+[60 Coin] **A bandit camp's takings**
 [80 Coin] **A "priceless" sword**
+[100 Coin] **An ogre's pile of shinies**
 [120 Coin] **The money a village can spare**
-[250 Coin] **Jewelry in a noble's grave**
-[400 Coin] **All the cult's silver**
-[750 Coin] **A tax collector or wealthy merchant's chest**
+[175 Coin] **Jewelry in a noble's grave**
+[250 Coin] **All the cult's silver**
+[350 Coin] **A tax collector or wealthy merchant's chest**
+[600 Coin] **A smuggler's hidden cache**
+[1,000 Coin] **An orc warchief's personal plunder**
 [1,500 Coin] **A scholar's library**
-[2,400 Coin] **An army supply caravan, in food and gear**
+[2,500 Coin] **An army supply caravan, in food and gear**
 [5,000 Coin] **All a merchant ship's cargo**
-[10,000 Coin] **An orc warchief's plunder**
 [18,000 Coin] **All the loose wealth in a baron's manor**
 [500,000 Coin] **A stretched royal treasury**
 [1,300,000 Coin] **A dragon's mound of coins and gems**
