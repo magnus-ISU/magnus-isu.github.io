@@ -173,7 +173,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 [400 Coin] **Warhorse** load 12
 [150 Coin] **Wagon** load 40
 
-[50 Coin] **Barge** load 50
+[50 Coin] **Barge** load 25
 [150 Coin] **River boat** load 100
 [5,000 Coin] **Merchant ship** load 10000
 [20,000 Coin] **War ship** load 1000
