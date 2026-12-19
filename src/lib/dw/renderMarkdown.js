@@ -46,8 +46,14 @@ const COUNTER_ICONS = {
 	rations: { size: 24, draw: (spent) => APPLE + (spent ? tick('#fff') : '') },
 };
 
+// Text for an icon that draws its value: read by screen readers, text
+// extraction and agents, but not shown.
+function srText(text) {
+	return `<span class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"> ${text} </span>`;
+}
+
 function weightIcon(value, spent) {
-	return `<svg class="weight-icon${spent ? ' weight-spent' : ''}" width="24" height="24" style="display:inline-block;vertical-align:middle;color:#444;transform:translateY(-2px)${spent ? ';opacity:.35' : ''}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,-20)"><path d="M256 46c-45.074 0-82 36.926-82 82 0 25.812 12.123 48.936 30.938 64H128L32 480h448l-96-288h-76.938C325.877 176.936 338 153.812 338 128c0-45.074-36.926-82-82-82zm0 36c25.618 0 46 20.382 46 46s-20.382 46-46 46-46-20.382-46-46 20.382-46 46-46z" fill="currentColor"/></g><text x="256" y="400" text-anchor="middle" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">${value}</text></svg>`;
+	return srText(`[${value} weight${spent ? ', stored' : ''}]`) + `<svg aria-hidden="true" class="weight-icon${spent ? ' weight-spent' : ''}" width="24" height="24" style="display:inline-block;vertical-align:middle;color:#444;transform:translateY(-2px)${spent ? ';opacity:.35' : ''}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,-20)"><path d="M256 46c-45.074 0-82 36.926-82 82 0 25.812 12.123 48.936 30.938 64H128L32 480h448l-96-288h-76.938C325.877 176.936 338 153.812 338 128c0-45.074-36.926-82-82-82zm0 36c25.618 0 46 20.382 46 46s-20.382 46-46 46-46-20.382-46-46 20.382-46 46-46z" fill="currentColor"/></g><text x="256" y="400" text-anchor="middle" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">${value}</text></svg>`;
 }
 
 // Options that are taken or moved one by one (shown with a "+") rather than
@@ -153,9 +159,9 @@ export function renderMarkdown(src, opts = {}) {
 			const max = maxStr ? +maxStr : +curStr;
 			const spent = max - Math.min(+curStr, max);
 			const groupIdx = (counterIdx[kind] = (counterIdx[kind] ?? -1) + 1);
-			let out = '<span class="consumable-group">';
+			let out = `<span class="consumable-group">${srText(`[${max - spent}/${max} ${kind}]`)}`;
 			for (let i = 0; i < max; i++) {
-				out += `<svg class="${kind}-icon" data-${kind}-idx="${groupIdx}" data-state="${i < spent ? 'used' : 'remaining'}" width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${draw(i < spent)}</svg>`;
+				out += `<svg aria-hidden="true" class="${kind}-icon" data-${kind}-idx="${groupIdx}" data-state="${i < spent ? 'used' : 'remaining'}" width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${draw(i < spent)}</svg>`;
 			}
 			return `${out}</span>`;
 		};
@@ -362,7 +368,7 @@ export function renderMarkdown(src, opts = {}) {
 				const shape = bar
 					? `<rect x="2" y="8" width="276" height="84" rx="14" fill="url(#${gid})" stroke="#a07020" stroke-width="3"/>`
 					: `<circle cx="50" cy="50" r="48" fill="url(#${gid})" stroke="#a07020" stroke-width="3"/>`;
-				return `<svg class="coin-icon${bar ? ' coin-bar' : ''}" width="${w * 0.24}" height="24" style="display:inline-block;vertical-align:middle;transform:translateY(-1px);width:${w * 0.24}px;height:24px" viewBox="0 0 ${w} 100" xmlns="http://www.w3.org/2000/svg">${shape}<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0d060"/><stop offset="100%" stop-color="#c9952a"/></linearGradient></defs><text x="${w / 2}" y="54" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="bold" fill="#3d2200" font-family="sans-serif">${val}</text></svg>`;
+				return srText(`[${val} ${val === "1" ? "coin" : "coins"}]`) + `<svg aria-hidden="true" class="coin-icon${bar ? ' coin-bar' : ''}" width="${w * 0.24}" height="24" style="display:inline-block;vertical-align:middle;transform:translateY(-1px);width:${w * 0.24}px;height:24px" viewBox="0 0 ${w} 100" xmlns="http://www.w3.org/2000/svg">${shape}<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0d060"/><stop offset="100%" stop-color="#c9952a"/></linearGradient></defs><text x="${w / 2}" y="54" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="bold" fill="#3d2200" font-family="sans-serif">${val}</text></svg>`;
 			})
 			.replace(
 				/\[(\+?\d+) Armor( Stored)?\]/gi,
@@ -372,7 +378,7 @@ export function renderMarkdown(src, opts = {}) {
 					let from = 0;
 					const item = splitItems(whole).find((part) => (from += part.length + 5) > at) ?? '';
 					const stored = own || /\[[^\]]*Weight Stored\]/i.test(item);
-					return '<svg class="armor-icon" width="22" height="22" style="display:inline-block;vertical-align:middle;transform:translateY(-2px)'+(stored ? ';opacity:0.4' : '')+'" viewBox="0 0 512 559" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,47)"><path d="M256 16L48 96v160c0 138.5 89 229.3 208 240 119-10.7 208-101.5 208-240V96L256 16z" fill="#3a6faa" stroke="#2a4f7a" stroke-width="16"/><path d="M256 48L80 116v140c0 120 78 199 176 210 98-11 176-90 176-210V116L256 48z" fill="#5a8fd4"/></g><text x="256" y="305" text-anchor="middle" dominant-baseline="central" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">'+n+'</text></svg>';
+					return srText(`[${n} armor${stored ? ', stored' : ''}]`) + '<svg aria-hidden="true" class="armor-icon" width="22" height="22" style="display:inline-block;vertical-align:middle;transform:translateY(-2px)'+(stored ? ';opacity:0.4' : '')+'" viewBox="0 0 512 559" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,47)"><path d="M256 16L48 96v160c0 138.5 89 229.3 208 240 119-10.7 208-101.5 208-240V96L256 16z" fill="#3a6faa" stroke="#2a4f7a" stroke-width="16"/><path d="M256 48L80 116v140c0 120 78 199 176 210 98-11 176-90 176-210V116L256 48z" fill="#5a8fd4"/></g><text x="256" y="305" text-anchor="middle" dominant-baseline="central" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">'+n+'</text></svg>';
 				},
 			)
 			// The counters are still text here, so a weight can see whether the

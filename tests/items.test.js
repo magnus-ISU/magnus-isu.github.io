@@ -93,7 +93,7 @@ test('ammo is drawn as quivers, the spent ones empty', () => {
 	assert.equal(count(html, /class="ammo-icon"/g), 3);
 	assert.equal(count(html, /class="ammo-icon"[^>]*data-state="used"/g), 2);
 	assert.equal(count(html, /class="ammo-icon"[^>]*data-state="remaining"/g), 1);
-	assert.ok(!html.replace(/<[^>]*>/g, '').includes('ammo'), 'no marker left in the text');
+	assert.ok(!html.replace(/<span class="sr-only"[^>]*>[^<]*<\/span>/g, '').replace(/<[^>]*>/g, '').includes('ammo'), 'no marker left in the text');
 	// The other counters still come out as themselves.
 	const all = renderMarkdown('[3 uses] [2 charges] [1 Charge] [5 rations] [1 ammo]');
 	assert.equal(count(all, /class="uses-icon"/g), 3);
