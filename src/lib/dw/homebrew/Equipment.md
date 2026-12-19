@@ -220,7 +220,7 @@ After one hour, the target begins to vomit uncontrollably; a few hours later, th
 [80 Coin] **A "priceless" sword**
 [100 Coin] **An ogre's pile of shinies**
 [120 Coin] **The money a village can spare**
-[175 Coin] **Jewelry in a noble's grave**
+[175 Coin] **Jewelry in a minor noble's grave**
 [250 Coin] **All the cult's silver**
 [350 Coin] **A tax collector or wealthy merchant's chest**
 [500 Coin] **A smuggler's hidden cache**
