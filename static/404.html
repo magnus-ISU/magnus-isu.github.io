@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>A Magnus Archive</title>
+		<!-- GitHub Pages serves this for any missing path. A trailing slash
+		     ("/games/") goes to the page without it ("/games"); anything else
+		     goes to the homepage. -->
+		<script>
+			var l = location;
+			var p = l.pathname.replace(/\/+$/, '');
+			l.replace(p && p !== l.pathname ? p + l.search + l.hash : '/');
+		</script>
+		<noscript><meta http-equiv="refresh" content="0; url=/" /></noscript>
+	</head>
+	<body>
+		<a href="/">Home</a>
+	</body>
+</html>
