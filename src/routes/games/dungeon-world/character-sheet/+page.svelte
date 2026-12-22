@@ -888,11 +888,12 @@ const bodyChunks = $derived.by(() => {
 	const starts = new Map();
 	const seen = new Map();
 	let line = 0;
-	const out = chunks.map((c) => {
+	const out = chunks.map((c, n) => {
+		const endsDoc = n === chunks.length - 1;
 		const base = c.text;
 		const nth = seen.get(base) || 0;
 		seen.set(base, nth + 1);
-		const key = `${nth}:${base}`;
+		const key = `${nth}:${endsDoc ? 'end:' : ''}${base}`;
 		let entry = chunkCache.get(key);
 		if (entry === undefined) {
 			const scope = `c${chunkScopeSeq++}`;
@@ -902,6 +903,9 @@ const bodyChunks = $derived.by(() => {
 					battle: true,
 					choiceScope: scope,
 					lineTags: true,
+					// Blank lines before a heading show as they do anywhere.
+					blankLines: true,
+					endsDoc,
 				}),
 			};
 		}
@@ -1229,9 +1233,12 @@ function openEditor(el, caret, phantom = null) {
 	const text = rangeText(ctx, range);
 	// A heading keeps its look; anything else is a plain block, laid out by
 	// layoutEditor as what its text would render as.
-	const ed = createEditor(kind === 'heading' ? el.tagName.toLowerCase() : 'div', text);
+	// A quote keeps its look too (its bar, its colour).
+	const quote = el?.tagName === 'BLOCKQUOTE';
+	const ed = createEditor(kind === 'heading' || quote ? el.tagName.toLowerCase() : 'div', text);
 	let mark = null;
 	let hiddenBr = null;
+	let renumbered = null;
 	if (phantom) {
 		// An empty line takes up no room on the sheet: a mark keeps its place
 		// among the lines. A comment, which no layout or CSS (:last-child…)
@@ -1240,11 +1247,56 @@ function openEditor(el, caret, phantom = null) {
 		phantom.place(mark);
 		mark.after(ed);
 	} else {
+		// How far this line is from the one above, before the editor moves it.
+		const lns = el.classList.contains('ln') ? [...(el.closest('p')?.querySelectorAll('.ln') ?? [])] : [];
+		const above = lns[lns.indexOf(el) - 1];
+		const step = above ? el.getBoundingClientRect().top - above.getBoundingClientRect().top : null;
 		el.before(ed);
 		// Spaced as what it stands in for (a list item's line height, a
 		// heading's margins as the first in its block…), so nothing moves.
 		const cs = getComputedStyle(el);
 		for (const k of ['lineHeight', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom']) ed.style[k] = cs[k];
+		if (quote) {
+			// Its text is in a paragraph of its own: that paragraph's spacing,
+			// and each line's "> " out to the left, so the text stays put.
+			const p = el.querySelector('p');
+			if (p) {
+				const ps = getComputedStyle(p);
+				ed.style.lineHeight = ps.lineHeight;
+				ed.style.paddingTop = `${parseFloat(cs.paddingTop) + parseFloat(ps.marginTop)}px`;
+				ed.style.paddingBottom = `${parseFloat(cs.paddingBottom) + parseFloat(el.lastElementChild ? getComputedStyle(el.lastElementChild).marginBottom : ps.marginBottom)}px`;
+			}
+			const first = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT).nextNode();
+			if (first?.textContent.startsWith('> ')) {
+				const r = document.createRange();
+				r.setStart(first, 0);
+				r.setEnd(first, 2);
+				ed.style.paddingLeft = `${parseFloat(cs.paddingLeft) - r.getBoundingClientRect().width}px`;
+			}
+		}
+		// A numbered item: the one after it keeps its number, which the hidden
+		// item would otherwise no longer count.
+		const next = el.tagName === 'LI' && el.parentElement.tagName === 'OL' && el.nextElementSibling;
+		if (next?.tagName === 'LI' && !next.hasAttribute('value')) {
+			const items = [...el.parentElement.children].filter((x) => x.tagName === 'LI');
+			next.value = el.parentElement.start + items.indexOf(next);
+			renumbered = next;
+		}
+		// An empty line drawn at a paragraph's end, with an empty line above it
+		// too: text typed on it starts a paragraph of its own, a paragraph's
+		// space under the one above rather than a line. It goes there now (over
+		// the empty line above), so typing doesn't move it.
+		const para = el.closest('p');
+		if (el.classList.contains('ln') && para && !el.textContent.replace(/​/g, '') && ctx.stored[range.i - 1]?.trim() === '') {
+			const ps = getComputedStyle(para);
+			// Measured, not taken from the styles: from the empty line above to
+			// this one, less the paragraph's space.
+			const up = (step ?? parseFloat(cs.lineHeight)) - parseFloat(ps.marginBottom) - parseFloat(ps.marginTop);
+			if (up > 0) {
+				ed.style.position = 'relative';
+				ed.style.top = `-${up}px`;
+			}
+		}
 		el.style.display = 'none';
 		// A paragraph's line: its line break goes too, or the editor (a block
 		// of its own) would leave an empty line under it.
@@ -1255,7 +1307,7 @@ function openEditor(el, caret, phantom = null) {
 			hiddenBr = br;
 		}
 	}
-	lineEdit = { ed, el: phantom ? null : el, range, kind, mark, br: hiddenBr };
+	lineEdit = { ed, el: phantom ? null : el, range, kind, mark, br: hiddenBr, renumbered };
 	lineEditing = true;
 	ed.addEventListener('keydown', onEditKey);
 	ed.addEventListener('input', (e) => {
@@ -1291,6 +1343,7 @@ async function commitEdit(le, text, target, range = le.range, after = null, drop
 	le.mark?.remove();
 	if (le.el) le.el.style.display = '';
 	if (le.br) le.br.style.display = '';
+	le.renumbered?.removeAttribute('value');
 	const ctx = editCtx();
 	const changed = drop || text !== rangeText(ctx, range) || target?.insertBlank;
 	if (changed) {
@@ -1350,7 +1403,12 @@ function layoutEditor(le) {
 	const { ed, mark } = le;
 	const text = editorText(ed);
 	if (mark) {
-		const float = text === '';
+		// Empty, it floats only in the gap between two paragraphs (the
+		// paragraph break). Anywhere else it sits where its text would render,
+		// so typing doesn't move it.
+		const stored = editCtx().stored;
+		const nextLine = stored[le.range.j + 1];
+		const float = text === '' && !!nextLine?.trim() && !parseHeading(nextLine);
 		if (float !== ed.classList.contains('line-editor-gap')) {
 			const off = getCaret(ed) ?? text.length;
 			le.moving = true;
@@ -1364,6 +1422,26 @@ function layoutEditor(le) {
 			le.moving = false;
 		}
 		if (float) placeInGap(ed, mark);
+		else {
+			// Right under a paragraph's line it is one more line of that
+			// paragraph: up against it, not a paragraph's space below.
+			const prev = ed.previousElementSibling;
+			const joins = prev?.tagName === 'P' && !!stored[le.range.i - 1]?.trim();
+			let top = joins ? -parseFloat(getComputedStyle(prev).marginBottom) : 0;
+			// After a paragraph ending in empty lines, from the one above this
+			// line on: text here makes that one the paragraph break, and those
+			// lines go, so it starts that much higher.
+			if (!joins && prev?.tagName === 'P') {
+				const ctx = editCtx();
+				const lns = [...prev.querySelectorAll('.ln')];
+				const going = lns.find((x) => (srcRange(x, ctx)?.i ?? -1) >= le.range.i - 1);
+				// A line's span starts below its row (half the leading): the
+				// first line's offset from the paragraph's top says how far.
+				const lead = lns[0].getBoundingClientRect().top - prev.getBoundingClientRect().top;
+				if (going) top = going.getBoundingClientRect().top - lead - prev.getBoundingClientRect().bottom;
+			}
+			ed.style.marginTop = top ? `${top}px` : '';
+		}
 	}
 	if (le.kind === 'table' || le.kind === 'heading') return;
 	const list = LIST_MARK.test(text);
@@ -1371,6 +1449,17 @@ function layoutEditor(le) {
 	const ul = charBodyEl.querySelector('ul, ol');
 	const pad = (ul && getComputedStyle(ul).paddingLeft) || '1.5em';
 	ed.style.marginLeft = list === inList ? '' : list ? pad : `-${pad}`;
+	// The "- " or "1. " hangs out to the left, where the bullet was, so the
+	// item's text stays where it was.
+	ed.style.textIndent = '';
+	const marker = list && text.match(LIST_MARK)[0];
+	const first = marker && document.createTreeWalker(ed, NodeFilter.SHOW_TEXT).nextNode();
+	if (first && first.length >= marker.length) {
+		const r = document.createRange();
+		r.setStart(first, 0);
+		r.setEnd(first, marker.length);
+		ed.style.textIndent = `-${r.getBoundingClientRect().width}px`;
+	}
 }
 
 function onEditKey(e) {
@@ -1414,6 +1503,11 @@ function onEditKey(e) {
 			} else {
 				setText(ed, `${before}\n${rest}`, off + 1);
 			}
+			return;
+		}
+		// A quote is edited whole: a new line in it, as a quote line.
+		if (le.el?.tagName === 'BLOCKQUOTE') {
+			setText(ed, `${before}\n> ${rest}`, off + 3);
 			return;
 		}
 		const isList = kind !== 'heading' && LIST_MARK.test(text);
@@ -1480,6 +1574,12 @@ function onEditKey(e) {
 		// be typed on or removed.
 		const ctx = editCtx();
 		const beside = up ? range.i - 1 : range.j + 1;
+		// The line after the sheet's last newline shows as nothing of its own
+		// under an empty line (see endsDoc): Down from one stays put.
+		if (!up && !text.trim() && beside === ctx.stored.length - 1 && !ctx.stored[beside].trim()) {
+			e.preventDefault();
+			return;
+		}
 		if (beside >= 0 && ctx.stored[beside] !== undefined && !ctx.stored[beside].trim()) {
 			e.preventDefault();
 			commitEdit(le, text, { idx: up ? beside : range.i + lineCount(text), caret: 0 });
@@ -1501,12 +1601,19 @@ function onEditKey(e) {
 		else e.preventDefault();
 		return;
 	}
-	if (e.key === 'ArrowLeft' && plain && collapsed && off === 0) {
-		go(neighbour(le.mark ?? ed, -1), 'end');
-		return;
-	}
-	if (e.key === 'ArrowRight' && plain && collapsed && off === text.length) {
-		go(neighbour(le.mark ?? ed, 1), 'start');
+	// Left and Right, past either end, stop at an empty line there first, as
+	// Up and Down do (and as in a plain textarea).
+	const left = e.key === 'ArrowLeft' && plain && collapsed && off === 0;
+	const right = e.key === 'ArrowRight' && plain && collapsed && off === text.length;
+	if (left || right) {
+		const beside = left ? range.i - 1 : range.j + 1;
+		const line = editCtx().stored[beside];
+		if (line !== undefined && !line.trim() && !(right && !text.trim() && beside === editCtx().stored.length - 1)) {
+			e.preventDefault();
+			commitEdit(le, text, { idx: left ? beside : range.i + lineCount(text), caret: 'end' });
+			return;
+		}
+		go(neighbour(le.mark ?? ed, left ? -1 : 1), left ? 'end' : 'start');
 	}
 }
 
@@ -3051,6 +3158,12 @@ function expandSection(sectionName) {
 		word-wrap: break-word;
 		/* For an editor floating over a paragraph break. */
 		position: relative;
+	}
+
+	/* A paragraph's lines (wrapped, or one per newline) a little closer than
+	   the rule pages'. */
+	.char-body :global(p) {
+		line-height: 1.55;
 	}
 
 	.collapsed-sidebar {

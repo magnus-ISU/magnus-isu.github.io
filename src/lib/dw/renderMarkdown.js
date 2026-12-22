@@ -53,7 +53,7 @@ function srText(text) {
 }
 
 function weightIcon(value, spent) {
-	return srText(`[${value} weight${spent ? ', stored' : ''}]`) + `<svg aria-hidden="true" class="weight-icon${spent ? ' weight-spent' : ''}" width="24" height="24" style="display:inline-block;vertical-align:middle;color:#444;transform:translateY(-2px)${spent ? ';opacity:.35' : ''}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,-20)"><path d="M256 46c-45.074 0-82 36.926-82 82 0 25.812 12.123 48.936 30.938 64H128L32 480h448l-96-288h-76.938C325.877 176.936 338 153.812 338 128c0-45.074-36.926-82-82-82zm0 36c25.618 0 46 20.382 46 46s-20.382 46-46 46-46-20.382-46-46 20.382-46 46-46z" fill="currentColor"/></g><text x="256" y="400" text-anchor="middle" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">${value}</text></svg>`;
+	return `${srText(`[${value} weight${spent ? ', stored' : ''}]`)}<svg aria-hidden="true" class="weight-icon${spent ? ' weight-spent' : ''}" width="24" height="24" style="display:inline-block;vertical-align:middle;color:#444;transform:translateY(-2px)${spent ? ';opacity:.35' : ''}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,-20)"><path d="M256 46c-45.074 0-82 36.926-82 82 0 25.812 12.123 48.936 30.938 64H128L32 480h448l-96-288h-76.938C325.877 176.936 338 153.812 338 128c0-45.074-36.926-82-82-82zm0 36c25.618 0 46 20.382 46 46s-20.382 46-46 46-46-20.382-46-46 20.382-46 46-46z" fill="currentColor"/></g><text x="256" y="400" text-anchor="middle" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">${value}</text></svg>`;
 }
 
 // Options that are taken or moved one by one (shown with a "+") rather than
@@ -126,6 +126,7 @@ export function renderMarkdown(src, opts = {}) {
 	let _h2Collapsed = false;
 	let inBlockquote = false;
 	let bqLines = [];
+	let bqStart = 0;
 
 	function closeMoveBlock() {
 		if (inMoveBlock) {
@@ -169,7 +170,9 @@ export function renderMarkdown(src, opts = {}) {
 
 	function flushBlockquote() {
 		if (bqLines.length === 0) return;
-		html += `<blockquote>${renderMarkdown(bqLines.join('\n'), childOpts)}</blockquote>`;
+		// Edited as a whole, "> " and all, like a table.
+		const ln = lnAttrs(bqStart, bqStart + bqLines.length - 1);
+		html += `<blockquote${ln}>${renderMarkdown(bqLines.join('\n'), childOpts)}</blockquote>`;
 		bqLines = [];
 		inBlockquote = false;
 	}
@@ -368,7 +371,7 @@ export function renderMarkdown(src, opts = {}) {
 				const shape = bar
 					? `<rect x="2" y="8" width="276" height="84" rx="14" fill="url(#${gid})" stroke="#a07020" stroke-width="3"/>`
 					: `<circle cx="50" cy="50" r="48" fill="url(#${gid})" stroke="#a07020" stroke-width="3"/>`;
-				return srText(`[${val} ${val === "1" ? "coin" : "coins"}]`) + `<svg aria-hidden="true" class="coin-icon${bar ? ' coin-bar' : ''}" width="${w * 0.24}" height="24" style="display:inline-block;vertical-align:middle;transform:translateY(-1px);width:${w * 0.24}px;height:24px" viewBox="0 0 ${w} 100" xmlns="http://www.w3.org/2000/svg">${shape}<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0d060"/><stop offset="100%" stop-color="#c9952a"/></linearGradient></defs><text x="${w / 2}" y="54" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="bold" fill="#3d2200" font-family="sans-serif">${val}</text></svg>`;
+				return `${srText(`[${val} ${val === "1" ? "coin" : "coins"}]`)}<svg aria-hidden="true" class="coin-icon${bar ? ' coin-bar' : ''}" width="${w * 0.24}" height="24" style="display:inline-block;vertical-align:middle;transform:translateY(-1px);width:${w * 0.24}px;height:24px" viewBox="0 0 ${w} 100" xmlns="http://www.w3.org/2000/svg">${shape}<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0d060"/><stop offset="100%" stop-color="#c9952a"/></linearGradient></defs><text x="${w / 2}" y="54" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="bold" fill="#3d2200" font-family="sans-serif">${val}</text></svg>`;
 			})
 			.replace(
 				/\[(\+?\d+) Armor( Stored)?\]/gi,
@@ -378,7 +381,7 @@ export function renderMarkdown(src, opts = {}) {
 					let from = 0;
 					const item = splitItems(whole).find((part) => (from += part.length + 5) > at) ?? '';
 					const stored = own || /\[[^\]]*Weight Stored\]/i.test(item);
-					return srText(`[${n} armor${stored ? ', stored' : ''}]`) + '<svg aria-hidden="true" class="armor-icon" width="22" height="22" style="display:inline-block;vertical-align:middle;transform:translateY(-2px)'+(stored ? ';opacity:0.4' : '')+'" viewBox="0 0 512 559" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,47)"><path d="M256 16L48 96v160c0 138.5 89 229.3 208 240 119-10.7 208-101.5 208-240V96L256 16z" fill="#3a6faa" stroke="#2a4f7a" stroke-width="16"/><path d="M256 48L80 116v140c0 120 78 199 176 210 98-11 176-90 176-210V116L256 48z" fill="#5a8fd4"/></g><text x="256" y="305" text-anchor="middle" dominant-baseline="central" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">'+n+'</text></svg>';
+					return `${srText(`[${n} armor${stored ? ', stored' : ''}]`)}<svg aria-hidden="true" class="armor-icon" width="22" height="22" style="display:inline-block;vertical-align:middle;transform:translateY(-2px)${stored ? ';opacity:0.4' : ''}" viewBox="0 0 512 559" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,47)"><path d="M256 16L48 96v160c0 138.5 89 229.3 208 240 119-10.7 208-101.5 208-240V96L256 16z" fill="#3a6faa" stroke="#2a4f7a" stroke-width="16"/><path d="M256 48L80 116v140c0 120 78 199 176 210 98-11 176-90 176-210V116L256 48z" fill="#5a8fd4"/></g><text x="256" y="305" text-anchor="middle" dominant-baseline="central" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">${n}</text></svg>`;
 				},
 			)
 			// The counters are still text here, so a weight can see whether the
@@ -592,6 +595,7 @@ export function renderMarkdown(src, opts = {}) {
 		if (line.startsWith('> ') || (inBlockquote && line === '>')) {
 			flushPara();
 			closePendingList();
+			if (!bqLines.length) bqStart = lineIdx;
 			bqLines.push(line === '>' ? '' : line.slice(2));
 			inBlockquote = true;
 			continue;
@@ -638,9 +642,12 @@ export function renderMarkdown(src, opts = {}) {
 			// Past two newlines, each is an empty line at the end of the paragraph
 			// before (or of one of their own, after a list or a heading); the
 			// last two end it.
-			// (Not the blank lines a document ends with.)
-			const more = lines.slice(lineIdx + 1).some((l) => l.trim());
-			if (lineIdx > 0 && more && lines[lineIdx + 1] !== undefined && !lines[lineIdx + 1].trim()) {
+			// (Not the blank lines a document ends with, unless opts.blankLines:
+			// then they count as they would before more text. With opts.endsDoc,
+			// the document's end, the line after its last newline aside.)
+			const more = opts.blankLines || opts.endsDoc || lines.slice(lineIdx + 1).some((l) => l.trim());
+			const end = opts.endsDoc && lines.at(-1) === '' ? lines.length - 1 : lines.length;
+			if (lineIdx > 0 && more && lineIdx + 1 < end && !lines[lineIdx + 1].trim()) {
 				if (!paraLines.length) {
 					flushBlockquote();
 					closePendingList();
