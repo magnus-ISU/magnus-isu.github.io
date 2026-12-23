@@ -143,11 +143,8 @@ When you **enter battle with a show of force** (a shout, a rallying cry, a battl
 - Your allies are rallied and take +1 forward
 - Your enemies feel fear and act accordingly (avoiding you, hiding, attacking with fear driven abandon)
 
-### Mark of Might
-When you take this move and spend some uninterrupted time reflecting on your past glories you may mark yourself with a symbol of your power (a long braid tied with bells, ritual scars or tattoos, etc.) Any intelligent mortal creature who sees this symbol knows instinctively that you are a force to be reckoned with and treats you appropriately.
-
 ### More! Always More!
-When you **satisfy an appetite to the extreme** (destroying something unique and significant, gaining enormous fame, riches, power, etc.) you may choose to resolve it. Cross it off the list and mark XP. While you may pursue that appetite again, you no longer feel the burning desire you once did. In its place, choose a new appetite from the list or write your own.
+When you **satisfy an appetite to the extreme** (destroying something unique and significant, gaining enormous fame, riches, power, etc) mark XP and you may gain another appetite: choose another from the starting list or write your own.
 
 ### The One Who Knocks
 When you defy danger, on a 12+ you turn the danger back on itself, the GM will describe how.
