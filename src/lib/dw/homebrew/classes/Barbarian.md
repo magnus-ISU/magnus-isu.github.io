@@ -31,7 +31,7 @@ When you **cry out a challenge to your enemies**, roll+CON. On a 10+ they treat 
 Before you roll your Last Breath you may make an offer to Death in return for your life. If Death accepts he will heal all your health and return you to your full strength. If not, roll your Last Breath with a +1 bonus.
 
 ### Musclebound
-While you wield a weapon it gains the forceful and messy tags.
+While you wield a weapon it gains the *forceful* and *messy* tags.
 
 ### Unencumbered, Unharmed
 So long as you are below your Load, take 2 armor. You ignore the *clumsy* tag on armor you wear.
