@@ -150,7 +150,7 @@ When you **re-encounter somebody that has wronged you**, roll+INT. On a 10+, cho
 When you **enter a settlement for the first time**, roll+CHA. On a 10+, you are recognized for your deeds and the common people either welcome you with open arms or acquiesce to your demands with fear as appropriate. On a 7-9, your name gets you a meeting with anyone but no guaranteed favors. On a miss, somebody has a bone to pick with you.
 
 ### Legacy
-You take on a student to carry on the techniques you have learned. The student counts as a hireling with cost (learning the art of the blade), loyalty 2, sentry 2, man at arms 2, and first aid 1. If you die, your student inherits your accumulated knowledge and becomes a PC with a character sheet identical to yours. They must achieve some great victory in their own right before they can take on a student of their own.
+You take on a student to carry on the techniques you have learned. The student is a follower with Quality +2, Loyalty +2, and the skills of a swordsman, sentry, and medic. Their Cost is learning the art of the blade. If you die, your student inherits your accumulated knowledge and becomes a PC with a character sheet identical to yours. They must achieve some great victory in their own right before they can take on a student of their own.
 
 ### Multiclass Initiate
 *Requires Multiclass Dabbler*  

@@ -317,8 +317,8 @@ A follower's **Cost** is what it takes to keep them with you. If the cost isn't 
 - **Recruit** followers in settlements. Roll to see who's available—the better the result, the more skilled your options.
 - **Pay Up** by meeting their Cost to increase Loyalty (up to +3).
 - **Do Their Thing:** When a follower acts within the scope of their skills, roll+Quality to see how well they manage it.
-- **Order Hirelings:** When a follower ends up in a dangerous, degrading, or crazy situation because of your orders, roll+Loyalty. On a 10+, they hold firm. On a 7-9, they do it, but may start entertaining serious thoughts about stabbing you in the back.
-- **Call For Assistance:** When a follower helps your move they share the full risk of whatever you're doing. If your move deals damage, roll with advantage. Otherwise take +1 to your roll.
+- **Order Follower:** When a follower ends up in a dangerous, degrading, or crazy situation because of your orders, roll+Loyalty. On a 10+, they hold firm. On a 7-9, they do it, but may start entertaining serious thoughts about stabbing you in the back.
+- **Call For Assistance:** When a follower's Skills help your move, take +1 to your roll, but they share the full risk of whatever you're doing. If you deal damage, roll it with advantage.
 
 ## Hirelings, in the SRD ::
 

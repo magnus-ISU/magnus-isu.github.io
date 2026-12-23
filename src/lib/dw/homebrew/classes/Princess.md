@@ -148,7 +148,7 @@ Get one non-multiclass move from the Thief, the Bard, or the Wizard. Treat your 
 When you **meet somebody new** and they express a need for something immaterial, give them reason to believe that you can help them attain it and they will follow your word as long as they have reason to believe you.
 
 ### Influential
-Any Hireling you find has the cost: Admiration of the Princess.
+Any follower you Recruit has the Cost: Admiration of the Princess.
 
 ### Party Girl
 When somebody is about to roll Carouse and you join in the festivities, roll+CHA. On a 10+ you're the life of the party, whoever is rolling Carouse takes +2 forward to that roll. On a 7-9 you got smashed, take -1 ongoing until your hangover subsides.
