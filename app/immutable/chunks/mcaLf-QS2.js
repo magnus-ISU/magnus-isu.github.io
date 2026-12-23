@@ -113,7 +113,7 @@ ______ is soft, but I will make them hard like me.
 ## Advanced Moves (?[Level Up]>Moves)
 
 ### Merciless
-When you deal damage, deal +1d4 damage.
+When you deal damage and intend to kill, deal +1d4 damage.
 (?damage+) +d4
 
 ### Armor Mastery
@@ -152,7 +152,7 @@ You know the lore of the ancients. When you **examine how armies move**, you can
 ### Killing Intent
 When you **let everyone feel exactly how you would kill them**, rabble can't bring themselves to attack you first. You can recognize the real threats who are still present, and they are forced to acknowledge you.
 
-### Past The Limit
+### Para-Knight
 When you **do what no mortal body could** (leap the castle wall, catch a ballista bolt, outrun a horse), take a debility of your choice and you do it.
 
 ### Army of One
@@ -165,7 +165,7 @@ Get one non-multiclass move from another class. Treat your level as 2 lower.
 
 ### Bloodthirsty
 *Replaces Merciless*
-When you deal damage, deal +1d8 damage.
+When you deal damage and intend to kill, deal +1d8 damage.
 (?damage+) +d8
 
 ### Armored Perfection
