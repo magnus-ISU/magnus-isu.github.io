@@ -110,7 +110,7 @@ At the end of a session, mark XP if during this session you have crushed your en
 You've traveled the wide world over. When you **arrive someplace** ask or tell the GM about any important traditions, rituals, and so on, they'll tell you what you need to know.
 
 ### Usurper
-When you **prove yourself superior to a person in power**, take +1 forward with their followers, underlings, and hangers on.
+When you **prove yourself superior to a person in power**, take +1 ongoing with their followers, underlings, and hangers on.
 
 ### Khan of Khans
 Your hirelings always accept the gratuitous fulfillment of one of your appetites as payment.
@@ -131,7 +131,7 @@ When you discern realities add "What here is weak or vulnerable?" to the list of
 When you **defy a danger caused by movement** (maybe falling off a narrow bridge or rushing past an armed guard) take +1.
 
 ### A Good Day to Die
-As long as you have 4 or less health take +1 ongoing.
+As long as you have 4 or less health take +1 ongoing. When you take damage, you can further reduce your health to 4 to get +1 forward.
 
 ### Appetite for Destruction
 Get one non-multiclass move from the fighter, bard or thief class list.
