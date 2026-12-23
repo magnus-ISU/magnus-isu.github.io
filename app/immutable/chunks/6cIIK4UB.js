@@ -76,8 +76,8 @@ When you **fall or leap from a height**, you are caught by a thread of silk just
 ### [2 Weight] [1 Armor] Chain of Command *+1 armor vs cuts*
 This layered chainmail marks you as a natural leader. When you **give an order to soldiers**, they obey you without question while you wear the armor. You must doff and don the Chain of Command again to use this move again.
 
-### [3 Weight] [2 Armor] The Empty Knight
-This half plate and gauntlets are easy to move in, almost as if it assists your movements. When you **tell it a simple task to carry out**, it unclasps from you and carries it out. It is a follower with +3 Quality.
+### [3 Weight] [2 Armor Stored] The Empty Knight
+This half plate and gauntlets are easy to move in, almost as if it assists your movements. When you **tell it a simple task to carry out**, it unclasps from you and does it as best it can. It is a follower with +3 Quality.
 
 ### [3 Weight] [2 Armor] Scales of Justice *clumsy*
 This armor shines silver and never bends away from justice. When someone **harms you without just cause**, they suffer whatever harm you do. When you harm someone without just cause, you suffer the same.
