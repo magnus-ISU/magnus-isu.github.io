@@ -11,7 +11,8 @@ const norm = (v) => v.replace(/\s+/g, '').replace(/(^|[+-])1d/gi, '$1d');
 export function applyDamage(field, effects) {
 	const entries = (field ?? '').split(';').map((s) => s.trim()).filter(Boolean);
 	if (!entries.length) entries.push('d6');
-	for (const { sign, step, value } of effects) {
+	for (const { sign, step, value, load } of effects) {
+		if (load) continue;
 		const up = sign === '+';
 		if (step) {
 			// The first die of the damage roll, a size up or down.
@@ -51,7 +52,7 @@ export function damageRolls(field) {
 
 // The header with its damage changed: line 2 holds "…, Damage d10, …".
 export function applyHeaderDamage(header, effects) {
-	if (!effects.length || !header[1]) return header;
+	if (!effects.some((e) => !e.load) || !header[1]) return header;
 	const out = header.slice();
 	const parts = out[1].split(',').map((s) => s.trim());
 	const i = parts.findIndex((p) => /^Damage\b/i.test(p));
@@ -60,5 +61,20 @@ export function applyHeaderDamage(header, effects) {
 	if (i === -1) parts.push(next);
 	else parts[i] = next;
 	out[1] = parts.join(', ');
+	return out;
+}
+
+// What moves add to the Base Load ("(?load+2)", LOAD_RE in choices.js).
+export const loadBonus = (effects) => effects.reduce((sum, e) => sum + (e.load ?? 0), 0);
+
+// The header with its Base Load changed by them.
+export function applyHeaderLoad(header, effects) {
+	const bonus = loadBonus(effects);
+	if (!bonus || !header[1]) return header;
+	const out = header.slice();
+	out[1] = out[1].replace(
+		/(\bBase\s*Load\s+)(\d+)/i,
+		(_, label, n) => label + Math.max(0, +n + bonus),
+	);
 	return out;
 }

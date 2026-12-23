@@ -1,6 +1,6 @@
-import { APPEND_RE, DAMAGE_RE, TAKE_RE, findInlineChoices, parseChoices } from './choices.js';
+import { APPEND_RE, TAKE_RE, findInlineChoices, isEffectLine, parseChoices } from './choices.js';
 import { parseHeading, splitChoiceMarker } from './headings.js';
-import { WEIGHT_RE, counterRe, currentWeight, isSpent, splitItems, weighedItem } from './items.js';
+import { ARMOR_RE, WEIGHT_RE, counterRe, currentWeight, isSpent, onStoredItem, splitItems, weighedItem } from './items.js';
 import { collapseTooltips } from './tooltips.js';
 
 export { collapseTooltips };
@@ -374,13 +374,11 @@ export function renderMarkdown(src, opts = {}) {
 				return `${srText(`[${val} ${val === "1" ? "coin" : "coins"}]`)}<svg aria-hidden="true" class="coin-icon${bar ? ' coin-bar' : ''}" width="${w * 0.24}" height="24" style="display:inline-block;vertical-align:middle;transform:translateY(-1px);width:${w * 0.24}px;height:24px" viewBox="0 0 ${w} 100" xmlns="http://www.w3.org/2000/svg">${shape}<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0d060"/><stop offset="100%" stop-color="#c9952a"/></linearGradient></defs><text x="${w / 2}" y="54" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="bold" fill="#3d2200" font-family="sans-serif">${val}</text></svg>`;
 			})
 			.replace(
-				/\[(\+?\d+) Armor( Stored)?\]/gi,
+				ARMOR_RE,
 				// Stored, or on a stored item ("[4 Weight Stored]"): not worn, so
 				// dimmed (see carriedLoad).
 				(_, n, own, at, whole) => {
-					let from = 0;
-					const item = splitItems(whole).find((part) => (from += part.length + 5) > at) ?? '';
-					const stored = own || /\[[^\]]*Weight Stored\]/i.test(item);
+					const stored = own || onStoredItem(whole, at);
 					return `${srText(`[${n} armor${stored ? ', stored' : ''}]`)}<svg aria-hidden="true" class="armor-icon" width="22" height="22" style="display:inline-block;vertical-align:middle;transform:translateY(-2px)${stored ? ';opacity:0.4' : ''}" viewBox="0 0 512 559" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,47)"><path d="M256 16L48 96v160c0 138.5 89 229.3 208 240 119-10.7 208-101.5 208-240V96L256 16z" fill="#3a6faa" stroke="#2a4f7a" stroke-width="16"/><path d="M256 48L80 116v140c0 120 78 199 176 210 98-11 176-90 176-210V116L256 48z" fill="#5a8fd4"/></g><text x="256" y="305" text-anchor="middle" dominant-baseline="central" font-size="240" font-weight="bold" fill="#fff" font-family="sans-serif">${n}</text></svg>`;
 				},
 			)
@@ -439,7 +437,7 @@ export function renderMarkdown(src, opts = {}) {
 
 		// "(?*>) …": added to the end of the sheet once free (see autoResolve);
 		// not for reading.
-		if (APPEND_RE.test(line) || TAKE_RE.test(line) || DAMAGE_RE.test(line)) {
+		if (APPEND_RE.test(line) || TAKE_RE.test(line) || isEffectLine(line)) {
 			continue;
 		}
 
@@ -619,7 +617,7 @@ export function renderMarkdown(src, opts = {}) {
 			html += listItem(
 				ul[1],
 				lineIdx,
-				more.filter((m) => !DAMAGE_RE.test(m)),
+				more.filter((m) => !isEffectLine(m)),
 			);
 			lineIdx += more.length;
 			continue;

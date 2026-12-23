@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { autoResolve, parseChoices, pickChoice } from '../src/lib/dw/choices.js';
-import { applyDamage, applyHeaderDamage, damageRolls } from '../src/lib/dw/damage.js';
+import { applyDamage, applyHeaderDamage, applyHeaderLoad, damageRolls } from '../src/lib/dw/damage.js';
 import { classMoves, insertAfterMove } from '../src/lib/dw/levelUp.js';
 import { renderMarkdown } from '../src/lib/dw/renderMarkdown.js';
 import { buildCharacterSheet } from '../src/lib/dw/sheetBuilder.js';
@@ -94,4 +94,20 @@ test('a brew in a list carries its roll, unseen', () => {
 	// Its simple brews: a 1d6 heal and 1d8 black powder.
 	assert.equal(damageOf(sheet), 'd4;d6;d8');
 	assert.ok(!/\(\?damage/.test(renderMarkdown(read('Alchemist.md'))));
+});
+
+test('taking a move that increases Load increases the Base Load, and only that', () => {
+	const sheet = buildCharacterSheet(read('Arcane_Duelist.md'), '').split('\n');
+	const body = sheet.slice(4);
+	const g = [...parseChoices(body).groups.values()].find((x) => body[x.prompt].startsWith('## Advanced Moves'));
+	const k = g.options.findIndex((o) => body[o.start] === '### Full Plate and Packing Steel');
+	const effects = [];
+	const next = autoResolve(pickChoice(body, g.id, k, {}), effects);
+	const before = sheet.slice(0, 4);
+	const after = applyHeaderLoad(applyHeaderDamage(before, effects), effects);
+	const base = (h) => +h[1].match(/Base Load (\d+)/)[1];
+	assert.equal(base(after), base(before) + 2);
+	assert.equal(after[1].replace(/Base Load \d+/, ''), before[1].replace(/Base Load \d+/, ''));
+	assert.ok(!next.includes('(?load+2)'));
+	assert.ok(!renderMarkdown('Increase your Load by 2.\n(?load+2)').includes('?load'));
 });

@@ -80,6 +80,53 @@ export function weighedItem(line, from) {
 	return line.slice(from, next ? next.index : line.length);
 }
 
+// The items on a line, as [start, end) spans: " and " joins them, and each
+// weight after a part's first starts another ("[2 Weight] Bow, [1 Weight] …").
+export function itemSpans(line) {
+	const spans = [];
+	let from = 0;
+	for (const part of splitItems(line)) {
+		let start = from;
+		for (const w of [...part.matchAll(WEIGHT_RE)].slice(1)) {
+			spans.push([start, from + w.index]);
+			start = from + w.index;
+		}
+		spans.push([start, from + part.length]);
+		from += part.length + 5;
+	}
+	return spans;
+}
+
+export const ARMOR_RE = /\[(\+?\d+) Armor( Stored)?\]/gi;
+
+// Whether the armor at `at` is on a stored item ("[4 Weight Stored] [3 Armor]").
+export function onStoredItem(line, at) {
+	const [start, end] = itemSpans(line).find(([, b]) => at < b) ?? [0, 0];
+	return [...line.slice(start, end).matchAll(WEIGHT_RE)].some((m) => m[2]);
+}
+
+// The line with the `n`th "weight" or "armor" marker (`kind`) on it stored, or
+// had back if it was. A stored weight takes its item's armor along, but armor
+// is stored alone: taken off and still carried. Armor clicked on a stored item
+// is put on, so the item is had back with it.
+export function toggleStored(line, kind, n) {
+	const hit = [...line.matchAll(kind === 'weight' ? WEIGHT_RE : ARMOR_RE)][n];
+	if (!hit) return line;
+	const unstore = (tag) => tag.replace(/ Stored\]$/i, ']');
+	const swap = (tag) => line.slice(0, hit.index) + tag + line.slice(hit.index + hit[0].length);
+	if (kind === 'armor' && onStoredItem(line, hit.index)) {
+		const [start, end] = itemSpans(line).find(([, b]) => hit.index < b);
+		const worn = swap(unstore(hit[0]));
+		const itemEnd = end + worn.length - line.length;
+		return (
+			worn.slice(0, start) +
+			worn.slice(start, itemEnd).replace(WEIGHT_RE, unstore) +
+			worn.slice(itemEnd)
+		);
+	}
+	return swap(hit[2] ? unstore(hit[0]) : `${hit[0].slice(0, -1)} Stored]`);
+}
+
 // What a sheet's body adds up to: the weight carried and the armor worn.
 // - Stock lightens an item as it goes; one used up weighs nothing.
 // - Options of a choice nobody has made yet are not the character's.
@@ -109,19 +156,12 @@ export function carriedLoad(body) {
 		for (const [start, end] of (inlineSpans.get(i) ?? []).slice().reverse()) {
 			line = line.slice(0, start) + line.slice(end);
 		}
-		// The items on the line (" and " joins them) that are stored: their
-		// armor isn't worn either. "[3 Armor Stored]" is armor not worn alone.
-		const storedAt = [];
-		let from = 0;
-		for (const part of splitItems(line)) {
-			if (/\[[^\]]*Weight Stored\]/i.test(part)) storedAt.push([from, from + part.length]);
-			from += part.length + 5;
-		}
-		const stored = (at) => storedAt.some(([a, b]) => at >= a && at < b);
+		// A stored item's armor isn't worn either. "[3 Armor Stored]" is armor
+		// not worn alone.
 		for (const m of line.matchAll(/\[([+-]?)(\d+)\s+(Weight|Armor|Coin)( Stored)?\]/gi)) {
 			const val = (m[1] === '-' ? -1 : 1) * +m[2];
 			const type = m[3].toLowerCase();
-			if (type === 'armor' && (m[4] || stored(m.index))) continue;
+			if (type === 'armor' && (m[4] || onStoredItem(line, m.index))) continue;
 			if (type === 'weight') {
 				if (m[4]) continue;
 				weight += currentWeight(val, weighedItem(line, m.index + m[0].length));

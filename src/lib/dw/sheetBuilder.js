@@ -2,7 +2,7 @@
 // a new character sheet.
 
 import { autoResolve } from './choices.js';
-import { applyDamage } from './damage.js';
+import { applyDamage, loadBonus } from './damage.js';
 import { formatHeading, parseHeading } from './headings.js';
 import {
 	knownSpellLines,
@@ -215,7 +215,7 @@ export function buildCharacterSheet(raw, artUrl, opts = {}) {
 
 	const header = [
 		`The ${className}, ${className} 1`,
-		`EXP 0, Base HP ${baseHp}, Armor 0, Damage ${damage}, Base Load ${baseLoad}, HP ${initialMaxHp}`,
+		`EXP 0, Base HP ${baseHp}, Armor 0, Damage ${damage}, Base Load ${baseLoad + loadBonus(effects)}, HP ${initialMaxHp}`,
 		stats,
 		artUrl || '',
 	].join('\n');

@@ -493,17 +493,16 @@ test('the dog takes two starting choices; the others become advanced moves', asy
 		);
 	};
 	take('Dig');
-	take('Underdog');
-	assert.deepEqual(names('Moves'), ["A Dog's Life", 'Canine Senses', 'Dig', 'Underdog']);
+	take('Pit Dog');
+	assert.deepEqual(names('Moves'), ["A Dog's Life", 'Canine Senses', 'Chowhound', 'Dig', 'Pit Dog']);
 	assert.ok(!headings().includes('Starting Choices'));
 	assert.ok(!body.some((l) => l.includes('You can later choose these moves')));
 	assert.deepEqual(names('Advanced Moves'), [
 		...advancedBefore,
 		'Tough Pelt',
-		'Chowhound',
 		'Scent Memory',
-		'Puppy Eyes',
 		'Skittish',
+		'Puppy Eyes',
 	]);
 	// And from there they can still be taken.
 	const adv = [...parseChoices(body).groups.values()].find(

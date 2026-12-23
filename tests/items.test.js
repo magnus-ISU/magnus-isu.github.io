@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { pickChoice } from '../src/lib/dw/choices.js';
-import { carriedLoad, counterRe, isSpent } from '../src/lib/dw/items.js';
+import { carriedLoad, counterRe, isSpent, toggleStored } from '../src/lib/dw/items.js';
 import { renderMarkdown } from '../src/lib/dw/renderMarkdown.js';
 
 const load = (...lines) => carriedLoad(lines.join('\n'));
@@ -111,4 +111,36 @@ test('the weight of an item that has run out is drawn faded', () => {
 	assert.equal(spent('- [1 Weight] Daggers [0/3 uses]'), 1);
 	assert.equal(spent('- [1 Weight] Wand [0/3 charges]'), 0);
 	assert.equal(spent('[1 Weight] Sword'), 0);
+});
+
+test('clicking a weight stores the item, and an armor only the armor', () => {
+	const both = (line, kind, n, stored) => {
+		assert.equal(toggleStored(line, kind, n), stored);
+		assert.equal(toggleStored(stored, kind, n), line);
+	};
+	const mail = '[2 Weight] [1 Armor] **Chainmail and Gambeson** and [1 Weight] **Gear** [3 uses]';
+	const mailStored = mail.replace('[2 Weight]', '[2 Weight Stored]');
+	both(mail, 'weight', 0, mailStored);
+	const mailOff = mail.replace('[1 Armor]', '[1 Armor Stored]');
+	both(mail, 'armor', 0, mailOff);
+	assert.deepEqual(load(mailOff), { weight: 3, armor: 0 });
+	// Putting on the armor of a stored item takes the item back.
+	assert.equal(toggleStored(mailStored, 'armor', 0), mail);
+	assert.equal(toggleStored(toggleStored(mailOff, 'weight', 0), 'armor', 0), mail);
+	// Taken off, it stays off as the item is stored and had back.
+	both(mailOff, 'weight', 0, mailOff.replace('[2 Weight]', '[2 Weight Stored]'));
+	both(mail, 'weight', 1, mail.replace('[1 Weight]', '[1 Weight Stored]'));
+	assert.deepEqual(load(mail), { weight: 3, armor: 1 });
+	assert.deepEqual(load(mailStored), { weight: 1, armor: 0 });
+	// Commas join items too.
+	const list = '[2 Weight] Bow, [2 Weight] [+1 Armor] Shield';
+	both(list, 'armor', 0, '[2 Weight] Bow, [2 Weight] [+1 Armor Stored] Shield');
+	assert.deepEqual(load(toggleStored(list, 'weight', 0)), { weight: 2, armor: 1 });
+	// A move's armor weighs nothing.
+	both('you have [2 armor]. Ignore', 'armor', 0, 'you have [2 armor Stored]. Ignore');
+	assert.equal(load('you have [2 armor Stored].').armor, 0);
+	assert.equal(
+		toggleStored('### [3 Weight] [2 Armor Stored] Knight', 'armor', 0),
+		'### [3 Weight] [2 Armor] Knight',
+	);
 });

@@ -595,6 +595,12 @@ export const TAKE_RE = /^\(\?([+-])\)\s+(.*?)\s*$/;
 // Indented, it can go in a list item (a brew), as one of its lines.
 export const DAMAGE_RE = /^\s*\(\?damage([+-])(1)?\)\s*(.*?)\s*$/i;
 
+// "(?load+2)": once free, the header's Base Load goes up by 2, the same way.
+export const LOAD_RE = /^\s*\(\?load([+-]\d+)\)\s*$/i;
+
+// A line that changes the header, and is never shown.
+export const isEffectLine = (line) => DAMAGE_RE.test(line) || LOAD_RE.test(line);
+
 // "*Replaces Duelist's Parry*", on a mastery move: once taken, the move it
 // replaces leaves the sheet, or the list of advanced moves (see autoResolve).
 const REPLACES_RE = /^\s*\*+Replaces\s+(.+?)\*+\s*$/i;
@@ -681,13 +687,17 @@ export function autoResolve(lines, effects = []) {
 			if (g.kind === 'inline') continue;
 			for (const o of g.options) for (let j = o.start; j < o.end; j++) inOption.add(j);
 		}
-		const dmg = lines.findIndex(
-			(l, i) => DAMAGE_RE.test(l) && !inOption.has(i) && parsed.kind[i] !== 'skip',
+		const effect = lines.findIndex(
+			(l, i) => isEffectLine(l) && !inOption.has(i) && parsed.kind[i] !== 'skip',
 		);
-		if (dmg !== -1) {
-			const [, sign, step, value] = lines[dmg].match(DAMAGE_RE);
-			effects.push({ sign, step: !!step, value });
-			lines = [...lines.slice(0, dmg), ...lines.slice(dmg + 1)];
+		if (effect !== -1) {
+			const load = lines[effect].match(LOAD_RE);
+			if (load) effects.push({ load: +load[1] });
+			else {
+				const [, sign, step, value] = lines[effect].match(DAMAGE_RE);
+				effects.push({ sign, step: !!step, value });
+			}
+			lines = [...lines.slice(0, effect), ...lines.slice(effect + 1)];
 			continue;
 		}
 		const take = lines.findIndex(

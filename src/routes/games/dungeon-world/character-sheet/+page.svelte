@@ -10,7 +10,7 @@ import { characterSheet } from '$lib/dw/characterSheet.svelte.js';
 import { autoResolve, parseChoices, pickChoice } from '$lib/dw/choices.js';
 import LevelUpModal from '$lib/components/LevelUpModal.svelte';
 import { insertAfterMove, levelUpHeader } from '$lib/dw/levelUp.js';
-import { applyHeaderDamage, damageRolls } from '$lib/dw/damage.js';
+import { applyHeaderDamage, applyHeaderLoad, damageRolls } from '$lib/dw/damage.js';
 import {
 	caretAtPoint,
 	caretRows,
@@ -30,7 +30,7 @@ import {
 } from '$lib/dw/encounterParse.js';
 import { formatHeading, parseHeading } from '$lib/dw/headings.js';
 import { commitHp as commitHpFn } from '$lib/dw/hpCommit.js';
-import { COUNTER_KINDS, carriedLoad, counterRe, splitItems } from '$lib/dw/items.js';
+import { ARMOR_RE, COUNTER_KINDS, WEIGHT_RE, carriedLoad, counterRe, splitItems, toggleStored } from '$lib/dw/items.js';
 import { allMonsters } from '$lib/dw/monsters.js';
 import { collapseTooltips, renderMarkdown, splitMarkdownChunks } from '$lib/dw/renderMarkdown.js';
 import { getSpellPage } from '$lib/dw/spellPages.js';
@@ -449,6 +449,34 @@ function toggleConsumable(kind, idx, delta) {
 	}
 }
 
+// --- Storing an item: click its weight, or its armor to take only that off ---
+const GEAR_ICON_SEL = '.weight-icon, .armor-icon';
+
+// Returns false if the icon isn't of a line that can change (a move filled in
+// from a class's page, say).
+function toggleGear(icon) {
+	const el = icon.closest('[data-ln]');
+	if (!el) return false;
+	const ctx = editCtx();
+	const range = srcRange(el, ctx);
+	if (!range) return false;
+	const kind = icon.classList.contains('weight-icon') ? 'weight' : 'armor';
+	// The icons of an element come in the order of its text's markers.
+	let n = [...el.querySelectorAll(`.${kind}-icon`)].indexOf(icon);
+	for (let i = range.i; i <= range.j; i++) {
+		const found = [...ctx.stored[i].matchAll(kind === 'weight' ? WEIGHT_RE : ARMOR_RE)].length;
+		if (n >= found) {
+			n -= found;
+			continue;
+		}
+		pushUndo();
+		ctx.stored[i] = toggleStored(ctx.stored[i], kind, n);
+		writeStored(ctx);
+		return true;
+	}
+	return false;
+}
+
 function commitHpRaw(raw) {
 	const result = commitHpFn(raw, parsed.hp ?? 0, maxHp, totalArmor);
 	if (result !== null) updateHpInText(result);
@@ -670,9 +698,11 @@ const hpDropDelta = (ev, start) => {
 	if (!dropZones) openDropZones('hp');
 	return dropDelta(ev, start.y, (down) => 1 + Math.floor(down / 30));
 };
+// EXP: one, until halfway down the screen; past it, one more for each 30px.
 const expDropDelta = (ev, start) => {
 	if (!dropZones) openDropZones();
-	return dropDelta(ev, start.y);
+	const past = ev.clientY - window.innerHeight / 2;
+	return dropDelta(ev, start.y, () => (past < 0 ? 1 : 2 + Math.floor(past / 30)));
 };
 const showDropDelta = (d) => {
 	if (d === null) dropZones = null;
@@ -971,7 +1001,7 @@ function commitPick(id, opt, levelUpChoice = null) {
 	});
 	if (!picked) return;
 	// A pick can free a "*" choice that was inside it: that one takes itself.
-	// What a move does to damage ("(?damage+1)") changes the header.
+	// What a move does to damage or Load ("(?damage+1)", "(?load+2)") changes the header.
 	const effects = [];
 	// Before compacting: a freed choice may take a move from the options read
 	// from a page ("Take the mastery move **…**").
@@ -985,7 +1015,7 @@ function commitPick(id, opt, levelUpChoice = null) {
 			body = autoResolve(insertAfterMove(body, levelUpChoice.moveName, levelUpChoice.extra), effects);
 		}
 	}
-	if (hc === 4) header = applyHeaderDamage(header, effects);
+	if (hc === 4) header = applyHeaderLoad(applyHeaderDamage(header, effects), effects);
 	pushUndo();
 	// eslint-disable-next-line no-control-regex
 	cs.value = [...header, ...body].join('\n').replace(/\x01/g, '\n');
@@ -1005,7 +1035,7 @@ function acceptLevelUp(choice) {
 // it, Enter splits it, and the edit is saved on leaving the line. What the
 // renderer tagged with its source line ("data-ln") can be edited; spells filled
 // in from a spell page, counters, choices and statblocks can't.
-const NO_LINE_EDIT = `${COUNTER_ICON_SEL}, .spent-item, .choice-opt, .battle-block, .dungeon-block, .code-block, a, .line-editor`;
+const NO_LINE_EDIT = `${COUNTER_ICON_SEL}, ${GEAR_ICON_SEL}, .spent-item, .choice-opt, .battle-block, .dungeon-block, .code-block, a, .line-editor`;
 let lineEdit = null; // { ed, el, range, kind }
 let lineEditing = $state(false);
 
@@ -1924,7 +1954,7 @@ $effect(() => {
 // --- Radial dice menu (see DiceRing.svelte) ---
 // A glowing h3 toggles instead of opening the ring.
 const DICE_SKIP =
-	'button, input, textarea, a, select, .circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .choice-opt, .sheet-editor, .sheet-drawer, .char-tabs, .code-block, .char-name, .dungeon-map, .battle-block, .char-body h3[data-hl], .line-editor';
+	'button, input, textarea, a, select, .circle, .armor-display, .circle-draggable, .uses-icon, .rations-icon, .charges-icon, .ammo-icon, .char-body .weight-icon, .char-body .armor-icon, .choice-opt, .sheet-editor, .sheet-drawer, .char-tabs, .code-block, .char-name, .dungeon-map, .battle-block, .char-body h3[data-hl], .line-editor';
 // Long pressing a heading copies its section: the heading and everything
 // under it, up to the next heading as strong (see the layout's long press).
 function setHeadingCopy(e) {
@@ -2382,7 +2412,7 @@ function expandSection(sectionName) {
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div class="char-body" bind:this={charBodyEl} onmousedown={(e) => {
-					if (e.target.closest(COUNTER_ICON_SEL)) e.preventDefault();
+					if (e.target.closest(`${COUNTER_ICON_SEL}, ${GEAR_ICON_SEL}`)) e.preventDefault();
 					onBodyMouseDownEditing(e);
 				}} ondblclick={onBodyDblClick} onclick={(e) => {
 					// Still editing: the click went on to another line (onBodyMouseDownEditing).
@@ -2405,6 +2435,11 @@ function expandSection(sectionName) {
 					if (spentItem) {
 						e.stopPropagation();
 						deleteSpentItem(spentItem);
+						return;
+					}
+					const gear = e.target.closest(GEAR_ICON_SEL);
+					if (gear && toggleGear(gear)) {
+						e.stopPropagation();
 						return;
 					}
 					const dBlock = e.target.closest('.dungeon-block');
@@ -3633,6 +3668,16 @@ function expandSection(sectionName) {
 		height: 22px;
 		vertical-align: middle;
 		transform: translateY(2px);
+	}
+
+	:global(.char-body .weight-icon),
+	:global(.char-body .armor-icon) {
+		cursor: pointer;
+	}
+
+	:global(.char-body .weight-icon:hover),
+	:global(.char-body .armor-icon:hover) {
+		filter: brightness(1.25);
 	}
 
 	:global(.char-body .consumable-group) {

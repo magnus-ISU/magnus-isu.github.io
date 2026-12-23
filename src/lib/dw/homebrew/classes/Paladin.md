@@ -14,9 +14,6 @@ Vae victis, right?
 When you **touch someone, skin to skin, and pray for their well-being**, roll+CHA. On a 10+ you heal 1d8 damage or remove one disease. On a 7-9, they are healed, but the damage or disease is transferred to you.
 (?damage+) 1d8
 
-### Armored
-You ignore the *clumsy* tag on armor you wear.
-
 ### I Am the Law
 When you **give an NPC an order based on your divine authority**, roll+CHA. On a 7+, they choose one:
 - Do what you say
@@ -24,6 +21,9 @@ When you **give an NPC an order based on your divine authority**, roll+CHA. On a
 - Attack you
 
 On a 10+, you also take +1 forward against them. On a miss, they do as they please and you take -1 forward against them.
+
+### Armored
+You ignore the *clumsy* tag on armor you wear.
 
 ### Human
 When you **pray for guidance, even for a moment, and ask, "What here is evil?"** the GM will tell you, honestly.
