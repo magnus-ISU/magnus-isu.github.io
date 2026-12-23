@@ -116,7 +116,7 @@ When you **prove yourself superior to a person in power**, take +1 forward with 
 Your hirelings always accept the gratuitous fulfillment of one of your appetites as payment.
 
 ### Samson
-You may take a debility to immediately break free of any physical or mental restraint.
+You may take a debility to gain supernatural strength and immediately break free of any physical or mental restraint. Describe how you do it (pulling the temple down, forgiving an evil mage, stamping out enchanted fire, slicing out of the hydra's stomach).
 
 ### Smash!
 When you hack and slash, on a 12+ deal your damage and choose something physical your target has (a weapon, their position, a limb): they lose it.
