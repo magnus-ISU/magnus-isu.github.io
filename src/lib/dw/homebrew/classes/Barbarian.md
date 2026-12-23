@@ -24,25 +24,20 @@ Choose two appetites: (?2)
 - Fame and glory
 </div> </div>
 
+### What Are You Waiting For?
+When you **cry out a challenge to your enemies**, roll+CON. On a 10+ they treat you as the most obvious threat to be dealt with and ignore your companions, take +2 damage ongoing against them. On a 7-9 only a few (the weakest or most foolhardy among them) fall prey to your taunting.
+
 ### The Upper Hand
 Before you roll your Last Breath you may make an offer to Death in return for your life. If Death accepts he will heal all your health and return you to your full strength. If not, roll your Last Breath with a +1 bonus.
 
 ### Musclebound
 While you wield a weapon it gains the forceful and messy tags.
 
-### What Are You Waiting For?
-When you **cry out a challenge to your enemies**, roll+CON. On a 10+ they treat you as the most obvious threat to be dealt with and ignore your companions, take +2 damage ongoing against them. On a 7-9 only a few (the weakest or most foolhardy among them) fall prey to your taunting.
+### Unencumbered, Unharmed
+So long as you are below your Load, take 2 armor. You ignore the *clumsy* tag on armor you wear.
 
 ### Outsider
 You may be elf, dwarf, halfling, or human, but you and your people are not from around here. At the beginning of each session, the tell the GM something about your homeland, why you left, or what you left behind. The GM may ask you a question as well.
-
-## Defense Style (?1>Moves)
-
-### Full Plate and Packing Steel
-You ignore the *clumsy* tag on armor you wear.
-
-### Unencumbered, Unharmed
-So long as you are below your Load and neither wear armor nor carry a shield, take +2 armor.
 
 ## Background (?1>Moves)
 
