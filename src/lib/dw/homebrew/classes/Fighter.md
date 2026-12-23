@@ -128,9 +128,6 @@ When you discern realities during combat, you take +1.
 ### Scent of Blood
 When you hack and slash an enemy, the next attack that foe suffers deals +1d6 damage.
 
-### Iron Hide
-You gain +1 armor.
-
 ### Blacksmith
 When you have access to a forge you can graft the magical powers of a weapon onto your signature weapon. This process destroys the magical weapon. Your signature weapon gains the magical powers of the destroyed weapon.
 
@@ -152,43 +149,45 @@ You know whether another person has killed or not, after speaking with them even
 ### Strategist
 You know the lore of the ancients. When you **examine how armies move**, you can always tell where the enemy will next strike and what they're preparing for. If you really don't have enough information, you'll know what to look for in order to find out.
 
+### Killing Intent
+When you **let everyone feel exactly how you would kill them**, rabble can't bring themselves to attack you first. You can recognize the real threats who are still present, and they are forced to acknowledge you.
+
+### Past The Limit
+When you **do what no mortal body could** (leap the castle wall, catch a ballista bolt, outrun a horse), take a debility of your choice and you do it.
+
+### Army of One
+When you **Hack & Slash multiple foes**, deal your full damage to each one.
+
 ### Multiclass Dabbler
 Get one non-multiclass move from another class. Treat your level as 2 lower.
 
 ## Mastery Moves (?[Level Up]>Moves)
 
 ### Bloodthirsty
-*Replaces Merciless*  
+*Replaces Merciless*
 When you deal damage, deal +1d8 damage.
 (?damage+) +d8
 
 ### Armored Perfection
-*Replaces Armor Mastery*  
+*Replaces Armor Mastery*
 When you **choose to let your armor take the brunt of damage dealt to you**, the damage is negated and you take +1 forward against the attacker, but you must reduce the armor value of your armor or shield (your choice) by 1. The value is reduced each time you make this choice. If the reduction leaves the item with 0 armor it is destroyed; otherwise, it may be repaired.
 
 ### Evil Eye
-*Requires Seeing Red*  
-When you **enter combat**, roll+CHA. On a 10+, hold 2. On a 7-9, hold 1. Spend your hold to make eye contact with an NPC present, who freezes or flinches and can't act until you break it off. On a 6-, your enemies immediately identify you as their biggest threat. [2 Charges]
+*Requires Seeing Red*
+When you **enter combat**, roll+CHA. On a 10+, hold 2 Evileye. On a 7-9, hold 1 Evileye. Spend Evileye to make eye contact with an NPC present, who freezes or flinches and can't act until you break it off.
 
 ### Taste of Blood
-*Replaces Scent of Blood*  
+*Replaces Scent of Blood*
 When you hack and slash an enemy, all future attacks made by anyone against that same foe deal +1d6 damage until they heal.
-
-### Multiclass Initiate
-*Requires Multiclass Dabbler*  
-Get one non-multiclass move from another class. Treat your level as 2 lower.
-
-### Steel Hide
-*Replaces Iron Hide*  
-You gain +2 armor.
 
 ### Through Death's Eyes
 When you **go into battle**, roll+WIS. On a 10+, name someone who will live **and** someone who will die. On a 7-9, name someone who will live **or** someone who will die. Name NPCs, not player characters. The GM will make your vision come true, if it's even remotely possible. On a 6- you see your own death and consequently take -1 ongoing throughout the battle.
 
-### Eye for Weaponry
-When you look over an enemy's weaponry, ask the GM how much damage they do.
-
 ### Superior Warrior
-When you hack and slash on a 12+ you deal your damage, avoid their attack, and impress, dismay, or frighten your enemy.
+When you hack and slash on a 12+ you deal +1d6 damage, avoid their attack, and describe how you further impress, dismay, or frighten your enemy.
+
+### Multiclass Initiate
+*Requires Multiclass Dabbler*  
+Get one non-multiclass move from another class. Treat your level as 2 lower.
 
 *A playbook by Sage LaTorra, Adam Koebel, Jeremy Strandberg, and Magnus Anderson*

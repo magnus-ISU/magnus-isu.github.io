@@ -165,7 +165,7 @@ When you strike an enemy with two weapons at once, add an extra 1d4 damage for y
 When you **keep still in natural surroundings**, enemies never spot you until you make a movement.
 
 ### Man's Best Friend
-When you **allow your animal companion to take a blow that was meant for you**, the damage is negated and your animal companion gains the *Severly Wounded* tag. It is inadvisable to have it continue fighting in this condition. When you have a few hours of rest with your animal companion it is healed if you hadn't yet done so.
+When you choose for your **animal companion to take a blow meant for you**, the damage is negated and your animal companion gains the *Severely Wounded* tag. It is inadvisable to have it continue fighting in this condition. When you have a few hours of rest with your animal companion it is healed if you hadn't yet done so.
 
 ### Blot Out the Sun
 When you volley you may spend ammo before rolling. For each ammo spent you may choose two extra targets. Roll once and apply damage to all targets.

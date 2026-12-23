@@ -187,7 +187,7 @@ Add the Sovereign Glue to your Book of Brews. (?*>Book of Brews)
 
 ### Philosopher's Stone
 *Requires Equivalent Exchange and Elixir of Life*  
-You have achieved the height of Alchemy; tell the GM how you made it. When your Stone **touches base metal**, the metal turns to gold; when **it is held**, it grants immortality; when **it's pressed against the dying**, they are pulled back from the Black Gates, even if they rolled their Last Breath. Can you keep this secret?
+You have achieved the height of Alchemy; tell the GM how you made it. When your Stone **touches base metal**, the metal turns to gold; when **it is held**, it grants immortality; when **it's pressed against the dying**, they are pulled back from the Black Gates, even if Death has claimed them. Can you keep this secret?
 
 ### Grand Opus
 When you use **Potion Master**, choose one requirement the GM gave you to ignore.

@@ -85,7 +85,7 @@ When you **attack at near range with blades of cutting air**, roll+INT. On a 10+
 When you **slash entirely through an arcane spell**, roll+INT. On a 10+, you rip the spell apart. On a 7-9, you disrupt it, but choose:
 - You suffer a backlash of arcane energy as the spell is torn into unpredictable threads
 - The caster can turn their spell aside and strike another with it
-- The mental strain is beyond you: gain the Stunned debility as the spell rips into your own mind.
+- The mental strain is beyond you: gain the Stunned (INT) debility as the spell rips into your own mind.
 
 ### To the Death
 You have +1 armor against any opponent that you have challenged to a duel.

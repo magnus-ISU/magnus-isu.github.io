@@ -146,7 +146,7 @@ Losing HP is a general thing — getting tired, bruised, cut. Some wounds are de
 - **Stunned (INT):** That last knock to the head shook something loose. Brain not work so good.
 - **Confused (WIS):** Ears ringing. Vision blurred. You're more than a little out of it.
 - **Scarred (CHA):** It may not be permanent, but for now you don't look so good.
-Not every attack inflicts a debility—they're most often associated with magic, poison, or stranger things like a vampire sucking your blood. You can only have each debility once. If you're already Sick and something makes you Sick, you just ignore it.
+Not every attack inflicts a debility—they're most often associated with magic, poison, or stranger things like a vampire sucking your blood. You can only have each debility once. If you're already Sick and something makes you Sick, you just ignore it, but you can never choose to suffer a debility you already have.
 
 Debilities are harder to heal than HP. Your best bet is getting somewhere safe and spending a few days resting, or high-level magic. Debilities are both descriptive and prescriptive: if something happens in the fiction that would remove a debility, that debility is gone. But they don't replace good description either. When someone loses an arm that doesn't mean they're Weak—it means they have one less arm.
 

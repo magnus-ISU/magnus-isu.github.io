@@ -129,6 +129,9 @@ When you **make a show of flashing around your most valuable possession**, choos
 ### Shoot First
 You're never caught by surprise. When an enemy would get the drop on you, you get to act first instead.
 
+### Prickling Neck
+You always know when someone nearby intends to kill you, though not always who, where, or how.
+
 ### Poison Master
 After you've used a poison once it's no longer dangerous for you to use.
 

@@ -11,9 +11,9 @@ Now who wants to go for a walk?
 ### A Dog's Life
 You're just a dog. You can't speak or do things the way people do. Communicating simple ideas to someone or performing mundane tasks may require you to Defy Danger, or simply be impossible; the GM will tell you.
 
-Choose two irrational fears you have. When either is present, you have +1 to escape from it. When you level up, you can swap one fear for another.
+Choose two irrational fears you have. When one is present, you have +1 to escape from it. When **your irrational fear causes trouble for everyone**, mark XP.
 
-Irrational fears: Thunder, Fire, Cats, Water, Rodents, Heights, Hats, Mirrors, Statues, Bugs, Solitude, Crowds, Snakes, Strangers, Fireworks, Beards
+Irrational fears: [Thunder | Fire | Cats | Water | Rodents | Heights | Hats | Mirrors | Statues | Bugs | Solitude | Crowds | Snakes | Strangers | Fireworks | Beards](?2)
 
 ### Canine Senses
 When you **take time to sniff around, or perk your ears up to listen carefully**, you can ask the GM one of the following questions and get an honest answer:
@@ -21,27 +21,27 @@ When you **take time to sniff around, or perk your ears up to listen carefully**
 - What can I smell that nobody else does?
 - Are or were there other dogs nearby?
 
+### Chowhound
+Whenever you **Discern Realities or just take time to sniff around**, you always find a ration for you to eat, no matter the outcome. It may or may not be acceptable for human consumption; the GM will tell you.
+
 ## Starting Choices (?2>Moves>Advanced Moves)
 
 Choose 2 to begin with. You can later choose these moves as Advanced Moves.
 
 ### Tough Pelt
-When you **are in the heat of battle**, your thick and loose hide provides natural armor, granting you additional protection against harm. You gain +2 armor.
+Your thick hide provides you a natural 2 armor.
 
-### Underdog
-When you **fight with your unarmed attacks** (teeth, claws, etc) they have the *messy* tag.
-
-### Chowhound
-Whenever you **Discern Realities or just take time to sniff around**, you always find a ration for you to eat, no matter the outcome. It may or may not be acceptable for human consumption; the GM will tell you.
+### Pit Dog
+Your attacks have the *messy* tag.
 
 ### Scent Memory
 You never forget a scent. Once you've smelled a creature, person, or substance, you can recognize it again without fail. When you **encounter any scent**, the GM will tell you where and when you last encountered it, or what was most similar.
 
+### Skittish
+Choose another irrational fear: [Thunder | Fire | Cats | Water | Rodents | Heights | Hats | Mirrors | Statues | Bugs | Solitude | Crowds | Snakes | Strangers | Fireworks | Beards](?)
+
 ### Puppy Eyes
 When you **appear happy and cute**, people's attitudes shift positively, with friendly individuals becoming adoring, indifferent individuals becoming friendly, and hostile individuals becoming indifferent, refraining from immediate harm.
-
-### Skittish
-Choose another Irrational Fear.
 
 ### Dig
 When you **dig through earth, sand, snow, or loose rubble**, roll+STR. On a 10+, you uncover what's there, open a tunnel through, or burrow to safety. On a 7-9, you do, but choose 1:
@@ -62,6 +62,7 @@ When you **fight like a wild animal**, increase your damage to d10 instead of d6
 When you **enter a steading or settlement**, you can always find a kind citizen to take you in, providing you with food and shelter. While you **act harmless and meek**, nobody will notice you are present until you make yourself known.
 
 ## Gear
+You don't carry items like people do, and can only carry a couple of items at a time in your mouth.
 Choose one: (?)
 A tattered **scarf** with a familiar scent
 A **collar** with your name on it from a previous owner
@@ -70,7 +71,7 @@ A tiny **friend** that follows you everywhere, what is it?
 A **sack** with 2 coins, tied to your neck
 
 ## Stats
-Damage: d6, HP: 17+Constitution, Load: 0 + STR. You don't carry items like people do, and can only carry a couple of items at a time in your mouth.
+Damage: d6, HP: 17+Constitution, Load: 1 + STR.
 
 ### Look
 [Pup | Adult | Grayfur](?)  
@@ -101,13 +102,10 @@ Which of you truly understands me? ______
 ## Advanced Moves (?[Level Up]>Moves)
 
 ### The Dog Did It
-When an **ally untruthfully blames you for something and you look guilty and play along**, roll+CHA. On a 10+ the lie is believed, and you suffer the blame instead. On a 7-9 the lie is believed, but you take the blame to heart and suffer a debility.
+When an **ally untruthfully blames you for something and you look guilty and play along**, roll+CHA. On a 10+ the lie is believed, and you suffer the blame instead. On a 7-9 the lie is believed, but they will want you punished, now.
 
 ### Homeward Bound
 When you **would normally become lost**, you instinctively know the most direct and safe way back home or to safety. When underground, you can smell the air to the nearest exit to the surface.
-
-### Rainbow Bridge
-When you **take your Last Breath**, whatever the result, you continue to live and fight normally, until the danger is gone and you can find your way safely back to your allies.
 
 ### Just Whistle
 When you **are separated from your allies**, they simply have to call you and you will appear as if from nowhere. As long as it is reasonably possible, you are always a call away.
@@ -116,7 +114,7 @@ When you **are separated from your allies**, they simply have to call you and yo
 When you **pursue a fleeing creature at full sprint**, roll+DEX. On a 10+, you catch them and bring them down before they get far. On a 7-9, you catch them but end up somewhere dangerous or exposed.
 
 ### Ruh-Roh!
-When you **sniff the air**, you can ask "Are there any hidden creatures here?" and the GM will give you an honest answer. You're not guaranteed any other details. You'll also never be surprised by something you can smell trying to sneak up on you.
+When you **sniff the air**, you can ask "Are there any hidden creatures here?" and the GM will give you an honest answer and maybe more detail. You'll also never be surprised by something you can smell trying to sneak up on you.
 
 ### Fetch!
 When you **leave to retrieve an unattended object**, you always find something. Say what you're retrieving, and roll+DEX. On a 10+, choose 2. On a 7-9 choose 1.
@@ -131,18 +129,26 @@ When you **howl long and loud for help from your canine kin**, roll+CHA. On a 10
 When you **bury an object outdoors**, no one else can find it without your help, and you never forget where you put it. You can always return to the spot.
 
 ### Comfort
-When you **stay with an ally while they Make Camp**, curling up against them through the night, they may ignore one of their debilities, fears, or despairs for as long as you stay close to them. If you leave their side, the effect returns.
+When you **snuggle against an ally while you Make Camp and they tell you what's weighing on them**, they feel better about it and remove one debility.
+
+### Bad Feeling
+When you **growl at someone for no apparent reason**, the GM tells you whether they mean your friends harm.
+
+### New Tricks
+Get one non-multiclass move from the Druid, Fighter, Ranger, or Thief classes. Treat your level as 2 lower.
 
 ## Mastery Moves (?[Level Up]>Moves)
 
-### Phantom Finder
-*Requires Ruh-Roh!*  
+### Legendary Nose
+*Requires Ruh-Roh*
+Your senses have reached supernatural sharpness. You can detect invisible creatures by scent, sense illusions as wrong-smelling, and identify the presence of magic by its distinct odor. When you **sniff for hidden or deceptive things**, the GM will always tell you something is off.
 When you **sniff out supernatural creatures**, choose 1:
 - They reveal themselves, unable to hide or remain invisible.
 - They fear you and will not attack you right away.
 - You take +1 forward when you try to escape from them.
 
-### Forensic Nose
+### Bloodhound
+Once you **know a creature's scent**, you can track them anywhere. No matter where they go you can always find them.
 When you **thoroughly investigate a location by sniffing every surface**, roll+WIS. On a 10+, ask 3. On a 7-9, ask 1:
 - Who was here recently?
 - What were they carrying or what did they touch?
@@ -150,18 +156,18 @@ When you **thoroughly investigate a location by sniffing every surface**, roll+W
 - Is anything hidden here?
 - Were they afraid, angry, or sick?
 
-### Legendary Nose
-Your senses have reached supernatural sharpness. You can detect invisible creatures by scent, sense illusions as wrong-smelling, and identify the presence of magic by its distinct odor. When you **sniff for hidden or deceptive things**, the GM will always tell you something is off.
-
-### Bloodhound
-Once you **know a creature's scent**, you can track them anywhere. No matter where they go you can always find them.
+### Clever Hans
+When you **do something no dog could ever pull off**, take the Stunned (INT) debility and pull it off. No one will ever believe you or your friends.
 
 ### To the Rescue!
-When you **suddenly arrive on the scene to help**, choose 1:
-- You catch the enemy off guard, giving you a chance to act freely.
-- Your presence gives each of your allies +1 forward on their next roll.
+When you **suddenly arrive on the scene to help**, you catch the enemy off guard, and your presence gives each of your allies +1 forward.
+
+### Fetch Anything
+*Requires Fetch*
+You can fetch things that are guarded, held, or not strictly objects (a person, the villain's wand, a lost memory).
 
 ### Newer Tricks
-Get one non-multiclass move from the Druid, Fighter, Ranger, or Thief classes.
+*Requires New Tricks*
+Get one non-multiclass move from the Druid, Fighter, Ranger, or Thief classes. Treat your level as 2 lower.
 
 *A playbook by CoreyKenn82*

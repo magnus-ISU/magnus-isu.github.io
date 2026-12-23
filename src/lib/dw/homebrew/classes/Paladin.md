@@ -61,7 +61,7 @@ You ride from land to land seeking wrongs to right. When you **arrive in a new s
 ### Penitent
 You came to your oaths through suffering or sin. When you **refuse comfort or safety that others offer you,** mark XP.
 
-### Dovoted
+### Devoted
 Your oaths sustain and revitalize you. When you **spend a night in prayer and meditation**, you recover from one debility as if it never was, but you must spend the night doing nothing else.
 
 ## Gear
@@ -106,7 +106,7 @@ Gain the **Vessel of Power** and **Work Miracles** moves from the Cleric. Treat 
 (?*>$) When you take **Divine Favor**, your God grants you WIS+1 Miracles immediately.
 
 ### Bloody Aegis
-When you take damage you can grit your teeth and accept the blow. If you do you take no damage but instead suffer a debility of your choice. If you already have all six debilities you can't use this move.
+When you take damage you can grit your teeth and accept the blow. If you do you take no damage but instead suffer a debility of your choice.
 
 ### Smite
 While on a quest you deal +1d4 damage.
@@ -134,6 +134,9 @@ Take +1 to order hirelings.
 ### Hospitaller
 When you heal an ally, you heal +1d8 damage.
 (?damage+) 2d8
+
+### Sworn Blade
+When you **swear an additional vow in the midst of battle**, choose another Quest boon immediately for the rest of this fight. You must keep your vow for your entire Quest. Do this once per Quest.
 
 ## Mastery Moves (?[Level Up]>Moves)
 

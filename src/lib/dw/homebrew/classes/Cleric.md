@@ -129,7 +129,7 @@ When you **heal someone** they take +2 forward to their damage.
 When you heal someone else of damage, add your level to the healing.
 
 ### The Scales of Life and Death
-When **someone takes their last breath in your presence**, they take +1 to the roll.
+When **someone takes their Last Breath in your presence**, they take +1 to the roll.
 
 ### Serenity
 When you Work Miracles you ignore the first -1 penalty from ongoing concentration Miracles.
