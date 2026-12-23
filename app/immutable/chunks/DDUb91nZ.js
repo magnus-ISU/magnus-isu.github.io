@@ -73,8 +73,9 @@ ______ seems like they would fold at the first sign of trouble. I don't trust th
 
 ## Advanced Moves (?[Level Up]>Moves)
 
-### Armored
-Ignore the *clumsy* tag on any armor you wear.
+### Full Plate and Packing Steel
+Ignore the *clumsy* tag on any armor you wear. Increase your Load by 2.
+(?load+2)
 
 ### Wind Slash
 When you **attack at near range with blades of cutting air**, roll+INT. On a 10+, deal your damage and apply one technique. On a 7-9, deal your damage, apply one technique, and choose one:

@@ -34,7 +34,7 @@ Before you roll your Last Breath you may make an offer to Death in return for yo
 While you wield a weapon it gains the *forceful* and *messy* tags.
 
 ### Unencumbered, Unharmed
-So long as you are below your Load, take 2 armor. You ignore the *clumsy* tag on armor you wear.
+So long as you are below your Load, you have [2 armor]. Ignore the *clumsy* tag on armor you wear.
 
 ### Outsider
 You may be elf, dwarf, halfling, or human, but you and your people are not from around here. At the beginning of each session, the tell the GM something about your homeland, why you left, or what you left behind. The GM may ask you a question as well.
