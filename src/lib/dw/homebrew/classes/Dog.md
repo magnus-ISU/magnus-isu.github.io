@@ -71,7 +71,7 @@ A tiny **friend** that follows you everywhere, what is it?
 A **sack** with 2 coins, tied to your neck
 
 ## Stats
-Damage: d6, HP: 17+Constitution, Load: 1 + STR.
+Damage: d6, HP: 17+Constitution, Load: 1 + STR
 
 ### Look
 [Pup | Adult | Grayfur](?)  
