@@ -129,7 +129,7 @@ When you hack and slash, choose an ally. They take +1d6 damage forward against y
 You get +1 armor while on a quest.
 
 ### Voice of Authority
-Take +1 to order hirelings.
+Take +1 to Order Follower.
 
 ### Hospitaller
 When you heal an ally, you heal +1d8 damage.
@@ -167,7 +167,7 @@ You get +2 armor while on a quest.
 
 ### Divine Authority
 *Replaces Voice of Authority*  
-Take +1 to order hirelings. When you roll a 12+ the hireling transcends their moment of fear and doubt and carries out your order with particular effectiveness or efficiency.
+Take +1 to Order Follower. When you roll a 12+ the follower transcends their moment of fear and doubt and carries out your order with particular effectiveness or efficiency.
 
 ### Perfect Hospitaller
 *Replaces Hospitaller*  

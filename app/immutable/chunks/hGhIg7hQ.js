@@ -190,9 +190,9 @@ On a miss someone influential and ill-suited declares they'd like to come along 
 When a follower is compensated for their efforts by having their Cost met, increase their Loyalty by 1 (up to +3). This move cannot be made again until after the follower and their leader have both Made Camp.
 
 ### Do Their Thing
-When you **have a follower do something chancy within the scope of their tags**, roll+Quality: on a 10+, they do it, as well as one could reasonably hope; on a 7-9, they do it, but there's an unforeseen cost, consequence, or limitation.
+When you **have a follower do something chancy within the scope of their Skills**, roll+Quality: on a 10+, they do it, as well as one could reasonably hope; on a 7-9, they do it, but there's an unforeseen cost, consequence, or limitation.
 
-### Order Hireling
+### Order Follower
 When a **follower ends up in a dangerous, degrading, or crazy situation because of your orders**, roll+Loyalty. On a 10+, they hold firm. On a 7-9, they'll do it, but start entertaining serious thoughts about stabbing you in the back.
 
 ### Call For Assistance

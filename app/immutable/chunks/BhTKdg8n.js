@@ -108,7 +108,7 @@ You've traveled the wide world over. When you **arrive someplace** ask or tell t
 When you **prove yourself superior to a person in power**, take +1 ongoing with their followers, underlings, and hangers on.
 
 ### Khan of Khans
-Your hirelings always accept the gratuitous fulfillment of one of your appetites as payment.
+Your followers always accept the gratuitous fulfillment of one of your appetites as payment.
 
 ### Samson
 You may take a debility to gain supernatural strength and immediately break free of any physical or mental restraint. Describe how you do it (pulling the temple down, forgiving an evil mage, stamping out enchanted fire, slicing out of the hydra's stomach).

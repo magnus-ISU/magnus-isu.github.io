@@ -9,7 +9,7 @@ When making your own magic items keep in mind that these items are _magical_. Si
 ## Arms
 
 ### [1 Weight] Axe of the Conqueror-King _close, +1 damage_
-It is crafted of shining steel, glowing with a golden light and imbued with mythical powers of authority. When you bear the axe, you become a beacon of inspiration to all you lead. Any hirelings in your employ have +1 Loyalty, no matter the quality of your leadership.
+It is crafted of shining steel, glowing with a golden light and imbued with mythical powers of authority. When you bear the axe, you become a beacon of inspiration to all you lead. Any followers in your employ have +1 Loyalty, no matter the quality of your leadership.
 
 ### [3 Weight] The Carcosan Spire _reach, thrown, +1 damage_
 None know from whence this spear of twisted white coral comes. Those who bear it too long find their minds full of alien dreams and begin to hear the strange thoughts of the Others. None are impervious. Used against any “natural” target (men, goblins, owlbears and the like) the Spire acts as a mere mortal spear. Its true purpose is to do harm to those things whose strange natures protect them against mundane weapons. Used thus, the Spire can wound foes otherwise invulnerable to harm. The wielder will recognize these twisted foes on sight—the Spire knows its own.
@@ -67,11 +67,34 @@ A finely-made black arrow inscribed with a true name. When the named target is s
 
 ## Armor
 
+### [1 Weight] [1 Armor] Timunn’s Armor
+A stealthy suit of armor, it appears as many things to many people and blends in with appropriate apparel. The wearer always seems the height of fashion to any who gaze upon him.
+
+### [1 Weight] [1 Armor] Spidersilk Armor
+When you **fall or leap from a height**, you are caught by a thread of silk just as you needed.
+
+### [2 Weight] [1 Armor] Chain of Command *+1 armor vs cuts*
+This layered chainmail marks you as a natural leader. When you **give an order to soldiers**, they obey you without question while you wear the armor. You must doff and don the Chain of Command again to use this move again.
+
+### [3 Weight] [2 Armor] The Empty Knight
+This half plate and gauntlets are easy to move in, almost as if it assists your movements. When you **tell it a simple task to carry out**, it unclasps from you and carries it out. It is a follower with +3 Quality.
+
+### [3 Weight] [2 Armor] Scales of Justice *clumsy*
+This armor shines silver and never bends away from justice. When someone **harms you without just cause**, they suffer whatever harm you do. When you harm someone without just cause, you suffer the same.
+
+### [5 Weight] [3 Armor] Last Man's Plate *clumsy*
+Every owner of this heavy plate dies last. While **others fight at your side**, you cannot fall below 1 health, but any damage prevented by this is transferred to your allies.
+
+### [1 Weight] [5 Armor] Adamantium Mail
+Impossibly light and impossibly strong, adamantium can only be found deep in Hell, and mortals have at great cost obtained precious little of it. A single man in adamantium is worth more than an army, and that rule has been tested. There is no shortage of kingdoms who hope to get their hands on a suit.
+
 ### [1 Weight] [+1 Armor] Lodestone Shield
 Emblazoned with a lion rampant, the Lodestone Shield has the power to pull blades and arrows to it. When you **Defend against enemies who wield metal weapons** you can spend one Vigilance, per target, to disarm them. Also, sometimes you’ll find a handful of loose change stuck to it.
 
-### [1 Weight] [1 Armor] Timunn’s Armor
-A stealthy suit of armor, it appears as many things to many people and blends in with appropriate apparel. The wearer always seems the height of fashion to any who gaze upon him.
+### [0 Weight] Ring of Protection
+A slender band of nearly invisible silver. Korgo hid the ring upon his finger during his long torture and captivity, and never broke.
+
+The first time you would **take Damage**, instead don't. You can use this move again in one hour.
 
 ### [1 Weight] The Eyes of Truth
 The wearer of this helm can see through shadow and falsehood.
@@ -79,21 +102,19 @@ The wearer of this helm can see through shadow and falsehood.
 ### [1 Weight] [+1 Armor] Helm of Opposite Alignment *cursed*
 Whosoever wears this helm is turned Opposite. All that they loved becomes hated, all evil seems right and just.
 
-### [0 Weight] Ring of Protection
-A slender band of nearly invisible silver. Korgo hid the ring upon his finger during his long torture and captivity, and never broke.
-
-The first time you would **take Damage**, instead don't. You can use this move again in one hour.
-
-### [1 Weight] [5 Armor] Adamantium Mail
-Impossibly light and impossibly strong, adamantium can only be found deep in Hell, and mortals have at great cost obtained precious little of it. A single man in adamantium is worth more than an army, and that rule has been tested. There is no shortage of kingdoms who hope to get their hands on a suit.
-
 ### [1 Weight] [2 Armor] Robes of the Evil Archmagi *requires evil*
 When you **kill with an arcane spell**, take +2 forward to work magic.
 
-### [1 Weight] [2 Armor] Robes of the Good Archmagi *requires good*
-When you **would be affected by any spell**, you may roll+INT.
-- On a 10+, you cancel the casting. If you could have memorized the spell, choose a new target instead.
+### [1 Weight] [2 Armor] Robes of the Neutral Archmagi *requires neutral*
+When you **would be harmed by any spell**, you may roll+INT.
+- On a 10+, you may redirect the energy into a new target instead.
 - On a 7-9, you are unaffected, and the robes lose this move until you take an hour to Prepare Spells.
+
+### [1 Weight] [2 Armor] Robes of the Good Archmagi *requires good*
+When you **step before a great and evil being and declare its limit**, your robes blaze with white light and it is bound by your words. Roll+INT. On a 10+, you choose 1; on a 7-9, it chooses 1:
+- Your declaration lasts only while you stand before it and do nothing else
+- It finds a loophole in your words
+- You lose something dear to you, the GM will tell you before you choose
 
 ## Artifacts
 
