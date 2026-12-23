@@ -104,7 +104,7 @@ Choose an additional appetite.
 When you **perform a feat of strength**, name someone present whom you have impressed and take +1 forward to parley with them.
 
 ### What Is Best In Life
-At the end of a session, if during this session you have crushed your enemies, seen them driven before you, or have heard the lamentations of their women mark XP.
+At the end of a session, mark XP if during this session you have crushed your enemies, seen them driven before you, or have heard the lamentations of their women.
 
 ### Wide Wanderer
 You've traveled the wide world over. When you **arrive someplace** ask or tell the GM about any important traditions, rituals, and so on, they'll tell you what you need to know.
