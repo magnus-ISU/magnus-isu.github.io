@@ -127,7 +127,7 @@ Healing comes from medical aid, magic, and the passage of time.
 No matter the source, HP can never increase above your maximum.
 
 ### Death
-Death stalks the edges of every battle. A character who is reduced to 0 HP usually takes their **Last Breath**—they catch a glimpse of what lies beyond the Black Gates of Death's Kingdom (the GM will describe it). Then roll 2d6. On a **10+**, you've cheated death—you're in a bad spot but still alive at 0 HP. On a **7-9**, Death will offer you a grim bargain; take it and return, or refuse and pass beyond the Black Gates into whatever fate awaits you. On a **6-**, your fate is sealed—you're marked as Death's own and you'll cross the threshold soon, or be permanently marked and changed according to Death's whim.
+Death stalks the edges of every battle. A character who is reduced to 0 HP usually takes their **Last Breath**—they catch a glimpse of what lies beyond the Black Gates of Death's Kingdom (the GM will describe it). Then roll 2d6. On a **10+**, you've cheated death. On a **7-9**, Death will offer you a grim bargain; take it and return, or refuse and pass beyond the Black Gates into whatever fate awaits you. On a **6-**, your fate is sealed—you're marked as Death's own and you'll cross the threshold soon, or be permanently marked and changed according to Death's whim.
 
 No one knows what lies beyond the Black Gates, but it is said that many secrets of the mortal plane are laid bare in the land of Death's dominion. Death offers bargains from the simple to the costly. Death is capricious and may ask a favor in the future or exact a toll — a sacrifice, something strange, or seemingly innocent. Death's whim cannot be predicted.
 

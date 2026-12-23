@@ -3,7 +3,7 @@ var e=`# Character Creation
 ## Using This Website
 Making Dungeon World characters is quick and easy. Just long press the class you want to play, and click to select any options the class gives you. You can click any orange options, or double click to begin editing any text. If you don't want to see a section, long pressing it in the right sidebar will hide it, or clicking it will show it again. When you create your character, you can swap your stats around by dragging them.
 
-When making your character, think about what they want, who they are, and how the relate to the other party members. You don't need to make a full backstory; as you play, you can decide things about your history. Decide on your **Alignment**, which describes a fundamental part of your personality. You'll make at least one **Bond** with each other character. By playing the game, your relationship with the other characters and the world will change over time.
+When making your character, think about what they want, who they are, and how they relate to the other party members. You don't need to make a full backstory; as you play, you can decide things about your history. Decide on your **Alignment**, which describes a fundamental part of your personality. You'll make at least one **Bond** with each other character. By playing the game, your relationship with the other characters and the world will change over time.
 
 When you can level up, open the sidebar option for your advanced moves. Clicking an advanced move will guide you through the level up process.
 
@@ -86,7 +86,7 @@ This is also the time for the GM to ask questions. The GM’s questions should h
 
 Once everyone has described their characters you can choose your bonds. You must fill in one bond but it’s in your best interest to fill in more. For each blank fill in the name of one character. You can use the same character for more than one statement.
 
-Take some time to discuss the bonds and let the GM ask questions about them as they come up. You’ll want to go back and forth and make sure everyone is happy and comfortable with how the bonds have come out. Leave space to discover what each one might mean in play, too: don’t pre-determine everything at the start. Once everyone’s filled in their bonds read them out to the group. When a move has you roll+Bond you’ll count the number of bonds you have with the character in question and add that to the roll.
+Take some time to discuss the bonds and let the GM ask questions about them as they come up. You’ll want to go back and forth and make sure everyone is happy and comfortable with how the bonds have come out. Leave space to discover what each one might mean in play, too: don’t pre-determine everything at the start. Once everyone’s filled in their bonds read them out to the group.
 
 > With everyone introduced I choose which character to list in each bond, I have Paul’s fighter Gregor and Shannon’s cleric Brinton to choose from. The bond about prophecy sounds fun, so I choose Gregor for it and end up with “Gregor will play an important role in the events to come. I have foreseen it!” It seems like the wizard who contacts Things From Beyond and the cleric might not see eye to eye, so I add Shannon’s character and get “Brinton is woefully misinformed about the world; I will teach them all that I can.” I leave my last bond blank; I’ll deal with it later. Once everyone is done I read my bonds aloud and we all discuss what this means about why we’re together and where we’re going.
 
